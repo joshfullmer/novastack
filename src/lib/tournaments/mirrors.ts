@@ -1,6 +1,7 @@
 /**
  * The mirror breaker: when two decks of the same Legends (or the same RAM) meet, which Cards does the
- * winner tend to be running that the loser is not?
+ * winner tend to be running that the loser is not? A RAM mirror is between decks that may run different
+ * Legends, so the Legends are a board of their own, beside the main deck and the sideboard.
  *
  * Pure: the database counts, this shapes. The unit is one *decided* mirror match (one side won more games;
  * a drawn match says nothing about who was better). Per Card and board it is told how many matches the
@@ -15,9 +16,11 @@
 import { power } from './meta.ts';
 
 /** What the database says of one Card on one board, over the decided mirrors in scope. */
+export type MirrorBoard = 'main' | 'side' | 'legend';
+
 export type MirrorRow = {
 	slug: string;
-	board: 'main' | 'side';
+	board: MirrorBoard;
 	/** Matches in which the winner's deck ran it. */
 	winners: number;
 	/** Matches in which the loser's deck ran it. */
@@ -46,6 +49,8 @@ export type MirrorView = {
 	matches: number;
 	main: Record<Side, MirrorCard[]>;
 	side: Record<Side, MirrorCard[]>;
+	/** Empty for a same-Legends mirror, where both sides run the same three. */
+	legend: Record<Side, MirrorCard[]>;
 };
 
 /** A Card needs this many split matches before it is listed at all: fewer is anecdote. */
@@ -70,15 +75,15 @@ const byPower = (a: MirrorCard, b: MirrorCard) =>
 	b.power - a.power || b.split - a.split || a.slug.localeCompare(b.slug);
 
 export function buildMirrors(rows: readonly MirrorRow[], matches: number): MirrorView {
-	const list = (board: MirrorRow['board'], side: Side) =>
+	const list = (board: MirrorBoard, side: Side) =>
 		rows
 			.filter((row) => row.board === board)
 			.flatMap((row) => cardOf(row, side) ?? [])
 			.sort(byPower)
 			.slice(0, MIRROR_LIST);
-	const both = (board: MirrorRow['board']) => ({
+	const both = (board: MirrorBoard) => ({
 		winning: list(board, 'winning'),
 		losing: list(board, 'losing')
 	});
-	return { matches, main: both('main'), side: both('side') };
+	return { matches, main: both('main'), side: both('side'), legend: both('legend') };
 }

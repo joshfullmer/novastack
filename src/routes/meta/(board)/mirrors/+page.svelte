@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Mirror breaker: when two decks with the same Legends (or the same RAM) meet, which Cards does the
 	// winner run that the loser does not? Pick a RAM or a set of Legends and read the main deck and the
-	// sideboard apart: Cards the winner was likelier to have, and Cards the loser was. Only matches where
+	// sideboard apart (and, for a RAM, the Legends too, since two decks of one RAM can run different ones): Cards the winner was likelier to have, and Cards the loser was. Only matches where
 	// exactly one side ran a Card count for it (a Card both play cannot explain the result), and each list is
 	// ranked by the edge the record proves, not the one it merely shows, so a Card seen four times never
 	// outranks one seen forty.
@@ -20,10 +20,19 @@
 	const percent = (n: number) => `${Math.round(n * 100)}%`;
 	const legendsOf = (key: string) => key.split('+');
 
-	const BOARDS = [
-		['main', 'Main deck'],
-		['side', 'Sideboard']
-	] as const;
+	/** A RAM's decks can run different Legends, and which they ran is the first thing that tells them apart. */
+	const BOARDS = $derived(
+		data.line === null
+			? ([
+					['legend', 'Legends'],
+					['main', 'Main deck'],
+					['side', 'Sideboard']
+				] as const)
+			: ([
+					['main', 'Main deck'],
+					['side', 'Sideboard']
+				] as const)
+	);
 	const SIDES = [
 		['winning', 'Winners run it more'],
 		['losing', 'Losers run it more']

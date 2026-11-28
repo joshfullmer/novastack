@@ -386,6 +386,10 @@ describe('the mirror breaker', () => {
 		const { matches, rows } = await mirrors({ line: 'a+b+c', ram: null });
 		expect(matches).toBe(1);
 		expect(rows.toSorted((a, b) => a.slug.localeCompare(b.slug))).toEqual([
+			// Both decks are X, so both ran all three Legends: nothing to tell them apart.
+			{ slug: 'a', board: 'legend', winners: 1, losers: 1, both: 1 },
+			{ slug: 'b', board: 'legend', winners: 1, losers: 1, both: 1 },
+			{ slug: 'c', board: 'legend', winners: 1, losers: 1, both: 1 },
 			{ slug: 'm1', board: 'main', winners: 1, losers: 1, both: 1 },
 			{ slug: 'm2', board: 'main', winners: 1, losers: 0, both: 0 },
 			{ slug: 's1', board: 'side', winners: 1, losers: 0, both: 0 }
@@ -396,6 +400,32 @@ describe('the mirror breaker', () => {
 		expect((await mirrors({ line: null, ram: X_RAM })).matches).toBe(1);
 		// Y's two decks (D3, D5) never met, so there is nothing to count.
 		expect(await mirrors({ line: null, ram: Y_RAM })).toEqual({ matches: 0, rows: [] });
+	});
+
+	it('tells apart the Legends of a RAM mirror: two lines with one RAM', async () => {
+		const { db, sqlite } = createTestDb();
+		const cousin = (guid: string, legends: string[]) => ({ guid, legends, ram: X_RAM });
+		seedEvent(sqlite, {
+			id: 9,
+			name: 'Cousins',
+			startsAt: '2026-11-15T12:00:00Z',
+			rounds: 1,
+			players: [
+				{ id: 1, name: 'P1', rank: 1, wins: 1, losses: 0, deck: cousin('W', ['a', 'b', 'c']) },
+				{ id: 2, name: 'P2', rank: 2, wins: 0, losses: 1, deck: cousin('L', ['a', 'b', 'e']) }
+			],
+			matches: [{ round: 1, a: 1, b: 2, gamesA: 2, gamesB: 0 }]
+		});
+		const { matches, rows } = await getMirrorRows(db, ALL_TIME, { line: null, ram: X_RAM });
+		expect(matches).toBe(1);
+		expect(rows.toSorted((a, b) => a.slug.localeCompare(b.slug))).toEqual([
+			{ slug: 'a', board: 'legend', winners: 1, losers: 1, both: 1 },
+			{ slug: 'b', board: 'legend', winners: 1, losers: 1, both: 1 },
+			{ slug: 'c', board: 'legend', winners: 1, losers: 0, both: 0 },
+			{ slug: 'e', board: 'legend', winners: 0, losers: 1, both: 0 }
+		]);
+		// The same two decks are not a mirror of either one's Legends.
+		expect((await getMirrorRows(db, ALL_TIME, { line: 'a+b+c', ram: null })).matches).toBe(0);
 	});
 
 	it('counts nothing for a line nobody mirrored, and for no scope at all', async () => {

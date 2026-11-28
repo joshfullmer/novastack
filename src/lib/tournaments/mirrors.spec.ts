@@ -38,11 +38,21 @@ describe('buildMirrors', () => {
 		expect(view.side.winning).toEqual([]);
 	});
 
+	it('lists the Legends apart from the deck, for a RAM whose decks run different ones', () => {
+		const view = buildMirrors(
+			[row('viktor', 9, 1, 0, 'legend'), row('viktor', 1, 9, 0, 'main')],
+			10
+		);
+		expect(view.legend.winning.map((c) => c.slug)).toEqual(['viktor']);
+		expect(view.main.losing.map((c) => c.slug)).toEqual(['viktor']);
+	});
+
 	it('is empty when nobody mirrored', () => {
 		expect(buildMirrors([], 0)).toEqual({
 			matches: 0,
 			main: { winning: [], losing: [] },
-			side: { winning: [], losing: [] }
+			side: { winning: [], losing: [] },
+			legend: { winning: [], losing: [] }
 		});
 	});
 });

@@ -27,7 +27,12 @@ import {
 	type CardStat,
 	type CardUsage
 } from '#lib/tournaments/cards.js';
-import { buildMirrors, type MirrorRow, type MirrorView } from '#lib/tournaments/mirrors.js';
+import {
+	buildMirrors,
+	type MirrorBoard,
+	type MirrorRow,
+	type MirrorView
+} from '#lib/tournaments/mirrors.js';
 import {
 	buildLines,
 	buildMeta,
@@ -537,7 +542,7 @@ export async function getMirrorRows(
 					eq(theirs.board, mine.board)
 				)
 			)
-			.where(and(mirror, inArray(mine.board, ['main', 'side'])))
+			.where(and(mirror, inArray(mine.board, ['main', 'side', 'legend'])))
 			.groupBy(mine.cardSlug, mine.board);
 
 	const [[tally], won, lost] = await Promise.all([
@@ -547,7 +552,7 @@ export async function getMirrorRows(
 	]);
 
 	const cards = new Map<string, MirrorRow>();
-	const rowOf = (slug: string, board: 'main' | 'side'): MirrorRow => {
+	const rowOf = (slug: string, board: MirrorBoard): MirrorRow => {
 		const key = `${board}|${slug}`;
 		const found = cards.get(key) ?? { slug, board, winners: 0, losers: 0, both: 0 };
 		cards.set(key, found);
@@ -555,8 +560,8 @@ export async function getMirrorRows(
 	};
 	// `both` is one count seen from either side; the winners' read of it is the one kept.
 	for (const r of won)
-		Object.assign(rowOf(r.slug, r.board as 'main' | 'side'), { winners: r.n, both: r.both });
-	for (const r of lost) rowOf(r.slug, r.board as 'main' | 'side').losers = r.n;
+		Object.assign(rowOf(r.slug, r.board as MirrorBoard), { winners: r.n, both: r.both });
+	for (const r of lost) rowOf(r.slug, r.board as MirrorBoard).losers = r.n;
 	return { matches: tally?.n ?? 0, rows: [...cards.values()] };
 }
 
