@@ -1,4 +1,5 @@
 import { getMirrorGroups, getMirrors } from '#lib/server/db/tournament-stats.js';
+import { MIN_SPLIT } from '#lib/tournaments/mirrors.js';
 import { isPossibleLine, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 import { parseRam } from '#lib/tournaments/ram.js';
 import type { PageServerLoad } from './$types';
@@ -12,12 +13,14 @@ export const load: PageServerLoad = async ({ locals, parent, url }) => {
 	const askedLine = asked !== null && LINE.test(asked) && isPossibleLine(asked) ? asked : null;
 	const askedRam = parseRam(url.searchParams.get('ram'), RAM_PER_LEGEND);
 
+	// A Card is listed only after `MIN_SPLIT` matches where exactly one side ran it, and those are some of the
+	// decided mirrors, so a group with fewer than that can never show anything: it is not offered.
 	const [rams, lines] = await Promise.all([
 		locals.cached('getMirrorGroups', [period, 'ram'], () =>
-			getMirrorGroups(locals.db, period, 'ram')
+			getMirrorGroups(locals.db, period, 'ram', MIN_SPLIT)
 		),
 		locals.cached('getMirrorGroups', [period, 'line'], () =>
-			getMirrorGroups(locals.db, period, 'line')
+			getMirrorGroups(locals.db, period, 'line', MIN_SPLIT)
 		)
 	]);
 

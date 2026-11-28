@@ -492,6 +492,8 @@ export async function getMirrorGroups(
 	db: Db,
 	period: Period,
 	by: Grouping,
+	/** Groups with fewer decided mirrors than this are left out: the page has nothing to say of them. */
+	min = 1,
 	limit = 12
 ): Promise<{ key: string; matches: number }[]> {
 	const decided = decidedMatches(db, period);
@@ -504,6 +506,7 @@ export async function getMirrorGroups(
 		.from(decided)
 		.where(and(isNotNull(a), eq(a, b)))
 		.groupBy(a)
+		.having(sql`count(*) >= ${min}`)
 		.orderBy(sql`count(*) desc`, a)
 		.limit(limit);
 	return rows.flatMap((row) => (row.key ? [{ key: row.key, matches: row.matches }] : []));

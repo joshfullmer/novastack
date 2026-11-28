@@ -438,6 +438,8 @@ describe('the mirror breaker', () => {
 			{ key: 'a+b+c', matches: 1 }
 		]);
 		expect(await getMirrorGroups(world(), ALL_TIME, 'ram')).toEqual([{ key: X_RAM, matches: 1 }]);
+		// ...and leaves out a group with fewer mirrors than asked for.
+		expect(await getMirrorGroups(world(), ALL_TIME, 'line', 2)).toEqual([]);
 	});
 
 	it('leaves out an event outside the period', async () => {

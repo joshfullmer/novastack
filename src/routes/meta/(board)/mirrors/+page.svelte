@@ -138,10 +138,15 @@
 				</p>
 			{/if}
 
-			{#each BOARDS as [board, title] (board)}
+			<!-- Only what has something to say: a board, or a side of one, with no Card is left out. -->
+			{@const boards = BOARDS.filter(
+				([board]) => mirrors[board].winning.length + mirrors[board].losing.length > 0
+			)}
+			{#each boards as [board, title] (board)}
+				{@const sides = SIDES.filter(([side]) => mirrors[board][side].length > 0)}
 				<h2 class="mt-6 mb-2 border-b border-edge pb-1 text-sm text-bright">{title}</h2>
-				<div class="grid gap-x-8 gap-y-4 md:grid-cols-2">
-					{#each SIDES as [side, heading] (side)}
+				<div class="grid gap-x-8 gap-y-4 {sides.length > 1 ? 'md:grid-cols-2' : ''}">
+					{#each sides as [side, heading] (side)}
 						<div>
 							<h3 class="mb-1 font-mono text-[11px] tracking-wide text-muted uppercase">
 								{heading}
@@ -149,13 +154,15 @@
 							<ul>
 								{#each mirrors[board][side] as card (card.slug)}
 									{@render row(card, side)}
-								{:else}
-									<li class="p-1.5 text-sm text-muted">Nothing the record proves yet.</li>
 								{/each}
 							</ul>
 						</div>
 					{/each}
 				</div>
+			{:else}
+				<p class="mt-6 text-sm text-muted">
+					No Card has been split between winner and loser often enough to say anything yet.
+				</p>
 			{/each}
 		{/if}
 	</section>
