@@ -17,6 +17,7 @@
 	 */
 	import { enhance } from '$app/forms';
 	import { dataset } from '#lib/cards/index.js';
+	import { printingQuery } from '#lib/cards/schema.js';
 	import { DEFAULT_LOCALE } from '#lib/cards/vocabulary.js';
 	import { collection } from '#lib/collection/state.svelte.js';
 	import { inGoal } from '#lib/collection/goal.js';
@@ -204,7 +205,10 @@
 					<li class="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
 						{#if row}
 							{@const owned = ownedOf(entry.printingId)}
-							<div class="w-12 shrink-0">
+							{@const href = `/cards/${row.card.slug}${printingQuery(row.card, row.printing)}`}
+							<!-- The name below is the link a keyboard or screen reader meets; this one is the
+							     same destination under a bigger target, so it stays out of the tab order. -->
+							<a {href} tabindex="-1" aria-hidden="true" class="block w-12 shrink-0">
 								<!-- Veiled when you own none of it, exactly as everywhere else — though here it
 								     is the expected state rather than the notable one. -->
 								<div class="rounded" class:card-veil={owned === 0}>
@@ -217,12 +221,16 @@
 										class="rounded"
 									/>
 								</div>
-							</div>
+							</a>
 
 							<!-- `basis-40` is a floor, not a size: below it the controls wrap to their own line
 							     instead of squeezing the name to a few letters on a phone. -->
 							<div class="min-w-0 grow basis-40">
-								<p class="truncate text-sm font-medium text-bright">{row.card.name}</p>
+								<a
+									{href}
+									class="inline-block max-w-full truncate align-top text-sm font-medium text-bright hover:text-neon"
+									>{row.card.name}</a
+								>
 								<p class="font-mono text-[0.7rem] text-muted">
 									{setLabel(row.printing.setId)} · {row.printing.collectorNumber}{row.printing
 										.locale !== DEFAULT_LOCALE
