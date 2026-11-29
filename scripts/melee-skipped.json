@@ -17648,5 +17648,15 @@
 		"name": "Pre Release",
 		"format": "Sealed",
 		"skippedAt": "2026-11-28T21:53:30.857Z"
+	},
+	"516701": {
+		"name": "Cyberpunk TCG Release",
+		"format": "Sealed",
+		"skippedAt": "2026-11-29T11:46:41.310Z"
+	},
+	"516734": {
+		"name": "Beta Prerelease",
+		"format": "Sealed",
+		"skippedAt": "2026-11-29T13:26:28.391Z"
 	}
 }

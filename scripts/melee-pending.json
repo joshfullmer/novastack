@@ -28644,12 +28644,76 @@
 		"lastTried": "2026-11-29T09:11:52.112Z",
 		"attempts": 1
 	},
+	"516663": {
+		"name": "Sunday Gigs Cybepunk Night",
+		"reason": "516663 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T11:00:00Z",
+		"firstTried": "2026-11-29T11:46:41.811Z",
+		"lastTried": "2026-11-29T11:46:41.811Z",
+		"attempts": 1
+	},
 	"516664": {
 		"name": "Sunday Gigs Cybepunk Night 4pm",
 		"reason": "516664 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-11-29T08:00:00Z",
 		"firstTried": "2026-11-29T09:11:52.581Z",
 		"lastTried": "2026-11-29T09:11:52.581Z",
+		"attempts": 1
+	},
+	"516677": {
+		"name": "Tempest Hobby Shop Night City Brawl",
+		"reason": "516677 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T10:00:00Z",
+		"firstTried": "2026-11-29T10:29:03.210Z",
+		"lastTried": "2026-11-29T10:29:03.210Z",
+		"attempts": 1
+	},
+	"516682": {
+		"name": "Dominguero Cyberpunk",
+		"reason": "516682 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T10:00:00Z",
+		"firstTried": "2026-11-29T10:29:02.736Z",
+		"lastTried": "2026-11-29T10:29:02.736Z",
+		"attempts": 1
+	},
+	"516684": {
+		"name": "Cyberpunk Night City Showdown @Living Realms",
+		"reason": "516684 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-28T11:00:00Z",
+		"firstTried": "2026-11-29T10:29:02.533Z",
+		"lastTried": "2026-11-29T10:29:02.533Z",
+		"attempts": 1
+	},
+	"516705": {
+		"name": "88CH Night City Brawl 20261129",
+		"reason": "516705 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T11:00:00Z",
+		"firstTried": "2026-11-29T11:46:40.811Z",
+		"lastTried": "2026-11-29T11:46:40.811Z",
+		"attempts": 1
+	},
+	"516714": {
+		"name": "Night City Brawl",
+		"reason": "516714 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T11:00:00Z",
+		"firstTried": "2026-11-29T11:46:40.539Z",
+		"lastTried": "2026-11-29T11:46:40.539Z",
+		"attempts": 1
+	},
+	"516725": {
+		"name": "CyberpunkTCG Weekly Brawl - Firestorm Games",
+		"reason": "516725 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T13:00:00Z",
+		"firstTried": "2026-11-29T13:26:29.394Z",
+		"lastTried": "2026-11-29T13:26:29.394Z",
+		"attempts": 1
+	},
+	"516726": {
+		"name": "11/29/2026 Cyberpunk Brotherhood Locals",
+		"reason": "516726 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-11-29T12:30:00Z",
+		"firstTried": "2026-11-29T13:26:28.896Z",
+		"lastTried": "2026-11-29T13:26:28.896Z",
 		"attempts": 1
 	}
 }
