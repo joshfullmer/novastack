@@ -90,6 +90,20 @@ describe('the list of events that were not ready', () => {
 		expect(dueFirst(list, new Date(day(5).getTime() + 6 * 3_600_000))).toEqual([2, 3, 1, 4]);
 	});
 
+	it('retries what was just tried when told to ignore the wait, but never what has lapsed', () => {
+		const fresh = { ...refusal, startedAt: day(5).toISOString() };
+		let list = remember({}, 1, { ...refusal, startedAt: day(1).toISOString() }, day(2));
+		list = remember(list, 2, fresh, day(5));
+		list = remember(list, 3, fresh, day(4));
+		expect(dueFirst(list, day(5), { ignoreWait: true })).toEqual([3, 2]);
+		expect(tally(list, day(5), { ignoreWait: true })).toEqual({
+			total: 3,
+			due: 2,
+			gaveUp: 1,
+			resting: 0
+		});
+	});
+
 	it('stops retrying what is still not ready 3 days after its event, however recently checked', () => {
 		const held = { ...refusal, startedAt: day(1).toISOString() };
 		let list = remember({}, 1, held, day(3));

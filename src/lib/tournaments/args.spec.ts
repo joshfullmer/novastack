@@ -12,6 +12,7 @@ describe('pnpm melee arguments', () => {
 			reparse: false,
 			promote: false,
 			pending: false,
+			now: false,
 			list: false,
 			forget: false,
 			discover: false,
@@ -77,6 +78,10 @@ describe('pnpm melee arguments', () => {
 		expect(parseCli(['--list'])).toMatchObject({ list: true });
 		expect(parseCli(['--forget', '5', '6'])).toMatchObject({ forget: true, ids: [5, 6] });
 		expect(() => parseCli(['--pending', '5'])).toThrow(/takes no ids/);
+		expect(parseCli(['--pending', '--now'])).toMatchObject({ pending: true, now: true });
+		expect(parseCli(['--pending'])).toMatchObject({ now: false });
+		expect(() => parseCli(['--now'])).toThrow(/only goes with --pending/);
+		expect(() => parseCli(['5', '--now'])).toThrow(/only goes with --pending/);
 		expect(() => parseCli(['--list', '5'])).toThrow(/takes no ids/);
 		expect(() => parseCli(['--forget'])).toThrow(/wants the ids/);
 		expect(() => parseCli(['--list', '--remote'])).toThrow(/take no other flags/);

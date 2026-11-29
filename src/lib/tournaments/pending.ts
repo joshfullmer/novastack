@@ -57,18 +57,24 @@ export const lapsed = (pending: Pending, now: Date): number[] =>
  * The ids to try at `now`, least recently tried first: not looked at in the last `RECHECK_HOURS`, not
  * `lapsed`. A run is capped in requests, so a long list never finishes in one; numeric order would
  * retry the same low ids every time and never reach the rest.
+ *
+ * `ignoreWait` drops the `RECHECK_HOURS` rest and nothing else: a lapsed id is still left alone, since
+ * asking again sooner is a different request from asking again after the event has stopped mattering.
  */
-export const dueFirst = (pending: Pending, now: Date): number[] =>
+export const dueFirst = (pending: Pending, now: Date, { ignoreWait = false } = {}): number[] =>
 	idsOf(pending)
-		.filter((id) => nextTry(pending[String(id)]) <= now && giveUpAt(pending[String(id)]) > now)
+		.filter(
+			(id) =>
+				(ignoreWait || nextTry(pending[String(id)]) <= now) && giveUpAt(pending[String(id)]) > now
+		)
 		.sort(
 			(a, b) => pending[String(a)].lastTried.localeCompare(pending[String(b)].lastTried) || a - b
 		);
 
 /** Where the list stands at `now`: how many are worth a try, are resting, or have been given up on. */
-export function tally(pending: Pending, now: Date) {
+export function tally(pending: Pending, now: Date, options: { ignoreWait?: boolean } = {}) {
 	const total = idsOf(pending).length;
-	const due = dueFirst(pending, now).length;
+	const due = dueFirst(pending, now, options).length;
 	const gaveUp = lapsed(pending, now).length;
 	return { total, due, gaveUp, resting: total - due - gaveUp };
 }

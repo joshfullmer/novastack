@@ -21,6 +21,8 @@ export type Args = {
 	promote: boolean;
 	/** Retry every id remembered as not ready yet (`scripts/melee-pending.json`). */
 	pending: boolean;
+	/** `--pending`: retry ids tried within the last few hours too, not only the ones that have rested. */
+	now: boolean;
 	/** Show the remembered ids and why each is waiting; touches no database and no network. */
 	list: boolean;
 	/** Stop remembering the ids given. */
@@ -52,7 +54,8 @@ export const MIN_PLAYERS = 8;
 export const USAGE = `usage: pnpm melee <id> [id …] [--force] [--check] [--remote [--yes]] [--max-requests N]
        pnpm melee --reparse [--remote]
        pnpm melee --promote [id …] [--check] [--yes]
-       pnpm melee --pending [--remote [--yes]]     try again every id that wasn't ready
+       pnpm melee --pending [--now] [--remote [--yes]]
+                                                   try again every id that wasn't ready; --now skips the rest period
        pnpm melee --discover [--search words] [--name word …] [--pages N | --deep] [--min-players N] [--since YYYY-MM-DD]
                   [--ingest [--check] [--remote [--yes]]]
                                                    list tournaments Melee has that we don't, or ingest them
@@ -74,6 +77,7 @@ export function parseCli(argv: readonly string[]): Args {
 			reparse: { type: 'boolean', default: false },
 			promote: { type: 'boolean', default: false },
 			pending: { type: 'boolean', default: false },
+			now: { type: 'boolean', default: false },
 			list: { type: 'boolean', default: false },
 			forget: { type: 'boolean', default: false },
 			discover: { type: 'boolean', default: false },
@@ -182,6 +186,7 @@ export function parseCli(argv: readonly string[]): Args {
 	if ((list || forget) && (values.check || values.force || values.remote || values.yes)) {
 		throw new Error('--list and --forget take no other flags.');
 	}
+	if (values.now && !pending) throw new Error('--now only goes with --pending.');
 	if ((pending || list) && ids.length > 0) {
 		throw new Error(`--${pending ? 'pending' : 'list'} takes no ids; it uses the ones remembered.`);
 	}
@@ -203,6 +208,7 @@ export function parseCli(argv: readonly string[]): Args {
 		reparse,
 		promote,
 		pending,
+		now: values.now,
 		list,
 		forget,
 		discover,

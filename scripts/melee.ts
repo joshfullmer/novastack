@@ -389,12 +389,13 @@ async function main(): Promise<number> {
 		maxRequests: args.maxRequests ?? (args.pending ? PENDING_MAX_REQUESTS : undefined)
 	});
 	const now = new Date();
-	let ids = args.pending ? dueFirst(waiting, now) : args.ids;
+	const rest = { ignoreWait: args.now };
+	let ids = args.pending ? dueFirst(waiting, now, rest) : args.ids;
 	if (args.pending) {
-		const { total, due, resting, gaveUp } = tally(waiting, now);
+		const { total, due, resting, gaveUp } = tally(waiting, now, rest);
 		say(
 			paint.dim(
-				`${total} total · ${due} due now · ${resting} tried within ${RECHECK_HOURS}h · ${gaveUp} given up on`
+				`${total} total · ${due} due now · ${resting} tried within ${RECHECK_HOURS}h${args.now ? ' (--now: retried anyway)' : ''} · ${gaveUp} given up on`
 			)
 		);
 		if (ids.length === 0) {
