@@ -171,6 +171,7 @@
 	}
 
 	const ALL: Predicate = { kind: 'all' };
+	const LEGAL: Predicate = { kind: 'tournamentLegal', value: true };
 
 	// A deck that already has its 3 Legends opens straight on the Main Deck tab — see
 	// `toggleLegend` below for the same rule applied live as Legends are picked/removed.
@@ -200,6 +201,11 @@
 	});
 	let searchLegends = $state('');
 	let searchMain = $state('');
+	// On by default, as a filter beside the query rather than text in it: a Card the source API
+	// calls not-legal is out of the way until asked for, and the box stays the viewer's own words.
+	// Not a gate (`docs/spec/deckbuilder.md` §4) — such a Card is reported, never refused, and the
+	// "Legal" chip shows it again. One switch for both tabs: it is a view of the pool, not a query.
+	let legalOnly = $state(true);
 
 	/**
 	 * Which pile the next click fills. View state, not deck state — the Main Deck tab's card pool
@@ -349,16 +355,16 @@
 
 	function matchesFor(source: string): Match[] {
 		const trimmed = source.trim();
-		const predicate = trimmed === '' ? ALL : parseQuery(trimmed, dataset, QUERY).predicate;
+		const typed = trimmed === '' ? ALL : parseQuery(trimmed, dataset, QUERY).predicate;
+		const predicate: Predicate = legalOnly ? { kind: 'and', children: [LEGAL, typed] } : typed;
 		return sortMatches(dataset, evaluate(dataset, predicate, ownedOf, bookmarkedOf), DEFAULT_SORT);
 	}
 
-	/** Is the bookmark chip on — a `bookmarked:yes` clause that is its own top-level term, which is
-	 * the only shape the chip writes and so the only one it claims (spec §9). */
-	function bookmarkFilterOn(source: string): boolean {
+	/** The query's own top-level terms — the only shape the chips write, and so the only one they
+	 * claim (spec §9). */
+	function topLevelTerms(source: string) {
 		const { predicate } = parseQuery(source, dataset, QUERY);
-		const terms = predicate.kind === 'and' ? predicate.children : [predicate];
-		return terms.some((term) => term.kind === 'bookmarked' && term.value);
+		return predicate.kind === 'and' ? predicate.children : [predicate];
 	}
 
 	function setSearch(value: string) {
@@ -368,7 +374,9 @@
 
 	/** The current tab's query text — the one search box shows and the bookmark chip edits. */
 	const activeSearch = $derived(tab === 'legends' ? searchLegends : searchMain);
-	const bookmarkOn = $derived(bookmarkFilterOn(activeSearch));
+	const bookmarkOn = $derived(
+		topLevelTerms(activeSearch).some((term) => term.kind === 'bookmarked' && term.value)
+	);
 
 	/** Sideboard cards are bound by the same Legends' RAM as the main deck — see `combinedEntries`. */
 	const combinedCards = $derived(combinedEntries(deck.entries, deck.sideboard));
@@ -789,6 +797,15 @@
 			class="min-w-0 flex-1 rounded-md border border-edge bg-surface px-3 py-2 text-sm text-body
 				placeholder:text-muted focus:border-neon focus:outline-none"
 		/>
+		<button
+			type="button"
+			onclick={() => (legalOnly = !legalOnly)}
+			aria-pressed={legalOnly}
+			title={legalOnly ? 'Showing tournament-legal cards only' : 'Show tournament-legal cards only'}
+			class="shrink-0 rounded-md border px-2.5 py-1.5 text-xs transition-colors hover:text-bright {legalOnly
+				? 'border-neon bg-raised text-neon'
+				: 'border-edge text-muted hover:border-neon-dim'}">Legal</button
+		>
 		<!-- The Bookmark filter as a chip: it writes `bookmarked:yes` into the query and takes it back
 		     out, leaving everything else typed there alone (`withFacetEdit`), so it composes with
 		     the rest of the language rather than being a second filter beside it. -->
