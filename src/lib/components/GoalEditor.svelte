@@ -16,12 +16,51 @@
 	 * deliberate click and a Save button would just be a second thing to forget.
 	 */
 	import { dataset } from '#lib/cards/index.js';
+	import type { SetSummary } from '#lib/cards/schema.js';
 	import { collection } from '#lib/collection/state.svelte.js';
 	import { DEFAULT_GOAL, PRINTING_RUNS, type PrintingRun } from '#lib/collection/goal.js';
 
-	const runsBySet = dataset.sets
-		.map((set) => ({ set, runs: PRINTING_RUNS.filter((run) => run.setId === set.id) }))
-		.filter((group) => group.runs.length > 0);
+	const runsOf = (set: SetSummary) => PRINTING_RUNS.filter((run) => run.setId === set.id);
+
+	/** Newest Main Set first, as on `/sets`. `dataset.sets` leaves out an Announced one: no Runs. */
+	const sections = [
+		...dataset.sets
+			.filter((set) => set.kind === 'main')
+			.toSorted((a, b) => b.category.localeCompare(a.category, undefined, { numeric: true }))
+			.map((main) => ({
+				id: main.id,
+				title: main.name,
+				printed: main.printed,
+				sets: [
+					main,
+					...dataset.sets.filter((set) => set.kind === 'derivative' && set.parentId === main.id)
+				]
+			})),
+		{
+			id: 'misc',
+			title: 'Other sets',
+			printed: null,
+			sets: dataset.sets.filter((set) => set.kind === 'misc')
+		}
+	]
+		.map((section) => ({
+			...section,
+			groups: section.sets
+				.map((set) => ({ set, runs: runsOf(set) }))
+				.filter((group) => group.runs.length > 0)
+		}))
+		.filter((section) => section.groups.length > 0);
+
+	/** Printings counted toward the Goal, and in total, across the Runs of one section. */
+	function tally(section: (typeof sections)[number]) {
+		const runs = section.groups.flatMap((group) => group.runs);
+		return {
+			counted: runs
+				.filter((run) => collection.goal.has(run.key))
+				.reduce((sum, run) => sum + run.printings, 0),
+			total: runs.reduce((sum, run) => sum + run.printings, 0)
+		};
+	}
 
 	const totalPrintings = PRINTING_RUNS.reduce((sum, run) => sum + run.printings, 0);
 
@@ -73,34 +112,56 @@
 		{/if}
 	</p>
 
-	<div class="mt-5 space-y-3">
-		{#each runsBySet as group (group.set.id)}
-			{@const chosen = group.runs.filter((run) => collection.goal.has(run.key)).length}
-			<div class="rounded-lg border px-4 py-3 {chosen > 0 ? 'border-neon-dim/60' : 'border-edge'}">
-				<div class="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-					<span class="text-sm {chosen > 0 ? 'text-bright' : 'text-muted'}">{group.set.name}</span>
-					<span class="font-mono text-xs text-muted">{group.set.printed}</span>
+	<div class="mt-6 space-y-8">
+		{#each sections as section (section.id)}
+			{@const { counted, total } = tally(section)}
+			<section aria-labelledby="goal-{section.id}">
+				<div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+					<h2 id="goal-{section.id}" class="text-lg font-semibold text-bright">{section.title}</h2>
+					{#if section.printed}
+						<span class="font-mono text-xs text-muted">{section.printed}</span>
+					{/if}
+					<span class="ml-auto font-mono text-xs text-muted tabular-nums">{counted} of {total}</span
+					>
 				</div>
 
-				<div class="flex flex-wrap gap-2">
-					{#each group.runs as run (run.key)}
-						{@const on = collection.goal.has(run.key)}
-						<button
-							type="button"
-							aria-pressed={on}
-							disabled={!collection.editable}
-							onclick={() => toggle(run.key)}
-							class="rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors
-								disabled:opacity-40 {on
-								? 'border-neon bg-neon/10 text-neon'
-								: 'border-edge text-muted hover:border-neon-dim hover:text-body'}"
+				<div class="space-y-3">
+					{#each section.groups as group (group.set.id)}
+						{@const chosen = group.runs.filter((run) => collection.goal.has(run.key)).length}
+						<div
+							class="rounded-lg border px-4 py-3 {chosen > 0
+								? 'border-neon-dim/60'
+								: 'border-edge'}"
 						>
-							{chipLabel(run, group.runs)}
-							<span class="ml-1.5 tabular-nums opacity-70">{run.printings}</span>
-						</button>
+							<div class="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+								<span class="text-sm {chosen > 0 ? 'text-bright' : 'text-muted'}"
+									>{group.set.name}</span
+								>
+								<span class="font-mono text-xs text-muted">{group.set.printed}</span>
+							</div>
+
+							<div class="flex flex-wrap gap-2">
+								{#each group.runs as run (run.key)}
+									{@const on = collection.goal.has(run.key)}
+									<button
+										type="button"
+										aria-pressed={on}
+										disabled={!collection.editable}
+										onclick={() => toggle(run.key)}
+										class="rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors
+											disabled:opacity-40 {on
+											? 'border-neon bg-neon/10 text-neon'
+											: 'border-edge text-muted hover:border-neon-dim hover:text-body'}"
+									>
+										{chipLabel(run, group.runs)}
+										<span class="ml-1.5 tabular-nums opacity-70">{run.printings}</span>
+									</button>
+								{/each}
+							</div>
+						</div>
 					{/each}
 				</div>
-			</div>
+			</section>
 		{/each}
 	</div>
 
