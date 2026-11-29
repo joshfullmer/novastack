@@ -10,12 +10,23 @@ import type { Card, Printing, SetSummary } from './schema.ts';
 import {
 	ORDERING_API_SET_CODE,
 	API_SET_CODE_TO_SET_ID,
+	LEGAL_SET_IDS,
 	SET_IDENTIFIERS,
 	isMainSetCategory,
 	type SetIdentifier,
 	type SetKind
 } from './sets.ts';
 import { DEFAULT_LOCALE, ICONIC_RARITIES, type CardType, type Color } from './vocabulary.ts';
+
+/**
+ * Whether a Card may be played in a tournament deck: the source API says so **and** at least one
+ * of its Printings is in a legal Set (`LEGAL_SET_IDS`). Inclusive on purpose — a Card is legal
+ * because a legal product contains it, not because nothing excludes it, so a Card first seen in a
+ * promo or prize Set stays out until a legal Set prints it.
+ */
+export function isTournamentLegal(apiLegal: boolean, printings: readonly Printing[]): boolean {
+	return apiLegal && printings.some((printing) => LEGAL_SET_IDS.has(printing.setId));
+}
 
 /** The ordering reference — Welcome to Night City's retail run, which carries the collector-number sequence. */
 export const ORDERING_SET_ID = API_SET_CODE_TO_SET_ID[ORDERING_API_SET_CODE];

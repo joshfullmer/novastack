@@ -5763,7 +5763,7 @@
 			"rulesText": [],
 			"slug": "guts-rebecca-s-carnage",
 			"subtitle": "Rebecca's Carnage",
-			"tournamentLegal": true
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Unit",
@@ -8569,7 +8569,7 @@
 			],
 			"slug": "lucyna-kushinada-fresh-beginnings",
 			"subtitle": "Fresh Beginnings",
-			"tournamentLegal": true
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Unit",

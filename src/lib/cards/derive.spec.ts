@@ -6,6 +6,7 @@ import {
 	collectorNumberSortKey,
 	deriveRamPerLegend,
 	deriveSets,
+	isTournamentLegal,
 	legendBaseName,
 	placeSets,
 	printTreatment,
@@ -324,5 +325,28 @@ describe('splitCardName', () => {
 			name: 'Japantown Jonin',
 			subtitle: null
 		});
+	});
+});
+
+describe('isTournamentLegal', () => {
+	const at = (setId: string) => makePrinting({ setId });
+
+	it('passes the API verdict through for a Card in a legal Set', () => {
+		expect(isTournamentLegal(true, [at('MS01-WNC')])).toBe(true);
+		expect(isTournamentLegal(false, [at('MS01-WNC')])).toBe(false);
+	});
+
+	it('counts the starter decks as legal Sets, with or without a Main Set Printing', () => {
+		expect(isTournamentLegal(true, [at('SD01-HEI')])).toBe(true);
+		expect(isTournamentLegal(true, [at('PRM-DD2'), at('SD02-EBP')])).toBe(true);
+	});
+
+	it('is not legal when no Printing is in a legal Set, whatever the API says', () => {
+		expect(isTournamentLegal(true, [at('EOR01-WNC')])).toBe(false);
+		expect(isTournamentLegal(true, [at('PRM01'), at('EOR01-WNC'), at('PRM-DD1')])).toBe(false);
+	});
+
+	it('is legal once one Printing is in a legal Set', () => {
+		expect(isTournamentLegal(true, [at('EOR01-WNC'), at('MS01-WNC')])).toBe(true);
 	});
 });

@@ -171,11 +171,16 @@ A Card type chosen during deck construction rather than played from hand. A deck
 Legends, and their combined RAM Provided per Color sets which Cards the deck may include.
 
 **Tournament Legal**:
-Whether the source API itself considers a Card usable in a deck — a straight pass-through of its
-`legality` field (`"legal"` / `"not-legal"`), not derived. Distinct from deck legality (§4 of
-`docs/spec/deckbuilder.md`), which is about a _deck's_ size, RAM budget, and Legend names, not a
-_Card's_ own status. First seen `false` in 2026-09, on a promo stub with no other stats yet — the
-API gives no reason code, so this project reads it as a plain fact, not a ban.
+Whether a Card may be played in a tournament deck: the source API's `legality` field (`"legal"` /
+`"not-legal"`) **and** at least one Printing in a **Legal Set** — Welcome to Night City and its two
+starter decks, The Heist and Embracing Power (`LEGAL_SET_IDS`). Inclusive, not "everything but":
+the mechanically unique Cards in those Sets are the format, and promo, prize and demo Sets only
+reprint or preview them. So a Card seen only elsewhere (Lucyna Kushinada: Fresh Beginnings, Guts:
+Rebecca's Carnage — previews of the next Main Set) is not legal although the API says it is. Add
+the next Main Set and its starter decks to `LEGAL_SET_IDS` when they ship.
+Distinct from deck legality (§4 of `docs/spec/deckbuilder.md`), which is about a _deck's_ size, RAM
+budget, and Legend names, not a _Card's_ own status. The API's own `"not-legal"` first appeared in
+2026-09, on a promo stub with no other stats yet, and gives no reason code.
 
 ### Identity
 

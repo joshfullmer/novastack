@@ -89,10 +89,13 @@ Stated directly by the person who knows the game; not derived, not inferred from
 
 - **Tournament legality** (not the RAM-budget "Legality" above — distinct concept, same word):
   the source API marks individual Cards `"legal"` or `"not-legal"`, surfaced as
-  `Card.tournamentLegal`. Not derived by this project — a straight pass-through of the source
-  API's own field. Today's only `false` case is a promo stub with no cost/power/RAM/rules text,
-  so it reads as "not released yet" rather than "banned"; nothing in this project assumes either
-  reading, since the API exposes no reason code.
+  `Card.tournamentLegal`. The API's own field, narrowed by one rule of ours: a Card with no
+  Printing in a Legal Set (`LEGAL_SET_IDS`, `#lib/cards/sets.ts`: the Main Set and its starter
+  decks) is not legal — see CONTEXT.md's "Tournament Legal". The deck editor's card search applies it by default as a
+  filter beside the query (not text in the box), so these stay out of the way; a "Legal" chip
+  beside the search box turns it off and on. The API's own `"not-legal"` is a promo stub with no
+  cost/power/RAM/rules text, so it reads as "not released yet" rather than "banned"; nothing in
+  this project assumes either reading, since the API exposes no reason code.
 
 ---
 
@@ -193,9 +196,9 @@ any card could be added.
   moment for an unfinished count.
 - **A Legend-name conflict does not block picking a Legend either** — same reasoning as RAM: there
   is no sensible moment to reject a pick, since the third slot might still resolve it.
-- **A not-tournament-legal card never blocks adding or picking it either.** The source API marks a
-  handful of cards `"not-legal"` (`Card.tournamentLegal` — `#lib/cards/schema.ts`), today just one
-  promo stub with no cost/power/RAM/rules text yet. There is no reason to assume that state is
+- **A not-tournament-legal card never blocks adding or picking it either.** A handful of cards are
+  `Card.tournamentLegal: false` (`#lib/cards/schema.ts`) — a promo stub the API marks `"not-legal"`,
+  and cards printed only outside the Legal Sets (§2). There is no reason to assume that state is
   permanent, so the deckbuilder treats it exactly like a RAM mismatch: reported, never gated.
 - **RAM mismatches, an out-of-range deck size, an incomplete sideboard, Legends found in the
   sideboard, Legend-name conflicts, and not-tournament-legal cards all surface as entries in one

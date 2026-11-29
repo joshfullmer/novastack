@@ -14,6 +14,7 @@
  * 3. **Keywords and flavour are derived from `rules_text`**, because the fields that should
  *    carry them are empty on every card.
  */
+import { isTournamentLegal } from './derive.ts';
 import type { Faq } from './faq.ts';
 import { extractKeywords, splitRulesText, type SegmentContext } from './rules-text.ts';
 import type { Card, NetdeckCard, NetdeckPrinting, Printing } from './schema.ts';
@@ -125,7 +126,7 @@ export function normalizeCard(
 		ramRequired: isLegend ? null : raw.ram,
 		ramProvided: isLegend ? raw.ram : null,
 		eddiable: raw.is_eddiable,
-		tournamentLegal: raw.legality === 'legal',
+		tournamentLegal: isTournamentLegal(raw.legality === 'legal', printings),
 		classifications: raw.classifications,
 		keywords: extractKeywords(raw.rules_text).keywords,
 		rulesText,

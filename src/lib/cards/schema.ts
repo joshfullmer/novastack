@@ -158,7 +158,7 @@ export const CardSchema = v.object({
 	ramProvided: v.nullable(v.number()),
 	eddiable: v.boolean(),
 	/** `false` for a card the source API itself marks `"not-legal"` — e.g. a promo stub with no
-	 * cost/power/RAM/rules yet. Feeds `deckIssues()` (`#lib/decks/legality.ts`) as its own,
+	 * cost/power/RAM/rules yet — or one with no Printing in a Legal Set (`isTournamentLegal`). Feeds `deckIssues()` (`#lib/decks/legality.ts`) as its own,
 	 * non-blocking issue; does not remove the card from search or the deckbuilder's browser. */
 	tournamentLegal: v.boolean(),
 	classifications: v.array(v.pipe(v.string(), v.nonEmpty())),

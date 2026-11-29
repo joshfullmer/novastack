@@ -124,7 +124,7 @@ export const FIELDS: readonly FieldSpec[] = [
 		nullable: false
 	},
 	{
-		// A straight pass-through of the source API's own `legality`, not derived — see
+		// The source API's own `legality`, narrowed to Cards printed in a Legal Set — see
 		// `Card.tournamentLegal` (`#lib/cards/schema.ts`) and CONTEXT.md's "Tournament Legal".
 		kind: 'tournamentLegal',
 		canonical: 'legal',

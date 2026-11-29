@@ -170,6 +170,15 @@ const CURATED: readonly CuratedSet[] = [
 	}
 ];
 
+/**
+ * The Sets whose Cards define what is legal today: the Main Set and its two starter decks. The
+ * mechanically unique Cards in them are the format; everything else (promos, prize sets, demo
+ * decks) only reprints or previews. Curated and inclusive, because nothing in the source data says
+ * it: the API's own `legality` calls Cards legal that no released product contains. When Edgerunners:
+ * Burn Bright and its starter decks ship, add them here.
+ */
+export const LEGAL_SET_IDS: ReadonlySet<string> = new Set(['MS01-WNC', 'SD01-HEI', 'SD02-EBP']);
+
 /** `<Category> - <Set Code> [<Cycle>]`, skipping absent components. */
 function printedForm(set: CuratedSet): string {
 	const head = set.setCode === null ? set.category : `${set.category} - ${set.setCode}`;
