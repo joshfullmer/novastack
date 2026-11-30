@@ -239,6 +239,10 @@ pnpm melee --check 485070   fetch and diff exactly as a real run; write nothing
                             exit 0 current · 1 would change · 2 invariant violated / unreachable
 pnpm melee --reparse        rebuild the derived deck columns and card index from stored text (no network)
 pnpm melee --pending [--now]  try again the ids refused as not ready that are due (§4.5); --now retries those resting within the 6h too; same flags as a normal run
+pnpm melee:discover         the everyday run: `--discover --ingest --remote --yes`, so new events reach local AND
+                            production without asking. Extra flags pass through (`--deep`, `--since`, `--min-players`)
+pnpm melee:pending          `--pending --remote --yes`: retry what was not ready, writing both databases (`--now` passes through)
+pnpm melee:promote          `--promote --yes`: bring production up to what local holds, no trip to Melee
 pnpm melee --list           which ids are waiting and why; --forget <id …> stops waiting for some
 pnpm melee --discover       list Melee's ended Cyberpunk events the LOCAL database lacks, newest first, until it
                             reaches events it already holds, however many pages that is (or --since YYYY-MM-DD, or
