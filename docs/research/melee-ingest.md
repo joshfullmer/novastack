@@ -22,14 +22,26 @@ prefer over the pages themselves.
   see "Discovery" below); `pnpm melee --discover` uses it.
 - **TopDeck.gg is not a substitute**: it only covers events run on TopDeck. Ruled out.
 
-## Discovery: the Find Events search (measured 2026-11-21)
+## Discovery: the Find Events search (measured 2026-11-21; moved 2026-11-30)
 
-`/Search` runs `searchHub.Search(antiForgeryToken, searchId, context, page, game, search, location,
-filters, timeZone, onlyFollowedOrganizers)` over a SignalR 2.1 websocket (`/signalr/negotiate`,
-`/signalr/connect?transport=webSockets`, `/signalr/start`, hub `searchhub`; its proxy is `/signalr/hubs`).
-No login. The token is the page's `__RequestVerificationToken` field and the same-named cookie it sets;
-both go with the handshake. `context` 2 is tournaments, `game` is `CyberpunkTCG`, `filters` `["Past"]`.
+`/Search` runs the hub method `Search(antiForgeryToken, searchId, context, page, game, search, location,
+filters, timeZone, onlyFollowedOrganizers)` over SignalR. No login. The token is the page's
+`__RequestVerificationToken` field and the same-named cookie it sets; the cookie goes with the negotiate and
+the socket, the token in the call. `context` 2 is tournaments, `game` is `CyberpunkTCG`, `filters` `["Past"]`.
 
+- **Transport, since 2026-11-30: ASP.NET Core SignalR**, JSON protocol. `POST /searchHub/negotiate?negotiateVersion=1`
+  (a GET 404s) returns `connectionId` and `connectionToken`; the socket is
+  `wss://melee.gg/searchHub?id=<connectionToken>`; the client sends `{"protocol":"json","version":1}` and the
+  hub answers `{}`; every message ends with the byte `0x1e`; the hub pings (`{"type":6}`) and we answer
+  with a ping, as its own client does (not yet seen live: a one-page run is shorter than a ping interval).
+  The search is an invocation: `{"type":1,"invocationId":"0","target":"Search","arguments":[…]}`.
+  Until then it was ASP.NET SignalR 2.1 (`/signalr/negotiate`, `/connect`, `/start`, hub `searchhub`), which
+  began to 404 on or before that date. **Measured by running `pnpm melee --discover`, with the page's own
+  `Search` call (captured in browser devtools) as the reference.**
+- **`searchId` is a string** (the time in ms, as a string). A number is rejected by the hub with only
+  "Failed to invoke 'Search' due to an error on the server" (detailed errors are off), which is also what a
+  wrong argument count or type looks like. The page sends `location` as an object (`latitude`, `longitude`,
+  `layer`, `label`, from the browser) and its own time zone; we send `null` and `UTC`, and results come back.
 - **Answers are pushed**, as `receiveResponse` calls echoing `RequestId` (the `searchId` we sent):
   `searchStarted`, then `tournamentSearchResults` (`Data.Json` is an array; `Data.Code` is `null` on
   success and `404` when the pages run out), then `searchCompleted`. Eight events a page, newest first.

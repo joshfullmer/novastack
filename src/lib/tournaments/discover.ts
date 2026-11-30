@@ -1,11 +1,12 @@
 /**
  * Finding Melee tournament ids to ingest: the same search melee.gg's Find Events page runs.
  *
- * That page talks to an ASP.NET SignalR hub (`searchHub.Search`) over a websocket and is pushed its
- * results, eight tournaments a page, newest first. It needs no login. A request carries the page's
- * anti-forgery token (a form field) with its matching cookie, and answers arrive as `receiveResponse`
- * pushes: `searchStarted`, `tournamentSearchResults` (`Code` 200, or 404 when the pages run out), then
- * `searchCompleted`. Measured 2026-11-21; `docs/research/melee-ingest.md`.
+ * That page talks to an ASP.NET Core SignalR hub (`searchHub`, method `Search`) over a websocket and is
+ * pushed its results, eight tournaments a page, newest first. It needs no login. A request carries the
+ * page's anti-forgery token (a form field) with its matching cookie, and answers arrive as
+ * `receiveResponse` pushes: `searchStarted`, `tournamentSearchResults` (`Code` 200, or 404 when the pages
+ * run out), then `searchCompleted`. The hub was ASP.NET SignalR 2.1 (`/signalr/negotiate`) until it
+ * moved on or before 2026-11-30, when that endpoint began to 404; `docs/research/melee-ingest.md`.
  *
  * This reads and lists. It never ingests, and an id is a candidate, not a promise: whether an event has
  * published decklists is only known when `pnpm melee <id>` fetches it.
@@ -46,55 +47,96 @@ export type Found = {
 	organizer: string | null;
 };
 
+/** A SignalR JSON-protocol message ends with this byte; one websocket frame may carry several. */
+const RS = '\x1e';
+/** The first thing a client says on the socket, and its reply (`{}`) is the hub saying it is ready. */
+const HANDSHAKE = `{"protocol":"json","version":1}${RS}`;
+const PING = `{"type":6}${RS}`;
+
+/**
+ * Keys lowercased, one level: ASP.NET Core camel-cases what it sends unless told otherwise and the
+ * hub we read from was written against Pascal-cased fields, so which one Melee sends is not assumed.
+ */
+const lowerKeys = (value: unknown): unknown =>
+	typeof value === 'object' && value !== null && !Array.isArray(value)
+		? Object.fromEntries(Object.entries(value).map(([key, entry]) => [key.toLowerCase(), entry]))
+		: value;
+
+const HubMessageSchema = v.looseObject({
+	/** Absent on the handshake reply. 1 invocation, 3 completion, 6 ping, 7 close. */
+	type: v.optional(v.number()),
+	target: v.optional(v.string()),
+	arguments: v.optional(v.array(v.unknown())),
+	error: v.optional(v.nullable(v.string()))
+});
 const PushSchema = v.object({
-	RequestId: v.string(),
-	Type: v.number(),
-	MessageType: v.nullish(v.string()),
-	Data: v.nullish(v.unknown())
+	requestid: v.string(),
+	type: v.number(),
+	messagetype: v.nullish(v.string()),
+	data: v.nullish(v.unknown())
 });
 /** `Code` is null on success and 404 when the pages run out (measured 2026-11-21). */
 const TournamentsDataSchema = v.object({
-	Code: v.nullish(v.number()),
-	Json: v.nullish(v.string())
-});
-const FrameSchema = v.object({
-	S: v.optional(v.number()),
-	M: v.optional(v.array(v.object({ M: v.string(), A: v.array(v.unknown()) })))
+	code: v.nullish(v.number()),
+	json: v.nullish(v.string())
 });
 
 export type Page = { found: Found[]; last: boolean };
 
-/** One websocket frame, or null for a frame that says nothing we use (a keep-alive, an echo). */
+/** One hub message, as far as a search cares: ready, a result, completion, a failure, or a ping to answer. */
 export type Message =
 	| { kind: 'ready' }
+	| { kind: 'ping' }
 	| { kind: 'results'; requestId: string; page: Page }
 	| { kind: 'completed'; requestId: string }
 	| { kind: 'error'; requestId: string; detail: string };
 
+/** The messages in one websocket frame; a keep-alive or an echo we don't use yields none. */
 export function parseFrame(text: string): Message[] {
-	const frame = v.parse(FrameSchema, JSON.parse(text));
-	const messages: Message[] = frame.S === 1 ? [{ kind: 'ready' }] : [];
-	for (const call of frame.M ?? []) {
-		if (call.M.toLowerCase() !== 'receiveresponse') continue;
-		const push = v.safeParse(PushSchema, call.A[0]);
-		if (!push.success) continue;
-		const { RequestId: requestId, Type, MessageType, Data } = push.output;
-		if (Type === 1) {
-			messages.push({ kind: 'error', requestId, detail: JSON.stringify(Data ?? null) });
-		} else if (MessageType === 'searchCompleted') {
-			messages.push({ kind: 'completed', requestId });
-		} else if (MessageType === TOURNAMENTS) {
-			messages.push({ kind: 'results', requestId, page: parseResults(Data) });
+	const messages: Message[] = [];
+	for (const part of text.split(RS)) {
+		if (part.trim() === '') continue;
+		const message = v.parse(HubMessageSchema, JSON.parse(part));
+		if (message.type === undefined) {
+			messages.push(
+				message.error
+					? { kind: 'error', requestId: '', detail: `the handshake failed: ${message.error}` }
+					: { kind: 'ready' }
+			);
+		} else if (message.type === 6) {
+			messages.push({ kind: 'ping' });
+		} else if (message.type === 7) {
+			const detail = message.error
+				? `the server closed the connection: ${message.error}`
+				: 'closed';
+			messages.push({ kind: 'error', requestId: '', detail });
+		} else if (message.type === 3 && message.error) {
+			messages.push({
+				kind: 'error',
+				requestId: '',
+				detail: `the search failed: ${message.error}`
+			});
+		} else if (message.type === 1 && message.target?.toLowerCase() === 'receiveresponse') {
+			const push = v.safeParse(PushSchema, lowerKeys(message.arguments?.[0]));
+			if (!push.success) continue;
+			const { requestid: requestId, type, messagetype, data } = push.output;
+			if (type === 1) {
+				messages.push({ kind: 'error', requestId, detail: JSON.stringify(data ?? null) });
+			} else if (messagetype === 'searchCompleted') {
+				messages.push({ kind: 'completed', requestId });
+			} else if (messagetype === TOURNAMENTS) {
+				messages.push({ kind: 'results', requestId, page: parseResults(data) });
+			}
 		}
 	}
 	return messages;
 }
 
 function parseResults(data: unknown): Page {
-	const { Code, Json } = v.parse(TournamentsDataSchema, data);
+	const { code, json } = v.parse(TournamentsDataSchema, lowerKeys(data));
 	// The page's own reading of "no more": a 404 and no rows.
-	if (Code === 404 || !Json) return { found: [], last: true };
-	const parsed = v.safeParse(v.array(ResultSchema), JSON.parse(Json));
+	if (code === 404 || !json) return { found: [], last: true };
+	const parsed = v.safeParse(v.array(ResultSchema), JSON.parse(json));
 	if (!parsed.success) throw new Error(v.summarize(parsed.issues));
 	const rows = parsed.output;
 	return {
@@ -113,12 +155,12 @@ function parseResults(data: unknown): Page {
 /** The hub call the page makes: `Search(token, searchId, context, page, game, search, location, filters, timeZone, followed)`. */
 export const searchFrame = (token: string, id: string, page: number, search: string, index = 0) =>
 	JSON.stringify({
-		H: 'searchhub',
-		M: 'Search',
+		type: 1,
+		invocationId: String(index),
+		target: 'Search',
 		// Context 2 is tournaments; "Past" is the Find Events filter that lists events that have started.
-		A: [token, Number(id), 2, page, GAME, search, null, ['Past'], 'UTC', false],
-		I: index
-	});
+		arguments: [token, id, 2, page, GAME, search, null, ['Past'], 'UTC', false]
+	}) + RS;
 
 /** The page's `__RequestVerificationToken` field. */
 export function antiForgeryToken(html: string): string {
@@ -139,6 +181,8 @@ export const cookiesOf = (response: Response): string =>
 export type Socket = {
 	send(text: string): void;
 	close(): void;
+	/** The connection is ready to be written to; sending sooner throws. */
+	onOpen(listener: () => void): void;
 	onText(listener: (text: string) => void): void;
 	onClose(listener: () => void): void;
 };
@@ -151,6 +195,9 @@ export const nodeSocket: OpenSocket = (url, headers) => {
 	return {
 		send: (text) => socket.send(text),
 		close: () => socket.close(),
+		onOpen: (listener) => {
+			socket.onopen = listener;
+		},
 		onText: (listener) => {
 			socket.onmessage = (event) => listener(String(event.data));
 		},
@@ -161,8 +208,6 @@ export const nodeSocket: OpenSocket = (url, headers) => {
 	};
 };
 
-const SIGNALR = 'clientProtocol=2.1&connectionData=' + encodeURIComponent('[{"name":"searchhub"}]');
-
 export type Search = {
 	/** The tournaments on one page of results (1-based). */
 	page(number: number): Promise<Page>;
@@ -170,7 +215,7 @@ export type Search = {
 };
 
 /**
- * Opens the search: the page for its token and cookie, a SignalR negotiate and start, a websocket.
+ * Opens the search: the page for its token and cookie, a SignalR negotiate, a websocket and its handshake.
  * `timeoutMs` bounds each wait on Melee, so a hub that goes quiet fails instead of hanging.
  */
 export async function openSearch(
@@ -184,19 +229,18 @@ export async function openSearch(
 	const cookie = cookiesOf(home);
 	const token = antiForgeryToken(await home.text());
 
-	const negotiated = await client.response(`/signalr/negotiate?${SIGNALR}&_=${Date.now()}`, {
-		cookie
-	});
-	const { ConnectionToken } = v.parse(
-		v.object({ ConnectionToken: v.string() }),
+	// Negotiate is a POST; with `negotiateVersion=1` the socket connects by `connectionToken`.
+	const negotiated = await client.post('/searchHub/negotiate?negotiateVersion=1', { cookie });
+	const { connectionId, connectionToken } = v.parse(
+		v.looseObject({ connectionId: v.string(), connectionToken: v.optional(v.string()) }),
 		await negotiated.json()
 	);
-	const connection = `connectionToken=${encodeURIComponent(ConnectionToken)}`;
 
 	const socket = open(
-		`${MELEE_ORIGIN.replace('https', 'wss')}/signalr/connect?transport=webSockets&clientProtocol=2.1&${connection}&connectionData=${encodeURIComponent('[{"name":"searchhub"}]')}&tid=3`,
+		`${MELEE_ORIGIN.replace('https', 'wss')}/searchHub?id=${encodeURIComponent(connectionToken ?? connectionId)}`,
 		{ 'user-agent': USER_AGENT, cookie }
 	);
+	socket.onOpen(() => socket.send(HANDSHAKE));
 
 	/** Whoever is waiting on the next frame: the handshake, or a page. */
 	let waiting: ((message: Message) => void) | null = null;
@@ -217,7 +261,11 @@ export async function openSearch(
 			}
 			return;
 		}
-		for (const message of messages) waiting?.(message);
+		for (const message of messages) {
+			// The hub drops a client it hears nothing from, and a search can wait on the pacing for longer.
+			if (message.kind === 'ping') socket.send(PING);
+			else waiting?.(message);
+		}
 	});
 	socket.onClose(() => {
 		closed = true;
@@ -247,13 +295,6 @@ export async function openSearch(
 		});
 
 	await next('connecting', (message) => (message.kind === 'ready' ? true : undefined));
-	await client.response(
-		`/signalr/start?transport=webSockets&${SIGNALR}&${connection}&_=${Date.now()}`,
-		{
-			cookie
-		}
-	);
-
 	let sent = 0;
 	return {
 		async page(number) {

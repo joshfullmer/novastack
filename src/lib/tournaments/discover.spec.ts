@@ -31,16 +31,13 @@ const row = (id: number, status = 'Ended', players = 12, extra: object = {}) => 
 	...extra
 });
 
+const RS = '\x1e';
+const hub = (message: object) => JSON.stringify(message) + RS;
 const push = (requestId: string, messageType: string, data: unknown = null, type = 2) =>
-	JSON.stringify({
-		C: 'x',
-		M: [
-			{
-				H: 'searchHub',
-				M: 'receiveResponse',
-				A: [{ RequestId: requestId, Type: type, MessageType: messageType, Data: data }]
-			}
-		]
+	hub({
+		type: 1,
+		target: 'receiveResponse',
+		arguments: [{ RequestId: requestId, Type: type, MessageType: messageType, Data: data }]
 	});
 const results = (requestId: string, rows: unknown[], code: number | null = null) =>
 	push(requestId, 'tournamentSearchResults', { Code: code, Json: JSON.stringify(rows) });
@@ -80,24 +77,35 @@ describe('what the hub pushes', () => {
 		});
 	});
 
-	it('reads the handshake, completion and errors, and ignores the rest', () => {
-		expect(parseFrame('{"S":1,"M":[]}')).toEqual([{ kind: 'ready' }]);
+	it('reads the handshake reply, pings, completion and errors, and ignores the rest', () => {
+		expect(parseFrame(`{}${RS}`)).toEqual([{ kind: 'ready' }]);
+		expect(parseFrame(`{"error":"Requested protocol is not available."}${RS}`)).toMatchObject([
+			{ kind: 'error', detail: expect.stringContaining('Requested protocol') }
+		]);
+		expect(parseFrame(`{"type":6}${RS}`)).toEqual([{ kind: 'ping' }]);
+		expect(parseFrame(hub({ type: 7, error: 'bye' }))).toMatchObject([{ kind: 'error' }]);
+		expect(
+			parseFrame(hub({ type: 3, invocationId: '0', error: 'Failed to invoke' }))
+		).toMatchObject([{ kind: 'error', detail: expect.stringContaining('Failed to invoke') }]);
+		expect(parseFrame(hub({ type: 3, invocationId: '0', result: null }))).toEqual([]);
 		expect(parseFrame(push('7', 'searchCompleted'))).toEqual([
 			{ kind: 'completed', requestId: '7' }
 		]);
 		expect(parseFrame(push('7', 'searchStarted'))).toEqual([]);
-		expect(parseFrame('{}')).toEqual([]);
+		expect(parseFrame('')).toEqual([]);
 		expect(parseFrame(push('7', 'x', 'boom', 1))[0]).toMatchObject({ kind: 'error' });
 	});
 });
 
 describe('the request it sends', () => {
 	it('is the hub call the page makes, for tournaments of this game, past events', () => {
-		expect(JSON.parse(searchFrame('tok', '99', 2, 'showdown', 3))).toEqual({
-			H: 'searchhub',
-			M: 'Search',
-			A: ['tok', 99, 2, 2, 'CyberpunkTCG', 'showdown', null, ['Past'], 'UTC', false],
-			I: 3
+		const frame = searchFrame('tok', '99', 2, 'showdown', 3);
+		expect(frame.endsWith(RS)).toBe(true);
+		expect(JSON.parse(frame.slice(0, -1))).toEqual({
+			type: 1,
+			invocationId: '3',
+			target: 'Search',
+			arguments: ['tok', '99', 2, 2, 'CyberpunkTCG', 'showdown', null, ['Past'], 'UTC', false]
 		});
 	});
 
@@ -293,9 +301,13 @@ describe('the connection', () => {
 		const socket: Socket = {
 			send: (text) => {
 				sent.push(text);
-				if (options.silent) return;
-				const { A } = JSON.parse(text);
-				const id = String(A[1]);
+				if (text.startsWith('{"protocol"')) {
+					queueMicrotask(() => deliver(`{}${RS}`));
+					return;
+				}
+				if (options.silent || text === `{"type":6}${RS}`) return;
+				const { arguments: A } = JSON.parse(text.slice(0, -1));
+				const id = A[1];
 				queueMicrotask(() => {
 					deliver(push(id, 'searchStarted'));
 					deliver(results(id, [row(A[3] * 10)]));
@@ -303,9 +315,9 @@ describe('the connection', () => {
 				});
 			},
 			close: () => log.push('closed'),
+			onOpen: (listener) => queueMicrotask(listener),
 			onText: (listener) => {
 				deliver = listener;
-				queueMicrotask(() => deliver('{"S":1}'));
 			},
 			onClose: () => {}
 		};
@@ -323,8 +335,13 @@ describe('the connection', () => {
 					});
 				}
 				log.push(`  cookie ${headers.get('cookie')}`);
-				if (url.pathname === '/signalr/negotiate')
-					return Response.json({ ConnectionToken: 'a b+c' });
+				if (url.pathname === '/searchHub/negotiate')
+					return Response.json({
+						negotiateVersion: 1,
+						connectionId: 'ID',
+						connectionToken: 'a b+c',
+						availableTransports: []
+					});
 				return new Response('{}');
 			}
 		});
@@ -332,7 +349,9 @@ describe('the connection', () => {
 			client,
 			log,
 			sent,
-			open: (_url: string, headers: Record<string, string>) => {
+			ping: () => deliver(`{"type":6}${RS}`),
+			open: (url: string, headers: Record<string, string>) => {
+				log.push(`socket ${url}`);
 				log.push(`socket cookie ${headers.cookie}`);
 				return socket;
 			}
@@ -348,23 +367,36 @@ describe('the connection', () => {
 
 		expect(log.filter((line) => !line.startsWith(' '))).toEqual([
 			'GET /Search',
-			'GET /signalr/negotiate',
+			'POST /searchHub/negotiate',
+			'socket wss://melee.gg/searchHub?id=a%20b%2Bc',
 			'socket cookie __RequestVerificationToken=COOKIE',
-			'GET /signalr/start',
 			'closed'
 		]);
 		// The anti-forgery cookie goes back with the handshake, and the token goes in the search itself.
 		expect(log).toContain('  cookie __RequestVerificationToken=COOKIE');
+		// The handshake goes first, then one Search call per page.
+		expect(sent[0]).toBe(`{"protocol":"json","version":1}${RS}`);
 		expect(
-			sent.map((text) =>
-				JSON.parse(text).A.slice(0, 1).concat(JSON.parse(text).A[3], JSON.parse(text).A[5])
-			)
+			sent.slice(1).map((text) => {
+				const { arguments: A } = JSON.parse(text.slice(0, -1));
+				return [A[0], A[3], A[5]];
+			})
 		).toEqual([
 			['TOKEN', 1, 'showdown'],
 			['TOKEN', 2, 'showdown']
 		]);
-		// Each search is a paced request, like any other to Melee: 3 GETs + 2 pages.
-		expect(client.requests).toBe(5);
+		// Each search is a paced request, like any other to Melee: the page, the negotiate, and 2 pages.
+		expect(client.requests).toBe(4);
+	});
+
+	it('answers a ping with one of its own, so the hub keeps the connection', async () => {
+		const { client, sent, open, ping } = world();
+		const search = await openSearch(client, { search: '', open });
+		const before = sent.length;
+		ping();
+		expect(sent.slice(before)).toEqual([`{"type":6}${RS}`]);
+		// A ping is not a result: the search carries on as if it had not come.
+		expect((await search.page(1)).found.map((e) => e.id)).toEqual([10]);
 	});
 
 	it('fails rather than hangs when Melee goes quiet', async () => {

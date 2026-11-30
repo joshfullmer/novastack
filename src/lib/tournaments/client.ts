@@ -166,6 +166,14 @@ export class MeleeClient {
 		return this.#send(path, { method: 'GET', cookie: options.cookie });
 	}
 
+	/**
+	 * A POST with no body whose response is handed back whole: the SignalR negotiate, which answers a
+	 * GET with a 404. `cookie` is added to any `MELEE_COOKIE`, as for `response`.
+	 */
+	async post(path: string, options: { cookie?: string } = {}): Promise<Response> {
+		return this.#send(path, { method: 'POST', cookie: options.cookie });
+	}
+
 	async text(path: string): Promise<string> {
 		return (await this.#send(path, { method: 'GET' })).text();
 	}
