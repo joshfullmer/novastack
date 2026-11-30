@@ -199,9 +199,14 @@ describe('derived facets over the real data', () => {
 	it('reports the null counts the + none toggles are labelled with', () => {
 		expect(dataset.domains.power.nullCount).toBeGreaterThan(0);
 		expect(dataset.domains.cost.nullCount).toBeGreaterThan(0);
-		// Every Legend falls in the RAM none bucket: a Legend provides RAM, it requires none.
+		// Every Legend falls in the RAM none bucket: a Legend provides RAM, it requires none. Not only
+		// Legends do — a source record still being filled in (Guts: Rebecca's Carnage, a Gear with no
+		// RAM and no rules text) has none either — so the bucket is exactly the cards with no RAM.
 		const legends = snapshot.cards.filter((entry) => entry.cardType === 'Legend');
-		expect(dataset.domains.ram.nullCount).toBe(legends.length);
+		expect(legends.every((entry) => entry.ramRequired === null)).toBe(true);
+		expect(dataset.domains.ram.nullCount).toBe(
+			snapshot.cards.filter((entry) => entry.ramRequired === null).length
+		);
 	});
 });
 
