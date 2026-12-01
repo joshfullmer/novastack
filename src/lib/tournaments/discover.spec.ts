@@ -148,12 +148,19 @@ describe('which events are candidates', () => {
 			candidates: [event(5)],
 			known: 1,
 			notEnded: [event(4, 'In Progress'), event(1, 'Registration')],
+			canceled: 0,
 			waiting: 0,
 			skipped: 0,
 			older: 0,
 			small: 1,
 			unnamed: 0
 		});
+	});
+
+	it('counts a canceled event apart: not a candidate, and not worth waiting for', () => {
+		const found = [event(2, 'Canceled'), event(1)];
+		expect(sift(found, none)).toMatchObject({ candidates: [event(1)], notEnded: [], canceled: 1 });
+		expect(settled([event(2, 'Canceled')], { ...none, stored: new Set([9]) })).toBe(false);
 	});
 
 	it('leaves alone what is waiting to be ready, and what started before --since', () => {

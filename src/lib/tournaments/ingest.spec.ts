@@ -205,6 +205,15 @@ describe('an event that is not ready', () => {
 		expect(attempt.client.requests).toBe(1);
 	});
 
+	it('skips a canceled event for good rather than waiting for it to end', async () => {
+		const attempt = run({ details: { Status: 'Canceled' } });
+		await expect(attempt.ingested).rejects.toMatchObject({
+			name: 'SkipEvent',
+			format: 'Canceled'
+		});
+		expect(attempt.client.requests).toBe(1);
+	});
+
 	it('keeps asking about everyone once a player turns out to have a list', async () => {
 		const none = (page: { recordsTotal: number; data: unknown[] }) => ({
 			...page,

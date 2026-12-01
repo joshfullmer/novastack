@@ -300,6 +300,7 @@ async function discoverNew(
 		candidates,
 		known,
 		notEnded,
+		canceled,
 		waiting: waits,
 		skipped: skips,
 		older,
@@ -319,7 +320,7 @@ async function discoverNew(
 	);
 	say(
 		paint.dim(
-			`${found.length} events read · ${known} already in ${into} · ${notEnded.length} not ended · ${waits} waiting · ${skips} skipped · ${older} before --since · ${unnamed} named otherwise · ${small} under ${args.minPlayers} players`
+			`${found.length} events read · ${known} already in ${into} · ${notEnded.length} not ended · ${canceled} canceled · ${waits} waiting · ${skips} skipped · ${older} before --since · ${unnamed} named otherwise · ${small} under ${args.minPlayers} players`
 		)
 	);
 	if (notEnded.length > 0) {

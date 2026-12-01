@@ -3,7 +3,7 @@
  * `docs/spec/tournaments.md` §4.5.
  *
  * Unlike the pending list (events that aren't ready *yet*), these are refused for what they are: a
- * Sealed or Draft event has no constructed decklists to read, however long anyone waits. `--discover`
+ * Sealed event has no constructed decklists to read, and a canceled one has none at all, however long anyone waits. `--discover`
  * leaves them out and counts them as ground already covered. Pure; the CLI owns the file. Plain JSON
  * keyed by id so it reads and diffs well in git.
  */
@@ -12,7 +12,7 @@ import * as v from 'valibot';
 const EntrySchema = v.object({
 	/** Melee's name for the event, so the list is readable. */
 	name: v.nullable(v.string()),
-	/** Melee's format for it: what it was skipped for. */
+	/** What it was skipped for: Melee's format for it (Sealed), or its status (Canceled). */
 	format: v.string(),
 	skippedAt: v.string()
 });

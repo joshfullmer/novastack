@@ -51,8 +51,11 @@ export class Refusal extends Error {
  */
 const FORMATS_WITHOUT_LISTS: ReadonlySet<string> = new Set(['Sealed']);
 
+/** Melee's status for an event called off ("Canceled"): it will never have lists, whenever anyone asks. */
+export const isCanceled = (status: string): boolean => /^cancell?ed$/i.test(status);
+
 export class SkipEvent extends Error {
-	/** Melee's name for the event and its format, so what was skipped is readable. */
+	/** Melee's name for the event and what it was skipped for (its format, or "Canceled"). */
 	readonly eventName: string | null;
 	readonly format: string;
 
@@ -140,6 +143,13 @@ export async function ingestTournament(
 			`${id} is a ${details.Format} event, which has no decklists to read, so it is skipped for good.`,
 			details.Name,
 			details.Format
+		);
+	}
+	if (isCanceled(details.Status)) {
+		throw new SkipEvent(
+			`${id} was canceled, so it has no decklists, and is skipped for good.`,
+			details.Name,
+			details.Status
 		);
 	}
 	if (details.Status !== 'Ended') {

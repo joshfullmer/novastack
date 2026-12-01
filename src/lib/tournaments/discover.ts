@@ -16,6 +16,7 @@
  * `MeleeClient`, as every other request to Melee does.
  */
 import * as v from 'valibot';
+import { isCanceled } from './ingest.ts';
 import { MELEE_ORIGIN, RequestLimitError, USER_AGENT, type MeleeClient } from './client.ts';
 
 /** The tournaments Melee lists under this name. */
@@ -31,7 +32,7 @@ const ResultSchema = v.object({
 	ID: v.number(),
 	Name: v.string(),
 	StartDate: v.string(),
-	/** "Registration", "In Progress", "Ended". */
+	/** "Registration", "In Progress", "Ended", "Canceled". */
 	StatusDescription: v.string(),
 	/** Null on some events Melee lists (none registered, or cancelled): read as none. */
 	Players: v.nullish(v.number()),
@@ -364,6 +365,8 @@ export type Discovery = {
 	known: number;
 	/** Not Ended yet: Melee refuses these, and `--pending` tries them later. */
 	notEnded: Found[];
+	/** Called off: no lists, ever, so neither a candidate nor worth waiting for. */
+	canceled: number;
 	/** Ended, not stored, but already remembered as waiting. */
 	waiting: number;
 	/** Ended, not stored, but already skipped for good. */
@@ -381,6 +384,7 @@ export function sift(found: readonly Found[], filters: Filters): Discovery {
 		candidates: [],
 		known: 0,
 		notEnded: [],
+		canceled: 0,
 		waiting: 0,
 		skipped: 0,
 		older: 0,
@@ -391,7 +395,8 @@ export function sift(found: readonly Found[], filters: Filters): Discovery {
 	for (const event of found) {
 		if (seen.has(event.id)) continue; // the pages shift as events are added; one id can appear twice
 		seen.add(event.id);
-		if (event.status !== 'Ended') result.notEnded.push(event);
+		if (isCanceled(event.status)) result.canceled += 1;
+		else if (event.status !== 'Ended') result.notEnded.push(event);
 		else if (filters.stored.has(event.id)) result.known += 1;
 		else if (filters.waiting.has(event.id)) result.waiting += 1;
 		else if (filters.skipped.has(event.id)) result.skipped += 1;
