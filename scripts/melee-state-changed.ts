@@ -1,0 +1,38 @@
+/**
+ * Whether the pending and skipped lists moved in a way worth a commit — the cron wrapper's question
+ * (`scripts/melee-cron.sh`). Compares the working files with what `HEAD` holds.
+ *
+ * Exit `0`: yes, commit. Exit `1`: no, only retry bookkeeping (`lastTried`, `attempts`) moved. Exit `2`:
+ * a file could not be read, which the wrapper treats as a failure, not as "nothing changed".
+ */
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { changedMeaningfully, parsePending } from '../src/lib/tournaments/pending.ts';
+import { parseSkipped, skippedIds } from '../src/lib/tournaments/skipped.ts';
+
+const PENDING = 'scripts/melee-pending.json';
+const SKIPPED = 'scripts/melee-skipped.json';
+
+/** What `HEAD` holds, or null when the file is new. */
+const committed = (file: string): string | null => {
+	try {
+		return execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', stdio: 'pipe' });
+	} catch {
+		return null;
+	}
+};
+
+try {
+	const pending = changedMeaningfully(
+		parsePending(committed(PENDING)),
+		parsePending(readFileSync(PENDING, 'utf8'))
+	);
+	// Skipped only ever grows and its entries never change, so the ids are the whole story.
+	const skipped =
+		skippedIds(parseSkipped(committed(SKIPPED))).join() !==
+		skippedIds(parseSkipped(readFileSync(SKIPPED, 'utf8'))).join();
+	process.exitCode = pending || skipped ? 0 : 1;
+} catch (error) {
+	console.error(error instanceof Error ? error.message : error);
+	process.exitCode = 2;
+}

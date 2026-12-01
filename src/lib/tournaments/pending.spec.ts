@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	changedMeaningfully,
 	describePending,
 	describeSchedule,
 	forget,
@@ -158,5 +159,24 @@ describe('the list of events that were not ready', () => {
 		const old = { ...remember({}, 1, refusal, day(2))['1'], startedAt: undefined };
 		expect(upcoming({ 1: old }, day(2))).toEqual([]);
 		expect(dueFirst({ 1: old }, day(3))).toEqual([1]);
+	});
+
+	it('calls a retry that changed nothing but its clock not a change worth committing', () => {
+		const before = remember({}, 1, refusal, day(2));
+		const retried = remember(before, 1, refusal, day(3));
+		expect(retried['1'].attempts).toBe(2);
+		expect(changedMeaningfully(before, retried)).toBe(false);
+		expect(changedMeaningfully(before, before)).toBe(false);
+	});
+
+	it('does call an id coming or going, or a new reason, one', () => {
+		const before = remember({}, 1, refusal, day(2));
+		expect(changedMeaningfully(before, remember(before, 2, refusal, day(3)))).toBe(true);
+		expect(changedMeaningfully(before, forget(before, [1]))).toBe(true);
+		expect(
+			changedMeaningfully(before, remember(before, 1, { ...refusal, reason: 'No lists.' }, day(3)))
+		).toBe(true);
+		// One swapped for another keeps the count the same.
+		expect(changedMeaningfully(before, remember({}, 2, refusal, day(2)))).toBe(true);
 	});
 });

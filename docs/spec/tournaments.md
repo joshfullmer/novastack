@@ -272,7 +272,9 @@ own confirmation (`scripts/lib/d1.ts`), which names the Tournament and the state
 an id again with `--force` rewrites it (also how a repair or a decks-arrived-late fill-in works); without
 it a stored id is skipped, which keeps a pasted batch of a whole search page cheap. `--check` always fetches. There is no scan, no
 schedule and no CI workflow in v1: writing production D1 from CI would need a Cloudflare API token, and
-a person at a terminal with `wrangler` already logged in needs none.
+a person at a terminal with `wrangler` already logged in needs none. (Superseded 2026-12-01 for discovery:
+a LaunchAgent on the maintainer's Mac runs `melee:discover` and `melee:pending` every six hours, still with
+no token, in a dedicated clone sharing the local D1. `docs/runbooks/melee-cron.md`. Still no CI workflow.)
 
 **Built and exercised live (2026-11-16).** `scripts/melee.ts` + `src/lib/tournaments/{client,ingest,
 sql,args}.ts`. Against tournament 485070 into a scratch local D1: 21 requests (16 s) wrote 357
@@ -716,8 +718,10 @@ a shared-cache header, a site-nav link, and production (the tournament migration
    username: in the event measured one player's is a full name (a first-and-last name, with a placeholder
    `Username`), as the player entered it. It is public on melee.gg, so no scrubbing, and no removal
    process until someone asks. A removal then means a `DELETE` on `players` and the rows that name them.
-2. **Discovery and scheduling.** None: a person gives the job a tournament id, as swubase does, and
-   there is no watchlist, scan, cron or CI workflow (§4). swubase's only automatic ingestion is for
+2. **Discovery and scheduling.** Originally none: a person gave the job a tournament id, as swubase does,
+   with no watchlist, scan, cron or CI workflow (§4). Since 2026-12-01 `--discover` finds new events and a
+   LaunchAgent on the maintainer's Mac runs it with `--pending` every six hours
+   (`docs/runbooks/melee-cron.md`); there is still no CI workflow. swubase's only automatic ingestion is for
    admin-curated weekend memberships, which we don't have.
 3. **Large events.** None of that size exist yet in the game. Paging above 500 rows and the runtime of
    a 200-player event are untested and unneeded now. The invariant in §4.2 (`recordsTotal` equals rows

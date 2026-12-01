@@ -15,7 +15,8 @@
  *
  * - `0` — done / `--check`: what is stored is what would be written
  * - `1` — `--check` only: it would change (a normal answer, not a failure)
- * - `2` — a Tournament was refused or failed an invariant, or something could not be reached
+ * - `2` — a Tournament was refused or failed an invariant, or something could not be reached. (A sweep,
+ *   `--pending` or `--discover`, doesn't count "not ready yet" as a refusal: that is its normal answer.)
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -430,6 +431,8 @@ async function main(): Promise<number> {
 		return worst;
 	}
 
+	// Events nobody named: `--pending` retries what was remembered, `--discover` finds what is new.
+	const sweeping = args.pending || args.discover;
 	let exit = 0;
 	const raise = (code: number) => {
 		exit = Math.max(exit, code);
@@ -565,7 +568,9 @@ async function main(): Promise<number> {
 					say(paint.remove(`  ✗ ${error instanceof Error ? error.message : String(error)}`));
 					done = false;
 				}
-				raise(2);
+				// Not ready is an answer when a sweep asks about events nobody picked (a scheduled run would
+				// fail every time otherwise); for an id you named it is a failure worth hearing about.
+				if (!(refusal && sweeping)) raise(2);
 			}
 		}
 

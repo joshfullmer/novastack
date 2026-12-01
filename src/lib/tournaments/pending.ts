@@ -131,6 +131,27 @@ export function remember(
 	};
 }
 
+/**
+ * Whether `after` differs from `before` in a way worth a commit: an id came or went, or an entry's
+ * name, reason, date or first try moved. `lastTried` and `attempts` change on every run that asks again,
+ * so counting them would make a commit of every scheduled run.
+ */
+export function changedMeaningfully(before: Pending, after: Pending): boolean {
+	const ids = idsOf(before);
+	if (ids.length !== idsOf(after).length) return true;
+	return ids.some((id) => {
+		const was = before[String(id)];
+		const now = after[String(id)];
+		return (
+			!now ||
+			was.name !== now.name ||
+			was.reason !== now.reason ||
+			was.firstTried !== now.firstTried ||
+			(was.startedAt ?? null) !== (now.startedAt ?? null)
+		);
+	});
+}
+
 /** It got ingested (or was already), or you gave up on it. */
 export function forget(pending: Pending, ids: readonly number[]): Pending {
 	const drop = new Set(ids.map(String));

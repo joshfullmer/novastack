@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template: `install.sh` fills in the @…@ values and writes the result to ~/Library/LaunchAgents.
+  Every six hours. A run missed while the Mac slept is run once on wake, not once per missed slot.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>gg.novastack.melee</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>@CLONE@/scripts/melee-cron.sh</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<!-- launchd's PATH has neither node (an nvm one here) nor pnpm. -->
+		<key>PATH</key>
+		<string>@NODE_BIN@:/opt/homebrew/bin:/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>@HOME@</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>17</integer></dict>
+		<dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>17</integer></dict>
+		<dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>17</integer></dict>
+		<dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>17</integer></dict>
+	</array>
+	<key>StandardOutPath</key>
+	<string>@HOME@/Library/Logs/novastack-melee.log</string>
+	<key>StandardErrorPath</key>
+	<string>@HOME@/Library/Logs/novastack-melee.log</string>
+</dict>
+</plist>
