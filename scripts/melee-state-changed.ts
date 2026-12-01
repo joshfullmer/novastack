@@ -16,9 +16,17 @@ const SKIPPED = 'scripts/melee-skipped.json';
 /** What `HEAD` holds, or null when the file is new. */
 const committed = (file: string): string | null => {
 	try {
-		return execFileSync('git', ['show', `HEAD:${file}`], { encoding: 'utf8', stdio: 'pipe' });
-	} catch {
-		return null;
+		// The pending list is over the 1 MiB default, and an overrun is an error, not "empty".
+		return execFileSync('git', ['show', `HEAD:${file}`], {
+			encoding: 'utf8',
+			stdio: 'pipe',
+			maxBuffer: 256 * 1024 * 1024
+		});
+	} catch (error) {
+		// Only "HEAD has no such path" means new; a buffer, a missing git or a bad repo must fail the run.
+		const stderr = String((error as { stderr?: unknown }).stderr ?? '');
+		if (/exists on disk, but not in|does not exist in/.test(stderr)) return null;
+		throw error;
 	}
 };
 

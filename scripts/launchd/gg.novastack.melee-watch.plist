@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The watchdog for `gg.novastack.melee`. Template: `install.sh` fills in the @…@ values.
+  Once a day it asks `melee-status.ts --notify` whether the ingest is alive; silent unless it isn't.
+  Separate from the job it watches, so an agent that was unloaded, or a script that was missing, still
+  gets noticed. Runs on wake if the Mac was asleep at 10:03.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>gg.novastack.melee-watch</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@NODE_BIN@/node</string>
+		<string>@CLONE@/scripts/melee-status.ts</string>
+		<string>--notify</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>@CLONE@</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>@NODE_BIN@:/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>@HOME@</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>10</integer>
+		<key>Minute</key>
+		<integer>3</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>@HOME@/Library/Logs/novastack-melee-watch.log</string>
+	<key>StandardErrorPath</key>
+	<string>@HOME@/Library/Logs/novastack-melee-watch.log</string>
+</dict>
+</plist>

@@ -12,19 +12,36 @@
 # keeps their retry bookkeeping (`lastTried`, `attempts`) between runs without committing it.
 #
 # A failure is the interface, as for the daily workflows: any step exiting 2 (a violated invariant, an
-# unreachable wrangler or Melee) raises a macOS notification with the log's tail. Routine "not ready
-# yet" answers don't (`scripts/melee.ts`, exit codes).
+# unreachable wrangler or Melee) raises a macOS notification with the log's path. Routine "not ready
+# yet" answers don't (`scripts/melee.ts`, exit codes). Every run also records how it went
+# (`scripts/melee-status.ts`), so a run that never happens is noticed too, by the watchdog agent.
+#
+# launchd runs this under /bin/bash 3.2, where an empty array expanded under `set -u` is an error.
 set -uo pipefail
 
 STATE=(scripts/melee-pending.json scripts/melee-skipped.json)
 LOG="$(mktemp -t melee-cron)"
 failed=()
+committed=
 
 notify() {
 	local message="$1"
 	echo "!! $message" >&2
 	# Best-effort: a headless run has no one to show one to.
 	osascript -e "display notification \"${message//\"/\'}\" with title \"novastack melee\"" 2>/dev/null || true
+}
+
+# Record the failure, tell a person, stop. The EXIT trap files the outcome either way.
+die() {
+	failed+=("$1")
+	notify "$1"
+	exit 2
+}
+
+finish() {
+	local code=$?
+	# The status file is bookkeeping: failing to write it must not change how the run ended.
+	node scripts/melee-status.ts finish --code "$code" ${committed:+--committed} -- ${failed[@]+"${failed[@]}"} || true
 }
 
 step() {
@@ -38,17 +55,17 @@ step() {
 
 cd "$(dirname "$0")/.." || exit 2
 
-if [ ! -d .wrangler ]; then
-	notify ".wrangler is missing here: it should link to your checkout's (scripts/launchd/install.sh)"
-	exit 2
-fi
+node scripts/melee-status.ts start || true
+trap finish EXIT
+
+[ -d .wrangler ] || die ".wrangler is missing here: it should link to your checkout's (scripts/launchd/install.sh)"
 
 echo "== sync ($(date -u +%FT%TZ))"
-git fetch --quiet origin main || { notify "git fetch failed"; exit 2; }
+git fetch --quiet origin main || die "git fetch failed"
 # State pushed from elsewhere (a hand-run `--forget`, say) wins over this clone's bookkeeping.
 if ! git diff --quiet HEAD origin/main -- "${STATE[@]}"; then git checkout --quiet -- "${STATE[@]}"; fi
-git merge --ff-only --quiet origin/main || { notify "clone can't fast-forward to origin/main"; exit 2; }
-pnpm install --frozen-lockfile --silent || { notify "pnpm install failed"; exit 2; }
+git merge --ff-only --quiet origin/main || die "clone can't fast-forward to origin/main"
+pnpm install --frozen-lockfile --silent || die "pnpm install failed"
 
 step discover pnpm melee:discover
 step pending pnpm melee:pending
@@ -58,11 +75,16 @@ node scripts/melee-state-changed.ts
 case $? in
 	0)
 		git add -- "${STATE[@]}"
-		git commit --quiet -m 'chore(tournaments): update pending tournaments' -- "${STATE[@]}"
-		if ! git push --quiet origin HEAD:main; then
+		if ! git commit --quiet -m 'chore(tournaments): update pending tournaments' -- "${STATE[@]}"; then
+			failed+=("couldn't commit the state files")
+		elif git push --quiet origin HEAD:main; then
+			committed=1
+		else
 			# The remote moved since the fetch; the commit touches only the state files, so re-apply it.
 			git fetch --quiet origin main
-			if ! { git rebase --quiet origin/main && git push --quiet origin HEAD:main; }; then
+			if git rebase --quiet origin/main && git push --quiet origin HEAD:main; then
+				committed=1
+			else
 				git rebase --abort 2>/dev/null || true
 				failed+=("couldn't push the state files")
 			fi

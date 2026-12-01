@@ -26,6 +26,7 @@
 		"melee:discover": "node scripts/melee.ts --discover --ingest --remote --yes",
 		"melee:pending": "node scripts/melee.ts --pending --remote --yes",
 		"melee:promote": "node scripts/melee.ts --promote --yes",
+		"melee:status": "node scripts/melee-status.ts",
 		"resegment": "node scripts/resegment.ts",
 		"db:push": "drizzle-kit push",
 		"db:generate": "drizzle-kit generate",

@@ -42,9 +42,34 @@ launchctl kickstart -k gui/$(id -u)/gg.novastack.melee
 tail -f ~/Library/Logs/novastack-melee.log
 ```
 
+## Is it working?
+
+Three layers, from "look now" to "tell me if it stops":
+
+1. **`pnpm melee:status`** (any directory in your checkout): when the last run was and how it ended, the
+   last good run, whether launchd has the agent loaded and how its last run exited. Exit 0 healthy, 1 not.
+   Healthy means a good run within 24h (four slots; a Mac asleep overnight runs its missed slot on wake,
+   so anything tighter would cry wolf).
+2. **The run's own notification.** A step exiting 2 raises a macOS notification with the log path.
+3. **The watchdog**, `gg.novastack.melee-watch`, runs `melee-status.ts --notify` daily at 10:03 and says
+   nothing unless the check fails. It exists for what the wrapper can't report: an agent that was
+   unloaded, a script that wasn't there (the first install, before the files were pushed), a run killed
+   half-way (shown as "never finished" after 2h). Its log is `~/Library/Logs/novastack-melee-watch.log`.
+
+Every run writes `~/.local/state/novastack-melee/status.json` (start, finish, good or failed and why,
+whether it committed). It's what the check reads; delete it to reset to "never run".
+
+Not covered by any of those, so check by hand now and then, say weekly:
+
+- `pnpm melee:promote --check` exits 1 if production differs from local. It reads every event from both
+  databases, so it's a spot check, not a schedule. Its cost against D1's `rows_read` is unmeasured.
+- `git -C ~/.local/share/novastack-melee log --oneline -5` shows what the job has committed.
+- `pnpm melee --list` shows what is waiting and why.
+
 ## Day to day
 
-- Log: `~/Library/Logs/novastack-melee.log`. The notification names a per-run log under `$TMPDIR`.
+- Log: `~/Library/Logs/novastack-melee.log` (`tail -n 40` it; `tail -f` never exits). The notification
+  names a per-run log under `$TMPDIR`.
 - Pause: `launchctl bootout gui/$(id -u)/gg.novastack.melee`. Resume: `scripts/launchd/install.sh`.
 - Remove: `bootout`, then delete the plist and the clone.
 - Reconcile production with local by hand, as before: `pnpm melee:promote`.
