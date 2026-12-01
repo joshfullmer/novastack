@@ -33395,5 +33395,13 @@
 		"firstTried": "2026-12-01T20:19:12.542Z",
 		"lastTried": "2026-12-01T20:19:12.542Z",
 		"attempts": 1
+	},
+	"518995": {
+		"name": "Tuesday cyberpunk night city",
+		"reason": "518995 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-01T20:30:00Z",
+		"firstTried": "2026-12-01T21:20:06.979Z",
+		"lastTried": "2026-12-01T21:20:06.979Z",
+		"attempts": 1
 	}
 }
