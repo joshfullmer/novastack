@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	describePending,
+	describeSchedule,
 	forget,
 	idsOf,
 	parsePending,
@@ -10,7 +11,8 @@ import {
 	giveUpAt,
 	lapsed,
 	nextTry,
-	tally
+	tally,
+	upcoming
 } from './pending.ts';
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n));
@@ -100,6 +102,7 @@ describe('the list of events that were not ready', () => {
 			total: 3,
 			due: 2,
 			gaveUp: 1,
+			upcoming: 0,
 			resting: 0
 		});
 	});
@@ -135,7 +138,25 @@ describe('the list of events that were not ready', () => {
 		let list = remember({}, 1, { ...refusal, startedAt: day(1).toISOString() }, day(2));
 		list = remember(list, 2, fresh, day(5));
 		list = remember(list, 3, fresh, day(4));
-		expect(tally(list, day(5))).toEqual({ total: 3, due: 1, gaveUp: 1, resting: 1 });
-		expect(tally({}, day(5))).toEqual({ total: 0, due: 0, gaveUp: 0, resting: 0 });
+		expect(tally(list, day(5))).toEqual({ total: 3, due: 1, gaveUp: 1, upcoming: 0, resting: 1 });
+		expect(tally({}, day(5))).toEqual({ total: 0, due: 0, gaveUp: 0, upcoming: 0, resting: 0 });
+	});
+
+	it('leaves an event that has not started alone, even with --now, until its day comes', () => {
+		const early = { ...refusal, startedAt: day(40).toISOString() };
+		let list = remember({}, 1, early, day(2));
+		list = remember(list, 2, { ...refusal, startedAt: day(9).toISOString() }, day(2));
+		expect(upcoming(list, day(10))).toEqual([1]);
+		expect(dueFirst(list, day(10))).toEqual([2]);
+		expect(dueFirst(list, day(10), { ignoreWait: true })).toEqual([2]);
+		expect(dueFirst(list, day(40))).toEqual([1]);
+		expect(tally(list, day(10))).toEqual({ total: 2, due: 1, gaveUp: 0, upcoming: 1, resting: 0 });
+		expect(describeSchedule(list['1'], day(10))).toBe('starts 2026-12-10, gives up 2026-12-13');
+	});
+
+	it('does not hold back an entry that never kept a date', () => {
+		const old = { ...remember({}, 1, refusal, day(2))['1'], startedAt: undefined };
+		expect(upcoming({ 1: old }, day(2))).toEqual([]);
+		expect(dueFirst({ 1: old }, day(3))).toEqual([1]);
 	});
 });

@@ -218,9 +218,9 @@ describe('where new events end', () => {
 		).toBe(false);
 	});
 
-	it('is a page that reaches events from before --since', () => {
+	it('is not a page of events that start before --since: made earlier, one can start later', () => {
 		const old = { ...event(1), date: '2026-10-01' };
-		expect(settled([old], { ...none, since: '2026-11-01' })).toBe(true);
+		expect(settled([old], { ...none, since: '2026-11-01' })).toBe(false);
 	});
 });
 

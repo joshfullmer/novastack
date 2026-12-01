@@ -404,14 +404,16 @@ export function sift(found: readonly Found[], filters: Filters): Discovery {
 }
 
 /**
- * Whether a page of results is where new events end. Results run newest first, so the first page with
- * nothing to ingest that shows ground already covered (an event we hold, one already waiting in the
- * pending list or skipped for good, or one before `since`) means every later page is older still. A page of in-progress or tiny events is not such a sign: it
- * has no candidates but proves nothing, so the walk goes on past it.
+ * Whether a page of results is where new events end. Results run newest *created* first, so the first
+ * page with nothing to ingest that shows ground already covered (an event we hold, one already waiting
+ * in the pending list or skipped for good) means every later page was created earlier still. A page of
+ * in-progress or tiny events is not such a sign: it has no candidates but proves nothing, so the walk
+ * goes on past it. Nor is a page of events that *start* before `since`: an event made earlier can start
+ * up to a couple of months later, so start dates say nothing about what lies deeper.
  */
 export function settled(page: readonly Found[], filters: Filters): boolean {
-	const { candidates, known, waiting, skipped, older } = sift(page, filters);
-	return candidates.length === 0 && (known > 0 || waiting > 0 || skipped > 0 || older > 0);
+	const { candidates, known, waiting, skipped } = sift(page, filters);
+	return candidates.length === 0 && (known > 0 || waiting > 0 || skipped > 0);
 }
 
 /**

@@ -49,34 +49,50 @@ export const nextTry = (entry: PendingEntry): Date =>
 export const giveUpAt = (entry: PendingEntry): Date =>
 	new Date(new Date(entry.startedAt ?? entry.firstTried).getTime() + GIVE_UP_DAYS * 24 * HOUR);
 
+/**
+ * Ids whose event has not started: Melee refuses them for months when an organizer opens an event early
+ * (results run newest-created first, so a listing finds them long before they matter), and asking sooner
+ * cannot help. An entry that never kept a date is not held back.
+ */
+export const upcoming = (pending: Pending, now: Date): number[] =>
+	idsOf(pending).filter((id) => startsAfter(pending[String(id)], now));
+
+const startsAfter = (entry: PendingEntry, now: Date): boolean =>
+	entry.startedAt != null && new Date(entry.startedAt) > now;
+
 /** Ids whose event is `GIVE_UP_DAYS` behind them: kept, not retried. */
 export const lapsed = (pending: Pending, now: Date): number[] =>
 	idsOf(pending).filter((id) => giveUpAt(pending[String(id)]) <= now);
 
 /**
  * The ids to try at `now`, least recently tried first: not looked at in the last `RECHECK_HOURS`, not
- * `lapsed`. A run is capped in requests, so a long list never finishes in one; numeric order would
+ * `lapsed`, and not `upcoming`. A run is capped in requests, so a long list never finishes in one; numeric order would
  * retry the same low ids every time and never reach the rest.
  *
  * `ignoreWait` drops the `RECHECK_HOURS` rest and nothing else: a lapsed id is still left alone, since
  * asking again sooner is a different request from asking again after the event has stopped mattering.
  */
-export const dueFirst = (pending: Pending, now: Date, { ignoreWait = false } = {}): number[] =>
-	idsOf(pending)
+export const dueFirst = (pending: Pending, now: Date, { ignoreWait = false } = {}): number[] => {
+	const future = new Set(upcoming(pending, now));
+	return idsOf(pending)
 		.filter(
 			(id) =>
-				(ignoreWait || nextTry(pending[String(id)]) <= now) && giveUpAt(pending[String(id)]) > now
+				(ignoreWait || nextTry(pending[String(id)]) <= now) &&
+				giveUpAt(pending[String(id)]) > now &&
+				!future.has(id)
 		)
 		.sort(
 			(a, b) => pending[String(a)].lastTried.localeCompare(pending[String(b)].lastTried) || a - b
 		);
+};
 
-/** Where the list stands at `now`: how many are worth a try, are resting, or have been given up on. */
+/** Where the list stands at `now`: how many are worth a try, are resting, have not started, or have been given up on. */
 export function tally(pending: Pending, now: Date, options: { ignoreWait?: boolean } = {}) {
 	const total = idsOf(pending).length;
 	const due = dueFirst(pending, now, options).length;
 	const gaveUp = lapsed(pending, now).length;
-	return { total, due, gaveUp, resting: total - due - gaveUp };
+	const notYet = upcoming(pending, now).length;
+	return { total, due, gaveUp, upcoming: notYet, resting: total - due - gaveUp - notYet };
 }
 
 /** The file's text → what it holds. Empty or absent text is an empty list; anything else must be valid. */
@@ -128,7 +144,7 @@ const days = (from: string, now: Date) =>
 export const describeSchedule = (entry: PendingEntry, now: Date): string =>
 	giveUpAt(entry) <= now
 		? `gave up ${giveUpAt(entry).toISOString().slice(0, 10)}`
-		: `${nextTry(entry) <= now ? 'due now' : `next ${nextTry(entry).toISOString().slice(0, 16)}Z`}, ` +
+		: `${startsAfter(entry, now) ? `starts ${entry.startedAt!.slice(0, 10)}` : nextTry(entry) <= now ? 'due now' : `next ${nextTry(entry).toISOString().slice(0, 16)}Z`}, ` +
 			`gives up ${giveUpAt(entry).toISOString().slice(0, 10)}`;
 
 /** One readable line per id, oldest id first. */
