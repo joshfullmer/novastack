@@ -6239,6 +6239,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:53:21.184Z"
 	},
+	"461548": {
+		"name": "Raptor Games Weekly Cyberpunk TCG - Monday",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:40.487Z"
+	},
 	"461565": {
 		"name": "Cyberpunk TCG Beta Event @ Good Games Woden",
 		"format": "Sealed",
@@ -8753,6 +8758,11 @@
 		"name": "Beta day",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:48:18.367Z"
+	},
+	"465872": {
+		"name": "Casual Cyber Mondays",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:39.995Z"
 	},
 	"465892": {
 		"name": "Guild House's Cyberpunk Beta Pre-release Event",
@@ -11719,6 +11729,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:11:43.175Z"
 	},
+	"475819": {
+		"name": "Norton TCG - Cyberpunk - Weekly Tournament",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:39.485Z"
+	},
 	"475846": {
 		"name": " Cyberpunk Prerelease",
 		"format": "Sealed",
@@ -12253,6 +12268,11 @@
 		"name": "Cyberpunk Beta",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:07:18.694Z"
+	},
+	"478217": {
+		"name": "Blacklist Cyberpunk Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:38.983Z"
 	},
 	"478239": {
 		"name": "Pre-release",
@@ -14489,6 +14509,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:31:23.829Z"
 	},
+	"485088": {
+		"name": "The Hungry Dragon, Cyberpunk TCG: Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:36.488Z"
+	},
 	"485093": {
 		"name": "Imaginaire Ottawa Night City Pre-Release",
 		"format": "Sealed",
@@ -14748,6 +14773,11 @@
 		"name": "Night City Prerelease - DeVargas ",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:29:45.621Z"
+	},
+	"485799": {
+		"name": "Hyper Tampa Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:35.984Z"
 	},
 	"485829": {
 		"name": "Cyberpunk Prerelease Retail",
@@ -16544,6 +16574,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:14:22.653Z"
 	},
+	"492570": {
+		"name": "Cyberpunk torneo semanal",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:34.973Z"
+	},
 	"492576": {
 		"name": "Welcome to Night City Tuesday Night Prerelease",
 		"format": "Sealed",
@@ -16723,6 +16758,11 @@
 		"name": "Cyberpunk Retail Prerelease 11am",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:11:27.907Z"
+	},
+	"493645": {
+		"name": "Cyberpunk torneo semanal",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:34.472Z"
 	},
 	"493672": {
 		"name": "Cyberpunk TCG RETAIL PRERELEASE",
@@ -17439,6 +17479,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:01:45.084Z"
 	},
+	"496794": {
+		"name": "Night City Brawl Heroes INN",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:32.972Z"
+	},
 	"496833": {
 		"name": "Cyberpunk TCG Welcome to Night City w BaseStack Łódź",
 		"format": "Sealed",
@@ -17558,6 +17603,11 @@
 		"name": "Metagame Thailand Welcome to Night City Pre-release",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T17:58:18.242Z"
+	},
+	"497929": {
+		"name": "Torneo semanal ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:32.481Z"
 	},
 	"497968": {
 		"name": "Arasaka.pl - Prawdopodobnie ostatni Pre-Release na świecie (WTNC)",
@@ -17769,10 +17819,20 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"500454": {
+		"name": "Arcardia Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:25.967Z"
+	},
 	"500646": {
 		"name": "Cyberpunk TCG: Welcome to Night City - Prerelease",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T17:49:46.329Z"
+	},
+	"500659": {
+		"name": "Cyberpunk Weekly Tournament",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:25.458Z"
 	},
 	"500700": {
 		"name": "Artefacts CyberPunk",
@@ -17844,6 +17904,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"501276": {
+		"name": "PHG Cyberpunk Sunday Meet-Up!",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:24.958Z"
+	},
 	"501277": {
 		"name": "Night City Showdown Midnight Pre-Release",
 		"format": "Sealed",
@@ -17878,6 +17943,11 @@
 		"name": "Cyberpunk TCG Weekly",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"501907": {
+		"name": "Sunday Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:24.461Z"
 	},
 	"501918": {
 		"name": "Dungeon's Gate Cyberpunk TCG Sealed Event | Saturday, November 21, 6:30 PM",
@@ -18124,6 +18194,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"507963": {
+		"name": "Brawl Sabato 10:00",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:22.448Z"
+	},
 	"507972": {
 		"name": "CyberNoobs",
 		"format": "Sealed",
@@ -18228,6 +18303,11 @@
 		"name": "Weekly Play",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"510002": {
+		"name": "Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:21.947Z"
 	},
 	"510237": {
 		"name": "Welcome to Night City Beta - Pre-Release events",
@@ -18554,6 +18634,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"515174": {
+		"name": "Night City Brawl | Herz Der Karten",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:18.913Z"
+	},
 	"515204": {
 		"name": "Tournois Compétitf",
 		"format": "Canceled",
@@ -18573,6 +18658,11 @@
 		"name": "Strictly Singles Pre-Release",
 		"format": "Sealed",
 		"skippedAt": "2026-11-30T19:59:31.618Z"
+	},
+	"515535": {
+		"name": "Next Turn Weekly Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:18.409Z"
 	},
 	"515618": {
 		"name": "Mages Cyberpunk Weekly Play",
@@ -18743,6 +18833,16 @@
 		"name": "Decked-out Gming",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"517149": {
+		"name": "Good Games Parramatta Cyberpunk Weekly Constructed ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:41.502Z"
+	},
+	"517625": {
+		"name": "Welcome to Night City - Weekly Event ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-02T13:17:49.510Z"
 	},
 	"517668": {
 		"name": "Night City Brawl clone",
