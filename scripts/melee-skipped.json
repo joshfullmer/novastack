@@ -18849,9 +18849,34 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"517773": {
+		"name": "Torneo Semanal Lunes 30 Noviembre",
+		"format": "Canceled",
+		"skippedAt": "2026-12-03T19:18:34.919Z"
+	},
+	"518063": {
+		"name": "Cyberpunk Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-03T19:18:33.903Z"
+	},
+	"518144": {
+		"name": "Cyberpunk Weekly Event ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-03T19:18:33.403Z"
+	},
 	"518321": {
 		"name": "Toulon : La Ligue Cyberpunk TCG",
 		"format": "Sealed",
 		"skippedAt": "2026-12-01T15:53:21.251Z"
+	},
+	"518826": {
+		"name": "Cyberpunk TCG Local Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-03T19:18:36.533Z"
+	},
+	"518995": {
+		"name": "Tuesday cyberpunk night city",
+		"format": "Canceled",
+		"skippedAt": "2026-12-03T19:18:32.398Z"
 	}
 }
