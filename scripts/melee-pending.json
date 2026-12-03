@@ -33588,6 +33588,14 @@
 		"lastTried": "2026-12-03T07:50:42.220Z",
 		"attempts": 2
 	},
+	"520416": {
+		"name": "TTW Prospect Weekly Night City Brawl",
+		"reason": "520416 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T08:00:00Z",
+		"firstTried": "2026-12-03T10:12:18.976Z",
+		"lastTried": "2026-12-03T10:12:18.976Z",
+		"attempts": 1
+	},
 	"520485": {
 		"name": "12/2/26",
 		"reason": "520485 is \"Registration\", not Ended. Try again when it's over.",
@@ -33618,6 +33626,46 @@
 		"startedAt": "2026-12-03T07:00:00Z",
 		"firstTried": "2026-12-03T07:25:12.574Z",
 		"lastTried": "2026-12-03T07:25:12.574Z",
+		"attempts": 1
+	},
+	"520578": {
+		"name": "Jolt Games - Cyberpunk Thursday Weeklies",
+		"reason": "520578 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-03T07:30:00Z",
+		"firstTried": "2026-12-03T10:12:16.490Z",
+		"lastTried": "2026-12-03T10:12:16.490Z",
+		"attempts": 1
+	},
+	"520583": {
+		"name": "Steel City Games Cyberpunk TCG Night City Showdown",
+		"reason": "520583 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T07:30:00Z",
+		"firstTried": "2026-12-03T10:12:18.459Z",
+		"lastTried": "2026-12-03T10:12:18.459Z",
+		"attempts": 1
+	},
+	"520614": {
+		"name": "TTWG - Night City Brawl",
+		"reason": "520614 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T08:00:00Z",
+		"firstTried": "2026-12-03T10:12:17.961Z",
+		"lastTried": "2026-12-03T10:12:17.961Z",
+		"attempts": 1
+	},
+	"520615": {
+		"name": "Big Boss Brawl",
+		"reason": "520615 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T08:24:00Z",
+		"firstTried": "2026-12-03T10:12:17.465Z",
+		"lastTried": "2026-12-03T10:12:17.465Z",
+		"attempts": 1
+	},
+	"520616": {
+		"name": "Night City Brawl 3/12/26 ",
+		"reason": "520616 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T08:00:00Z",
+		"firstTried": "2026-12-03T10:12:16.960Z",
+		"lastTried": "2026-12-03T10:12:16.960Z",
 		"attempts": 1
 	}
 }
