@@ -32941,12 +32941,12 @@
 		"attempts": 1
 	},
 	"517330": {
-		"name": "Cyberpunk Casuals",
-		"reason": "517330 is \"Registration\", not Ended. Try again when it's over.",
+		"name": "Cyberpunk Casuals - Reem Mall #1",
+		"reason": "517330 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-03T11:30:00Z",
 		"firstTried": "2026-11-30T14:31:32.379Z",
-		"lastTried": "2026-12-02T13:17:41.998Z",
-		"attempts": 8
+		"lastTried": "2026-12-03T13:17:24.824Z",
+		"attempts": 9
 	},
 	"517363": {
 		"name": "lyktan brawl",
@@ -33644,6 +33644,14 @@
 		"lastTried": "2026-12-03T10:12:18.459Z",
 		"attempts": 1
 	},
+	"520586": {
+		"name": "Nx ESP - Weekly",
+		"reason": "520586 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T12:00:00Z",
+		"firstTried": "2026-12-03T13:17:30.824Z",
+		"lastTried": "2026-12-03T13:17:30.824Z",
+		"attempts": 1
+	},
 	"520614": {
 		"name": "TTWG - Night City Brawl",
 		"reason": "520614 is \"In Progress\", not Ended. Try again when it's over.",
@@ -33666,6 +33674,22 @@
 		"startedAt": "2026-12-03T08:00:00Z",
 		"firstTried": "2026-12-03T10:12:16.960Z",
 		"lastTried": "2026-12-03T10:12:16.960Z",
+		"attempts": 1
+	},
+	"520619": {
+		"name": "Muhaha TCG CyberPunk match",
+		"reason": "520619 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-03T12:00:00Z",
+		"firstTried": "2026-12-03T13:17:30.320Z",
+		"lastTried": "2026-12-03T13:17:30.320Z",
+		"attempts": 1
+	},
+	"520715": {
+		"name": "Brawl",
+		"reason": "520715 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-03T12:37:00Z",
+		"firstTried": "2026-12-03T13:17:29.835Z",
+		"lastTried": "2026-12-03T13:17:29.835Z",
 		"attempts": 1
 	}
 }
