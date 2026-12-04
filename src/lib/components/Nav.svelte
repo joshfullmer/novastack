@@ -13,8 +13,8 @@
 	 * straight to the comprehensive rules — the document players reach for by default, and the
 	 * reason the trigger stays a link rather than an inert button. The dropdown adds the two
 	 * secondary rules sources: the official tournament rules (organised play only, so it would
-	 * be the wrong default) and `/faq`'s general rulings, the one rules-adjacent page this app
-	 * renders itself. Both official documents are external until there's a ruleset worth
+	 * be the wrong default), `/banlist` (Night City's Most Wanted) and `/faq`'s general rulings,
+	 * the rules-adjacent pages this app renders itself. Both official documents are external until there's a ruleset worth
 	 * rendering in-app.
 	 *
 	 * **Decks is a link with a hover dropdown** — `/decks` (My Decks, owner-only) and `/explore`
@@ -174,6 +174,7 @@
 			label: 'Tournament Rules',
 			external: true
 		},
+		{ href: '/banlist', label: 'Ban List' },
 		{ href: '/faq', label: 'FAQ' }
 	];
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createDataset } from '#lib/cards/dataset.js';
+import type { MostWantedChange } from '#lib/cards/most-wanted.js';
 import { makeCard, makePrinting, makeSnapshot } from '#lib/cards/fixtures.js';
 import type { Card } from '#lib/cards/schema.js';
 import { admits, budgetFromLegendColors, EMPTY_BUDGET, isEmptyBudget } from './budget.js';
@@ -279,5 +280,45 @@ describe('and', () => {
 			kind: 'color',
 			values: ['Red']
 		});
+	});
+});
+
+describe('evaluate — legal: and Night City’s Most Wanted', () => {
+	const cards = [
+		makeCard({ slug: 'fine' }),
+		makeCard({ slug: 'banned' }),
+		makeCard({ slug: 'coming' }),
+		makeCard({ slug: 'lifted' }),
+		makeCard({ slug: 'unreleased', tournamentLegal: false })
+	];
+	const change = (slug: string, heat: 1 | 2 | 3 | null, effectiveOn: string): MostWantedChange => ({
+		slug,
+		heat,
+		announcedOn: '2000-01-01',
+		effectiveOn,
+		rationale: 'Mock.'
+	});
+	const log = [
+		change('banned', 2, '2000-02-01'),
+		change('coming', 2, '2999-01-01'),
+		change('lifted', 1, '2000-02-01'),
+		change('lifted', null, '2000-03-01')
+	];
+	const matching = (value: boolean) =>
+		evaluate(createDataset(makeSnapshot(cards), log), { kind: 'tournamentLegal', value }).map(
+			(match) => match.card.slug
+		);
+
+	it('excludes a card banned today from legal:true, and includes it in legal:false', () => {
+		expect(matching(true)).toEqual(['fine', 'coming', 'lifted']);
+		expect(matching(false)).toEqual(['banned', 'unreleased']);
+	});
+
+	it('is unchanged by an empty list', () => {
+		const empty = evaluate(createDataset(makeSnapshot(cards), []), {
+			kind: 'tournamentLegal',
+			value: true
+		});
+		expect(empty.map((match) => match.card.slug)).toEqual(['fine', 'banned', 'coming', 'lifted']);
 	});
 });

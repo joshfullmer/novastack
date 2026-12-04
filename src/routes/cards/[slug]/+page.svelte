@@ -44,6 +44,7 @@
 	import { collection } from '#lib/collection/state.svelte.js';
 	import { manageCollection } from '#lib/collection/manage-pref.svelte.js';
 	import CardMetaBadges from '#lib/components/CardMetaBadges.svelte';
+	import MostWantedNotice from '#lib/components/MostWantedNotice.svelte';
 	import PriceLinks from '#lib/components/PriceLinks.svelte';
 	import PriceNote from '#lib/components/PriceNote.svelte';
 	import CardStats from '#lib/components/CardStats.svelte';
@@ -227,6 +228,9 @@
 			{#if nameParts.subtitle}
 				<p class="text-lg font-medium tracking-wide text-muted uppercase">{nameParts.subtitle}</p>
 			{/if}
+
+			<!-- Banned / banned soon / lifted — nothing at all for a card the list has never held. -->
+			<MostWantedNotice standing={data.standing} class="mt-3" />
 
 			<!-- Cost, Type, Classifications: shared with every other surface that shows a Card's
 				metadata (`CardPane`, the deck view's preview panel) — see `CardMetaBadges`. -->

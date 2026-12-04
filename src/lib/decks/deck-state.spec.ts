@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dataset } from '#lib/cards/index.js';
+import type { MostWantedChange } from '#lib/cards/most-wanted.js';
 import { createDeckState } from './deck-state.svelte.js';
 
 const card = (name: string) => {
@@ -66,5 +67,59 @@ describe('replaceWith', () => {
 		deck.replaceWith({ legends: [], entries: [{ card: kiroshi, quantity: 1 }], sideboard: [] });
 		deck.replaceWith({ legends: [], entries: [{ card: fang, quantity: 1 }], sideboard: [] });
 		expect(deck.printingIdOf(fang)).toBeUndefined();
+	});
+});
+
+describe('Night City’s Most Wanted', () => {
+	const kiroshi = card('Kiroshi Optics');
+	const fang = card('Chrome Fang');
+	const streetkid = card('V: Streetkid');
+	const change = (slug: string, effectiveOn: string): MostWantedChange => ({
+		slug,
+		heat: 2,
+		announcedOn: '2000-01-01',
+		effectiveOn,
+		rationale: 'Mock.'
+	});
+	const mostWantedIssues = (deck: ReturnType<typeof createDeckState>) =>
+		deck.issues.filter((issue) => issue.kind === 'most-wanted').map((issue) => issue.message);
+	const payload = {
+		entries: [{ cardSlug: kiroshi.slug, quantity: 2 }],
+		legends: [{ cardSlug: streetkid.slug }],
+		sideboard: [{ cardSlug: fang.slug, quantity: 1 }]
+	};
+
+	it('reports nothing against the shipped (empty) list', () => {
+		expect(mostWantedIssues(createDeckState(payload))).toEqual([]);
+	});
+
+	it('reports a banned main-deck card, and never blocks adding another copy', () => {
+		const deck = createDeckState(payload, [change(kiroshi.slug, '2000-02-01')]);
+		expect(mostWantedIssues(deck)).toEqual([expect.stringContaining('Kiroshi Optics (★★)')]);
+		expect(deck.canAddCopy(kiroshi)).toBe(true);
+	});
+
+	it('reports a banned sideboard card and a banned Legend just the same', () => {
+		const deck = createDeckState(payload, [
+			change(fang.slug, '2000-02-01'),
+			change(streetkid.slug, '2000-02-01')
+		]);
+		expect(mostWantedIssues(deck)).toEqual([
+			expect.stringMatching(/2 cards are on .*Chrome Fang.*V: Streetkid|V: Streetkid.*Chrome Fang/)
+		]);
+	});
+
+	it('reacts to editing the deck: removing the banned card clears the issue', () => {
+		const deck = createDeckState(payload, [change(kiroshi.slug, '2000-02-01')]);
+		deck.removeCard(kiroshi);
+		deck.removeCard(kiroshi);
+		expect(mostWantedIssues(deck)).toEqual([]);
+	});
+
+	it('warns ahead of an announced ban, with the date', () => {
+		const deck = createDeckState(payload, [change(kiroshi.slug, '2999-01-01')]);
+		expect(mostWantedIssues(deck)).toEqual([
+			"Kiroshi Optics joins Night City's Most Wanted (★★) on January 1, 2999."
+		]);
 	});
 });

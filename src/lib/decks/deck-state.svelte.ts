@@ -8,6 +8,7 @@
  * version delegates the legality math to `#lib/decks/legality.js` instead of reimplementing it.
  */
 import { dataset } from '#lib/cards/index.js';
+import { todayIso, type MostWantedChange } from '#lib/cards/most-wanted.js';
 import type { Card } from '#lib/cards/schema.js';
 import {
 	MAX_COPIES,
@@ -18,6 +19,7 @@ import {
 	deckIssues,
 	deckSizeStatus,
 	legendNameConflicts,
+	mostWantedCards,
 	notLegalCards,
 	ramViolations,
 	sideboardStatus,
@@ -54,7 +56,15 @@ const toPayloadEntries = (entries: readonly DeckEntry[]) =>
 		printingId: entry.printingId
 	}));
 
-export function createDeckState(initial?: DeckVersionPayload) {
+/**
+ * `mostWanted` is the log the deck is judged against — the dataset's own unless a test hands in a
+ * mock ban. `today` is read when the issues recompute, not captured at creation, so the next edit
+ * after midnight judges against the new day (nothing re-runs on the clock alone).
+ */
+export function createDeckState(
+	initial?: DeckVersionPayload,
+	mostWanted: readonly MostWantedChange[] = dataset.mostWanted
+) {
 	let legends = $state<Card[]>(
 		(initial?.legends ?? [])
 			.map((legend) => cardBySlug(legend.cardSlug))
@@ -92,6 +102,9 @@ export function createDeckState(initial?: DeckVersionPayload) {
 	const violations = $derived(ramViolations(combined, budget));
 	const nameConflicts = $derived(legendNameConflicts(legends));
 	const notLegal = $derived(notLegalCards(legends, combined));
+	const mostWantedHits = $derived(
+		mostWantedCards([...legends, ...combined.map((entry) => entry.card)], mostWanted, todayIso())
+	);
 	const sideboardLegends = $derived(
 		sideboard.filter((entry) => entry.card.cardType === 'Legend').map((entry) => entry.card)
 	);
@@ -104,7 +117,9 @@ export function createDeckState(initial?: DeckVersionPayload) {
 			sideboardLegends,
 			violations,
 			nameConflicts,
-			notLegal
+			notLegal,
+			banned: mostWantedHits.banned,
+			incomingBans: mostWantedHits.incoming
 		})
 	);
 

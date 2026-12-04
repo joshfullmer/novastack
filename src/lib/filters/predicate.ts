@@ -21,6 +21,7 @@
 import type { Card, Printing } from '#lib/cards/schema.js';
 import type { Dataset } from '#lib/cards/dataset.js';
 import { normalizeForSearch } from '#lib/cards/dataset.js';
+import { isBanned } from '#lib/cards/most-wanted.js';
 import { printTreatment, type PrintTreatment } from '#lib/cards/derive.js';
 import { plainText } from '#lib/cards/rules-text.js';
 import type { CardType, Color, Keyword, Rarity } from '#lib/cards/vocabulary.js';
@@ -262,7 +263,8 @@ export function test(
 		case 'eddiable':
 			return card.eddiable === predicate.value;
 		case 'tournamentLegal':
-			return card.tournamentLegal === predicate.value;
+			// Legal to play *today*: printed legal and not on Night City's Most Wanted.
+			return (card.tournamentLegal && !isBanned(dataset.mostWanted, card.slug)) === predicate.value;
 		case 'bookmarked':
 			return bookmarkedOf(card.slug) === predicate.value;
 		case 'numeric':

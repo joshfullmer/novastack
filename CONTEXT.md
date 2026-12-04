@@ -179,8 +179,30 @@ reprint or preview them. So a Card seen only elsewhere (Lucyna Kushinada: Fresh 
 Rebecca's Carnage — previews of the next Main Set) is not legal although the API says it is. Add
 the next Main Set and its starter decks to `LEGAL_SET_IDS` when they ship.
 Distinct from deck legality (§4 of `docs/spec/deckbuilder.md`), which is about a _deck's_ size, RAM
-budget, and Legend names, not a _Card's_ own status. The API's own `"not-legal"` first appeared in
+budget, and Legend names, not a _Card's_ own status. Also distinct from **Night City's Most Wanted**
+below: a banned Card is still `tournamentLegal` (printed legal); the `legal:` filter and the deck's issues
+combine the two. The API's own `"not-legal"` first appeared in
 2026-09, on a promo stub with no other stats yet, and gives no reason code.
+
+**Night City's Most Wanted** (NCMW):
+The Cyberpunk TCG's ban list, announced 2026-12-04 (`https://cyberpunktcg.com/blog/legality-philosophy`).
+A Card on it is illegal in sanctioned Organized Play. Curated, not derived: the source API's `legality`
+carries no ban data, so the list is a log of dated changes in `src/lib/cards/most-wanted-list.ts`
+(model: `most-wanted.ts`; runbook: `docs/runbooks/most-wanted.md`). The site says **Ban List** for the page
+and **banned** for the state, and **Night City's Most Wanted** for the official name. Distinct from a
+Card's own **Tournament Legal** status: that is "never legal" (a promo stub, a Set outside the format), this
+is "legal, then not" — it has a start date, may be announced ahead, and may be lifted.
+_Avoid_: "banlist" as one word in prose (the route is `/banlist`).
+
+**Heat**:
+A listed Card's star rating, 1–3: 1 ★ is expected to be temporary, 2 ★ may return, 3 ★ is very unlikely
+to. WeirdCo can move a Card between them. A higher Heat is a stronger statement, not a longer ban.
+
+**Change** (Most Wanted):
+One dated entry in the log: from `effectiveOn`, this Card's Heat is `heat` (`null` = off the list). A
+Card's whole history — banned, cooled, lifted, re-banned — is its Changes in order; its **Standing** on a
+day is the latest one in effect plus the next one announced. WeirdCo promises two weeks between a Change
+being announced and taking effect, which is what makes an _incoming_ ban worth showing.
 
 ### Identity
 

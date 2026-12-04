@@ -19,6 +19,7 @@
 		"ingest": "node scripts/ingest.ts",
 		"ingest:data": "node scripts/ingest.ts --skip-images",
 		"test:e2e": "playwright test",
+		"test:mock-ban": "playwright test --project=mock-ban",
 		"ingest:check": "node scripts/ingest.ts --check",
 		"prices": "node scripts/prices.ts",
 		"prices:check": "node scripts/prices.ts --check",

@@ -8,6 +8,15 @@
 import { legendBaseName } from '../cards/derive.ts';
 import type { Card } from '../cards/schema.ts';
 import { COLORS, type Color } from '../cards/vocabulary.ts';
+import {
+	formatEffective,
+	heatStars,
+	isIncomingBan,
+	standingOf,
+	todayIso,
+	type Heat,
+	type MostWantedChange
+} from '../cards/most-wanted.ts';
 import { admits, EMPTY_BUDGET, type ColorBudget } from '../filters/budget.ts';
 
 export const LEGEND_SLOTS = 3;
@@ -175,8 +184,44 @@ export function legendNameConflicts(legends: readonly Card[]): readonly LegendNa
 		.map(([baseName, group]) => ({ baseName, legends: group }));
 }
 
+export type MostWantedHit = { card: Card; heat: Heat };
+export type IncomingBan = { card: Card; heat: Heat; effectiveOn: string };
+
+/**
+ * The cards on Night City's Most Wanted *today* (`banned`), and the ones announced but not yet
+ * in effect (`incoming` — WeirdCo's 2-week primer, so a deck can be fixed before the ban lands).
+ * Hottest first, then by name, so the issue text is stable under reordering.
+ *
+ * Fed Legends and `combinedEntries(...)` for the same reason as `notLegalCards`: a banned card is
+ * as unplayable in the 7 as in the 40.
+ */
+export function mostWantedCards(
+	cards: readonly Card[],
+	log: readonly MostWantedChange[],
+	today: string = todayIso()
+): { banned: MostWantedHit[]; incoming: IncomingBan[] } {
+	const banned: MostWantedHit[] = [];
+	const incoming: IncomingBan[] = [];
+	for (const card of new Map(cards.map((entry) => [entry.slug, entry])).values()) {
+		const standing = standingOf(log, card.slug, today);
+		if (standing?.heat != null) banned.push({ card, heat: standing.heat });
+		else if (isIncomingBan(standing))
+			incoming.push({
+				card,
+				heat: standing.upcoming.heat,
+				effectiveOn: standing.upcoming.effectiveOn
+			});
+	}
+	return {
+		banned: banned.sort((a, b) => b.heat - a.heat || a.card.name.localeCompare(b.card.name)),
+		incoming: incoming.sort(
+			(a, b) => a.effectiveOn.localeCompare(b.effectiveOn) || a.card.name.localeCompare(b.card.name)
+		)
+	};
+}
+
 export type DeckIssue = {
-	kind: 'size' | 'sideboard' | 'ram' | 'legend-names' | 'not-legal';
+	kind: 'size' | 'sideboard' | 'ram' | 'legend-names' | 'not-legal' | 'most-wanted';
 	message: string;
 };
 
@@ -211,6 +256,8 @@ export function deckIssues(args: {
 	violations: readonly DeckEntry[];
 	nameConflicts: readonly LegendNameConflict[];
 	notLegal: readonly Card[];
+	banned: readonly MostWantedHit[];
+	incomingBans: readonly IncomingBan[];
 }): readonly DeckIssue[] {
 	const issues: DeckIssue[] = [];
 
@@ -262,6 +309,20 @@ export function deckIssues(args: {
 		issues.push({
 			kind: 'not-legal',
 			message: `${args.notLegal.length} ${args.notLegal.length === 1 ? "card isn't" : "cards aren't"} tournament legal: ${args.notLegal.map((card) => card.name).join(', ')}.`
+		});
+
+	// Reported like every other rule here, never blocking (§4). An incoming ban shares the kind: it
+	// is the same problem with a date on it, and a deck that has both just shows both lines.
+	if (args.banned.length > 0)
+		issues.push({
+			kind: 'most-wanted',
+			message: `${args.banned.length} ${args.banned.length === 1 ? 'card is' : 'cards are'} on Night City's Most Wanted list — illegal in sanctioned play: ${args.banned.map((hit) => `${hit.card.name} (${heatStars(hit.heat)})`).join(', ')}.`
+		});
+
+	for (const incoming of args.incomingBans)
+		issues.push({
+			kind: 'most-wanted',
+			message: `${incoming.card.name} joins Night City's Most Wanted (${heatStars(incoming.heat)}) on ${formatEffective(incoming.effectiveOn)}.`
 		});
 
 	return issues;

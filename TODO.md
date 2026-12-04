@@ -94,6 +94,18 @@ sitemap (`NOTATION_LAUNCHED` in `src/lib/notation/launch.ts` is `true`). Decisio
 - [ ] **Redirect `novanotation.net` → `https://novastack.gg/notation`** (301, Cloudflare redirect rule),
       then archive the old repo with a README pointer here.
 
+## Most Wanted follow-ups
+
+Built 2026-12-04 and empty until WeirdCo lists a card. Not yet done:
+
+- [ ] **A `wanted:` / `heat:` query key**, so "show me every 2★ card" works in `/cards` and the editor.
+      `legal:` already respects bans.
+- [ ] **A Heat badge on grid tiles and the card pane**, not only the detail page and `/banlist`.
+- [ ] **Flag Melee-ingested decks that were illegal when played.** A deck is judged against the day it
+      was played, not today; needs the list's history, which the log already keeps.
+- [ ] **A meta boundary per Change** (`docs/spec/tournaments.md`, "Which metas?") once the first one lands.
+- [ ] **Settle the effective time and zone** with WeirdCo's wording (UTC midnight is assumed — spec §4).
+
 ## Ideas — not started
 
 From a scan of the other Cyberpunk TCG sites and of Magic/sibling-TCG deck sites (2026-10-07).
@@ -101,10 +113,12 @@ Context worth keeping: the sim and cyberdecktools already cover prices, ranked p
 Draw Starting Hand / Draw %, and a Dice Play companion, so head-on parity with those is not the
 play. Melee is the official organized-play platform and does **no validation** for Cyberpunk lists.
 
-- **Format-aware legality (Standard / Wild / Pre-Release).** The sim's tournaments already run on
-  formats and we have no format concept. M-sized; needs a curated rotation table, because the source
-  API exposes no cycle data (`CONTEXT.md`, "Cycle").
-- **Tournament-readiness check** for a Melee submission, plus a printable decklist form (SWUDB has a
+- **Format-aware legality (Standard / Wild / Pre-Release)** — premature. It assumed set rotation, and
+  WeirdCo's legality post (2026-12-04) says rotation is not before 2030 and a non-rotating format will
+  stay. The near-term model is one format plus Night City's Most Wanted, which is built
+  (`docs/runbooks/most-wanted.md`). Revisit when a rotation is announced; it still needs a curated
+  table, since the API exposes no cycle data (`CONTEXT.md`, "Cycle").
+- **Tournament-readiness check** for a Melee submission (Night City's Most Wanted is now the main thing it would check), plus a printable decklist form (SWUDB has a
   "Tournament Deck Form"). Client-side and deterministic; builds on the Melee export.
 - **Deck compare / diff.** Two decks side by side: in A only, in B only, a similarity score. The
   version-diff logic already exists (`#lib/decks/version-diff.ts`).

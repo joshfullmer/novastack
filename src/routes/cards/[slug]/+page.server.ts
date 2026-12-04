@@ -4,6 +4,7 @@
  */
 import { error } from '@sveltejs/kit';
 import { dataset } from '#lib/cards/index.js';
+import { standingOf } from '#lib/cards/most-wanted.js';
 import { PRINTING_PARAM } from '#lib/cards/schema.js';
 import type { PageServerLoad } from './$types';
 
@@ -30,5 +31,8 @@ export const load: PageServerLoad = ({ params, url, setHeaders }) => {
 		'cache-control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
 	});
 
-	return { card, printing };
+	// Judged here, on the server's day, and shipped as data: see `MostWantedNotice`. The edge cache
+	// above means a change can take up to `s-maxage` to show, which is fine for a ban announced
+	// two weeks ahead.
+	return { card, printing, standing: standingOf(dataset.mostWanted, card.slug) };
 };

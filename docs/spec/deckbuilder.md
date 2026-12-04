@@ -200,6 +200,8 @@ any card could be added.
   `Card.tournamentLegal: false` (`#lib/cards/schema.ts`) — a promo stub the API marks `"not-legal"`,
   and cards printed only outside the Legal Sets (§2). There is no reason to assume that state is
   permanent, so the deckbuilder treats it exactly like a RAM mismatch: reported, never gated.
+- **A card on Night City's Most Wanted never blocks adding it either**, for the same reason: reported,
+  never gated (below).
 - **RAM mismatches, an out-of-range deck size, an incomplete sideboard, Legends found in the
   sideboard, Legend-name conflicts, and not-tournament-legal cards all surface as entries in one
   persistent, non-blocking `DeckIssue` list** (`deckIssues()` in `legality.ts`) — never silent, and never blocking. This is the authoritative legality signal;
@@ -213,8 +215,21 @@ any card could be added.
     the common case as an error. RAM mismatches, Legend-name conflicts, and not-tournament-legal
     cards are real mistakes regardless of how far along the deck is, so all three still show,
     directly below the Legend slots.
-- **Saving an illegal deck (wrong size, a RAM mismatch, a Legend-name conflict, or a
-  not-tournament-legal card) is allowed.** A deck-in-progress is a reasonable thing to persist and
+- **Night City's Most Wanted** (`CONTEXT.md`) adds two issues of kind `'most-wanted'`, from
+  `mostWantedCards()` in `legality.ts`. Both run over the Legends and `combinedEntries(...)`, so a
+  banned card in the sideboard or a banned Legend counts:
+  - **Banned today** — one line naming every banned card with its Heat:
+    `2 cards are on Night City's Most Wanted list — illegal in sanctioned play: Take Control (★★★), …`
+  - **Announced, not yet in effect** — one dated line per card, `X joins Night City's Most Wanted (★★) on
+January 15, 2027.` This is WeirdCo's 2-week primer made visible, so a deck can be fixed before it
+    matters. Only a _new ban_ warns: a Heat change on a banned card or a lift is not news to a deck.
+  - The editor's card pool, under its **Legal** chip, hides banned cards like any not-legal card (the
+    `legal:` predicate is `tournamentLegal && !banned today`); the chip off shows them.
+  - Judged against `todayIso()` — UTC, `YYYY-MM-DD` — at each recompute. WeirdCo has not said at what
+    time or in what zone a Change takes effect; the first day it applies is the `effectiveOn` date, from
+    UTC midnight. Revisit with their wording (`TODO.md`).
+- **Saving an illegal deck (wrong size, a RAM mismatch, a Legend-name conflict, a
+  not-tournament-legal card, or a banned card) is allowed.** A deck-in-progress is a reasonable thing to persist and
   resume later; version history makes this lower-risk either way.
 
 ---

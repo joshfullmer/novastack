@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { makeCard } from '#lib/cards/fixtures.js';
+import type { MostWantedChange } from '#lib/cards/most-wanted.js';
 import { EMPTY_BUDGET } from '#lib/filters/budget.js';
 import {
 	MAX_DECK_SIZE,
@@ -16,6 +17,7 @@ import {
 	deckIssues,
 	deckSizeStatus,
 	legendNameConflicts,
+	mostWantedCards,
 	notLegalCards,
 	ramViolations,
 	sideboardStatus,
@@ -205,7 +207,9 @@ describe('deckIssues', () => {
 		sideboardLegends: [],
 		violations: [],
 		nameConflicts: [],
-		notLegal: []
+		notLegal: [],
+		banned: [],
+		incomingBans: []
 	};
 
 	it('is empty for a fully legal deck', () => {
@@ -308,14 +312,18 @@ describe('deckIssues', () => {
 			sideboardLegends: [],
 			violations: [overBudget],
 			nameConflicts: legendNameConflicts([v1, v2]),
-			notLegal: [stub]
+			notLegal: [stub],
+			banned: [{ card: overBudget.card, heat: 2 }],
+			incomingBans: [{ card: stub, heat: 1, effectiveOn: '2027-01-15' }]
 		});
 		expect(issues.map((issue) => issue.kind)).toEqual([
 			'size',
 			'sideboard',
 			'ram',
 			'legend-names',
-			'not-legal'
+			'not-legal',
+			'most-wanted',
+			'most-wanted'
 		]);
 	});
 });
@@ -361,5 +369,133 @@ describe('canCompleteWithLegend', () => {
 	it('is false when every slot is already taken', () => {
 		const chosen = [legendOf('Red'), legendOf('Red'), legendOf('Red')];
 		expect(canCompleteWithLegend(chosen, legendOf('Blue'), [], 2)).toBe(false);
+	});
+});
+
+describe('mostWantedCards', () => {
+	const change = (overrides: Partial<MostWantedChange> & Pick<MostWantedChange, 'slug'>) =>
+		({
+			heat: 2,
+			announcedOn: '2027-01-01',
+			effectiveOn: '2027-01-15',
+			rationale: 'Because.',
+			...overrides
+		}) satisfies MostWantedChange;
+	const smasher = makeCard({ slug: 'smasher', name: 'Adam Smasher', cardType: 'Legend' });
+	const optics = makeCard({ slug: 'optics', name: 'Kiroshi Optics' });
+	const clean = makeCard({ slug: 'clean', name: 'Clean Card' });
+
+	it('is empty against an empty log — the shipped state', () => {
+		expect(mostWantedCards([smasher, optics, clean], [], '2027-02-01')).toEqual({
+			banned: [],
+			incoming: []
+		});
+	});
+
+	it('splits cards into banned today and announced-but-not-yet-effective', () => {
+		const log = [
+			change({ slug: 'smasher', heat: 3 }),
+			change({ slug: 'optics', heat: 1, effectiveOn: '2027-03-01' })
+		];
+
+		const { banned, incoming } = mostWantedCards([smasher, optics, clean], log, '2027-02-01');
+
+		expect(banned).toEqual([{ card: smasher, heat: 3 }]);
+		expect(incoming).toEqual([{ card: optics, heat: 1, effectiveOn: '2027-03-01' }]);
+	});
+
+	it('flips on the effective date itself: banned that day, incoming the day before', () => {
+		const log = [change({ slug: 'optics' })];
+		expect(mostWantedCards([optics], log, '2027-01-14').banned).toEqual([]);
+		expect(mostWantedCards([optics], log, '2027-01-14').incoming).toHaveLength(1);
+		expect(mostWantedCards([optics], log, '2027-01-15').banned).toHaveLength(1);
+		expect(mostWantedCards([optics], log, '2027-01-15').incoming).toEqual([]);
+	});
+
+	it('stops reporting a lifted card', () => {
+		const log = [
+			change({ slug: 'optics', effectiveOn: '2027-01-15' }),
+			change({ slug: 'optics', heat: null, effectiveOn: '2027-02-15' })
+		];
+		expect(mostWantedCards([optics], log, '2027-02-01').banned).toHaveLength(1);
+		expect(mostWantedCards([optics], log, '2027-02-15')).toEqual({ banned: [], incoming: [] });
+	});
+
+	it('does not warn about an upcoming lift or Heat change on a card already banned', () => {
+		const log = [
+			change({ slug: 'optics', heat: 3, effectiveOn: '2027-01-15' }),
+			change({ slug: 'optics', heat: 1, effectiveOn: '2027-03-01' })
+		];
+		const { banned, incoming } = mostWantedCards([optics], log, '2027-02-01');
+		expect(banned).toEqual([{ card: optics, heat: 3 }]);
+		expect(incoming).toEqual([]);
+	});
+
+	it('reports a card once even when it is listed twice (main deck and sideboard)', () => {
+		const log = [change({ slug: 'optics' })];
+		expect(mostWantedCards([optics, optics], log, '2027-02-01').banned).toHaveLength(1);
+	});
+
+	it('orders the hottest first, then by name', () => {
+		const log = [
+			change({ slug: 'smasher', heat: 1 }),
+			change({ slug: 'optics', heat: 3 }),
+			change({ slug: 'clean', heat: 3 })
+		];
+		const { banned } = mostWantedCards([smasher, optics, clean], log, '2027-02-01');
+		expect(banned.map((hit) => hit.card.slug)).toEqual(['clean', 'optics', 'smasher']);
+	});
+
+	describe('as deck issues', () => {
+		const legal = {
+			totalCards: MIN_DECK_SIZE,
+			sizeStatus: 'legal' as const,
+			sideboardCards: SIDEBOARD_SIZE,
+			sideboardStatus: 'legal' as const,
+			sideboardLegends: [],
+			violations: [],
+			nameConflicts: [],
+			notLegal: [],
+			banned: [],
+			incomingBans: []
+		};
+
+		it('names every banned card with its Heat, and says what that means', () => {
+			expect(
+				deckIssues({
+					...legal,
+					banned: [
+						{ card: optics, heat: 2 },
+						{ card: smasher, heat: 1 }
+					]
+				})
+			).toEqual([
+				{
+					kind: 'most-wanted',
+					message:
+						"2 cards are on Night City's Most Wanted list — illegal in sanctioned play: Kiroshi Optics (★★), Adam Smasher (★)."
+				}
+			]);
+		});
+
+		it('says "1 card is" for a single ban', () => {
+			expect(deckIssues({ ...legal, banned: [{ card: optics, heat: 3 }] })[0]?.message).toMatch(
+				/^1 card is on Night City's Most Wanted/
+			);
+		});
+
+		it('gives each incoming ban its own dated line', () => {
+			expect(
+				deckIssues({
+					...legal,
+					incomingBans: [{ card: optics, heat: 2, effectiveOn: '2027-01-15' }]
+				})
+			).toEqual([
+				{
+					kind: 'most-wanted',
+					message: "Kiroshi Optics joins Night City's Most Wanted (★★) on January 15, 2027."
+				}
+			]);
+		});
 	});
 });

@@ -23,6 +23,7 @@ const STATIC_PATHS = [
 	'/sets',
 	'/explore',
 	'/syntax',
+	'/banlist',
 	// Deployed before it is launched — see `NOTATION_LAUNCHED`.
 	...(NOTATION_LAUNCHED
 		? ['/notation', '/notation/reference', '/notation/scoresheet', '/notation/check']

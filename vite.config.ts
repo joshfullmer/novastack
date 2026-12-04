@@ -1,11 +1,37 @@
 import { defineConfig } from 'vitest/config';
+import type { Plugin } from 'vite';
 import { playwright } from '@vitest/browser-playwright';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 
-export default defineConfig({
+/**
+ * `--mode mock-ban` serves the app with a populated Night City's Most Wanted log: any import of
+ * `most-wanted-list.ts` resolves to `most-wanted-list.mock.ts` instead. The e2e suite runs its
+ * `mock-ban` project against that server (`playwright.config.ts`), which is how every surface that
+ * reacts to a ban is exercised before WeirdCo lists a card. A build-time swap rather than a runtime
+ * flag, so the production bundle has nowhere for a mock to hide.
+ */
+const mockBan = (mode: string): Plugin[] =>
+	mode === 'mock-ban'
+		? [
+				{
+					name: 'mock-ban',
+					enforce: 'pre',
+					resolveId(source, importer, options) {
+						if (!source.endsWith('most-wanted-list.ts')) return null;
+						return this.resolve(source.replace(/\.ts$/, '.mock.ts'), importer, {
+							...options,
+							skipSelf: true
+						});
+					}
+				}
+			]
+		: [];
+
+export default defineConfig(({ mode }) => ({
 	plugins: [
+		...mockBan(mode),
 		tailwindcss(),
 		sveltekit({
 			compilerOptions: {
@@ -88,4 +114,4 @@ export default defineConfig({
 			}
 		]
 	}
-});
+}));
