@@ -18878,5 +18878,10 @@
 		"name": "Tuesday cyberpunk night city",
 		"format": "Canceled",
 		"skippedAt": "2026-12-03T19:18:32.398Z"
+	},
+	"521193": {
+		"name": "Cyberpunk TCG Welcome to Night City Pre-release",
+		"format": "Sealed",
+		"skippedAt": "2026-12-04T01:17:29.865Z"
 	}
 }
