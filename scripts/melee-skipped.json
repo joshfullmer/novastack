@@ -18869,15 +18869,50 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-01T15:53:21.251Z"
 	},
+	"518697": {
+		"name": "TPC Night City Showdown",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:15.395Z"
+	},
 	"518826": {
 		"name": "Cyberpunk TCG Local Play",
 		"format": "Canceled",
 		"skippedAt": "2026-12-03T19:18:36.533Z"
 	},
+	"518851": {
+		"name": "Casual City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:14.843Z"
+	},
 	"518995": {
 		"name": "Tuesday cyberpunk night city",
 		"format": "Canceled",
 		"skippedAt": "2026-12-03T19:18:32.398Z"
+	},
+	"519168": {
+		"name": "Night City Brawl at The Graveyard ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:14.061Z"
+	},
+	"519539": {
+		"name": "Night City Brawl Alberton",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:17.339Z"
+	},
+	"519902": {
+		"name": "CYBERPUNK SEMANAL",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:16.846Z"
+	},
+	"519950": {
+		"name": "Bulwark Games Night City Brawl 02.12.26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:16.345Z"
+	},
+	"520114": {
+		"name": "Night City",
+		"format": "Canceled",
+		"skippedAt": "2026-12-04T15:40:19.354Z"
 	},
 	"521193": {
 		"name": "Cyberpunk TCG Welcome to Night City Pre-release",
