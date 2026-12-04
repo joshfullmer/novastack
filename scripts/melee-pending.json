@@ -33851,5 +33851,29 @@
 		"firstTried": "2026-12-04T07:31:19.804Z",
 		"lastTried": "2026-12-04T07:31:19.804Z",
 		"attempts": 1
+	},
+	"521427": {
+		"name": "Cyberpunk Weekly play at GG Robina",
+		"reason": "521427 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-04T08:00:00Z",
+		"firstTried": "2026-12-04T13:17:26.491Z",
+		"lastTried": "2026-12-04T13:17:26.491Z",
+		"attempts": 1
+	},
+	"521428": {
+		"name": "GGM Locals - Dec 4",
+		"reason": "521428 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-04T08:00:00Z",
+		"firstTried": "2026-12-04T13:17:25.498Z",
+		"lastTried": "2026-12-04T13:17:25.498Z",
+		"attempts": 1
+	},
+	"521546": {
+		"name": "Atomik Night City Brawl",
+		"reason": "521546 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-04T13:00:00Z",
+		"firstTried": "2026-12-04T13:17:25.978Z",
+		"lastTried": "2026-12-04T13:17:25.978Z",
+		"attempts": 1
 	}
 }
