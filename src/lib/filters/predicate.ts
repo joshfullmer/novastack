@@ -86,6 +86,7 @@ export type Predicate =
 	  }
 	| { kind: 'eddiable'; value: boolean }
 	| { kind: 'tournamentLegal'; value: boolean }
+	| { kind: 'banned'; value: boolean }
 	| { kind: 'bookmarked'; value: boolean }
 	| {
 			kind: 'numeric';
@@ -265,6 +266,8 @@ export function test(
 		case 'tournamentLegal':
 			// Legal to play *today*: printed legal and not on Night City's Most Wanted.
 			return (card.tournamentLegal && !isBanned(dataset.mostWanted, card.slug)) === predicate.value;
+		case 'banned':
+			return isBanned(dataset.mostWanted, card.slug) === predicate.value;
 		case 'bookmarked':
 			return bookmarkedOf(card.slug) === predicate.value;
 		case 'numeric':

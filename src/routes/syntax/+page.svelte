@@ -27,6 +27,7 @@
 		ram: 'RAM',
 		eddiable: 'Eddiable',
 		tournamentLegal: 'Tournament Legal',
+		banned: 'Banned (Night City’s Most Wanted)',
 		set: 'Set',
 		rarity: 'Rarity',
 		treatment: 'Print Treatment',
@@ -116,6 +117,28 @@
 				</tbody>
 			</table>
 		</div>
+		<p class="mt-3 leading-relaxed text-body">
+			A <code class="rounded bg-raised px-1 py-0.5 text-sm">boolean</code> field takes
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">true</code> or
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">false</code>, or
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">yes</code>/<code
+				class="rounded bg-raised px-1 py-0.5 text-sm">no</code
+			>, or any short form:
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">t</code>/<code
+				class="rounded bg-raised px-1 py-0.5 text-sm">f</code
+			>, <code class="rounded bg-raised px-1 py-0.5 text-sm">y</code>/<code
+				class="rounded bg-raised px-1 py-0.5 text-sm">n</code
+			>, <code class="rounded bg-raised px-1 py-0.5 text-sm">1</code>/<code
+				class="rounded bg-raised px-1 py-0.5 text-sm">0</code
+			>: <code class="rounded bg-raised px-1 py-0.5 text-sm">banned:t</code> and
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">legal:0</code>.
+			<code class="rounded bg-raised px-1 py-0.5 text-sm">banned:</code> finds the cards on Night
+			City's Most Wanted today (<a
+				href="/banlist"
+				class="underline decoration-dotted hover:text-neon">the Ban List</a
+			>); <code class="rounded bg-raised px-1 py-0.5 text-sm">legal:false</code> also holds cards that
+			were never legal.
+		</p>
 	</section>
 
 	<section>

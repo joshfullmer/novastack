@@ -22,6 +22,14 @@ export const EXAMPLES: readonly Example[] = [
 		query: 'rarity:iconic-legend treatment:retail',
 		description: 'Retail printings only — `treatment:beta` for the Kickstarter run.'
 	},
+	{
+		query: 'legal:y',
+		description: 'A boolean field — `true`, `yes`, `t`, `y` and `1` all mean the same.'
+	},
+	{
+		query: 'banned:t',
+		description: "Cards on Night City's Most Wanted today (empty until a card is banned)."
+	},
 	{ query: 'owned:0', description: 'Cards missing from your collection, in any printing.' },
 	{ query: 'owned<4 set:MS01-WNC', description: 'Where you are short of a playset.' },
 	{

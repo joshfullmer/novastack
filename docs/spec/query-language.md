@@ -101,24 +101,25 @@ Origin: [Scryfall's grammar in detail](../../.scratch/query-language/issues/01-s
 
 ## 3. Field vocabulary and operators
 
-| leaf                             | keyword(s)                    | operators       | value                                           | null / empty                                               | chained range |
-| -------------------------------- | ----------------------------- | --------------- | ----------------------------------------------- | ---------------------------------------------------------- | ------------- |
-| color                            | `color:` `c:`                 | `:` `=`*        | Color enum                                      | never null                                                 | no            |
-| cardType                         | `type:` `t:`                  | `:` `=`*        | CardType enum                                   | never null                                                 | no            |
-| keyword                          | `keyword:` `kw:`              | `:` `=`*        | Keyword enum, or `none`/`has`                   | array-empty (`empty`)                                      | no            |
-| tag                              | `tag:`                        | `:` `=`*        | quoted or slug string, or `none`/`has`          | array-empty (`empty`)                                      | no            |
-| cost                             | `cost:`                       | `: = < <= > >=` | integer, or `none`/`has`                        | null bucket                                                | yes           |
-| power                            | `power:` `pow:`               | `: = < <= > >=` | integer, or `none`/`has`                        | null bucket                                                | yes           |
-| ram (required)                   | `ram:`                        | `: = < <= > >=` | integer, or `none`/`has`                        | null bucket                                                | yes           |
-| eddiable                         | `eddiable:` `ed:`             | `:` `=`*        | `true`/`false`                                  | never null                                                 | no            |
-| tournamentLegal                  | `legal:`                      | `:` `=`*        | `true`/`false`                                  | never null                                                 | no            |
-| set                              | `set:` `s:`                   | `:` `=`*        | quoted or slug string                           | never null                                                 | no            |
-| rarity                           | `rarity:` `r:`                | `: = < <= > >=` | Rarity enum                                     | never null                                                 | yes           |
-| treatment                        | `treatment:` `tr:`            | `:` `=`*        | `retail` / `beta`                               | never null                                                 | no            |
-| owned                            | `owned:` `have:`              | `: = < <= > >=` | integer, or `yes`/`no`                          | never null — zero is a real answer                         | yes           |
-| copies                           | `copies:`                     | `: = < <= > >=` | integer, or `yes`/`no`                          | never null — zero is a real answer                         | yes           |
-| text (bare / `name:` / `rules:`) | _(none)_ / `name:` / `rules:` | `:` `=`*        | word, quoted phrase, `/regex/`, or `none`/`has` | rules-haystack-empty (`empty`); `name:none` always dropped | no            |
-| ramBudget                        | `legends:`                    | `:` `=`*        | tally/digit color value (§3.3)                  | n/a                                                        | no            |
+| leaf                             | keyword(s)                    | operators       | value                                                       | null / empty                                               | chained range |
+| -------------------------------- | ----------------------------- | --------------- | ----------------------------------------------------------- | ---------------------------------------------------------- | ------------- |
+| color                            | `color:` `c:`                 | `:` `=`*        | Color enum                                                  | never null                                                 | no            |
+| cardType                         | `type:` `t:`                  | `:` `=`*        | CardType enum                                               | never null                                                 | no            |
+| keyword                          | `keyword:` `kw:`              | `:` `=`*        | Keyword enum, or `none`/`has`                               | array-empty (`empty`)                                      | no            |
+| tag                              | `tag:`                        | `:` `=`*        | quoted or slug string, or `none`/`has`                      | array-empty (`empty`)                                      | no            |
+| cost                             | `cost:`                       | `: = < <= > >=` | integer, or `none`/`has`                                    | null bucket                                                | yes           |
+| power                            | `power:` `pow:`               | `: = < <= > >=` | integer, or `none`/`has`                                    | null bucket                                                | yes           |
+| ram (required)                   | `ram:`                        | `: = < <= > >=` | integer, or `none`/`has`                                    | null bucket                                                | yes           |
+| eddiable                         | `eddiable:` `ed:`             | `:` `=`*        | `true`/`false` (also `yes`/`no`, `t`/`f`, `y`/`n`, `1`/`0`) | never null                                                 | no            |
+| tournamentLegal                  | `legal:`                      | `:` `=`*        | `true`/`false` (also `yes`/`no`, `t`/`f`, `y`/`n`, `1`/`0`) | never null                                                 | no            |
+| banned                           | `banned:`                     | `:` `=`*        | `true`/`false` (also `yes`/`no`, `t`/`f`, `y`/`n`, `1`/`0`) | never null                                                 | no            |
+| set                              | `set:` `s:`                   | `:` `=`*        | quoted or slug string                                       | never null                                                 | no            |
+| rarity                           | `rarity:` `r:`                | `: = < <= > >=` | Rarity enum                                                 | never null                                                 | yes           |
+| treatment                        | `treatment:` `tr:`            | `:` `=`*        | `retail` / `beta`                                           | never null                                                 | no            |
+| owned                            | `owned:` `have:`              | `: = < <= > >=` | integer, or `yes`/`no`                                      | never null — zero is a real answer                         | yes           |
+| copies                           | `copies:`                     | `: = < <= > >=` | integer, or `yes`/`no`                                      | never null — zero is a real answer                         | yes           |
+| text (bare / `name:` / `rules:`) | _(none)_ / `name:` / `rules:` | `:` `=`*        | word, quoted phrase, `/regex/`, or `none`/`has`             | rules-haystack-empty (`empty`); `name:none` always dropped | no            |
+| ramBudget                        | `legends:`                    | `:` `=`*        | tally/digit color value (§3.3)                              | n/a                                                        | no            |
 
 `*` — `=` is a **harmless alias of `:`** for every field so marked; the two never diverge in
 behaviour. Chips always emit `:`.
@@ -132,6 +133,19 @@ value characters. `cost:` has no short alias, deliberately, so `c:` stays color'
 source API started marking individual cards `"not-legal"` (`Card.tournamentLegal` —
 `#lib/cards/schema.ts`). Same shape as Eddiable in every respect — boolean, never null, no
 `none`/`has` — so it's added as a sibling row rather than a new section.
+
+**Boolean spellings (2026-12-04).** Every boolean field — `eddiable`, `legal`, `banned`, and the
+deck-only `bookmarked` — reads the same spellings, case-insensitively: `true`/`false`, `yes`/`no`, and the
+short forms `t`/`f`, `y`/`n` and `1`/`0`, through one parser (`compileBoolean`, `compile.ts`). Before this
+`eddiable:`/`legal:` took only `true`/`false` and `bookmarked:` only `yes`/`no`. Not offered to `owned:`
+and `copies:`, which are counts: `owned:1` already means "exactly one", and their own `yes`/`no` is
+sugar for a comparison.
+
+`banned` (keyword `banned:`) is Night City's Most Wanted (`CONTEXT.md`): true of a card on the list
+_today_ (`#lib/cards/most-wanted.ts`) — not one whose ban is only announced, and not one since lifted.
+Same shape as `legal:` in every respect, but a different question: `legal:` is "may be played" and
+also excludes cards that were never legal, so `banned:true` is a subset of `legal:false`. Reads
+`dataset.mostWanted`, so it needs no ingest.
 
 `owned` (keyword `owned:`, alias `have:`) was added with the collection tracker
 (`docs/adr/0003-the-collection-is-flat-and-binders-are-showcases.md`). Three things make it
@@ -390,6 +404,7 @@ export type Predicate =
 	| { kind: 'classification'; values: readonly string[]; empty?: boolean } // + empty
 	| { kind: 'eddiable'; value: boolean }
 	| { kind: 'tournamentLegal'; value: boolean } // added post-launch, same shape as eddiable
+	| { kind: 'banned'; value: boolean } // Night City's Most Wanted, same shape again
 	| {
 			kind: 'numeric';
 			field: NumericField;

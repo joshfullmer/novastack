@@ -270,11 +270,10 @@ export function compileField(
 		case 'set':
 			return compileSet(node, ctx, warnings);
 		case 'eddiable':
-			return compileEddiable(node, warnings);
 		case 'tournamentLegal':
-			return compileTournamentLegal(node, warnings);
+		case 'banned':
 		case 'bookmarked':
-			return compileBookmarked(node, warnings);
+			return compileBoolean(node, warnings, node.field);
 		case 'cost':
 		case 'power':
 		case 'ram':
@@ -451,50 +450,33 @@ function compileTreatment(node: FieldNode, warnings: ParseWarning[]): Predicate 
 }
 
 // ---------------------------------------------------------------------------
-// Eddiable — boolean, never null
+// Boolean fields — eddiable, legal, banned, bookmarked. Never null.
 // ---------------------------------------------------------------------------
 
-function compileEddiable(node: FieldNode, warnings: ParseWarning[]): Predicate | null {
+type BooleanKind = Extract<Predicate, { value: boolean }>['kind'];
+
+const BOOLEAN_WORDS: ReadonlyMap<string, boolean> = new Map([
+	...['true', 't', 'yes', 'y', '1'].map((word) => [word, true] as const),
+	...['false', 'f', 'no', 'n', '0'].map((word) => [word, false] as const)
+]);
+
+/**
+ * Every boolean field reads the same spellings, case-insensitively: `true`/`false`, `yes`/`no`,
+ * and the short forms `t`/`f`, `y`/`n` and `1`/`0`. Not offered to `owned:` and `copies:`, which
+ * are counts: `owned:1` already means "exactly one", and their own `yes`/`no` is sugar for a
+ * comparison (spec §3).
+ */
+function compileBoolean(
+	node: FieldNode,
+	warnings: ParseWarning[],
+	kind: BooleanKind
+): Predicate | null {
 	if (!requireSimpleOperator(node, warnings)) return null;
 	if (isReservedWord(node.value, 'none') || isReservedWord(node.value, 'has')) {
 		return droppedInapplicable(node, warnings);
 	}
-	const raw = valueText(node.value).toLowerCase();
-	if (raw === 'true') return { kind: 'eddiable', value: true };
-	if (raw === 'false') return { kind: 'eddiable', value: false };
-	return malformed(node, warnings);
-}
-
-// ---------------------------------------------------------------------------
-// Bookmarked — boolean, never null. Deck editor only (`FieldSpec.deckOnly`), so this is only
-// reached from a parse that opted in.
-// ---------------------------------------------------------------------------
-
-function compileBookmarked(node: FieldNode, warnings: ParseWarning[]): Predicate | null {
-	if (!requireSimpleOperator(node, warnings)) return null;
-	if (isReservedWord(node.value, 'none') || isReservedWord(node.value, 'has')) {
-		return droppedInapplicable(node, warnings);
-	}
-	// `yes`/`no`, the spelling `owned:` teaches — not Eddiable's `true`/`false`.
-	const raw = valueText(node.value).toLowerCase();
-	if (raw === 'yes') return { kind: 'bookmarked', value: true };
-	if (raw === 'no') return { kind: 'bookmarked', value: false };
-	return malformed(node, warnings);
-}
-
-// ---------------------------------------------------------------------------
-// Tournament Legal — boolean, never null
-// ---------------------------------------------------------------------------
-
-function compileTournamentLegal(node: FieldNode, warnings: ParseWarning[]): Predicate | null {
-	if (!requireSimpleOperator(node, warnings)) return null;
-	if (isReservedWord(node.value, 'none') || isReservedWord(node.value, 'has')) {
-		return droppedInapplicable(node, warnings);
-	}
-	const raw = valueText(node.value).toLowerCase();
-	if (raw === 'true') return { kind: 'tournamentLegal', value: true };
-	if (raw === 'false') return { kind: 'tournamentLegal', value: false };
-	return malformed(node, warnings);
+	const value = BOOLEAN_WORDS.get(valueText(node.value).toLowerCase());
+	return value === undefined ? malformed(node, warnings) : { kind, value };
 }
 
 // ---------------------------------------------------------------------------

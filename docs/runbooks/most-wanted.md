@@ -32,6 +32,7 @@ a ban with no further commit.
 | Deck editor, `/d/<id>` | A `most-wanted` issue naming every banned card (Legends and sideboard included)            |
 | Deck editor pool       | Hidden under the **Legal** chip; shown with it off                                         |
 | `legal:true` query     | Excludes the card; `legal:false` finds it                                                  |
+| `banned:true` query    | Finds exactly the cards banned today; every boolean key also takes `yes`/`t`/`y`/`1` etc.  |
 | Saving, adding cards   | **Never blocked** — a ban is reported, not enforced (spec §4)                              |
 
 ## Proving it works before there is a ban

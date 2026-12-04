@@ -98,8 +98,7 @@ sitemap (`NOTATION_LAUNCHED` in `src/lib/notation/launch.ts` is `true`). Decisio
 
 Built 2026-12-04 and empty until WeirdCo lists a card. Not yet done:
 
-- [ ] **A `wanted:` / `heat:` query key**, so "show me every 2★ card" works in `/cards` and the editor.
-      `legal:` already respects bans.
+- [ ] **A `heat:` query key**, so "show me every 2★ card" works. `banned:` and `legal:` already respect bans.
 - [ ] **A Heat badge on grid tiles and the card pane**, not only the detail page and `/banlist`.
 - [ ] **Flag Melee-ingested decks that were illegal when played.** A deck is judged against the day it
       was played, not today; needs the list's history, which the log already keeps.

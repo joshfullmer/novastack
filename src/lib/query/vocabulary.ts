@@ -19,6 +19,7 @@ export const FIELD_KINDS = [
 	'ram',
 	'eddiable',
 	'tournamentLegal',
+	'banned',
 	'set',
 	'rarity',
 	'treatment',
@@ -128,6 +129,16 @@ export const FIELDS: readonly FieldSpec[] = [
 		// `Card.tournamentLegal` (`#lib/cards/schema.ts`) and CONTEXT.md's "Tournament Legal".
 		kind: 'tournamentLegal',
 		canonical: 'legal',
+		aliases: [],
+		value: 'boolean',
+		comparisons: false,
+		nullable: false
+	},
+	{
+		// On Night City's Most Wanted *today* (`#lib/cards/most-wanted.ts`) — not "announced", not
+		// "lifted", and not the same as `legal:false`, which also holds cards that were never legal.
+		kind: 'banned',
+		canonical: 'banned',
 		aliases: [],
 		value: 'boolean',
 		comparisons: false,

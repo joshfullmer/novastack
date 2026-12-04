@@ -172,6 +172,21 @@ test.describe('searching', () => {
 		await expect(tile(page, 'detonate')).toHaveCount(0);
 	});
 
+	test('`banned:t` finds the banned cards and nothing else, in any spelling', async ({ page }) => {
+		for (const spelling of ['banned:true', 'banned:t', 'banned:1']) {
+			await live(page, `/cards?q=${spelling}`);
+			await expect(tile(page, 'take-control')).toBeVisible();
+			await expect(tile(page, 'johnny-silverhand-rocking-renegade')).toBeVisible();
+			// Announced, lifted and never-listed cards are not banned.
+			for (const slug of ['kiroshi-optics', 'safety-override', 'detonate'])
+				await expect(tile(page, slug)).toHaveCount(0);
+		}
+
+		await live(page, '/cards?q=banned:f type:program');
+		await expect(tile(page, 'detonate')).toBeVisible();
+		await expect(tile(page, 'take-control')).toHaveCount(0);
+	});
+
 	test('a lifted card is `legal:true` again, and an announced one still is', async ({ page }) => {
 		await live(page, '/cards?q=legal:true');
 		await expect(tile(page, 'safety-override')).toBeVisible();
