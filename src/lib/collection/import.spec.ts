@@ -232,6 +232,65 @@ describe('resolveRows', () => {
 	});
 });
 
+describe('a header row it cannot use', () => {
+	const error = (text: string) => {
+		const result = resolveRows(table(text));
+		if (!('error' in result)) throw new Error('expected a header error');
+		return result.error;
+	};
+
+	it('shows the header it read and every spelling of the missing quantity column', () => {
+		const message = error('card_key,name,copies\nx,y,1');
+		expect(message).toContain('Your header row is: card_key, name, copies.');
+		expect(message).toContain('quantity, qty, count, owned, owned_count');
+	});
+
+	it('says which half of the set + number pair is missing, and lists what to rename it to', () => {
+		const noSet = error('quantity,printed_number\n1,001');
+		expect(noSet).toContain('no set column');
+		expect(noSet).toContain('set_identifier, set_code, set');
+
+		const noNumber = error('quantity,set\n1,Merc Demo Deck');
+		expect(noNumber).toContain('no collector-number column');
+		expect(noNumber).toContain(
+			'collector_number, number, card_number, collector_no, printed_number'
+		);
+	});
+
+	it('offers both routes when there is no way to identify a printing at all', () => {
+		const message = error('quantity,name\n1,Chrome Fang');
+		expect(message).toContain('Add a printing_id column');
+		expect(message).toContain('set_identifier');
+		expect(message).toContain('collector_number');
+	});
+
+	it('abbreviates a very wide header rather than printing all of it', () => {
+		const wide = Array.from({ length: 20 }, (_, index) => `c${index}`).join(',');
+		const message = error(`${wide}\n${Array(20).fill('x').join(',')}`);
+		expect(message).toContain('c11, …');
+		expect(message).not.toContain('c12');
+	});
+
+	it('accepts every spelling it advertises', () => {
+		const target = printings.find((row) => row.printing.locale === 'en')!;
+		const set = setOf(target.printing.setId).printed;
+		for (const quantity of ['quantity', 'qty', 'count', 'owned', 'owned_count'])
+			for (const number of [
+				'collector_number',
+				'number',
+				'card_number',
+				'collector_no',
+				'printed_number'
+			])
+				for (const setColumn of ['set_identifier', 'set_code', 'set'])
+					expect(
+						resolve(
+							`${quantity},${setColumn},${number}\n1,${set},${target.printing.collectorNumber}`
+						).entries[0].printingId
+					).toBe(target.printing.id);
+	});
+});
+
 describe('a choom.gg collection export', () => {
 	/** One row per choom set, lifted from a real export. */
 	const CHOOM = `card_key,printed_number,name,set,finish,quantity

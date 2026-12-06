@@ -143,14 +143,19 @@ const squash = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 
 type Column = 'quantity' | 'printingId' | 'set' | 'collectorNumber' | 'locale';
 
-/** Accepted header spellings, squashed. Our export's own names first, plain-English ones after. */
+/**
+ * Accepted header spellings — matched squashed, but written out so the error messages can show
+ * them as someone would type them. Our export's own names first, plain-English ones after.
+ */
 const ALIASES: Record<Column, readonly string[]> = {
-	quantity: ['quantity', 'qty', 'count', 'owned', 'ownedcount'],
-	printingId: ['printingid', 'printing'],
-	set: ['setidentifier', 'setcode', 'set'],
-	collectorNumber: ['collectornumber', 'number', 'cardnumber', 'collectorno', 'printednumber'],
+	quantity: ['quantity', 'qty', 'count', 'owned', 'owned_count'],
+	printingId: ['printing_id', 'printing'],
+	set: ['set_identifier', 'set_code', 'set'],
+	collectorNumber: ['collector_number', 'number', 'card_number', 'collector_no', 'printed_number'],
 	locale: ['locale', 'language', 'lang']
 };
+
+const spellings = (column: Column) => ALIASES[column].join(', ');
 
 /** Header → column index, picking the earliest-listed alias that's present. */
 function findColumns(header: readonly string[]): Partial<Record<Column, number>> {
@@ -158,7 +163,7 @@ function findColumns(header: readonly string[]): Partial<Record<Column, number>>
 	const found: Partial<Record<Column, number>> = {};
 	for (const column of Object.keys(ALIASES) as Column[]) {
 		for (const alias of ALIASES[column]) {
-			const index = squashed.indexOf(alias);
+			const index = squashed.indexOf(squash(alias));
 			if (index !== -1) {
 				found[column] = index;
 				break;
@@ -293,19 +298,46 @@ function resolveBySlot(
 	return { reason: `no ${locale} printing numbered “${numberValue}” in ${setValue}` };
 }
 
+/** Enough of the header row to recognise it by, so the person knows which cell to rename. */
+function describeHeader(header: readonly string[]): string {
+	const names = header.filter((name) => name !== '');
+	const shown = names.slice(0, 12).join(', ');
+	return `Your header row is: ${shown}${names.length > 12 ? ', …' : ''}.`;
+}
+
+/**
+ * What to rename, given what the header row already has. A file from another tool is usually one
+ * rename away, so say which column is missing and every spelling that would do — not just that
+ * something is.
+ */
+function headerError(header: readonly string[], columns: Partial<Record<Column, number>>) {
+	const seen = describeHeader(header);
+
+	if (columns.quantity === undefined)
+		return `No quantity column. ${seen} Rename the column holding the counts to one of: ${spellings('quantity')}.`;
+
+	if (columns.printingId !== undefined) return null;
+
+	const needsSet = columns.set === undefined;
+	const needsNumber = columns.collectorNumber === undefined;
+	if (!needsSet && !needsNumber) return null;
+
+	const setHint = `${spellings('set')} (its values can be the set's name, id or printed identifier, like “MS01 - WNC [A]”)`;
+	const numberHint = spellings('collectorNumber');
+	if (needsSet && needsNumber)
+		return (
+			`Can't tell which printing each row is. ${seen} Add a printing_id column, or rename two columns: ` +
+			`the set to one of ${setHint}, and the card number to one of ${numberHint}.`
+		);
+	return needsSet
+		? `Found the collector number but no set column. ${seen} Rename the column naming the set to one of: ${setHint}.`
+		: `Found the set but no collector-number column. ${seen} Rename the column holding the card number to one of: ${numberHint}.`;
+}
+
 export function resolveRows(table: Table): Resolution | { error: string } {
 	const columns = findColumns(table.header);
-	if (columns.quantity === undefined)
-		return { error: 'No quantity column — the header row needs one called “quantity”.' };
-	if (
-		columns.printingId === undefined &&
-		(columns.set === undefined || columns.collectorNumber === undefined)
-	)
-		return {
-			error:
-				'No way to tell which printing each row is — the header row needs “printing_id”, ' +
-				'or both “set_identifier” and “collector_number”.'
-		};
+	const error = headerError(table.header, columns);
+	if (error) return { error };
 
 	const cell = (row: TableRow, column: Column) => {
 		const index = columns[column];
