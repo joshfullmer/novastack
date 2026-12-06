@@ -1,0 +1,113 @@
+---
+status: open
+tracker: local-markdown
+---
+
+# Teams Map
+
+## Destination
+
+Players can form **Teams** on Novastack and work together on lists. Delivered in three phases, each
+shippable on its own; a later phase never blocks an earlier one.
+
+- **Phase A, Playgroup.** A signed-in user creates a Team, invites others by link, and assigns roles.
+  A Team owns **shared deck Folders**; members see, and (per role and a per-team switch) edit, what is
+  in them. Team decks never appear in any public surface. This is the swuforge-shaped half and the one
+  that ports cheaply.
+- **Phase B, Tournament layer.** A Team is a roster that can be read against the Melee data Novastack
+  already ingests: members' Standings, Tournament Decks and a team-scoped meta view. swuforge has no
+  equivalent (it does not ingest tournaments). Needs accounts to be linked to Melee players, which
+  nothing does today.
+- **Phase C, Match records.** Teams (and individuals) can record games and read win rates by Legend
+  trio, opponent and deck. The route in is **user-uploaded replay files**, Cyberdeck Tools first, plus
+  a request for a partner export. No browser-extension recorder. This is the swuforge Battle Log
+  reduced to what the data honestly supports.
+
+Build-as-you-go, like the other maps: a ticket is done when its code ships, not when its question is
+answered.
+
+## Why this shape
+
+Grounded in the research notes, all dated 2026-12-06:
+
+- `docs/research/swuforge-teams.md`: what swuforge's Teams are (roles, shared folders, guardrails,
+  recording scope, replay reviews) and which half depends on recorded games.
+- `docs/research/swuforge-features.md`: the wider product, plus an audit of which borrowable ideas
+  Novastack already has.
+- `docs/research/cyberpunk-sim-replays.md`: no Cyberpunk sim has a documented partner API; two have
+  real exportable replays (Cyberdeck Tools sim, PUNKSIM), the rest are account-bound or ToS-hostile.
+- `docs/research/swuforge-ecosystem.md`: swuforge is closed-source, anonymous-operated, paid-tier
+  funded; its terms ban bulk scraping.
+
+TODO.md already says "Teams / co-owned decks, as Piltover Archive has. Only worth it with a user base."
+This map is the answer to "what would it be", not a verdict that the user base is there. Phase A is the
+cheap proof; stop after it if nobody uses it.
+
+## Notes
+
+- **Prod has real users.** Every schema change is additive with a prod path (new tables, nullable
+  columns, no backfill requirement). Nothing here may clobber existing decks or folders.
+- **Precedent to match.** Decklist Folders (map in `.scratch/decklist-folders/`,
+  schema `deckFolders` in `src/lib/server/db/schema.ts`) already reserve `parentFolderId`; decks are
+  zero-or-one folder; visibility words are **Shared** and **Unlisted** (`CONTEXT.md`, Visibility).
+  Team Folders should be a variant of that, not a parallel mechanism. The folders map explicitly
+  decided against tags and multi-folder membership; do not reopen that here.
+- **Flat Collection.** `docs/adr/0003-the-collection-is-flat-and-binders-are-showcases.md` and
+  `CONTEXT.md` say a Collection is one per user and always private. Teams do **not** share Collections.
+  Team-level "who owns what" is explicitly out of scope; swuforge does not do it either.
+- **Prerender and edge cache.** `/cards`, `/` and the like are prerendered; team data must never leak
+  into a cacheable response (`src/lib/server/signed-in-hint.ts`, `docs/spec/deckbuilder.md` §32).
+- **One identity per account.** swuforge has per-profile membership (up to 5 profiles per account) and
+  sym links as the bridge. Novastack has one identity per account; skip all of it.
+- **Guardrails worth copying from swuforge** (each is a cheap invariant, all `[obs]` in the teams note):
+  1. card-list edits restricted to the deck's creator by default, behind a per-team switch (off),
+     even for admins;
+  2. a deck stays in the team and only its creator can take it out;
+  3. team decks and their history never appear in public browse, search, sitemap or OG;
+  4. team names unique case-insensitively and distinct from usernames;
+  5. a hard cap on teams per person (swuforge: 3);
+  6. promote and demote a deck between personal and team only at the top level of a folder tree.
+- **Roles.** swuforge has OWNER/ADMIN/EDITOR/VIEWER plus a per-folder override that can only lower a
+  role. Starting point here is three (owner, editor, viewer). Settled in ticket 01, not assumed.
+- Consult `sveltekit-svelte5-tailwind` and `svelte-core-bestpractices` skills, and the `svelte` MCP
+  server, for anything touching Svelte. Use `/grilling` and `/domain-modeling` for ticket 01 and 10,
+  `/prototype` for ticket 05.
+
+## Tickets
+
+Phase A, Playgroup
+
+- [01 Domain model and vocabulary](tickets/01-domain-model-and-vocabulary.md)
+- [02 Schema and additive migration](tickets/02-schema-and-additive-migration.md)
+- [03 Membership, invites and roles](tickets/03-membership-invites-and-roles.md)
+- [04 Permission and visibility guards](tickets/04-permission-and-visibility-guards.md)
+- [05 Prototype the team UI](tickets/05-prototype-the-team-ui.md)
+- [06 Team Folders and the team page](tickets/06-team-folders-and-team-page.md)
+
+Phase B, Tournament layer
+
+- [07 Link an account to a Melee player](tickets/07-link-account-to-melee-player.md)
+- [08 Team tournament views](tickets/08-team-tournament-views.md)
+
+Phase C, Match records
+
+- [09 Match record model](tickets/09-match-record-model.md)
+- [10 Replay upload: Cyberdeck Tools first](tickets/10-replay-upload-cyberdeck-tools.md)
+- [11 Partner export outreach](tickets/11-partner-export-outreach.md)
+- [12 Team Battle Log](tickets/12-team-battle-log.md)
+
+## Decisions so far
+
+- **Scope settled with the user, 2026-12-06:** a Team means both a playgroup and a tournament roster,
+  phased; the plan covers the replay path as Phase C.
+
+## Out of scope
+
+- Browser-extension game recording (Kara Tracker style): fragile, ToS exposure, one adapter per sim,
+  Chrome Web Store review. Revisit only if a sim publishes a partner API.
+- Replay-review queue with Discord announcements, stats periods, saved archetype dashboards. Parked
+  until Phase C has real data; swuforge's versions of these assume automatic recording.
+- Shared Collections, team wantlists, team Binders (flat-collection ADR).
+- Multiple profiles per account, content-creator/coach Discord-role teams (swuforge's mechanism for
+  the latter is undocumented).
+- Paid tiers and gating. Teams are not gated on swuforge either.
