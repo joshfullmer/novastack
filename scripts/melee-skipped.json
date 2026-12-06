@@ -18929,9 +18929,64 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-05T19:19:02.856Z"
 	},
+	"521002": {
+		"name": "Sully's Abode Night City Brawl (12/03/2026)",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:30.226Z"
+	},
+	"521125": {
+		"name": "Cyberpunk TCG Weekly Play - Calton",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:29.652Z"
+	},
+	"521182": {
+		"name": "Thursday Night Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:29.133Z"
+	},
 	"521193": {
 		"name": "Cyberpunk TCG Welcome to Night City Pre-release",
 		"format": "Sealed",
 		"skippedAt": "2026-12-04T01:17:29.865Z"
+	},
+	"521314": {
+		"name": "Night City Brawl - Rio Rancho",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:30.641Z"
+	},
+	"521427": {
+		"name": "Cyberpunk Weekly play at GG Robina",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:32.138Z"
+	},
+	"521467": {
+		"name": "CyberPunk Night Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:34.647Z"
+	},
+	"521469": {
+		"name": "PixelFoxy - Night City Brawl 04.12.2026",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:34.149Z"
+	},
+	"521544": {
+		"name": "Card Club - Cyberpunk Local ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:31.641Z"
+	},
+	"521588": {
+		"name": "Cyber Punk Open Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:31.134Z"
+	},
+	"521613": {
+		"name": "Initiation",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:33.666Z"
+	},
+	"521658": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-06T13:31:33.138Z"
 	}
 }
