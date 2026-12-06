@@ -9,8 +9,8 @@
 </script>
 
 <span
-	class="inline-flex shrink-0 items-center rounded-sm bg-card-red px-1.5 py-px text-[0.65rem]
-	leading-tight font-bold tracking-wide whitespace-nowrap text-void uppercase tabular-nums {className}"
+	class="inline-flex shrink-0 items-center rounded-sm bg-void/80 px-1.5 py-0.5 text-[0.65rem] leading-tight
+	font-medium whitespace-nowrap text-neon/75 tabular-nums ring-1 ring-neon-dim/60 ring-inset {className}"
 	title="You own {card.owned} of {card.needed}"
 >
 	Missing {card.missing}
