@@ -8,8 +8,10 @@
 	import { resolve } from '$app/paths';
 	import CardImage from '#lib/components/CardImage.svelte';
 	import DeckCopyBadge from '#lib/components/deck/DeckCopyBadge.svelte';
+	import MissingTag from '#lib/components/deck/MissingTag.svelte';
 	import { COLOR_TEXT } from '#lib/components/color.js';
 	import type { Card } from '#lib/cards/schema.js';
+	import type { MissingCard } from '#lib/collection/missing.js';
 	import { deckPrinting } from '#lib/decks/printing.js';
 	import type { DeckView } from '#lib/decks/view.js';
 	import { SIDEBOARD_SIZE, type DeckEntry } from '#lib/decks/legality.js';
@@ -19,7 +21,8 @@
 		view,
 		onfocus,
 		cards,
-		legal
+		legal,
+		missing
 	}: {
 		entries: readonly DeckEntry[];
 		view: DeckView;
@@ -27,6 +30,8 @@
 		/** Copies in it, of `SIDEBOARD_SIZE`. */
 		cards: number;
 		legal: boolean;
+		/** What the viewer is short of, by Card slug; see `DeckCardList`. Absent means nothing is marked. */
+		missing?: ReadonlyMap<string, MissingCard>;
 	} = $props();
 
 	// Same column track as the main deck's table, so the two line up as one decklist read top to bottom.
@@ -61,6 +66,7 @@
 				<span class="text-right">RAM</span>
 			</li>
 			{#each entries as entry (entry.card.slug)}
+				{@const short = missing?.get(entry.card.slug)}
 				<li class="border-b border-edge/40 last:border-b-0">
 					<a
 						href={resolve('/cards/[slug]', { slug: entry.card.slug })}
@@ -68,9 +74,10 @@
 						onmouseenter={() => onfocus(entry.card)}
 					>
 						<span class="text-muted tabular-nums">{entry.quantity}×</span>
-						<span class="min-w-0 truncate text-sm {COLOR_TEXT[entry.card.color]}"
-							>{entry.card.name}</span
-						>
+						<span class="flex min-w-0 items-center gap-2">
+							<span class="truncate text-sm {COLOR_TEXT[entry.card.color]}">{entry.card.name}</span>
+							{#if short}<MissingTag card={short} />{/if}
+						</span>
 						<span class="text-right text-xs text-muted tabular-nums">{entry.card.cost ?? '—'}</span>
 						<span class="text-right text-xs text-muted tabular-nums">{entry.card.power ?? '—'}</span
 						>
@@ -85,6 +92,7 @@
 		<ul class="grid grid-cols-7 gap-2">
 			{#each entries as entry (entry.card.slug)}
 				{@const printing = deckPrinting(entry.card, entry.printingId)}
+				{@const short = missing?.get(entry.card.slug)}
 				<li class="relative overflow-hidden rounded-md">
 					<a
 						href={resolve('/cards/[slug]', { slug: entry.card.slug })}
@@ -101,6 +109,9 @@
 					</a>
 					<!-- Only past one copy: the sideboard is mostly singles. -->
 					{#if entry.quantity > 1}<DeckCopyBadge quantity={entry.quantity} />{/if}
+					{#if short}
+						<MissingTag card={short} class="pointer-events-none absolute top-1 left-1" />
+					{/if}
 				</li>
 			{/each}
 		</ul>

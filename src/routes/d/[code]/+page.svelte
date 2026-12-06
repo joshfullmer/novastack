@@ -32,6 +32,8 @@
 	import DeckImageDialog from '#lib/components/DeckImageDialog.svelte';
 	import DeckCollectionPanel from '#lib/components/DeckCollectionPanel.svelte';
 	import GuideBody from '#lib/components/GuideBody.svelte';
+	import { collection } from '#lib/collection/state.svelte.js';
+	import { missingForDeck } from '#lib/collection/missing.js';
 	import DeckPrice from '#lib/components/DeckPrice.svelte';
 	import type { Card } from '#lib/cards/schema.js';
 	import { COLORS } from '#lib/cards/vocabulary.js';
@@ -215,6 +217,23 @@
 		...deck.sideboard
 	]);
 	const sizeTone = $derived(SIZE_STATUS_TONE[deck.sizeStatus]);
+	// Which rows to mark Missing. Only for a viewer who has a Collection: the signed-in hint (set before
+	// first paint, `app.html`) keeps a signed-out visitor from firing a request that can only 401. If the
+	// hint is stale the load settles on `signed-out` and nothing is marked. Same entries and same Card
+	// level rule as the Collection tab, so the tags and the tab never disagree.
+	$effect(() => {
+		if ('signedIn' in document.documentElement.dataset) void collection.load();
+	});
+	const missingBySlug = $derived(
+		collection.status === 'ready'
+			? new Map(
+					missingForDeck(listEntries, (id) => collection.quantityOf(id)).cards.map((entry) => [
+						entry.card.slug,
+						entry
+					])
+				)
+			: undefined
+	);
 
 	// Text and image export (`docs/spec/deckbuilder.md` §6) are `DeckExportDialog` and
 	// `DeckImageDialog` — both built from what's already on the page; no server route.
@@ -772,6 +791,7 @@
 						groups={shownGroups}
 						view={deckView.value}
 						onfocus={(card) => (focused = card)}
+						missing={missingBySlug}
 					/>
 				{/if}
 
@@ -792,6 +812,7 @@
 						onfocus={(card) => (focused = card)}
 						cards={deck.sideboardCards}
 						legal={deck.sideboardStatus === 'legal'}
+						missing={missingBySlug}
 					/>
 				{/if}
 			</div>

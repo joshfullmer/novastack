@@ -5,8 +5,10 @@
 	import { resolve } from '$app/paths';
 	import CardImage from '#lib/components/CardImage.svelte';
 	import DeckCopyBadge from '#lib/components/deck/DeckCopyBadge.svelte';
+	import MissingTag from '#lib/components/deck/MissingTag.svelte';
 	import { COLOR_TEXT } from '#lib/components/color.js';
 	import type { Card } from '#lib/cards/schema.js';
+	import type { MissingCard } from '#lib/collection/missing.js';
 	import type { DeckEntryGroup } from '#lib/decks/grouping.js';
 	import type { DeckView } from '#lib/decks/view.js';
 	import { deckPrinting } from '#lib/decks/printing.js';
@@ -15,11 +17,17 @@
 		groups,
 		view,
 		onfocus,
+		missing,
 		galleryColumns = 'grid-cols-5'
 	}: {
 		groups: readonly DeckEntryGroup[];
 		view: DeckView;
 		onfocus: (card: Card) => void;
+		/**
+		 * What the viewer is short of, by Card slug, when it is known. Absent for anyone without a
+		 * Collection and for surfaces that don't ask (the tournament deck), so nothing is marked.
+		 */
+		missing?: ReadonlyMap<string, MissingCard>;
 		/** Whole Tailwind class, so the scanner finds it: art across, in the gallery. */
 		galleryColumns?: string;
 	} = $props();
@@ -51,6 +59,7 @@
 				<span class="text-muted tabular-nums">({group.quantity})</span>
 			</li>
 			{#each group.entries as entry (entry.card.slug)}
+				{@const short = missing?.get(entry.card.slug)}
 				<li class="border-b border-edge/50 last:border-b-0">
 					<a
 						href={resolve('/cards/[slug]', { slug: entry.card.slug })}
@@ -58,9 +67,10 @@
 						onmouseenter={() => onfocus(entry.card)}
 					>
 						<span class="text-muted tabular-nums">{entry.quantity}×</span>
-						<span class="min-w-0 truncate text-sm {COLOR_TEXT[entry.card.color]}"
-							>{entry.card.name}</span
-						>
+						<span class="flex min-w-0 items-center gap-2">
+							<span class="truncate text-sm {COLOR_TEXT[entry.card.color]}">{entry.card.name}</span>
+							{#if short}<MissingTag card={short} />{/if}
+						</span>
 						<span class="text-right text-xs text-muted tabular-nums">{entry.card.cost ?? '—'}</span>
 						<span class="text-right text-xs text-muted tabular-nums">{entry.card.power ?? '—'}</span
 						>
@@ -88,7 +98,8 @@
 			<ul class="grid {galleryColumns} gap-x-2 gap-y-3">
 				{#each group.entries as entry (entry.card.slug)}
 					{@const printing = deckPrinting(entry.card, entry.printingId)}
-					<li>
+					{@const short = missing?.get(entry.card.slug)}
+					<li class="relative">
 						<a
 							href={resolve('/cards/[slug]', { slug: entry.card.slug })}
 							class="relative block"
@@ -113,6 +124,9 @@
 								</span>
 							{/each}
 						</a>
+						{#if short}
+							<MissingTag card={short} class="pointer-events-none absolute top-1 left-1 z-50" />
+						{/if}
 					</li>
 				{/each}
 			</ul>
@@ -132,6 +146,7 @@
 			<ul class="grid {galleryColumns} gap-2">
 				{#each group.entries as entry (entry.card.slug)}
 					{@const printing = deckPrinting(entry.card, entry.printingId)}
+					{@const short = missing?.get(entry.card.slug)}
 					<li class="relative overflow-hidden rounded-md">
 						<a
 							href={resolve('/cards/[slug]', { slug: entry.card.slug })}
@@ -147,6 +162,9 @@
 							/>
 						</a>
 						<DeckCopyBadge quantity={entry.quantity} />
+						{#if short}
+							<MissingTag card={short} class="pointer-events-none absolute top-1 left-1" />
+						{/if}
 					</li>
 				{/each}
 			</ul>
