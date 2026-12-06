@@ -67,7 +67,7 @@
 	// never competes with the deck's own card list for vertical space. It lives in `?tab=`, so a
 	// reload, Back and a shared link all land on the same tab; the Main Deck is the absence of the
 	// param. `page.url`, not `currentUrl()`: these are ordinary navigations, not shallow ones, and
-	// no `load` reads the URL, so switching tabs refetches nothing.
+	// the only param `load` reads is `versions`, so switching tabs refetches nothing.
 	const TABS = [
 		{ id: 'deck', label: 'Main Deck' },
 		{ id: 'collection', label: 'Collection' },
@@ -98,6 +98,13 @@
 		return query ? `?${query}` : page.url.pathname;
 	}
 
+	/** The History tab with a page more versions, everything else in the query kept. */
+	function moreVersionsHref() {
+		const params = new SvelteURLSearchParams(page.url.search);
+		params.set('versions', String(data.history.length + data.historyPageSize));
+		return `?${params}`;
+	}
+
 	function cardLabel(slug: string) {
 		return dataset.bySlug.get(slug)?.name ?? slug;
 	}
@@ -114,7 +121,10 @@
 	 * The Printing a saved version chose for a card, in whichever pile it sits — a card keeps one
 	 * Printing across both. `undefined` means that version followed the Default.
 	 */
-	function printingIdIn(version: HistoryVersion | undefined, slug: string): string | undefined {
+	function printingIdIn(
+		version: Pick<HistoryVersion, 'entries' | 'legends' | 'sideboard'> | undefined,
+		slug: string
+	): string | undefined {
 		if (version === undefined) return undefined;
 		return (
 			version.entries.find((entry) => entry.cardSlug === slug)?.printingId ??
@@ -123,36 +133,12 @@
 		);
 	}
 
-	/**
-	 * The version a given one was diffed against — the "before" side of its diff. Looked up in the
-	 * full history, not `visibleHistory`, which drops the no-op saves the diff was still taken across.
-	 */
-	function previousVersion(version: HistoryVersion): HistoryVersion | undefined {
-		const index = data.history.findIndex((entry) => entry.savedAt === version.savedAt);
-		return index > 0 ? data.history[index - 1] : undefined;
-	}
-	function versionHasChanges(version: (typeof data.history)[number]) {
-		return (
-			version.diff.entries.length > 0 ||
-			// A sideboard-only save is a real change — tuning the 7 is most of what a finished list
-			// gets edited for — so it must not fall through as a no-op and get filtered out below.
-			version.diff.sideboard.length > 0 ||
-			version.diff.legendsAdded.length > 0 ||
-			version.diff.legendsRemoved.length > 0
-		);
-	}
-	// Newest first; the deck-creation version (index 0) and any no-op save are noise, not history
-	// worth showing.
-	const visibleHistory = $derived(
-		data.history.filter((version, index) => index > 0 && versionHasChanges(version)).reverse()
-	);
-
 	// The newest visible entry starts open — most users land here wanting to see the latest
 	// change, not to go hunting for it. `svelte-ignore`: read once for the initial value only,
 	// same pattern as `deck` above.
 	// svelte-ignore state_referenced_locally
 	const expandedVersions = new SvelteSet<string>(
-		visibleHistory.length > 0 ? [visibleHistory[0].savedAt] : []
+		data.history.length > 0 ? [data.history[0].savedAt] : []
 	);
 	function toggleExpanded(savedAt: string) {
 		if (expandedVersions.has(savedAt)) expandedVersions.delete(savedAt);
@@ -602,8 +588,8 @@
 					<DeckCollectionPanel onFocusCard={(card) => (focused = card)} entries={listEntries} />
 				{:else if mainTab === 'history'}
 					<!-- Change History — replaces the Main Deck list on its own tab, not stacked below
-					     it. Newest-first; no-op saves and the deck-creation version are filtered out
-					     entirely (visibleHistory). Newest visible entry starts open; the rest are
+					     it. Newest-first, one page at a time; no-op saves and the deck-creation version
+					     are filtered out on the server (`buildHistory`). Newest entry starts open; the rest are
 					     collapsed to their timestamp until clicked, then show a GitHub-style
 					     side-by-side diff (Legends, then Main Deck) rather than a full decklist. -->
 					{#snippet historyThumb(
@@ -658,7 +644,7 @@
 						cols: EntryDiffColumns,
 						version: HistoryVersion
 					)}
-						{@const before = previousVersion(version)}
+						{@const before = version.previous}
 						{#if cols.changed.length > 0 || cols.removed.length > 0 || cols.added.length > 0}
 							<p class="mb-1 text-xs font-medium tracking-wide text-muted uppercase">{label}</p>
 							<div
@@ -705,7 +691,7 @@
 						{/if}
 					{/snippet}
 					<ul class="flex flex-col gap-2">
-						{#each visibleHistory as version (version.savedAt)}
+						{#each data.history as version (version.savedAt)}
 							{@const legendRows = legendDiffRows(
 								version.diff.legendsRemoved,
 								version.diff.legendsAdded
@@ -741,7 +727,7 @@
 																row.left,
 																null,
 																'red',
-																printingIdIn(previousVersion(version), row.left)
+																printingIdIn(version.previous, row.left)
 															)}
 														{/if}
 													{/each}
@@ -767,6 +753,20 @@
 							</li>
 						{/each}
 					</ul>
+					{#if data.history.length < data.historyTotal}
+						<!-- A link, not a button: the next page is a load, and a link works before hydration
+						     and keeps the count in the URL for Back and sharing. `reset="false"` leaves the
+						     reader where they were instead of jumping to the top of the page. -->
+						<a
+							href={moreVersionsHref()}
+							data-sveltekit-reset="false"
+							class="mt-2 block rounded-md border border-edge px-3 py-2 text-center text-xs
+								text-muted hover:bg-raised/40"
+						>
+							Show {Math.min(data.historyPageSize, data.historyTotal - data.history.length)} older ({data.historyTotal -
+								data.history.length} not shown)
+						</a>
+					{/if}
 				{:else}
 					<DeckCardList
 						groups={shownGroups}

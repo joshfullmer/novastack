@@ -4,7 +4,9 @@
  * `deck_versions` row; every save is a new row, never an update.
  */
 import { and, asc, count, desc, eq, gte, sql } from 'drizzle-orm';
-import type { DeckVersionPayload } from '#lib/decks/schema.js';
+import * as v from 'valibot';
+import { DeckVersionPayloadSchema, type DeckVersionPayload } from '#lib/decks/schema.js';
+import { isSamePayload } from '#lib/decks/version-diff.js';
 import { normalizeShareCode } from '#lib/short-id.js';
 import type { getDb } from './index.js';
 import { freshDeckShareCode } from './share-codes.js';
@@ -69,8 +71,7 @@ export async function getLatestVersion(db: Db, deckId: string) {
 }
 
 /** Every version, oldest first — the deck view page's Change History diffs each one against the
- * version before it. No pagination: real decks don't accumulate enough saves for it to matter
- * yet, and it's a one-line change here if that stops being true. */
+ * version before it, so it needs the whole run; `buildHistory` does the paging after the diffing. */
 export async function listVersions(db: Db, deckId: string) {
 	return db
 		.select()
@@ -79,14 +80,28 @@ export async function listVersions(db: Db, deckId: string) {
 		.orderBy(asc(deckVersions.savedAt));
 }
 
-/** Every save is a new row — changeset-granularity version history, never an in-place update. */
-export async function saveDeckVersion(db: Db, deckId: string, payload: DeckVersionPayload) {
+/**
+ * Every save that changes something is a new row — changeset-granularity version history, never an
+ * in-place update. A save identical to the latest version (Save pressed with nothing touched) writes
+ * nothing, so history doesn't fill with rows the page would only hide. Returns whether a row was
+ * written.
+ *
+ * Identical means *everything* stored, printings included (`isSamePayload`).
+ */
+export async function saveDeckVersion(
+	db: Db,
+	deckId: string,
+	payload: DeckVersionPayload
+): Promise<boolean> {
+	const latest = await getLatestVersion(db, deckId);
+	if (latest && isSamePayload(v.parse(DeckVersionPayloadSchema, latest), payload)) return false;
 	await db.insert(deckVersions).values({
 		deckId,
 		entries: payload.entries,
 		legends: payload.legends,
 		sideboard: payload.sideboard
 	});
+	return true;
 }
 
 export async function renameDeck(db: Db, deckId: string, name: string) {

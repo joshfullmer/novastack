@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import * as v from 'valibot';
 import { DeckVersionPayloadSchema } from '#lib/decks/schema.js';
-import { diffVersions } from '#lib/decks/version-diff.js';
+import { buildHistory, HISTORY_PAGE_SIZE } from '#lib/decks/history.js';
 import { deckPath } from '#lib/decks/links.js';
 import { can } from '#lib/entitlements.js';
 import {
@@ -87,22 +87,23 @@ export const load: PageServerLoad = async (event) => {
 		event.locals.user?.id ?? null
 	);
 
-	// Change History (deck view page) — every version, each diffed against the one before it.
+	// Change History (deck view page) — each version diffed against the one before it, newest first,
+	// one page at a time. `?versions=` is how many to show; reading just that param means a tab
+	// switch (`?tab=`) doesn't rerun this load.
+	const requested = Number(event.url.searchParams.get('versions'));
+	const shown = Number.isInteger(requested) && requested > 0 ? requested : HISTORY_PAGE_SIZE;
 	const versionRows = await listVersions(event.locals.db, deck.id);
-	const parsedVersions = versionRows.map((row) =>
-		v.parse(DeckVersionPayloadSchema, {
-			entries: row.entries,
-			legends: row.legends,
-			sideboard: row.sideboard
-		})
+	const { items: history, total: historyTotal } = buildHistory(
+		versionRows.map((row) => ({
+			...v.parse(DeckVersionPayloadSchema, {
+				entries: row.entries,
+				legends: row.legends,
+				sideboard: row.sideboard
+			}),
+			savedAt: row.savedAt
+		})),
+		shown
 	);
-	const history = parsedVersions.map((version, index) => ({
-		savedAt: versionRows[index].savedAt.toISOString(),
-		entries: version.entries,
-		legends: version.legends,
-		sideboard: version.sideboard,
-		diff: diffVersions(index === 0 ? null : parsedVersions[index - 1], version)
-	}));
 
 	return {
 		deckId: deck.id,
@@ -129,6 +130,9 @@ export const load: PageServerLoad = async (event) => {
 		likeCount,
 		viewerHasLiked,
 		history,
+		/** Versions worth showing across every page; `history` holds only the first `shown` of them. */
+		historyTotal,
+		historyPageSize: HISTORY_PAGE_SIZE,
 		// Shared with the editor (`/decks/[id]/edit`) — "how I like browsing a deck's cards" is
 		// one preference, not two.
 		deckView: readViewPref(event.cookies, 'deck-cards-view', DECK_VIEWS, 'gallery')

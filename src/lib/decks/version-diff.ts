@@ -67,3 +67,34 @@ export function diffVersions(prev: Version | null, curr: Version): VersionDiff {
 		legendsRemoved: [...prevLegends].filter((slug) => !currLegends.has(slug))
 	};
 }
+
+/** Nothing a reader of the history would call a change: no entry, sideboard or Legend differs. */
+export function isEmptyDiff(diff: VersionDiff): boolean {
+	return (
+		diff.entries.length === 0 &&
+		diff.sideboard.length === 0 &&
+		diff.legendsAdded.length === 0 &&
+		diff.legendsRemoved.length === 0
+	);
+}
+
+/**
+ * Whether saving `next` on top of `prev` would record anything at all.
+ *
+ * **Stricter than `diffVersions`, on purpose.** The diff ignores printings because swapping art isn't
+ * a change to the decklist, but a printing *is* saved state: the deck page renders the latest
+ * version's printings. Deduping on the diff would drop a printing-only save and leave the page
+ * showing the old art. So this compares everything a version stores, printings included.
+ *
+ * Order counts too. A save that only reorders is kept, which costs an extra row at worst; treating
+ * order as noise would risk losing an ordering the page uses.
+ */
+export function isSamePayload(prev: Version, next: Version): boolean {
+	const canonical = (version: Version) =>
+		JSON.stringify([
+			version.entries.map((e) => [e.cardSlug, e.quantity, e.printingId ?? null]),
+			version.legends.map((l) => [l.cardSlug, l.printingId ?? null]),
+			version.sideboard.map((e) => [e.cardSlug, e.quantity, e.printingId ?? null])
+		]);
+	return canonical(prev) === canonical(next);
+}
