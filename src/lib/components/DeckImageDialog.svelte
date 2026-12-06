@@ -8,6 +8,11 @@
 	import { cn } from '#lib/cn.js';
 	import { composeDeckImage, type DeckImageLayout } from '#lib/decks/deck-image.js';
 	import type { DeckImageOptions } from '#lib/decks/deck-image-canvas.js';
+	import {
+		DEFAULT_DECK_IMAGE_PREF,
+		readDeckImagePref,
+		writeDeckImagePref
+	} from '#lib/decks/image-pref.js';
 
 	let { ...deck }: Omit<DeckImageOptions, 'layout' | 'showStats'> = $props();
 
@@ -16,10 +21,24 @@
 		{ id: 'list', label: 'List', description: 'The decklist — names, costs and copy counts.' }
 	];
 
+	const COPY_MESSAGES = {
+		idle: '',
+		copied: 'Copied to clipboard.',
+		failed: 'Couldn’t copy — download it instead.'
+	};
+
 	let dialogEl = $state<HTMLDialogElement>();
 	let open = $state(false);
-	let layout = $state<DeckImageLayout>('spread');
-	let showStats = $state(true);
+	// The last choice on this device, read when the dialog opens: it's hidden until then, so the
+	// server-rendered defaults never show and there is nothing to mismatch on hydration.
+	let layout = $state<DeckImageLayout>(DEFAULT_DECK_IMAGE_PREF.layout);
+	let showStats = $state(DEFAULT_DECK_IMAGE_PREF.showStats);
+
+	// Async clipboard writes need a secure context and `ClipboardItem`; without them the hint falls
+	// back to "right-click the image". Checked on open for the same reason as the preference.
+	let canCopy = $state(false);
+	let copyStatus = $state<'idle' | 'copied' | 'failed'>('idle');
+	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 	let previewUrl = $state<string | null>(null);
 	let pending = $state(false);
@@ -53,11 +72,38 @@
 		};
 	});
 
+	function show() {
+		({ layout, showStats } = readDeckImagePref());
+		canCopy = typeof ClipboardItem !== 'undefined' && !!navigator.clipboard?.write;
+		open = true;
+		dialogEl?.showModal();
+	}
+
+	function remember() {
+		writeDeckImagePref({ layout, showStats });
+	}
+
 	function handleClose() {
 		open = false;
 		if (previewUrl) URL.revokeObjectURL(previewUrl);
 		previewUrl = null;
 		blob = null;
+		clearTimeout(copyTimer);
+		copyStatus = 'idle';
+	}
+
+	async function copy() {
+		if (!blob) return;
+		// Handed over as a promise, and before the first await: Safari only honours the click's user
+		// gesture for a clipboard write whose data is supplied that way.
+		try {
+			await navigator.clipboard.write([new ClipboardItem({ 'image/png': Promise.resolve(blob) })]);
+			copyStatus = 'copied';
+		} catch {
+			copyStatus = 'failed';
+		}
+		clearTimeout(copyTimer);
+		copyTimer = setTimeout(() => (copyStatus = 'idle'), 2000);
 	}
 
 	function download() {
@@ -78,14 +124,7 @@
 	);
 </script>
 
-<button
-	type="button"
-	onclick={() => {
-		open = true;
-		dialogEl?.showModal();
-	}}
-	class={button}>Deck image</button
->
+<button type="button" onclick={show} class={button}>Deck image</button>
 <dialog
 	bind:this={dialogEl}
 	onclose={handleClose}
@@ -99,7 +138,10 @@
 					type="button"
 					role="tab"
 					aria-selected={layout === option.id}
-					onclick={() => (layout = option.id)}
+					onclick={() => {
+						layout = option.id;
+						remember();
+					}}
 					class="-mb-px border-b-2 px-3 py-1.5 text-sm {layout === option.id
 						? 'border-neon text-neon'
 						: 'border-transparent text-body hover:text-neon'}">{option.label}</button
@@ -107,7 +149,7 @@
 			{/each}
 		</div>
 		<label class="flex items-center gap-2 pb-1.5 text-sm text-body">
-			<input type="checkbox" bind:checked={showStats} class="accent-neon" />
+			<input type="checkbox" bind:checked={showStats} onchange={remember} class="accent-neon" />
 			Stats
 		</label>
 	</div>
@@ -125,14 +167,26 @@
 				class="mx-auto max-h-[calc(100dvh-15rem)] w-auto max-w-full rounded-md transition-opacity
 					{pending ? 'opacity-50' : ''}"
 			/>
-			<p class="mt-2 text-xs text-muted">Right-click the image to copy it, or download it below.</p>
+			{#if !canCopy}
+				<p class="mt-2 text-xs text-muted">
+					Right-click the image to copy it, or download it below.
+				</p>
+			{/if}
 		{:else}
 			<p class="text-sm text-muted">Composing…</p>
 		{/if}
 	</div>
 
-	<div class="mt-4 flex justify-end gap-2">
+	<div class="mt-4 flex items-center justify-end gap-2">
+		<span role="status" class="mr-auto text-xs text-muted">
+			{COPY_MESSAGES[copyStatus]}
+		</span>
 		<button type="button" onclick={() => dialogEl?.close()} class={button}>Close</button>
+		{#if canCopy}
+			<button type="button" onclick={copy} disabled={!previewUrl || pending} class={button}>
+				Copy image
+			</button>
+		{/if}
 		<button type="button" onclick={download} disabled={!previewUrl || pending} class={primary}>
 			Download image
 		</button>
