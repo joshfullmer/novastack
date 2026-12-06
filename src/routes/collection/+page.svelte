@@ -27,6 +27,7 @@
 	import { inGoal, setProgress } from '#lib/collection/goal.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import CardImage from '#lib/components/CardImage.svelte';
+	import CollectionRaiseBar from '#lib/components/CollectionRaiseBar.svelte';
 	import CollectionWorth from '#lib/components/CollectionWorth.svelte';
 	import Meta from '#lib/components/Meta.svelte';
 	import QuantityStepper from '#lib/components/QuantityStepper.svelte';
@@ -290,6 +291,12 @@
 		}
 	}
 
+	/**
+	 * Every Printing the current query shows — what "Raise shown to N" acts on. Always under the
+	 * endpoint's 1000-item bulk ceiling: the whole dataset is 864 Printings.
+	 */
+	const shownIds = $derived(groups.flatMap((group) => group.rows.map((row) => row.printing.id)));
+
 	/** Missing *and* not already wanted, among what the current query shows. */
 	const wantableShown = $derived(
 		groups.flatMap((group) =>
@@ -379,6 +386,14 @@
 -->
 {#if collection.editable}
 	<div class="-mt-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+		<!-- Beside the per-Set "Add N missing (1×)" rather than replacing it: that one is a shortcut
+		     scoped to a single Set's header; this works across every Set the query shows. -->
+		<CollectionRaiseBar
+			printingIds={shownIds}
+			{ownedOf}
+			onApply={(plan) => void collection.setMany(plan)}
+		/>
+
 		{#if data.wantlist}
 			<span>
 				Wants go to
