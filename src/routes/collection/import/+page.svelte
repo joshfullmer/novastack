@@ -183,7 +183,7 @@
 		(what Export CSV writes) or both
 		<span class="font-mono text-muted">set_identifier</span>
 		and <span class="font-mono text-muted">collector_number</span>, with an optional
-		<span class="font-mono text-muted">locale</span>.
+		<span class="font-mono text-muted">locale</span>. A choom.gg collection export works as-is.
 	</p>
 
 	{#if problem}

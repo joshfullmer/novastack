@@ -12,9 +12,10 @@
  * that *lower* a count are the only destructive thing here, which is why the plan separates them.
  *
  * **How a row finds its Printing.** `printing_id` first: our own export carries it, and it's the
- * only unambiguous key. Without one — a hand-built spreadsheet, another tool's file — the printed
- * Set Identifier + Collector Number + locale, which is unique across every Printing (a Collector
- * Number alone is not: the French run reuses the English numbers). Name, rarity and treatment
+ * only unambiguous key. Without one — a hand-built spreadsheet, another tool's file — the Set
+ * (printed identifier, id or name; choom.gg's `set` + `printed_number` land here) + Collector
+ * Number + locale, which is unique across every Printing (a Collector Number alone is not: the
+ * French run reuses the English numbers). Card name, rarity and treatment/finish
  * columns are ignored for resolution on purpose: they're derivable, a stale one must not override
  * the key, and a Card name can't pick among a Card's two to fourteen Printings anyway.
  */
@@ -147,7 +148,7 @@ const ALIASES: Record<Column, readonly string[]> = {
 	quantity: ['quantity', 'qty', 'count', 'owned', 'ownedcount'],
 	printingId: ['printingid', 'printing'],
 	set: ['setidentifier', 'setcode', 'set'],
-	collectorNumber: ['collectornumber', 'number', 'cardnumber', 'collectorno'],
+	collectorNumber: ['collectornumber', 'number', 'cardnumber', 'collectorno', 'printednumber'],
 	locale: ['locale', 'language', 'lang']
 };
 
@@ -176,17 +177,35 @@ const printingById = new Map(
 );
 
 /**
+ * Set names as choom.gg's collection export writes them, where they differ from ours. Its demo
+ * decks and "Set 1 Promos" already match a Set's name; these don't. Retail is the Main Set (a
+ * beta copy is a Print Treatment of it, not a Set), and the two Prerelease runs are distinct
+ * Sets — see `sets.ts`. Exported so a spec can hold every target to a real Set.
+ */
+export const CHOOM_SET_NAMES: Readonly<Record<string, string>> = {
+	'Welcome to Night City — Retail': 'MS01-WNC',
+	'Pre-Release Beta': 'PRR01-WNC',
+	'Pre-Release Retail': 'PRR02-WNC',
+	'Night City Brawl S 1': 'NCB01-WNC',
+	'Night City Showdown S1': 'NCS01-WNC'
+};
+
+/**
  * A Set, by anything a spreadsheet might hold for it: the printed identifier (`MS01 - WNC [A]`),
- * the id (`MS01-WNC`), or either without its punctuation. A key two Sets share is dropped rather
- * than guessed — today none do, and this keeps that true when one does.
+ * the id (`MS01-WNC`), its name (`Merc Demo Deck`), another tool's spelling of that name, or any of
+ * those without punctuation. A key two Sets share is dropped rather than guessed — today none do,
+ * and this keeps that true when one does.
  */
 const setByKey = (() => {
 	const keys = new Map<string, string | null>();
+	const add = (key: string, setId: string) =>
+		keys.set(key, keys.has(key) && keys.get(key) !== setId ? null : setId);
+
 	for (const set of dataset.sets) {
-		for (const key of new Set([squash(set.printed), squash(set.id)])) {
-			keys.set(key, keys.has(key) && keys.get(key) !== set.id ? null : set.id);
-		}
+		for (const key of new Set([squash(set.printed), squash(set.id), squash(set.name)]))
+			add(key, set.id);
 	}
+	for (const [name, setId] of Object.entries(CHOOM_SET_NAMES)) add(squash(name), setId);
 	return keys;
 })();
 

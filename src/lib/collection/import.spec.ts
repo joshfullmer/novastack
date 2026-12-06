@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { dataset } from '#lib/cards/index.js';
 import { printTreatment } from '#lib/cards/derive.js';
 import {
+	CHOOM_SET_NAMES,
 	MAX_QUANTITY,
 	MAX_ROWS,
 	parseDelimited,
@@ -228,6 +229,43 @@ describe('resolveRows', () => {
 		expect(resolveRows(table('quantity,card\n1,Chrome Fang'))).toMatchObject({
 			error: expect.stringContaining('printing_id')
 		});
+	});
+});
+
+describe('a choom.gg collection export', () => {
+	/** One row per choom set, lifted from a real export. */
+	const CHOOM = `card_key,printed_number,name,set,finish,quantity
+"001-arasakademodeck","001","Yorinobu Arasaka: Embracing Destruction","Arasaka Demo Deck","","1"
+"001-mercdemodeck","001","Viktor Vektor: Sit Down and Relax","Merc Demo Deck","","2"
+"001-nightcityshowdowns1","001","Sandevistan","Night City Showdown S1","","3"
+"001-welcometonightcityretail","001","Adam Smasher: Ender of Legends","Welcome to Night City — Retail","","1"
+"004-nightcitybrawls1","004","Jackie Welles: Ride or Die Choom","Night City Brawl S 1","","1"
+"003-prereleasebeta","003","Dum Dum: Maelstrom Triggerman","Pre-Release Beta","","1"
+"005-prereleaseretail","005","Muamar Reyes: El Capitán","Pre-Release Retail","","3"
+"005-PRM01","005","Rebecca: Having a Moment","Set 1 Promos","","3"`;
+
+	it('resolves every row to the printing of the card it names', () => {
+		const { entries, unresolved } = resolve(CHOOM);
+		expect(unresolved).toEqual([]);
+		expect(entries).toHaveLength(8);
+
+		const names = CHOOM.split('\n')
+			.slice(1)
+			.map((line) => line.split('","')[2]);
+		const byId = new Map(printings.map((row) => [row.printing.id, row]));
+		expect(entries.map((entry) => byId.get(entry.printingId)!.card.name)).toEqual(names);
+		expect(entries.map((entry) => entry.quantity)).toEqual([1, 2, 3, 1, 1, 1, 3, 3]);
+	});
+
+	it('names only Sets that exist', () => {
+		for (const setId of Object.values(CHOOM_SET_NAMES)) expect(setOf(setId)).toBeDefined();
+	});
+
+	it('leaves a Set it does not know to the unresolved list, by name', () => {
+		const { unresolved } = resolve(
+			'card_key,printed_number,name,set,finish,quantity\n"001-x","001","X","Not A Set","","1"'
+		);
+		expect(unresolved.map((row) => row.reason)).toEqual(['unknown set “Not A Set”']);
 	});
 });
 
