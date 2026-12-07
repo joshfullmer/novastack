@@ -127,6 +127,10 @@ Phase C, Match records
   public; team views show Owners and Competitors only. Evidence (hri.gg, CyberpunkTCG.com's own Melee link, Melee's profile
   page being unreadable) is in the ticket. Build is ticket 14.
 
+- **Team tournament views built, ticket 08, 2026-12-07**: a Tournaments tab (members, what the team plays against the
+  field, results by event, one event), Owners and Competitors only. Migration 0018 fixes two query-cost problems the build
+  found. Events with no published lists are still not counted (ticket 13).
+
 ## Out of scope
 
 - Browser-extension game recording (Kara Tracker style): fragile, ToS exposure, one adapter per sim,

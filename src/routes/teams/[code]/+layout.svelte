@@ -9,6 +9,7 @@
 	const base = $derived(`/teams/${data.team.code}`);
 	const sections = $derived([
 		{ href: base, label: 'Decks' },
+		{ href: `${base}/tournaments`, label: 'Tournaments' },
 		{ href: `${base}/people`, label: 'People' },
 		{ href: `${base}/settings`, label: 'Settings' }
 	]);
@@ -39,7 +40,9 @@
 				lg:top-[calc(var(--spacing-nav)+1.5rem)] lg:m-0 lg:flex-col lg:overflow-visible lg:p-0"
 		>
 			{#each sections as section (section.href)}
-				{@const current = page.url.pathname === section.href}
+				{@const current =
+					page.url.pathname === section.href ||
+					(section.href !== base && page.url.pathname.startsWith(`${section.href}/`))}
 				<a
 					href={section.href}
 					aria-current={current ? 'page' : undefined}

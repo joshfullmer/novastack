@@ -44,7 +44,12 @@ export async function getEventView(db: Db, id: number): Promise<EventView | null
 	const [rounds, standingRows, decks, deckCards, matches] = await Promise.all([
 		db.select().from(tournamentRounds).where(eq(tournamentRounds.tournamentId, id)),
 		db
-			.select({ standing: standings, player: players })
+			.select({
+				standing: standings,
+				// Named, not the whole row: `players.username_key` is the database's own copy of the username
+				// for matching, and a page does not need to carry it.
+				player: { id: players.id, displayName: players.displayName, username: players.username }
+			})
 			.from(standings)
 			.innerJoin(players, eq(players.id, standings.playerId))
 			.where(eq(standings.tournamentId, id)),

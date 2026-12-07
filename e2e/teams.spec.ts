@@ -248,4 +248,40 @@ test.describe('teams', () => {
 		await folder.getByRole('button', { name: 'Delete Tournament lists' }).click();
 		await expect(owner.page.getByText('No folders yet.')).toBeVisible();
 	});
+
+	test('the Tournaments tab says nobody has linked, then counts someone who has', async ({
+		browser
+	}) => {
+		const owner = await newPerson(browser);
+		await register(owner.page, owner.username);
+		await startTeam(owner.page, 'Results crew');
+		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}$/);
+		const teamPath = new URL(owner.page.url()).pathname;
+
+		await owner.page.getByRole('link', { name: 'Tournaments' }).click();
+		await expect(owner.page).toHaveURL(`${teamPath}/tournaments`);
+		await expect(
+			owner.page.getByText('Nobody on this team has linked a Melee username')
+		).toBeVisible();
+		await expect(owner.page.getByText('0 of 1 have')).toBeVisible();
+		await expect(owner.page.getByText('Viewers never appear')).toBeVisible();
+
+		// Linking is on the Account page; coming back, the team counts them.
+		await owner.page.goto('/account');
+		await owner.page.waitForLoadState('networkidle');
+		await owner.page
+			.locator('#melee')
+			.getByPlaceholder('Your Melee username')
+			.fill(`Crew${unique()}`);
+		await owner.page.locator('#melee').getByRole('button', { name: 'Link username' }).click();
+		await expect(owner.page.locator('#melee').getByRole('listitem')).toHaveCount(1);
+
+		await owner.page.goto(`${teamPath}/tournaments`);
+		await expect(owner.page.getByText('1 of 1 have')).toBeVisible();
+		await expect(owner.page.getByText('No results for')).toBeVisible();
+
+		// An event nobody played is a page, not an error; one that does not exist is a 404.
+		expect((await owner.page.goto(`${teamPath}/tournaments/not-a-number`))?.status()).toBe(404);
+		expect((await owner.page.goto(`${teamPath}/tournaments/999999999`))?.status()).toBe(404);
+	});
 });

@@ -576,16 +576,18 @@ export const players = sqliteTable(
 		/** Free text, as the player entered it; the latest ingest wins. */
 		displayName: text('display_name').notNull(),
 		/** Null when Melee reports `__placeholder__`. */
-		username: text('username')
-	},
-	(table) => [
+		username: text('username'),
 		/**
-		 * Matching a Melee Link to history is `lower(players.username) = ?` (case-insensitive, as Melee
-		 * treats names), so the index has to be on the same expression or the match scans every player.
-		 * Added with `melee_links` (migration 0017); `CREATE INDEX` on an existing table, additive.
+		 * `lower(username)`, computed by the database and never written (a virtual generated column, so adding it
+		 * rewrote nothing and the ingest is unchanged). It is what a Melee Link is matched against, and it is a
+		 * column rather than an expression index because **SQLite uses an index on an expression only against a
+		 * constant, not in a join**: `lower(p.username) = melee_links.username` scanned the whole index for every
+		 * link. Against this column it is an ordinary lookup. ASCII-only folding, as `foldUsername` says.
+		 * Migration 0018.
 		 */
-		index('players_username_lower_idx').on(sql`lower(${table.username})`)
-	]
+		usernameKey: text('username_key').generatedAlwaysAs(sql`lower("username")`, { mode: 'virtual' })
+	},
+	(table) => [index('players_username_key_idx').on(table.usernameKey)]
 );
 
 /**
@@ -728,7 +730,14 @@ export const standings = sqliteTable(
 	(table) => [
 		primaryKey({ columns: [table.tournamentId, table.playerId] }),
 		index('standings_rank_idx').on(table.tournamentId, table.rank),
-		index('standings_deck_idx').on(table.deckGuid)
+		index('standings_deck_idx').on(table.deckGuid),
+		/**
+		 * One person's results across events, for a Team's tournament views: they start from a username, find
+		 * its `players` rows (`players_username_key_idx`, one per event), and need those players' standings.
+		 * The primary key leads with the event, so without this the lookup scans every standing. Added in
+		 * migration 0018; `CREATE INDEX` on an existing table, additive.
+		 */
+		index('standings_player_idx').on(table.playerId)
 	]
 );
 

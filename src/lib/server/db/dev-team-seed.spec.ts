@@ -2,6 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { buildTeamSeedSql, clearSeedSql, SEED_PREFIX } from './dev-team-seed.ts';
 import { createTestDb } from './test-db.js';
 
+function seededWith(meleeUsernames: string[]) {
+	const { sqlite } = createTestDb();
+	sqlite.exec('PRAGMA foreign_keys = ON');
+	sqlite.exec(
+		`INSERT INTO user (id, name, email, email_verified, created_at, updated_at, username)
+		 VALUES ('${ME.id}', 'me', 'me@example.com', 1, 0, 0, 'me')`
+	);
+	sqlite.exec(buildTeamSeedSql({ ...options, me: ME, meleeUsernames }).sql);
+	return { sqlite };
+}
+
 const options = {
 	passwordHash: 'hash',
 	legends: ['legend-a', 'legend-b', 'legend-c', 'legend-d'],
@@ -130,6 +141,32 @@ describe('the Teams mock data', () => {
 	it('runs without a developer account too, and then only fakes are on any team', () => {
 		const { rows } = seeded(false);
 		expect(rows(`SELECT 1 FROM team_members WHERE user_id = '${ME.id}'`)).toEqual([]);
+	});
+
+	it('links the seed accounts and the developer to real Melee names, one holder each, lowercase', () => {
+		const { sqlite } = seededWith(['Kapi', 'KAPI', 'Zed', 'Quill', 'Rho']);
+		const links = sqlite
+			.prepare('SELECT username, display_username d, user_id u FROM melee_links')
+			.all();
+		// 'KAPI' folds to the same key as 'Kapi' and is skipped, so no name has two holders.
+		expect(links.map((l) => l.username)).toEqual(['kapi', 'zed', 'quill', 'rho']);
+		expect(links.map((l) => l.u)).toEqual([
+			`${SEED_PREFIX}u_001`,
+			`${SEED_PREFIX}u_002`,
+			ME.id,
+			expect.any(String)
+		]);
+	});
+
+	it('--clear removes the links it made, and not one the developer made themselves', () => {
+		const { sqlite } = seededWith(['Kapi', 'Zed', 'Quill']);
+		sqlite.exec(
+			`INSERT INTO melee_links (username, display_username, user_id) VALUES ('mine', 'Mine', '${ME.id}')`
+		);
+		sqlite.exec(clearSeedSql());
+		expect(sqlite.prepare('SELECT username FROM melee_links').all()).toEqual([
+			{ username: 'mine' }
+		]);
 	});
 
 	it('can be run twice and replaces itself', () => {

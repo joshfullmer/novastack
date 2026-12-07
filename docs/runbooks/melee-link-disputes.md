@@ -88,18 +88,22 @@ link.
 
 ## Rolling out the migration and the email
 
-1. **Migration first.** `drizzle/0017_melee_links.sql`: two new tables and one `CREATE INDEX` on `players`. Additive,
-   nothing rebuilt or backfilled. `src/lib/server/db/migration-melee-links.spec.ts` repeats the rehearsal on every
-   test run. Before you apply it, **the live Account page does not read these tables**, so the migration is safe at any
+1. **Migrations first.** Two, applied together by one command: `drizzle/0017_melee_links.sql` (two new tables and an index
+   on `players`) and `drizzle/0018_team_tournament_lookups.sql` (replaces that index with a generated `players.username_key`
+   column and its index, and adds `standings_player_idx`). Additive and nothing rebuilt: the generated column is virtual, so
+   it rewrites no row and the ingest is unchanged. `migration-melee-links.spec.ts` and
+   `migration-team-tournament-lookups.spec.ts` repeat the rehearsal on every test run, and both applied cleanly to the local
+   D1 (`wrangler d1 migrations apply DB --local`), which is workerd's own SQLite. Before you apply it, **the live Account page does not read these tables**, so the migration is safe at any
    time; after you deploy this code, `/account` reads them and breaks without it.
    ```
    pnpm exec wrangler d1 migrations apply DB --remote
    ```
    Check afterwards (read-only):
    ```
-   pnpm exec wrangler d1 execute DB --remote --command "SELECT name FROM sqlite_master WHERE name IN ('melee_links','melee_link_disputes','players_username_lower_idx')"
+   pnpm exec wrangler d1 execute DB --remote --command "SELECT name FROM sqlite_master WHERE name IN ('melee_links','melee_link_disputes','players_username_key_idx','standings_player_idx')"
    ```
-   The index builds over every row of `players` (a few thousand), which D1 does in one statement.
+   `username_key` is computed on read, so the new index is built over every `players` row (a few thousand) in one statement.
+   Confirm `SELECT username, username_key FROM players LIMIT 3` shows the lowercased name.
 2. **Optional: dispute email.** Set `OPERATOR_EMAIL` as a Worker variable (the dashboard or `wrangler secret put`; it is
    an address, not a secret, but keep it out of the committed `wrangler.jsonc`). It uses the same Resend key as every other
    email. Unset, disputes are only recorded.
@@ -112,7 +116,8 @@ Nothing else reads these tables, so unlinking is just removing the panel. To und
 take `wrangler d1 export` first):
 
 ```
-DROP INDEX players_username_lower_idx; DROP TABLE melee_link_disputes; DROP TABLE melee_links;
+DROP INDEX players_username_key_idx; DROP INDEX standings_player_idx; ALTER TABLE players DROP COLUMN username_key;
+DROP TABLE melee_link_disputes; DROP TABLE melee_links;
 ```
 
 ## Where things live

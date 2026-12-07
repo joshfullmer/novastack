@@ -18,11 +18,17 @@
  *   touching your own account. Every other fake user has no credentials.
  */
 import { randomShareCode } from '../../short-id.ts';
+import { foldUsername } from '../../melee/links.ts';
 import { INVITE_TTL_MS } from '../../teams/limits.ts';
 import type { FolderAudience, TeamRole } from '../../teams/roles.ts';
 
 export const SEED_PREFIX = 'seed_';
 export const SEED_PASSWORD = 'seed-password';
+/**
+ * A Melee Link the seed made carries this `claimed_at` (1 Jan 2000, before the site existed), because a link held by
+ * *your* account has no `seed_` id to find it by: this is how `--clear` tells it from one you linked yourself.
+ */
+export const SEED_CLAIMED_AT = Date.UTC(2000, 0, 1);
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -111,6 +117,11 @@ export type SeedOptions = {
 	/** Card slugs to build decks from. */
 	legends: readonly string[];
 	cards: readonly string[];
+	/**
+	 * Real Melee usernames from the local tournament data, most-played first, to link to the seed accounts so a Team's
+	 * tournament views have results to show. Without them nothing is linked and those views are empty.
+	 */
+	meleeUsernames?: readonly string[];
 	now?: number;
 	rngSeed?: number;
 };
@@ -229,6 +240,7 @@ export function clearSeedSql(): string {
 	return [
 		// Decks first: a real user's deck filed in a seed Team would otherwise just be unfiled, but a seed
 		// deck owned by a real user (you) has to be deleted by hand: the user is not going anywhere.
+		`DELETE FROM melee_links WHERE claimed_at = ${SEED_CLAIMED_AT};`,
 		`DELETE FROM decks WHERE ${seeded('id')};`,
 		`DELETE FROM teams WHERE ${seeded('id')};`,
 		`DELETE FROM user WHERE ${seeded('id')};`
@@ -315,7 +327,10 @@ export function buildTeamSeedSql(options: SeedOptions) {
 	const deckRows: Cell[][] = [];
 	const versionRows: Cell[][] = [];
 	let deckCount = 0;
-	const usage = { teams: 0, members: 0, decks: 0, invites: 0 };
+	const usage = { teams: 0, members: 0, decks: 0, invites: 0, links: 0 };
+	/** The people whose Melee names get linked, in the order they get them: the signable accounts, you, then the first Night City Regulars competitors. */
+	const linkable: string[] = [signable.owner.id, signable.competitor.id];
+	if (options.me) linkable.push(options.me.id);
 
 	/**
 	 * A deck with one to three saves. Each save after the first swaps two cards of the one before, so the
@@ -384,6 +399,7 @@ export function buildTeamSeedSql(options: SeedOptions) {
 			viewers.unshift(signable.viewer);
 		}
 
+		if (spec.key === 'regulars') linkable.push(...competitors.slice(1, 10).map((fake) => fake.id));
 		const members = new Map<string, TeamRole>();
 		const joined = new Map<string, number>();
 		const add = (id: string, role: TeamRole, at: number) => {
@@ -456,6 +472,18 @@ export function buildTeamSeedSql(options: SeedOptions) {
 		for (let n = 0; n < 3; n += 1) addDeck(owner, null);
 	}
 
+	const linkRows: Cell[][] = [];
+	const taken = new Set<string>();
+	for (const name of options.meleeUsernames ?? []) {
+		const key = foldUsername(name);
+		const owner = linkable[linkRows.length];
+		if (!owner) break;
+		if (taken.has(key)) continue;
+		taken.add(key);
+		linkRows.push([key, name, owner, SEED_CLAIMED_AT]);
+	}
+	usage.links = linkRows.length;
+
 	statements.push(
 		...insert('teams', ['id', 'code', 'name', 'created_at'], teamRows),
 		...insert('team_members', ['team_id', 'user_id', 'role', 'joined_at'], memberRows, 100),
@@ -470,6 +498,7 @@ export function buildTeamSeedSql(options: SeedOptions) {
 			deckRows,
 			10
 		),
+		...insert('melee_links', ['username', 'display_username', 'user_id', 'claimed_at'], linkRows),
 		...insert('deck_versions', ['id', 'deck_id', 'entries', 'legends', 'saved_at'], versionRows, 5),
 		...insert(
 			'team_invites',

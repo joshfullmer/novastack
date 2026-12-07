@@ -84,7 +84,8 @@ export async function getMetas(db: Db): Promise<MetaRow[]> {
 	return db.select().from(metas);
 }
 
-const recordColumns = {
+/** The aggregates every grouping reads: decks, record, top 8s, wins, best finish. Shared with a Team's own cut. */
+export const recordColumns = {
 	decks: count(),
 	matchWins: total(sql`${standings.matchWins}`),
 	matchLosses: total(sql`${standings.matchLosses}`),

@@ -36,7 +36,7 @@ is live ignores it. Apply it the way 0016 was (`docs/runbooks/teams-rollout.md`:
 - **Tables.** `melee_links` (primary key the lowercased username, with a `CHECK` that it _is_ lowercase, so the database
   refuses a key that would let two accounts hold one name; `user_id` cascades so deleting an account frees its names),
   `melee_link_disputes` (username not a foreign key, so a ruling can remove the link and the report stays; `reported_by`
-  `SET NULL`), and `players_username_lower_idx` on `lower(username)`. The test asserts the plan for the match uses it.
+  `SET NULL`), and an expression index `players_username_lower_idx` on `lower(username)`. **Superseded by migration 0018 (ticket 08): SQLite uses an index on an expression only against a constant, not in a join, so the match scanned the whole index once per link. 0018 replaces it with a generated `players.username_key` column and an ordinary index, which a join does use.**
 - **Data layer** `src/lib/server/db/melee-links.ts` (22 tests, five mutation checks): `claimMeleeLink` (one holder per
   name by `onConflictDoNothing ... returning`; the 5-name cap by insert, recount, undo, tested by interleaving a write),
   `removeMeleeLink`, `disputeMeleeLink` (records, marks `disputed_at`, never moves the link; one open report per name per

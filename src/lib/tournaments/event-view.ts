@@ -21,7 +21,10 @@ import type {
 export type EventRows = {
 	tournament: typeof tournaments.$inferSelect;
 	rounds: (typeof tournamentRounds.$inferSelect)[];
-	standings: { standing: typeof standings.$inferSelect; player: typeof players.$inferSelect }[];
+	standings: {
+		standing: typeof standings.$inferSelect;
+		player: Pick<typeof players.$inferSelect, 'id' | 'displayName' | 'username'>;
+	}[];
 	decks: (typeof tournamentDecks.$inferSelect)[];
 	deckCards: (typeof tournamentDeckCards.$inferSelect)[];
 	matches: (typeof tournamentMatches.$inferSelect)[];

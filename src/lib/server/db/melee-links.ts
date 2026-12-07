@@ -40,7 +40,7 @@ export async function countEventsFor(db: Db, key: string) {
 		.select({ n: countDistinct(standings.tournamentId) })
 		.from(standings)
 		.innerJoin(players, eq(players.id, standings.playerId))
-		.where(sql`lower(${players.username}) = ${key}`);
+		.where(eq(players.usernameKey, key));
 	return row?.n ?? 0;
 }
 

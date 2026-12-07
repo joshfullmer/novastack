@@ -66,7 +66,20 @@ if (values.me) {
 
 const snapshot = JSON.parse(await readFile(path.join('src', 'lib', 'cards', 'cards.json'), 'utf8'));
 const cards: { slug: string; cardType: string }[] = snapshot.cards ?? snapshot;
+// The most-played usernames in the local tournament data, so the seed accounts have results to show.
+let meleeUsernames: string[] = [];
+try {
+	meleeUsernames = select(
+		LOCAL,
+		`SELECT p.username name FROM players p JOIN standings s ON s.player_id = p.id
+		 WHERE p.username IS NOT NULL GROUP BY p.username_key ORDER BY count(DISTINCT s.tournament_id) DESC, p.username LIMIT 40`
+	).map((row) => String(row.name));
+} catch {
+	console.warn('No tournament data in the local database: no Melee usernames are linked.');
+}
+
 const { sql, summary } = buildTeamSeedSql({
+	meleeUsernames,
 	me,
 	atCap: values['at-cap'],
 	passwordHash: await hashPassword(SEED_PASSWORD),
@@ -77,7 +90,7 @@ const { sql, summary } = buildTeamSeedSql({
 await runFile(LOCAL, sql);
 console.log(
 	`Seeded ${summary.teams} Teams, ${summary.users} fake users (${summary.members} memberships), ` +
-		`${summary.decks} decks, ${summary.invites} invites.`
+		`${summary.decks} decks, ${summary.invites} invites, ${summary.links} Melee links.`
 );
 console.log(
 	me
