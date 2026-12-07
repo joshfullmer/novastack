@@ -163,8 +163,9 @@ Melee)`; registration `Open Registration` ×4 and `Invite Only` ×1; capacities 
   text identical to what the browser showed. The page is HTML-escaped, so a parser must **decode
   entities**: `Royce | Don&#39;t Call Me Simon` is `Don't`. (The earlier browser read had already
   decoded it.)
-- **Unclaimed players have `Username: "__placeholder__"`**; key people on `Player.ID`, never `Username`.
-  `DisplayName` is free text.
+- **Unclaimed players have `Username: "__placeholder__"`**; key people on `Player.ID` within an event,
+  never `Username`. `DisplayName` is free text. `Player.ID` does not recur across events (2026-12-07,
+  297 events), so across events `Username` is the only key, and it can be changed.
 - **`DecklistName` is not an archetype**: here it is three colour letters (`"G R R"`, `"R Y Y"`). Derive
   the archetype from the Legends instead.
 - **Record order differs between endpoints**: standings say `GameRecord "8-1-0"` for a player the

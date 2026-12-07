@@ -373,7 +373,9 @@ export const deckLikes = sqliteTable(
  * Tournaments ingested from Melee — `docs/spec/tournaments.md` §3. Written only by `pnpm melee`;
  * the Worker only reads these. Every child table cascades from `tournaments`, so re-ingesting an
  * event is `DELETE FROM tournaments WHERE id = ?` plus inserts and nothing is orphaned. `players`
- * is shared across events, so nothing cascades from it: removing a player is a deliberate act.
+ * is not cascaded from it, so removing a player is a deliberate act. A `Player.ID` is per event, not
+ * per person (`docs/spec/tournaments.md` §3.1): re-ingesting an event rewrites the same ids, but the
+ * same person in another event is another row.
  *
  * Ids are Melee's own (tournament id, `Player.ID`, decklist guid), never ours: they are what makes a
  * rerun idempotent.
@@ -431,7 +433,9 @@ export const tournamentRounds = sqliteTable(
 	(table) => [primaryKey({ columns: [table.tournamentId, table.number] })]
 );
 
-/** Keyed by Melee's `Player.ID`: a username can be `__placeholder__`, and a display name isn't unique. */
+/** Keyed by Melee's `Player.ID`, which is per event and never recurs across events: a username can be
+ * `__placeholder__`, and a display name isn't unique. `username` is the only key that follows a person,
+ * and Melee lets it change. */
 export const players = sqliteTable('players', {
 	id: integer('id').primaryKey(),
 	/** Free text, as the player entered it; the latest ingest wins. */

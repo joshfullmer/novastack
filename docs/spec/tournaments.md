@@ -84,8 +84,9 @@ reuse is ever wanted, it needs the author's written permission (they are reachab
 with them), recorded here. This is a design constraint, not legal advice.
 
 Where we deliberately differ: swubase keys people by Melee **username** and reuses its general `deck`
-table (so a tournament deck is a user deck owned by a system account). We key people by Melee
-**`Player.ID`** (usernames can be `__placeholder__`; their import throws on duplicate names) and keep
+table (so a tournament deck is a user deck owned by a system account). Within an event we key
+people by Melee **`Player.ID`** (usernames can be `__placeholder__`; their import throws on duplicate names;
+across events it is `Username`, see §3.1) and keep
 Tournament Decks apart from Decks, which carry owners, versions and visibility.
 
 ---
@@ -122,10 +123,10 @@ tournaments        // one per ingested Melee event
 rounds             // PK (tournamentId, number)
   tournamentId, number, meleeRoundId, name     // number = button order, incl. top cut (§4.1)
 
-players            // shared across Tournaments
-  id               integer PK        // Melee Player.ID — the only stable identity
+players            // one row per Melee registration: Player.ID is per event, NOT per person (§3.1)
+  id               integer PK        // Melee Player.ID — unique within an event; in practice never recurs across events
   displayName      text              // free text, as shown on Melee; latest ingest wins
-  username         text null         // null when Melee reports "__placeholder__"
+  username         text null         // the only cross-event key, and mutable; null when Melee reports "__placeholder__"
 
 standings          // PK (tournamentId, playerId): the last round's standings = final results
   tournamentId, playerId, rank, points,
@@ -164,8 +165,18 @@ assigned**, so adding or moving a meta needs no edit to any Tournament.
 
 ### 3.1 Decisions that came from the data
 
-- **Key people by `playerId`, never username.** Unclaimed players carry `Username: "__placeholder__"`.
-  `displayName` is free text and not unique.
+- **Key people by `playerId` _within an event_, never username.** Unclaimed players carry
+  `Username: "__placeholder__"`. `displayName` is free text and not unique.
+- **`Player.ID` is not a person.** Measured 2026-12-07 on 297 ingested events (2026-09-27 to 2026-11-30):
+  none of 4,548 `Player.ID`s appears in more than one event, while 531 usernames appear under different
+  ids in different events. It is a per-event registration id, so `players` holds one row per person per
+  event and the earlier "only stable identity" and "shared across Tournaments" wording was wrong.
+  The raw standings row carries no other account id (`Team.Players[]` has `ID`, `TeamId`, `ScreenName`,
+  `DisplayName`, `DisplayNameLastFirst`, `Username`, language and pronouns).
+- **`Username` is the only cross-event key, and it is not permanent.** Compare it case-insensitively
+  (`kapi` and `Kapi` both occur). Melee lets a player change it, so history stored under an old name is
+  not linked to the new one, and a placeholder has no key at all (1 of 4,548). Anything that follows a
+  person across events (Teams, ticket 07) must treat a username as a claimable alias, not an identity.
 - **`tournament_decks.name` is not the archetype.** In the one event measured it is colour letters
   (`"G R R"`). Grouping is by Legends (§6).
 - **Records come from the standings row's numeric fields**, not from `MatchRecord` strings and not from
