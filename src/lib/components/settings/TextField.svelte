@@ -12,7 +12,8 @@
 		type = 'text',
 		value,
 		required = true,
-		hideLabel = false
+		hideLabel = false,
+		placeholder
 	}: {
 		label: string;
 		name: string;
@@ -22,6 +23,7 @@
 		value?: string | null;
 		required?: boolean;
 		hideLabel?: boolean;
+		placeholder?: string;
 	} = $props();
 </script>
 
@@ -33,6 +35,7 @@
 		value={value ?? ''}
 		{required}
 		{autocomplete}
+		{placeholder}
 		class="rounded-md border border-edge bg-surface px-3 py-2 text-sm text-body
 			focus:border-neon focus:outline-none"
 	/>

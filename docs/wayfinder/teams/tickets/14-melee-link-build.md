@@ -1,5 +1,5 @@
 ---
-status: open
+status: closed
 type: task
 blocked_by: [07-link-account-to-melee-player]
 ---
@@ -28,4 +28,32 @@ Build what ticket 07 settled: an account's **Melee Links** (CONTEXT.md), and mat
 
 ## Resolution
 
-_(open)_
+Built, 2026-12-07. **Migration `0017_melee_links` is written and applied locally; it is not applied to production.**
+Additive (two tables and one `CREATE INDEX`, nothing rebuilt; `migration-melee-links.spec.ts` pins that), so the app that
+is live ignores it. Apply it the way 0016 was (`docs/runbooks/teams-rollout.md`: `wrangler d1 migrations apply DB
+--remote`) before deploying this code, because the Account page now reads `melee_links`.
+
+- **Tables.** `melee_links` (primary key the lowercased username, with a `CHECK` that it _is_ lowercase, so the database
+  refuses a key that would let two accounts hold one name; `user_id` cascades so deleting an account frees its names),
+  `melee_link_disputes` (username not a foreign key, so a ruling can remove the link and the report stays; `reported_by`
+  `SET NULL`), and `players_username_lower_idx` on `lower(username)`. The test asserts the plan for the match uses it.
+- **Data layer** `src/lib/server/db/melee-links.ts` (22 tests, five mutation checks): `claimMeleeLink` (one holder per
+  name by `onConflictDoNothing ... returning`; the 5-name cap by insert, recount, undo, tested by interleaving a write),
+  `removeMeleeLink`, `disputeMeleeLink` (records, marks `disputed_at`, never moves the link; one open report per name per
+  reporter, 5 open per account), `listMeleeLinks` (each with events held), `holderOf`, and **`linkedUsernamesForTeam`**,
+  which is the read ticket 08 calls and **applies "Owners and Competitors only" in the query**, so a Viewer's link is never
+  selected whatever a view does.
+- **Folding.** Keys fold **ASCII only** (`foldUsername`), because that is what SQLite's `lower()` does and the match uses
+  it: `toLowerCase()` would make `É` into a key the database can never match.
+- **Account page**: a "Melee usernames" panel (link, unlink, events held per name, the "renamed? add the new one, keep the
+  old" line, a typo hint when we hold no events under a name, and the dispute form when a name is taken). A disputed link
+  shows as disputed to its holder.
+- **Operator side**: `pnpm melee:links disputes | dismiss | release | give` (`--remote`, asks first), with the SQL in
+  `melee-link-ruling.ts` (6 tests). Each ruling closes the open reports on the name. **Email is optional**: set
+  `OPERATOR_EMAIL` and a dispute sends one (`dispute-mail.ts`, escaped and best-effort, never failing the dispute); unset,
+  nothing is sent and `disputes` is where to look. Setting that variable is the user's to do.
+- **Tests**: 22 data layer, 14 (`links.spec.ts`), 6 ruling, 6 mail, 6 migration, and `e2e/melee-links.spec.ts` (2: link, rename-keeps-old, unlink;
+  refused, disputed, marked, released, claimed by the other).
+- `docs/spec/tournaments.md` now points at Melee Links where it called the username a future claim key.
+
+**Not done**: a link's `claimed_at` is recorded but nothing reads it (it is there for the operator when ruling).

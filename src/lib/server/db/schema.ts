@@ -10,6 +10,7 @@
 import { sql } from 'drizzle-orm';
 import {
 	type AnySQLiteColumn,
+	check,
 	index,
 	integer,
 	primaryKey,
@@ -568,13 +569,77 @@ export const tournamentRounds = sqliteTable(
 /** Keyed by Melee's `Player.ID`, which is per event and never recurs across events: a username can be
  * `__placeholder__`, and a display name isn't unique. `username` is the only key that follows a person,
  * and Melee lets it change. */
-export const players = sqliteTable('players', {
-	id: integer('id').primaryKey(),
-	/** Free text, as the player entered it; the latest ingest wins. */
-	displayName: text('display_name').notNull(),
-	/** Null when Melee reports `__placeholder__`. */
-	username: text('username')
-});
+export const players = sqliteTable(
+	'players',
+	{
+		id: integer('id').primaryKey(),
+		/** Free text, as the player entered it; the latest ingest wins. */
+		displayName: text('display_name').notNull(),
+		/** Null when Melee reports `__placeholder__`. */
+		username: text('username')
+	},
+	(table) => [
+		/**
+		 * Matching a Melee Link to history is `lower(players.username) = ?` (case-insensitive, as Melee
+		 * treats names), so the index has to be on the same expression or the match scans every player.
+		 * Added with `melee_links` (migration 0017); `CREATE INDEX` on an existing table, additive.
+		 */
+		index('players_username_lower_idx').on(sql`lower(${table.username})`)
+	]
+);
+
+/**
+ * A **Melee Link** (`CONTEXT.md`, ticket 07): an account's claim that a Melee `Username` is theirs. Self-declared,
+ * never proven, never public.
+ *
+ * **The primary key is the lowercased username**, so the database itself says one name has one holder, and of two
+ * simultaneous claims exactly one inserts. An account holds several (a renamed player keeps the old name, so
+ * history under both joins); the cap per account is `MELEE_LINK_CAP` in code, not a constraint. `user_id` cascades:
+ * deleting an account frees its names. `disputed_at` is set while someone has contested the name and the operator
+ * has not ruled; the link stays in place until they do.
+ */
+export const meleeLinks = sqliteTable(
+	'melee_links',
+	{
+		username: text('username').primaryKey(),
+		/** As the holder typed it, for display. `username` is the same text lowercased. */
+		displayUsername: text('display_username').notNull(),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		claimedAt: integer('claimed_at', { mode: 'timestamp_ms' }).notNull().default(now),
+		disputedAt: integer('disputed_at', { mode: 'timestamp_ms' })
+	},
+	(table) => [
+		index('melee_links_user_idx').on(table.userId),
+		// The key is folded to lowercase by the code that writes it; this makes the database refuse one that was not,
+		// since a mixed-case key would let two accounts hold the same name.
+		check('melee_links_username_lower', sql`${table.username} = lower(${table.username})`)
+	]
+);
+
+/**
+ * Someone saying "that Melee username is mine, not theirs". Kept for the operator to rule on by hand
+ * (`scripts/melee-links.ts`). `username` is lowercased and **not** a foreign key: a ruling may remove or move the
+ * link, and the report stays as the record. `reported_by` is `SET NULL` so deleting the reporter's account keeps it.
+ */
+export const meleeLinkDisputes = sqliteTable(
+	'melee_link_disputes',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		username: text('username').notNull(),
+		reportedBy: text('reported_by').references(() => user.id, { onDelete: 'set null' }),
+		note: text('note'),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull().default(now),
+		resolvedAt: integer('resolved_at', { mode: 'timestamp_ms' })
+	},
+	(table) => [
+		index('melee_link_disputes_open_idx').on(table.resolvedAt, table.createdAt),
+		index('melee_link_disputes_reporter_idx').on(table.reportedBy)
+	]
+);
 
 /**
  * The Tournament Deck — the list one player registered for one event (`CONTEXT.md`). `text` is the

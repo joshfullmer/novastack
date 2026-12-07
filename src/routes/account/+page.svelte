@@ -27,6 +27,7 @@
 	/** The page is one scroll; this is its table of contents. */
 	const sections = [
 		{ id: 'profile', label: 'Profile' },
+		{ id: 'melee', label: 'Melee usernames' },
 		{ id: 'preferences', label: 'On this device' },
 		{ id: 'security', label: 'Sign-in & security' },
 		{ id: 'data', label: 'Your data' },
@@ -105,6 +106,92 @@
 
 						<button type="submit" class="{primaryButton} w-fit">Save</button>
 					</form>
+				</SettingRow>
+			</SettingsPanel>
+
+			<SettingsPanel
+				id="melee"
+				title="Melee usernames"
+				description="So a team can show your tournament results. Only your teammates ever see the link."
+			>
+				<SettingRow
+					id="melee-links"
+					title="Your Melee usernames"
+					description="Renamed on Melee? Add the new name and keep the old one: results under both count as yours."
+				>
+					<div class="flex flex-col gap-4">
+						{#if data.meleeLinks.length > 0}
+							<ul class="flex flex-col gap-2">
+								{#each data.meleeLinks as link (link.key)}
+									<li class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+										<span class="font-medium text-bright">{link.name}</span>
+										<span class="text-muted tabular-nums">
+											{link.events}
+											{link.events === 1 ? 'event' : 'events'}
+										</span>
+										{#if link.disputed}
+											<span
+												class="rounded-full border border-card-yellow/60 px-2 py-0.5 text-xs text-card-yellow"
+												>disputed</span
+											>
+										{/if}
+										<form method="post" action="?/unlinkMelee" use:enhance class="ml-auto">
+											<input type="hidden" name="username" value={link.name} />
+											<button
+												type="submit"
+												class="text-xs text-muted hover:text-card-red"
+												aria-label="Unlink {link.name}">Unlink</button
+											>
+										</form>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+
+						<form method="post" action="?/linkMelee" use:enhance class="flex flex-col gap-3">
+							<TextField
+								label="Melee username"
+								name="username"
+								autocomplete="off"
+								hideLabel
+								placeholder="Your Melee username"
+							/>
+							<button type="submit" class="{primaryButton} w-fit">Link username</button>
+						</form>
+
+						{#if form?.section === 'melee' && form?.message}
+							<p class="text-sm text-card-red" role="alert">{form.message}</p>
+						{/if}
+						{#if form?.section === 'melee' && form?.success}
+							<p class="text-sm text-neon" role="status">{form.success}</p>
+						{/if}
+
+						{#if form?.section === 'melee' && form?.taken}
+							<form
+								method="post"
+								action="?/disputeMelee"
+								use:enhance
+								class="flex flex-col gap-3 rounded-md border border-edge bg-surface p-3"
+							>
+								<input type="hidden" name="username" value={form.taken} />
+								<p class="text-sm text-body">
+									If “{form.taken}” is really yours, tell us how we can tell. It stays with its
+									current holder until we’ve looked.
+								</p>
+								<label class="flex flex-col gap-1 text-sm text-body">
+									<span class="sr-only">Note</span>
+									<textarea
+										name="note"
+										rows="3"
+										maxlength="500"
+										placeholder="For example: I renamed from this on Melee, and can show my account settings."
+										class="rounded-md border border-edge bg-void px-3 py-2 text-sm text-body focus:border-neon focus:outline-none"
+									></textarea>
+								</label>
+								<button type="submit" class="{secondaryButton} w-fit">Dispute this</button>
+							</form>
+						{/if}
+					</div>
 				</SettingRow>
 			</SettingsPanel>
 

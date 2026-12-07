@@ -176,7 +176,10 @@ assigned**, so adding or moving a meta needs no edit to any Tournament.
 - **`Username` is the only cross-event key, and it is not permanent.** Compare it case-insensitively
   (`kapi` and `Kapi` both occur). Melee lets a player change it, so history stored under an old name is
   not linked to the new one, and a placeholder has no key at all (1 of 4,548). Anything that follows a
-  person across events (Teams, ticket 07) must treat a username as a claimable alias, not an identity.
+  person across events (Teams, ticket 07) must treat a username as a claimable alias, not an identity. That is what a
+  **Melee Link** is (`melee_links`, migration 0017; `CONTEXT.md`): an account's self-declared claim on a username, matched
+  with `lower(players.username) = key` (the index `players_username_lower_idx` exists for it), several per account so a
+  renamed player keeps the old name, one account per name, disputes ruled by hand (`pnpm melee:links`). Not public.
 - **`tournament_decks.name` is not the archetype.** In the one event measured it is colour letters
   (`"G R R"`). Grouping is by Legends (§6).
 - **Records come from the standings row's numeric fields**, not from `MatchRecord` strings and not from

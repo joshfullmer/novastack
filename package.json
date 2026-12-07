@@ -28,6 +28,7 @@
 		"melee:pending": "node scripts/melee.ts --pending --remote --yes",
 		"melee:promote": "node scripts/melee.ts --promote --yes",
 		"melee:status": "node scripts/melee-status.ts",
+		"melee:links": "node scripts/melee-links.ts",
 		"seed:teams": "node scripts/seed-teams.ts",
 		"resegment": "node scripts/resegment.ts",
 		"db:push": "drizzle-kit push",

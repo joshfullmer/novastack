@@ -31,6 +31,11 @@ export const variables = defineEnvVars({
 			'OAuth2 client ID for the Discord application backing Discord sign-in. See https://discord.com/developers/applications.',
 		schema: requiredAtRuntime
 	},
+	OPERATOR_EMAIL: {
+		description:
+			'Where a Melee Link dispute is announced (`src/lib/server/dispute-mail.ts`). Optional: unset, a dispute is only recorded, and `pnpm melee:links disputes` lists the open ones.',
+		schema: v.optional(v.string())
+	},
 	DISCORD_CLIENT_SECRET: {
 		description:
 			'OAuth2 client secret for the Discord application backing Discord sign-in. See https://discord.com/developers/applications.',

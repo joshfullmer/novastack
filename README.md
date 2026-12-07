@@ -23,22 +23,23 @@ pnpm dev
 The build never touches the network — it reads a committed snapshot. You only need `pnpm ingest`
 when refreshing the data.
 
-| script              | does                                                                   |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`          | dev server                                                             |
-| `pnpm build`        | build + prerender every route (133 card pages, `/cards`, `/`)          |
-| `pnpm preview`      | serve the production build                                             |
-| `pnpm check`        | `svelte-check` over `src`, `scripts` and `e2e`                         |
-| `pnpm lint`         | Prettier + ESLint                                                      |
-| `pnpm test:unit`    | Vitest — the pure core, plus assertions against the committed snapshot |
-| `pnpm test:e2e`     | Playwright against a built app, desktop and mobile                     |
-| `pnpm test`         | both                                                                   |
-| `pnpm ingest`       | refetch the source API, mirror images, rewrite the snapshot            |
-| `pnpm ingest:data`  | same, skipping images (reuses mirrored ThumbHashes)                    |
-| `pnpm ingest:check` | report what a refresh _would_ change, and write nothing                |
-| `pnpm prices`       | refetch TCGplayer + Cardmarket prices, rewrite `static/prices.json`    |
-| `pnpm prices:check` | report what a price refresh _would_ change, and write nothing          |
-| `pnpm seed:teams`   | mock Teams data in the **local** database (`--me <you>`, `--clear`)    |
+| script              | does                                                                         |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `pnpm dev`          | dev server                                                                   |
+| `pnpm build`        | build + prerender every route (133 card pages, `/cards`, `/`)                |
+| `pnpm preview`      | serve the production build                                                   |
+| `pnpm check`        | `svelte-check` over `src`, `scripts` and `e2e`                               |
+| `pnpm lint`         | Prettier + ESLint                                                            |
+| `pnpm test:unit`    | Vitest — the pure core, plus assertions against the committed snapshot       |
+| `pnpm test:e2e`     | Playwright against a built app, desktop and mobile                           |
+| `pnpm test`         | both                                                                         |
+| `pnpm ingest`       | refetch the source API, mirror images, rewrite the snapshot                  |
+| `pnpm ingest:data`  | same, skipping images (reuses mirrored ThumbHashes)                          |
+| `pnpm ingest:check` | report what a refresh _would_ change, and write nothing                      |
+| `pnpm prices`       | refetch TCGplayer + Cardmarket prices, rewrite `static/prices.json`          |
+| `pnpm prices:check` | report what a price refresh _would_ change, and write nothing                |
+| `pnpm melee:links`  | rule on a disputed Melee username (`disputes`, `dismiss`, `release`, `give`) |
+| `pnpm seed:teams`   | mock Teams data in the **local** database (`--me <you>`, `--clear`)          |
 
 ---
 

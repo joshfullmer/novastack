@@ -70,9 +70,8 @@ describe('the teams migration', () => {
 	};
 	apply(db, files[target] ?? '');
 
-	it('is the one migration after the tournaments', () => {
+	it('comes after the tournaments', () => {
 		expect(target).toBeGreaterThan(0);
-		expect(target).toBe(files.length - 1);
 	});
 
 	it('adds four tables, and changes no existing one but `decks`', () => {
