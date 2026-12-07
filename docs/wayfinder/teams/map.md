@@ -93,6 +93,7 @@ Phase B, Tournament layer
 - [08 Team tournament views](tickets/08-team-tournament-views.md)
 - [14 Melee link build](tickets/14-melee-link-build.md)
 - [13 Results-only tournaments](tickets/13-results-only-tournaments.md)
+- [15 Results-only build](tickets/15-results-only-build.md)
 
 Phase C, Match records
 
@@ -130,6 +131,11 @@ Phase C, Match records
 - **Team tournament views built, ticket 08, 2026-12-07**: a Tournaments tab (members, what the team plays against the
   field, results by event, one event), Owners and Competitors only. Migration 0018 fixes two query-cost problems the build
   found. Events with no published lists are still not counted (ticket 13).
+
+- **Results-only events settled, ticket 13, 2026-12-07**: ingest every event with no published decklists in full (standings,
+  rounds and matches), marked results-only, after its 3-day window lapses; out of every deck-based statistic and the event
+  list, but in a Team's views. Chosen over a standings-only version on the strength of what hri.gg builds from matches.
+  Build is ticket 15.
 
 ## Out of scope
 
