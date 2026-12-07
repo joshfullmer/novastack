@@ -10,7 +10,8 @@ blocked_by:
 Implement the winning prototype for real:
 
 - `/teams` (a list showing "run by ..." under each team and your role) and the team page, per the verdict
-  in ticket 05: tabs for Decks, People and Settings with a right-hand sidebar. Roster, role controls,
+  in ticket 05: the Account page's layout (a left-hand section nav for Decks, People and Settings,
+  sticky on large screens, a strip on small ones), wider overall than its `max-w-5xl`. Roster, role controls,
   invite links, leave and delete. No edit-each-other's-decks switch (not in Phase A).
 - Team Folders: create (with an audience), rename, delete an empty one, move decks in and out through the
   guards from ticket 04. On `/decks` the only change is the Folder picker's `Team: {name}` section and the

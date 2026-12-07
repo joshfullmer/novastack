@@ -27,12 +27,13 @@ surface, and the user rejected that shape: **Teams is its own area**, and My dec
 
 **Verdict.**
 
-- **Layout: variant B, tabs, plus a right-hand sidebar.** Decks, People and Settings tabs, with the
-  sidebar taking more horizontal room than the Account page's, which is a left section nav
-  (`src/routes/account/+page.svelte`: `lg:grid lg:grid-cols-[11rem_minmax(0,1fr)]`, sticky, becoming a
-  scrolling strip on small screens). Read as: same two-column pattern and responsive collapse, but the
-  rail is on the right and holds content: who runs the team, the Viewer count and the Invite control
-  (the "running this team" rail of variant C). **Confirm that reading** before building 06.
+- **Layout: variant B's sections (Decks, People, Settings) as the Account page's layout**: a left-hand
+  section nav beside the content, `src/routes/account/+page.svelte` (`lg:grid
+lg:grid-cols-[11rem_minmax(0,1fr)]`, sticky on large screens, a scrolling strip on small ones), only
+  **wider overall** than Account's `max-w-5xl` so a deck list has room. Settled with the user 2026-12-07
+  (they first said right-hand, then corrected to left-hand). There is no right rail: "who runs the team",
+  the Viewer count and the Invite control belong to the People and Settings sections, with the Viewer
+  count and the Invite control also summarised on the Decks section's header.
 - **Nav:** a top-level Teams item, then a `/teams` list, then the team page. Not folded into `/decks`.
 - **My decks:** the Folder picker's `Team: {name}` section and a Team-only pill. Nothing else.
 - **Roster:** the people running the team are always listed; Viewers are a count with a search box and

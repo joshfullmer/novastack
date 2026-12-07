@@ -84,15 +84,15 @@ with a note. A Team Folder cannot be `shared`.
   **Owners and Competitors**. A deck in an Owners-and-Competitors folder is a 404 to a Viewer, is absent
   from their lists, and its Guide and History go with it. Chosen at creation by whoever creates the
   folder. Changing it after decks are in is Owner-only, because widening a folder exposes colleagues'
-  decks to Viewers without asking them, and narrowing hides them. Recommended default:
-  **Owners and Competitors**, since a leaked draft cannot be taken back and a hidden one can be fixed.
-  **Confirm.** The filing confirmation names the audience ("2 Competitors and 14 Viewers can see this").
+  decks to Viewers without asking them, and narrowing hides them. Default: **Owners and
+  Competitors**, since a leaked draft cannot be taken back and a hidden one can be fixed (confirmed by
+  the user 2026-12-07). The filing confirmation names the audience ("2 Competitors and 14 Viewers can see this").
 - **Deleting a folder.** A Competitor deletes only an empty Team Folder; an Owner deletes any. Deleting
   one with decks unfiles each deck to its creator (Q2), so only an Owner may move colleagues' work.
 - **Same-name teams.** Names stay non-unique. Wherever a Team is named outside its own page (the `/teams`
   list, the Folder picker, a deck's Team-only banner) it is followed by who runs it, "Night Shift (run by
-  eli_k)": the first Owner by join date. No schema; the short code is the fallback. Assumed, not
-  confirmed.
+  eli_k)": the first Owner by join date. No schema; the short code is the fallback. Confirmed by the user
+  2026-12-07.
 - **My decks barely changes**: the existing Folder picker gains a `Team: {name}` section for Owners and
   Competitors, and a deck filed in a team keeps its row with a "Team-only" pill instead of its visibility.
   Nothing else team-shaped lives there. Teams has its own nav item, a `/teams` list and a team page.
