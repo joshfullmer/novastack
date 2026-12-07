@@ -55,23 +55,23 @@ Repo convention: `docs/research/*.md`, same tagged style as `swubase-surfaces.md
   changelog beyond three blog posts, a roadmap page, deck comments, a live card-price or legality
   section on public card pages, tournament or meta data. Forge appears to have **no tournament or
   metagame ingest at all**; its "meta" is the user's own and their team's Battle Log data. **[live]**
-  + **[docs]**
+  - **[docs]**
 
 ## Timeline (rough)
 
 There is no public changelog. The only dated first-party material is the blog and two incidental dates.
 Everything else is undated and ordered by inference.
 
-| Date | Event | Source |
-|---|---|---|
-| >= 2026-03-23 | Earliest `lastmod` of any public deck in the sitemap; site is live by then (lower bound only, `lastmod` is last edit). | [live] <https://swuforge.com/sitemap.xml> |
-| 2026-05-11 | Kara Tracker extension privacy policy last updated, so Battle Log recording existed by then. | [live] <https://swuforge.com/privacy/karabast-extension> |
-| 2026-09-04 | First product-update email/blog post: Browse vs Workshop, the five builder preferences. "This is the first of these emails." | [live] <https://swuforge.com/blog/2026-09-04-deck-builder-preferences> |
-| 2026-09-18 | Search Tips post. Roadmap teaser: "collection tracking, setting up a board state by hand, uploading games you played in person". Foundry Smith gets early access. | [live] <https://swuforge.com/blog/2026-09-18-search-tips> |
-| 2026-09-25 | Team folders / personal folders / sym links / recording scope explained. | [live] <https://swuforge.com/blog/2026-09-25-deck-placement> |
-| between 2026-09-18 and 2026-12-06 | Collection tracking shipped: it was future work on 09-18, and is on the home page and fully documented now. **[inferred]** | [live] home page, [docs] collection |
-| by 2026-12-06 | Icons 2027 Edition has released and is in the normal pool; replay comments, review requests, animated board replay, Twin Suns format, Trilogy format, suspended-card stamps, preview-card handling all shipped. Legacy replay viewer "will soon be removed". | [docs] |
-| open | Docs still say "a list page of published decks does NOT exist yet" while `/public-decks` exists: docs lag the product. | [docs] managing-decks vs [live] public-decks |
+| Date                              | Event                                                                                                                                                                                                                                                        | Source                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| >= 2026-03-23                     | Earliest `lastmod` of any public deck in the sitemap; site is live by then (lower bound only, `lastmod` is last edit).                                                                                                                                       | [live] <https://swuforge.com/sitemap.xml>                              |
+| 2026-05-11                        | Kara Tracker extension privacy policy last updated, so Battle Log recording existed by then.                                                                                                                                                                 | [live] <https://swuforge.com/privacy/karabast-extension>               |
+| 2026-09-04                        | First product-update email/blog post: Browse vs Workshop, the five builder preferences. "This is the first of these emails."                                                                                                                                 | [live] <https://swuforge.com/blog/2026-09-04-deck-builder-preferences> |
+| 2026-09-18                        | Search Tips post. Roadmap teaser: "collection tracking, setting up a board state by hand, uploading games you played in person". Foundry Smith gets early access.                                                                                            | [live] <https://swuforge.com/blog/2026-09-18-search-tips>              |
+| 2026-09-25                        | Team folders / personal folders / sym links / recording scope explained.                                                                                                                                                                                     | [live] <https://swuforge.com/blog/2026-09-25-deck-placement>           |
+| between 2026-09-18 and 2026-12-06 | Collection tracking shipped: it was future work on 09-18, and is on the home page and fully documented now. **[inferred]**                                                                                                                                   | [live] home page, [docs] collection                                    |
+| by 2026-12-06                     | Icons 2027 Edition has released and is in the normal pool; replay comments, review requests, animated board replay, Twin Suns format, Trilogy format, suspended-card stamps, preview-card handling all shipped. Legacy replay viewer "will soon be removed". | [docs]                                                                 |
+| open                              | Docs still say "a list page of published decks does NOT exist yet" while `/public-decks` exists: docs lag the product.                                                                                                                                       | [docs] managing-decks vs [live] public-decks                           |
 
 Cadence: a roughly weekly update email (opt-out) mirrored to `/blog`. Only three posts are public, all
 September 2026, so the blog is either new or older posts are not listed. **[inferred]** Short
@@ -204,7 +204,7 @@ notices go by email only. **[docs]** <https://swu-forge.gitbook.io/docs/more/blo
   for pulling cards. **[docs]** + **[live]** (Notes, History, Draw Sim tabs present on a public deck,
   <https://swuforge.com/decks/cmwnmqa550e1k01pf3umbrwty>).
 - **Export**: JSON (swudb-compatible), Melee TXT, **Picklist** (checklist with one tick box per copy,
-  sideboard mixed in, tokens appended, sortable, and collection-aware: tells you which of *your*
+  sideboard mixed in, tokens appended, sortable, and collection-aware: tells you which of _your_
   printings to pull, listing shortfalls under "Not in collection"). **Proxy Printer** PDF (per-card
   quantities up to 21, sideboard toggle, "Missing cards only", honours art preferences). **Buy on
   TCGplayer** (Cheapest/Prestige/Hyperspace/Standard, per-line printing menu, missing-only, total shown
@@ -389,9 +389,10 @@ replaces it. Status is traced in code or specs (not run); `file:line` evidence l
 agents' reports, not here. Prod has real users, so every schema change needs an additive path.
 
 **Already built, drop from the list**
+
 - **Filters write into the search bar + shareable `?q=` URLs.** `src/lib/filters/query-edit.ts`
   (`withFacetEdit`), tested in `query-edit.spec.ts` and `e2e/grid.spec.ts`; also on `/collection`.
-- **Maybe Board.** It is *Bookmarks* (`decks.bookmarks`, `bookmarked:` query field, own endpoint,
+- **Maybe Board.** It is _Bookmarks_ (`decks.bookmarks`, `bookmarked:` query field, own endpoint,
   never in exports or history). The spec deliberately has no pile (`docs/spec/deckbuilder.md` §10.2),
   and `CONTEXT.md` says to avoid "maybeboard".
 - **Deck history with diffs.** `deck_versions` is the history table (a row per save), shown at
@@ -400,6 +401,7 @@ agents' reports, not here. Prod has real users, so every schema change needs an 
   Missing total with per-row marketplace links exist on the deck page's Collection tab.
 
 **Worth doing, small (S, no migration)**
+
 1. **History hygiene:** dedupe no-op saves and cap at 50 real changes in `saveDeckVersion`. Do it on
    write; never trim prod rows with a destructive migration.
 2. **Share Image:** Copy Image button (`navigator.clipboard.write`) and remember layout/stats per
@@ -411,16 +413,13 @@ agents' reports, not here. Prod has real users, so every schema change needs an 
 5. **Wantlist/Binder CSV (and print view) with a Need column.** This is the decision-safe form of
    "collection checklist for trading" (see blocked items).
 
-**Worth doing, medium (M)**
-6. **Grouping dropdown (type / cost / colour) shared by editor, deck page and tournament deck.** Grouping
-   is hardcoded by type in `grouping.ts`. Cookie, as `deck-cards-view` does; no schema change.
-7. **Collection-aware picklist** (print view or text, ticks per copy, Need column). Proxy PDF is L; skip.
-8. **Opt-in "limit to owned copies" build mode.** Needs a deliberate amendment to `deckbuilder.md` §10.1
-   ("ownership is information, never a gate").
-9. **Similar cards block** on `/cards/[slug]` and `CardPane` (needs a similarity rule), plus a small
-   `reprint:` query field (S).
+**Worth doing, medium (M)** 6. **Grouping dropdown (type / cost / colour) shared by editor, deck page and tournament deck.** Grouping
+is hardcoded by type in `grouping.ts`. Cookie, as `deck-cards-view` does; no schema change. 7. **Collection-aware picklist** (print view or text, ticks per copy, Need column). Proxy PDF is L; skip. 8. **Opt-in "limit to owned copies" build mode.** Needs a deliberate amendment to `deckbuilder.md` §10.1
+("ownership is information, never a gate"). 9. **Similar cards block** on `/cards/[slug]` and `CardPane` (needs a similarity rule), plus a small
+`reprint:` query field (S).
 
 **Needs a decision before anyone builds it**
+
 - **Version restore.** Cheap (re-save an old payload as a new row, no migration) but `deckbuilder.md`
   §10 lists it as out of scope.
 - **Row-level mark for cards whose RAM Required exceeds the Legends' budget.** S, but the audit only
@@ -429,15 +428,17 @@ agents' reports, not here. Prod has real users, so every schema change needs an 
   copies.
 
 **Blocked by documented decisions (don't build without reopening them)**
+
 - **Collection share link / "include cards I don't own".** `CONTEXT.md` ~280-283: the Collection is
   always private; showing cards off is what a Binder is for.
 - **Multiple collections and playset-per-collection.** `CONTEXT.md` ~269-283: one Collection per user,
   Missing is per Deck and card-level. L, plus a schema change.
 - **Tags (on folders or decks).** The folders map decided against it (`.scratch/decklist-folders/
-  map.md`); nesting isn't even in the UI yet, so there is nothing to inherit down. **Correction:** not
+map.md`); nesting isn't even in the UI yet, so there is nothing to inherit down. **Correction:** not
   a "small follow-up", it is a new map (L; deck-only tags M).
 
 **Skip**
+
 - Pool fallback with a notice (3 of 153 cards are not tournament-legal; a miss is a typo).
 - `2/4` stat pair (cards have no HP), "did you mean" (spec-deferred), account-synced settings (reverses
   the "device, not account" decision; cookies already serve prerendered pages), Draw Simulator (spec

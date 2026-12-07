@@ -29,31 +29,31 @@ host, no logins, no forms). `https://swuforge.com/llms.txt` and `/docs/llms.txt`
 
 ## Which "swudb"?
 
-| Site | What | Source |
-|---|---|---|
-| swudb.com | The big one. Solo dev "Parker" (nerdparker). Cards, decks, markets, Discord bot. Registered 2023-05-24. | footer/FAQ at `https://swudb.com/docs/faq`; RDAP `https://rdap.org/domain/swudb.com` **[observed]** |
-| swu-db.com / api.swu-db.com | Separate community card DB with a public search API; code at `https://github.com/kwilson47/swudb-repo` (AWS; README documents `/cards/search` and `/cards/{set}/{card}`). Not clearly the same operator as swudb.com. | repo README **[observed]**; operator relationship **UNVERIFIED** (site page names no operator) |
-| sw-unlimited-db.com | Older Umbraco-based DB; swuforge collection import accepts its export. | `https://swu-forge.gitbook.io/docs/collection/collection.md` **[observed]** |
+| Site                        | What                                                                                                                                                                                                                  | Source                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| swudb.com                   | The big one. Solo dev "Parker" (nerdparker). Cards, decks, markets, Discord bot. Registered 2023-05-24.                                                                                                               | footer/FAQ at `https://swudb.com/docs/faq`; RDAP `https://rdap.org/domain/swudb.com` **[observed]** |
+| swu-db.com / api.swu-db.com | Separate community card DB with a public search API; code at `https://github.com/kwilson47/swudb-repo` (AWS; README documents `/cards/search` and `/cards/{set}/{card}`). Not clearly the same operator as swudb.com. | repo README **[observed]**; operator relationship **UNVERIFIED** (site page names no operator)      |
+| sw-unlimited-db.com         | Older Umbraco-based DB; swuforge collection import accepts its export.                                                                                                                                                | `https://swu-forge.gitbook.io/docs/collection/collection.md` **[observed]**                         |
 
 swuforge's docs treat "SWUDB" (deck URLs `swudb.com/deck/...`) and "sw-unlimited-db" as separate sources, so
 they mean swudb.com.
 
 ## Timeline: swudb vs swuforge
 
-| Date | Event | Source |
-|---|---|---|
-| 2023-05-24 | swudb.com domain registered | RDAP `https://rdap.org/domain/swudb.com` [observed] |
-| Summer 2023 | Parker says he started swudb "as a little toy experiment" (HTMX, minimal JS) | Patreon/search summary [lead, snippet only; not read directly] |
-| 2023-12-05 | Parker launches the Force Unlimited podcast ("November was a slow month for swudb") | `https://twitter.com/NerdParkerPDX/status/1732052750677287172` [lead via search snippet] |
-| 2024-03-08 | swudb ToS last modified | `https://swudb.com/docs/tos` [observed] |
-| 2025-08-19 | swudb Patreon release: collection improvements, official errata, grouping by Cards/Variants/Printings; started coding in-site Patreon support | `https://www.patreon.com/SWUDB/posts/release-errata-136808931` [search summary; page 403 to fetch] |
-| 2025-10-11 | swudb Patreon release "Quality of Life": market page, tokens in picklists, compact decks; Deck Folders announced as next supporter feature | `https://www.patreon.com/cw/SWUDB` (title/date observed), content via search summary [lead] |
-| 2026-03-06 | swuforge.com domain registered | RDAP `https://rdap.org/domain/swuforge.com` [observed] |
-| 2026-08-06 | Earliest deck-ID timestamp in a small sample of public decks (cuid decode) | decks in search results [inferred; sample of 5, not a launch date] |
-| 2026-09-04 / 09-18 / 09-25 | Only three blog posts: deck builder preferences, search tips (incl. SWUDB-style layout), team folders/sym links | `https://swuforge.com/blog` [observed] |
-| 2026-10-26 | swuforge privacy policy last updated | `https://swuforge.com/privacy` [observed] |
-| ~2026-10 | KaraBuddy page says SWU Forge is the successor; KaraBuddy runs until Legacy of Skywalker (2027); teams can migrate, replays/stats cannot | `https://karabuddy.app/swu-forge` [observed; "~62 days old" per search metadata] |
-| 2026-12-06 | swudb front page links Icons 2027 Edition previews, Homeworlds weekly-play, 2026 judge/gift box promos; swudb still shipping | `https://swudb.com/` [observed] |
+| Date                       | Event                                                                                                                                         | Source                                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 2023-05-24                 | swudb.com domain registered                                                                                                                   | RDAP `https://rdap.org/domain/swudb.com` [observed]                                                |
+| Summer 2023                | Parker says he started swudb "as a little toy experiment" (HTMX, minimal JS)                                                                  | Patreon/search summary [lead, snippet only; not read directly]                                     |
+| 2023-12-05                 | Parker launches the Force Unlimited podcast ("November was a slow month for swudb")                                                           | `https://twitter.com/NerdParkerPDX/status/1732052750677287172` [lead via search snippet]           |
+| 2024-03-08                 | swudb ToS last modified                                                                                                                       | `https://swudb.com/docs/tos` [observed]                                                            |
+| 2025-08-19                 | swudb Patreon release: collection improvements, official errata, grouping by Cards/Variants/Printings; started coding in-site Patreon support | `https://www.patreon.com/SWUDB/posts/release-errata-136808931` [search summary; page 403 to fetch] |
+| 2025-10-11                 | swudb Patreon release "Quality of Life": market page, tokens in picklists, compact decks; Deck Folders announced as next supporter feature    | `https://www.patreon.com/cw/SWUDB` (title/date observed), content via search summary [lead]        |
+| 2026-03-06                 | swuforge.com domain registered                                                                                                                | RDAP `https://rdap.org/domain/swuforge.com` [observed]                                             |
+| 2026-08-06                 | Earliest deck-ID timestamp in a small sample of public decks (cuid decode)                                                                    | decks in search results [inferred; sample of 5, not a launch date]                                 |
+| 2026-09-04 / 09-18 / 09-25 | Only three blog posts: deck builder preferences, search tips (incl. SWUDB-style layout), team folders/sym links                               | `https://swuforge.com/blog` [observed]                                                             |
+| 2026-10-26                 | swuforge privacy policy last updated                                                                                                          | `https://swuforge.com/privacy` [observed]                                                          |
+| ~2026-10                   | KaraBuddy page says SWU Forge is the successor; KaraBuddy runs until Legacy of Skywalker (2027); teams can migrate, replays/stats cannot      | `https://karabuddy.app/swu-forge` [observed; "~62 days old" per search metadata]                   |
+| 2026-12-06                 | swudb front page links Icons 2027 Edition previews, Homeworlds weekly-play, 2026 judge/gift box promos; swudb still shipping                  | `https://swudb.com/` [observed]                                                                    |
 
 No launch announcement, changelog entry or maintainer post for swuforge's public launch was found. Sitemap
 lists ~498 URLs (mostly public decks), `https://swuforge.com/sitemap.xml` [observed].
@@ -83,6 +83,7 @@ lists ~498 URLs (mostly public decks), `https://swuforge.com/sitemap.xml` [obser
 ## Tech, data and API
 
 **Stack [observed from normal page-load headers/markup]:**
+
 - SvelteKit app (`x-sveltekit-page: true`, `/_app/immutable/...` assets), Auth.js session cookie
   (`__Secure-authjs.callback-url`), Google and Discord sign-in. Hosted on **Railway** (`x-railway-request-id`,
   `x-railway-edge`) behind **Cloudflare** (CDN, file storage, security per the privacy policy). App database on
@@ -113,6 +114,7 @@ games or a hand-picked leader/base list (`.../battle-log/battle-log/define-your-
 deck-URL import source. This is a gap relative to swubase (see `docs/research/swubase-surfaces.md`).
 
 **Import/export [observed, `https://swu-forge.gitbook.io/docs/decks/managing-decks.md`]:**
+
 - Deck import: `.json` file (SWUDB or SWU Forge format), `.txt` (Melee text), pasted JSON/Melee text, or URL
   from swuforge, swudb.com (`/deck/...`), swubase.com (`/decks/...`), melee.gg (`/Decklist/View/...`). Format
   auto-set (Eternal if any non-rotation card, else Premier). Unmatched cards produce warnings. SWUBase imports

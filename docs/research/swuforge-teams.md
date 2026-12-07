@@ -20,8 +20,8 @@ since the team UI itself (`/teams`) is behind sign-in (303 redirect to `/`).
   event or team-standings feature anywhere in the docs, sitemap, blog or terms. The team's purpose is a shared
   deck library plus a shared win/loss record against the metagame (matchup matrix, opponent log, per-meta
   stat periods).
-- **The central design idea is two independent axes.** Where a deck is *filed* (team folder vs personal)
-  decides who can find and edit it. A per-user **recording scope** decides which teams a *game* counts for.
+- **The central design idea is two independent axes.** Where a deck is _filed_ (team folder vs personal)
+  decides who can find and edit it. A per-user **recording scope** decides which teams a _game_ counts for.
   The two are deliberately decoupled, and the blog post explains it because users got confused by it.
   <https://swuforge.com/blog/2026-09-25-deck-placement>
 - **Teams are not paywalled.** The membership tiers list nothing team-related; the only limit found is **3 teams
@@ -35,19 +35,19 @@ since the team UI itself (`/teams`) is behind sign-in (303 redirect to `/`).
 
 ### Data model (all **[inferred]** from documented behaviour unless a source is cited)
 
-| Entity | What the docs say |
-| --- | --- |
-| Team | Unique name, case-insensitive, trimmed and space-collapsed. Cannot equal another player's username (so a team cannot be mistaken for a person). Has a photo, or an initial avatar. [obs] <https://swu-forge.gitbook.io/docs/teams/team-folders.md> |
-| Membership | **Per profile, not per account.** An account has a permanent default profile plus optional extra profiles; a team membership belongs to the profile that accepted the invite. [obs] <https://swu-forge.gitbook.io/docs/account/profiles.md> |
-| Role | OWNER, ADMIN, EDITOR, VIEWER on the membership. Optional **per-folder override**, lateral or downward only (an EDITOR cannot be given an ADMIN override). [obs] team-folders.md |
-| Folder | A deck folder has a scope, personal or team. Subfolders inherit scope. A new team starts with one folder, "Team Decks". "Promote" (personal to team) and "demote" (team to personal) apply to top-level folders only and move the whole subtree. A team's folder order is one shared order; personal order is per user. [obs] team-folders.md |
-| Deck | A deck lives in one folder, so it carries a team scope. Its creator stays its owner: a teammate's deck "always stays in its team" and only its creator can take it elsewhere. [obs] team-folders.md |
-| Sym link | One deck, one card list, shown in several places (another profile, another team's folder). Each place keeps its own replays and stats. [obs] <https://swu-forge.gitbook.io/docs/decks/managing-decks/sym-linking-decks.md> |
-| Tag | Tags are personal or team-owned. A team tag can only be applied to decks in that team's folders (a sym-linked deck counts). Moving a deck out of the team strips its team tags. [obs] <https://swu-forge.gitbook.io/docs/decks/managing-decks/tagging-decks.md> |
-| Match (recording) | Carries a **set of teams** it is scoped to, seeded from the recorder's recording scope when first recorded, then editable per match. A match counts toward exactly the teams in its set. [obs] <https://swu-forge.gitbook.io/docs/teams/team-battle-log.md> |
-| Review roster | Per match, a list of reviewer rows. A row is a team or a person, with state Requested, Reviewing or Reviewed. A team row accumulates people who have acted. [obs] <https://swu-forge.gitbook.io/docs/teams/team-replay-reviews.md> |
-| Stats period ("meta") | Admin-defined named cut-points with a start date, used to window all team stats. [obs] <https://swu-forge.gitbook.io/docs/teams/team-battle-log/team-stats-periods.md> |
-| Team settings | Mentioned: "Let members edit each other's decks" toggle, Discord server and channel for review announcements, stats periods, saved Archetypes picklist for the dashboard chart (max 8). [obs] team-folders.md, team-replay-reviews.md, team-battle-log.md |
+| Entity                | What the docs say                                                                                                                                                                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Team                  | Unique name, case-insensitive, trimmed and space-collapsed. Cannot equal another player's username (so a team cannot be mistaken for a person). Has a photo, or an initial avatar. [obs] <https://swu-forge.gitbook.io/docs/teams/team-folders.md>                                                                                            |
+| Membership            | **Per profile, not per account.** An account has a permanent default profile plus optional extra profiles; a team membership belongs to the profile that accepted the invite. [obs] <https://swu-forge.gitbook.io/docs/account/profiles.md>                                                                                                   |
+| Role                  | OWNER, ADMIN, EDITOR, VIEWER on the membership. Optional **per-folder override**, lateral or downward only (an EDITOR cannot be given an ADMIN override). [obs] team-folders.md                                                                                                                                                               |
+| Folder                | A deck folder has a scope, personal or team. Subfolders inherit scope. A new team starts with one folder, "Team Decks". "Promote" (personal to team) and "demote" (team to personal) apply to top-level folders only and move the whole subtree. A team's folder order is one shared order; personal order is per user. [obs] team-folders.md |
+| Deck                  | A deck lives in one folder, so it carries a team scope. Its creator stays its owner: a teammate's deck "always stays in its team" and only its creator can take it elsewhere. [obs] team-folders.md                                                                                                                                           |
+| Sym link              | One deck, one card list, shown in several places (another profile, another team's folder). Each place keeps its own replays and stats. [obs] <https://swu-forge.gitbook.io/docs/decks/managing-decks/sym-linking-decks.md>                                                                                                                    |
+| Tag                   | Tags are personal or team-owned. A team tag can only be applied to decks in that team's folders (a sym-linked deck counts). Moving a deck out of the team strips its team tags. [obs] <https://swu-forge.gitbook.io/docs/decks/managing-decks/tagging-decks.md>                                                                               |
+| Match (recording)     | Carries a **set of teams** it is scoped to, seeded from the recorder's recording scope when first recorded, then editable per match. A match counts toward exactly the teams in its set. [obs] <https://swu-forge.gitbook.io/docs/teams/team-battle-log.md>                                                                                   |
+| Review roster         | Per match, a list of reviewer rows. A row is a team or a person, with state Requested, Reviewing or Reviewed. A team row accumulates people who have acted. [obs] <https://swu-forge.gitbook.io/docs/teams/team-replay-reviews.md>                                                                                                            |
+| Stats period ("meta") | Admin-defined named cut-points with a start date, used to window all team stats. [obs] <https://swu-forge.gitbook.io/docs/teams/team-battle-log/team-stats-periods.md>                                                                                                                                                                        |
+| Team settings         | Mentioned: "Let members edit each other's decks" toggle, Discord server and channel for review announcements, stats periods, saved Archetypes picklist for the dashboard chart (max 8). [obs] team-folders.md, team-replay-reviews.md, team-battle-log.md                                                                                     |
 
 ### Membership, invites, limits
 
@@ -114,7 +114,7 @@ The team-folders page has the full matrix. The shape is what matters: [obs] team
   who beats us most), and **Stats periods**. [obs] the five `teams/team-battle-log*` doc pages
 - **Replay review queue:** any member can request a review of a match shared with the team, from the team or from
   named teammates. Tabs: For you, For the team, You reviewed, Completed, You requested, All. Commenting on the
-  replay *is* the review; "Done reviewing" is the only explicit control. A count badge on Teams in the site header
+  replay _is_ the review; "Done reviewing" is the only explicit control. A count badge on Teams in the site header
   sums matches waiting on you. Optional Discord channel announcements (never leak replay contents) and DMs to
   linked Discord accounts. "Nothing is emailed." [obs] team-replay-reviews.md
 
@@ -158,7 +158,7 @@ Novastack's TODO already lists "Teams / co-owned decks, as Piltover Archive has.
 
 - **swuforge's team value is driven by data novastack does not have.** Their stats, matchup matrix, opponent log
   and review queue all depend on an automatic game-recording extension for Karabast. The Cyberpunk TCG site
-  has no equivalent source, so most of their *team* surface does not port. What does port is the cheap half:
+  has no equivalent source, so most of their _team_ surface does not port. What does port is the cheap half:
   shared folders, roles, tags and the deck-editing guard.
 - **A minimal viable team is small:** team, membership with role, team-scoped deck folders, and role checks on
   deck mutate/delete. Skip recording scope, review queue, stats periods, dashboards.

@@ -53,18 +53,18 @@ Cyberdeck Tools sim). PUNKSIM documents its read endpoints publicly and does not
 
 ## Per-sim table
 
-| | cptcg | PUNKSIM | EdgeDeck | CHOOMDECK | Choom.gg (Choom Table) | The Chrome Grid | Cyberdeck Tools sim |
-|---|---|---|---|---|---|---|---|
-| URL | renatom11.github.io/cyberpunk-tcg | punksim.net | edgedeck.net | choomdeck.com | play.choom.gg (site: choom.gg) | thechromegrid.com | cyberpunk-tcg-sim.online (hub: cyberdecktools.com) |
-| Replay / log / history | Replay file via `EXPORT`; CLI `replay`; WATCH tab. Vs AI only [obs] | Public replay list + file API (JSONL); recorded for every match [obs] | In-app replay of finished games, history with "Ver repeticion" and rival deck, account export, public profiles [obs, bundle] | Saved replays (CHOOM+ perk) + per-account match record + deck record page [obs] | Every game saved as a replay (last 25 / 50 supporter), share private link or public, stats from "verified replays" [obs] | Server-side game log incl. full replay blob posted at game end; no user-facing view found [obs, bundle] | "Save Replay File" JSON download + upload; local IndexedDB recorder; Discord-synced history; public meta reports [obs] |
-| Format | JSON `{seed, decks, actions[int], rules, cards, format:1}` | JSONL: `game_start`, `keyframe`, `patch`..., `game_end`, `fmt: 2` | UNVERIFIED (API response not called) | Journal `{seed, first, rv, players[{name,deck}], history, result, turns, code}` | UNVERIFIED | `{version:1, initial, turns[{stateBefore, actions, stateAfter}]}` | JSON `format:"cyberpunk-tcg-replay"`, `schemaVersion:2`, `timeline.{initialSnapshot,frames}`, `integrity.sha256` |
-| Exportable by the user? | Yes (download) | Yes (public GET by key) | No file found; account "export all my data" exists (contents UNVERIFIED) | No (replays live on account) | No file found; video export listed as "not live yet" | No | Yes (download + re-upload) |
-| API | None (static site) | Documented, public, no auth for replays [obs] | Undocumented; robots Disallow `/api/` | Undocumented, authenticated `/api/cdx/*`; robots Disallow `/api/` | Undocumented; robots Disallow `/api/`; no API in llms.txt | Undocumented; robots allow all | Undocumented; robots Disallow `/api/`; community AI-bot hooks exist |
-| Game identifiable by decklist / deck ID / player? | Full decklists (slug counts) in file; no player identity | `deckKey` (server key or free-text local name) + player name (anonymous `PUNK-xxxx` for humans); **no decklist** | History shows deck + rival deck (depth UNVERIFIED); player alias public on leaderboard | Journal carries `players[].deck`; record keyed by Legend trio ("a deck is its three Legends") | Plays a saved choom.gg deck "as is" (UUID deck IDs on choom.gg); per-deck records [obs] | Deck names + both full shuffled card-ID orders in server blob | History rows: `deckName` + `deck.legendIds` for both sides + opponent name + matchId; replay file: players + snapshots |
-| ToS / privacy / robots on third-party tools | No ToS, no robots (GitHub Pages) | No ToS/privacy page found; robots allow all; SDK invites bots | Terms: no "automated play or attempts to reach other people's data"; robots Disallow `/api/` | Terms: **no scraping or automated tools**; robots Disallow `/api/` | Terms: no abusive scraping or access to others' data; robots Disallow `/api/` + AI-trainer bans | No ToS/privacy found; robots allow all | Terms: no unauthorized automation / access-control bypass; robots Disallow `/api/`, AI-agent bans (incl. ClaudeBot, Claude-User) |
-| Open source / license | Repo public, **no license**; art (c) CDPR "personal use" | Engine MIT; SDK repo **no license file**; game server closed | Closed | Closed (client JS readable) | Closed site; Twitch extension MIT | Closed | Closed |
-| Who | `renatom11`, anonymous GitHub, Claude co-authored commits | `orzdk` ("JC", Copenhagen) | Named: Germán Cerdán Lorencio | Company CHOOMDEX, Los Angeles | Named: "Nick" (Lovecore, rootflag.io) | Ko-fi `ericprieur`; likely GitHub `EricPrieur` (**inferred**) | Anonymous solo dev ("I"), "Cyberpunk TCG Sim contributors" |
-| `/llms.txt` | 404 | 404 | 404 | 404 | exists, lists no sim/API | 404 | 404 (both hosts) |
+|                                                   | cptcg                                                               | PUNKSIM                                                                                                          | EdgeDeck                                                                                                                     | CHOOMDECK                                                                                     | Choom.gg (Choom Table)                                                                                                   | The Chrome Grid                                                                                         | Cyberdeck Tools sim                                                                                                              |
+| ------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| URL                                               | renatom11.github.io/cyberpunk-tcg                                   | punksim.net                                                                                                      | edgedeck.net                                                                                                                 | choomdeck.com                                                                                 | play.choom.gg (site: choom.gg)                                                                                           | thechromegrid.com                                                                                       | cyberpunk-tcg-sim.online (hub: cyberdecktools.com)                                                                               |
+| Replay / log / history                            | Replay file via `EXPORT`; CLI `replay`; WATCH tab. Vs AI only [obs] | Public replay list + file API (JSONL); recorded for every match [obs]                                            | In-app replay of finished games, history with "Ver repeticion" and rival deck, account export, public profiles [obs, bundle] | Saved replays (CHOOM+ perk) + per-account match record + deck record page [obs]               | Every game saved as a replay (last 25 / 50 supporter), share private link or public, stats from "verified replays" [obs] | Server-side game log incl. full replay blob posted at game end; no user-facing view found [obs, bundle] | "Save Replay File" JSON download + upload; local IndexedDB recorder; Discord-synced history; public meta reports [obs]           |
+| Format                                            | JSON `{seed, decks, actions[int], rules, cards, format:1}`          | JSONL: `game_start`, `keyframe`, `patch`..., `game_end`, `fmt: 2`                                                | UNVERIFIED (API response not called)                                                                                         | Journal `{seed, first, rv, players[{name,deck}], history, result, turns, code}`               | UNVERIFIED                                                                                                               | `{version:1, initial, turns[{stateBefore, actions, stateAfter}]}`                                       | JSON `format:"cyberpunk-tcg-replay"`, `schemaVersion:2`, `timeline.{initialSnapshot,frames}`, `integrity.sha256`                 |
+| Exportable by the user?                           | Yes (download)                                                      | Yes (public GET by key)                                                                                          | No file found; account "export all my data" exists (contents UNVERIFIED)                                                     | No (replays live on account)                                                                  | No file found; video export listed as "not live yet"                                                                     | No                                                                                                      | Yes (download + re-upload)                                                                                                       |
+| API                                               | None (static site)                                                  | Documented, public, no auth for replays [obs]                                                                    | Undocumented; robots Disallow `/api/`                                                                                        | Undocumented, authenticated `/api/cdx/*`; robots Disallow `/api/`                             | Undocumented; robots Disallow `/api/`; no API in llms.txt                                                                | Undocumented; robots allow all                                                                          | Undocumented; robots Disallow `/api/`; community AI-bot hooks exist                                                              |
+| Game identifiable by decklist / deck ID / player? | Full decklists (slug counts) in file; no player identity            | `deckKey` (server key or free-text local name) + player name (anonymous `PUNK-xxxx` for humans); **no decklist** | History shows deck + rival deck (depth UNVERIFIED); player alias public on leaderboard                                       | Journal carries `players[].deck`; record keyed by Legend trio ("a deck is its three Legends") | Plays a saved choom.gg deck "as is" (UUID deck IDs on choom.gg); per-deck records [obs]                                  | Deck names + both full shuffled card-ID orders in server blob                                           | History rows: `deckName` + `deck.legendIds` for both sides + opponent name + matchId; replay file: players + snapshots           |
+| ToS / privacy / robots on third-party tools       | No ToS, no robots (GitHub Pages)                                    | No ToS/privacy page found; robots allow all; SDK invites bots                                                    | Terms: no "automated play or attempts to reach other people's data"; robots Disallow `/api/`                                 | Terms: **no scraping or automated tools**; robots Disallow `/api/`                            | Terms: no abusive scraping or access to others' data; robots Disallow `/api/` + AI-trainer bans                          | No ToS/privacy found; robots allow all                                                                  | Terms: no unauthorized automation / access-control bypass; robots Disallow `/api/`, AI-agent bans (incl. ClaudeBot, Claude-User) |
+| Open source / license                             | Repo public, **no license**; art (c) CDPR "personal use"            | Engine MIT; SDK repo **no license file**; game server closed                                                     | Closed                                                                                                                       | Closed (client JS readable)                                                                   | Closed site; Twitch extension MIT                                                                                        | Closed                                                                                                  | Closed                                                                                                                           |
+| Who                                               | `renatom11`, anonymous GitHub, Claude co-authored commits           | `orzdk` ("JC", Copenhagen)                                                                                       | Named: Germán Cerdán Lorencio                                                                                                | Company CHOOMDEX, Los Angeles                                                                 | Named: "Nick" (Lovecore, rootflag.io)                                                                                    | Ko-fi `ericprieur`; likely GitHub `EricPrieur` (**inferred**)                                           | Anonymous solo dev ("I"), "Cyberpunk TCG Sim contributors"                                                                       |
+| `/llms.txt`                                       | 404                                                                 | 404                                                                                                              | 404                                                                                                                          | 404                                                                                           | exists, lists no sim/API                                                                                                 | 404                                                                                                     | 404 (both hosts)                                                                                                                 |
 
 ## Per-sim notes
 
@@ -77,7 +77,7 @@ Cyberdeck Tools sim). PUNKSIM documents its read endpoints publicly and does not
 - **Claims verified against source.**
   - Deterministic engine: "fully deterministic given `(ruleset hash, decklists, seed, action indices)`". **[obs]** README
   - Replay file: `src/cptcg/sim/record.py` defines `Replay{seed, decks[2], actions[int], rules, agents, winner, end_reason, turns,
-    format, cards, meta}`; `FORMAT = 1`. The demo replay (`data/replays/demo_heist_vs_embracing_power.json`) is **1,689 bytes** for a
+format, cards, meta}`; `FORMAT = 1`. The demo replay (`data/replays/demo_heist_vs_embracing_power.json`) is **1,689 bytes** for a
     15-turn game; README says "~1 KB". **[obs]**
   - Deck representation: name, 3 Legend slugs, `main` map of card slug to count. **[obs]**
   - Versioning: `rules` (digest of the rules config) is **enforced on load** (`ValueError` on mismatch); `cards` (card data/script
@@ -200,8 +200,8 @@ Cyberdeck Tools sim). PUNKSIM documents its read endpoints publicly and does not
 - **What it is.** Browser sim with online, vs AI, bot battles, deck manager (per-deck "Export JSON"), tournaments (Swiss, Bo1/Bo3),
   meta decks, "games in progress", Discord link; support via Ko-fi `ericprieur`. **[obs]**
 - **Logging.** The client builds `O._replay = {version:1, initial:{gameMode, firstPlayer, playerDeckName, opponentDeckName,
-  playerDeckOrder:[card ids], opponentDeckOrder, playerLegends, opponentLegends, startedAt}, turns:[{turn, side, stateBefore,
-  actions:[{a,...}], stateAfter}]}` and POSTs it with the game result to `/api/log-game-end` (also `/api/log-game`,
+playerDeckOrder:[card ids], opponentDeckOrder, playerLegends, opponentLegends, startedAt}, turns:[{turn, side, stateBefore,
+actions:[{a,...}], stateAfter}]}` and POSTs it with the game result to `/api/log-game-end` (also `/api/log-game`,
   `/api/log-game-snapshot`, `/api/track-deck`, `/api/decks/meta`). No user-facing replay viewer, history page or export surfaced in
   the bundle. **[obs, bundle]** Whether the owner can see these is not stated; there is no privacy page or ToS. **[obs]**
 - **Robots:** `Allow: /`, sitemap only. No `/llms.txt`. **[obs]**
@@ -217,9 +217,9 @@ Cyberdeck Tools sim). PUNKSIM documents its read endpoints publicly and does not
     `Save Replay File` exports via `downloadLocalReplay`; a hidden `<input type=file accept=".json,application/json">` behind
     **"Upload Saved Game Replay"** calls `loadReplayFromFile`. **[obs, bundle]**
   - Document shape: `{format:"cyberpunk-tcg-replay", schemaVersion:2, exportedAt, match:{matchId, mode, category, gameNumber,
-    startedAt, finishedAt, perspective{kind:player|hotseat, label, playerId}, players, result, serverVersion,
-    cardCatalogFingerprint, cardPoolRevision}, timeline{frameCount, initialSnapshot, frames[]}, integrity{algorithm:"sha256",
-    digest}}`. Each frame has `seq`, `at`, `elapsedMs`, an `action{label, actorLabel, actionId}`, and either a `patch` or a `keyframe`
+startedAt, finishedAt, perspective{kind:player|hotseat, label, playerId}, players, result, serverVersion,
+cardCatalogFingerprint, cardPoolRevision}, timeline{frameCount, initialSnapshot, frames[]}, integrity{algorithm:"sha256",
+digest}}`. Each frame has `seq`, `at`, `elapsedMs`, an `action{label, actorLabel, actionId}`, and either a `patch` or a `keyframe`
     flagged `resync`. Validator caps: **at most 10,000 frames, 32 MiB**. Unknown `schemaVersion` is rejected. File name:
     `cyberpunk-tcg-sim-replay-<mode>-<p1>-vs-<p2>-<matchId8>.json`. **[obs, bundle]**
   - Sanitiser strips `accountId`, `discordId`, tokens, `chat`, `availableDecks`, `rankedResult`, `undo`. **[obs, bundle]**
@@ -258,13 +258,13 @@ Cyberdeck Tools sim). PUNKSIM documents its read endpoints publicly and does not
 
 No. Five distinct shapes, each tied to its engine:
 
-| Sim | Shape | Replayable outside its engine? |
-|---|---|---|
-| cptcg | `{seed, decks, actions[int], rules-digest}` | No: actions are indices into cptcg's legal-move list; rules digest enforced |
-| CHOOMDECK | journal `{seed, first, rv, players, history}` | No: needs CHOOMDECK's engine at the matching `rv` |
-| PUNKSIM | JSONL keyframe + state patches + input actions | State view only; no engine needed to *read* it, but spectator-masked |
-| Cyberdeck Tools sim | JSON snapshot/patch timeline, `schemaVersion: 2` | State view only; recorder-perspective |
-| Chrome Grid | `{version:1, turns[stateBefore/actions/stateAfter]}`, server-side | Not exposed |
+| Sim                 | Shape                                                             | Replayable outside its engine?                                              |
+| ------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| cptcg               | `{seed, decks, actions[int], rules-digest}`                       | No: actions are indices into cptcg's legal-move list; rules digest enforced |
+| CHOOMDECK           | journal `{seed, first, rv, players, history}`                     | No: needs CHOOMDECK's engine at the matching `rv`                           |
+| PUNKSIM             | JSONL keyframe + state patches + input actions                    | State view only; no engine needed to _read_ it, but spectator-masked        |
+| Cyberdeck Tools sim | JSON snapshot/patch timeline, `schemaVersion: 2`                  | State view only; recorder-perspective                                       |
+| Chrome Grid         | `{version:1, turns[stateBefore/actions/stateAfter]}`, server-side | Not exposed                                                                 |
 
 Card IDs also differ: cptcg slugs (133/151 exact vs Novastack), PUNKSIM `WNTC-###`/`EP-###`, Cyberdeck Tools printing codes, EdgeDeck
 and CHOOMDECK slugs close to Novastack's. Novastack's Card Id is the slug (`CONTEXT.md`), so every adapter needs a mapping layer
@@ -273,27 +273,28 @@ and CHOOMDECK slugs close to Novastack's. Novastack's Card Id is the slug (`CONT
 ### Could cptcg's deterministic format be the interchange?
 
 No, for four reasons.
+
 1. **It is engine-bound, not a log.** `actions` are integers indexing the engine's own legal-action list at each decision. Another sim
    cannot emit them, and Novastack cannot consume them without running cptcg's Python engine (Pyodide inside a Worker is not
    realistic under Workers CPU limits). **[inferred]**
 2. **Single source, vs AI only.** One anonymous developer, one practice-against-bot client, no human opponents, no license. There is
-   nothing to interchange *from*.
+   nothing to interchange _from_.
 3. **Rules drift is built in.** `rules` digest is enforced; a rules fix makes old files unreplayable. CHOOMDECK documents the same
    problem (five `rv` revisions in about two weeks), so "deterministic replay" files age quickly in a game whose rules are still
    being audited.
 4. **The design is a good reference, not a standard.** `(seed, decks, decisions)` converged independently in cptcg and CHOOMDECK. If
-   Novastack ever defined its own format, a *normalized match record* (not a replay) is the right level: `{source, sourceMatchId,
-   playedAt, players[{name?, legends[3] slugs, deck?: {slug: count}}], first, winner, turns, mode, ranked}` plus optional raw payload
+   Novastack ever defined its own format, a _normalized match record_ (not a replay) is the right level: `{source, sourceMatchId,
+playedAt, players[{name?, legends[3] slugs, deck?: {slug: count}}], first, winner, turns, mode, ranked}` plus optional raw payload
    for later reprocessing. Replays stay in each sim.
 
 ### What each path could deliver
 
-| Path | Works for | Gives you | Cost / risk |
-|---|---|---|---|
-| **User uploads a replay file** | Cyberdeck Tools sim (file), PUNKSIM (replay key -> server-side fetch of the public endpoint), cptcg (vs AI, low value) | Result, first/second, Legends of both sides, game length; deck link by Legend trio + name | One reverse-engineered, unversioned schema per sim; no spec; breaks on `schemaVersion` bumps. Parse client-side (up to 32 MiB). Hash is not a signature, so uploads can be forged (**inferred**); label as self-reported. |
-| **Official/partner API** | choom.gg, Cyberdeck Tools, possibly PUNKSIM and EdgeDeck | Authoritative history keyed to accounts and decks; no scraping | Does not exist yet. Needs a named person to say yes; expect per-user consent (OAuth/Discord) and read-only scope. |
-| **Browser extension on the sim client** | Any of them | Real-time capture, deck match, replays | Per-sim adapter; hashed bundles; WebSocket/SSE/lockstep transports; Web Store review; ToS exposure on CHOOMDECK/choom.gg/EdgeDeck; host permissions per origin. Kara Tracker works because Karabast is one site. |
-| **Manual/CSV** (fallback) | choom.gg Local Tracker CSV (real-life games), user-entered results | Win rate by deck/Legend trio, no replays | Low fidelity; closer to a results tracker than a Battle Log. choom.gg's own tool overlaps. |
+| Path                                    | Works for                                                                                                              | Gives you                                                                                 | Cost / risk                                                                                                                                                                                                               |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **User uploads a replay file**          | Cyberdeck Tools sim (file), PUNKSIM (replay key -> server-side fetch of the public endpoint), cptcg (vs AI, low value) | Result, first/second, Legends of both sides, game length; deck link by Legend trio + name | One reverse-engineered, unversioned schema per sim; no spec; breaks on `schemaVersion` bumps. Parse client-side (up to 32 MiB). Hash is not a signature, so uploads can be forged (**inferred**); label as self-reported. |
+| **Official/partner API**                | choom.gg, Cyberdeck Tools, possibly PUNKSIM and EdgeDeck                                                               | Authoritative history keyed to accounts and decks; no scraping                            | Does not exist yet. Needs a named person to say yes; expect per-user consent (OAuth/Discord) and read-only scope.                                                                                                         |
+| **Browser extension on the sim client** | Any of them                                                                                                            | Real-time capture, deck match, replays                                                    | Per-sim adapter; hashed bundles; WebSocket/SSE/lockstep transports; Web Store review; ToS exposure on CHOOMDECK/choom.gg/EdgeDeck; host permissions per origin. Kara Tracker works because Karabast is one site.          |
+| **Manual/CSV** (fallback)               | choom.gg Local Tracker CSV (real-life games), user-entered results                                                     | Win rate by deck/Legend trio, no replays                                                  | Low fidelity; closer to a results tracker than a Battle Log. choom.gg's own tool overlaps.                                                                                                                                |
 
 ### Linking a game to a deck on Novastack
 
@@ -346,6 +347,7 @@ Scratch copies in `/tmp/cp` (not in repo). No accounts, forms, gameplay or Disco
 ## Sources
 
 cptcg
+
 - <https://github.com/renatom11/cyberpunk-tcg> (README, `src/cptcg/sim/record.py`, `src/cptcg/web/static/{app.js,boot.js,worker.js,index.html}`,
   `src/cptcg/web/backend.py`, `src/cptcg/web/bridge.py`, `data/replays/demo_heist_vs_embracing_power.json`, `data/cards/wnc.json`)
   on branch `claude/wizardly-archimedes-e20tzv`
@@ -353,37 +355,45 @@ cptcg
 - <https://renatom11.github.io/cyberpunk-tcg/>
 
 PUNKSIM
+
 - <https://punksim.net/> (home HTML, `/robots.txt`, `/sitemap.xml`, `/assets/index-BkFTd8NJ.js`)
 - <https://punksim.net/api/replays?limit=100>, `/api/replays/<key>/file`, `/api/decks`
 - <https://github.com/orzdk/cyber-sim-sdk> (README "Raw HTTP API", "Replays"), <https://github.com/orzdk/cyber-sim-engine> (MIT, README "Determinism and replay")
 
 EdgeDeck
+
 - <https://edgedeck.net/en>, <https://edgedeck.net/en/guide/faq>, <https://edgedeck.net/en/guide/how-to-play>,
   <https://edgedeck.net/privacidad>, <https://edgedeck.net/terminos>, <https://edgedeck.net/robots.txt>, <https://edgedeck.net/sitemap.xml>,
   `/assets/api-5dzqdBx8.js`, `/assets/i18n-Dtn6hyw-.js`, `/assets/index-o3UvuuE8.js`
 
 CHOOMDECK / CHOOMDEX
+
 - <https://choomdeck.com/>, <https://choomdeck.com/terms>, <https://choomdeck.com/privacy>, <https://choomdeck.com/cyberpunk-tcg-simulator>,
   <https://choomdeck.com/ladder>, <https://choomdeck.com/robots.txt>, `/js/{engine,ui,net,tourney,account}.js`, <https://choomdex.com/robots.txt>
 
 Choom.gg
+
 - <https://play.choom.gg/>, <https://choom.gg/llms.txt>, <https://choom.gg/robots.txt>, <https://choom.gg/terms>, <https://choom.gg/privacy>,
   <https://choom.gg/support>, <https://choom.gg/changelog>, <https://choom.gg/crews>, <https://choom.gg/sitemap.xml>,
   <https://choom.gg/decks/09b82814-cc7a-4ea7-90ff-a9b80c4669ce>, <https://github.com/Lovecore/choom-extension>
 - Search-engine summary of the changelog (lead only, not relied on)
 
 The Chrome Grid
+
 - <https://thechromegrid.com/>, `/robots.txt`, `/sitemap.xml`, `/assets/index-BWj3XhtV.js`; GitHub user `EricPrieur` (repo list)
 
 Cyberdeck Tools
+
 - <https://cyberdecktools.com/>, `/support/`, `/robots.txt`; <https://cyberpunk-tcg-sim.online/>, `/robots.txt`, `/sitemap.xml`,
   `/games-history/`, `/terms-of-service/`, `/legal-notice/`, `/support/`, `/meta`; assets `main-BRKkh7Gm.js`,
   `localReplayBrowser-B4CwNq3L.js`, `localReplayScope-BvN1E9Lu.js`, `replay-recorder.worker-D2Na87XZ.js`, `PixiSandboxApp-Dw9BuHj3.js`,
   `playerAccount-CdqXg8MF.js`, `deckImportExport-CgJCCSi3.js`
 
 Other leads
+
 - <https://github.com/Brentcop/night-city-trainer>, <https://github.com/marcuserlandsson/cyberpunk_tcg_simulator>,
   <https://github.com/cyotee/game-cyberpunk-tcg-sim>
 
 Novastack-local
+
 - `CONTEXT.md` (Card Id is the slug), `src/lib/cards/cards.json` (slug comparison), `docs/research/swuforge-*.md`
