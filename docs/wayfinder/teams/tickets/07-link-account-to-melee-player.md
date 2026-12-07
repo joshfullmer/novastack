@@ -96,5 +96,7 @@ If Melee releases an old username for reuse, a stranger who takes it would have 
 claims it. Unverifiable from public docs; the dispute path is the remedy, and a link records when it was claimed so the
 operator can see the order.
 
+**How a dispute is ruled in practice:** `docs/runbooks/melee-link-disputes.md`.
+
 **To check when building:** there is no index on `players.username` (only the primary key), so matching needs an expression
 index on `lower(username)`; re-run the recurrence counts on prod (the 297-event figures are local).

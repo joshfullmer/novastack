@@ -48,7 +48,7 @@ is live ignores it. Apply it the way 0016 was (`docs/runbooks/teams-rollout.md`:
 - **Account page**: a "Melee usernames" panel (link, unlink, events held per name, the "renamed? add the new one, keep the
   old" line, a typo hint when we hold no events under a name, and the dispute form when a name is taken). A disputed link
   shows as disputed to its holder.
-- **Operator side**: `pnpm melee:links disputes | dismiss | release | give` (`--remote`, asks first), with the SQL in
+- **Operator side** (the process, evidence and rollout are in `docs/runbooks/melee-link-disputes.md`): `pnpm melee:links disputes | dismiss | release | give` (`--remote`, asks first), with the SQL in
   `melee-link-ruling.ts` (6 tests). Each ruling closes the open reports on the name. **Email is optional**: set
   `OPERATOR_EMAIL` and a dispute sends one (`dispute-mail.ts`, escaped and best-effort, never failing the dispute); unset,
   nothing is sent and `disputes` is where to look. Setting that variable is the user's to do.

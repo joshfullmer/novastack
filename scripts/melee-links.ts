@@ -9,6 +9,7 @@
  * pnpm melee:links give <melee username> <novastack username>    move it to that account
  * ```
  * Local by default. `--remote` is production, and asks first for anything that writes; `--yes` skips the question.
+ * The process, and what counts as evidence: `docs/runbooks/melee-link-disputes.md`.
  */
 import { parseArgs } from 'node:util';
 import { foldUsername } from '../src/lib/melee/links.ts';
@@ -31,23 +32,32 @@ function disputes() {
 	const rows = select(
 		target,
 		`SELECT d.username key, d.note, d.created_at at,
-		        coalesce(r.username, r.name, '(deleted account)') reporter,
-		        coalesce(h.username, h.name, '(nobody)') holder, l.display_username shown
+		        coalesce(r.username, r.name, '(deleted account)') reporter, r.email reporter_email,
+		        coalesce(h.username, h.name, '(nobody)') holder, h.email holder_email,
+		        l.display_username shown, l.claimed_at claimed,
+		        (SELECT count(DISTINCT s.tournament_id) FROM standings s JOIN players p ON p.id = s.player_id
+		          WHERE lower(p.username) = d.username) events
 		 FROM melee_link_disputes d
 		 LEFT JOIN user r ON r.id = d.reported_by
 		 LEFT JOIN melee_links l ON l.username = d.username
 		 LEFT JOIN user h ON h.id = l.user_id
 		 WHERE d.resolved_at IS NULL ORDER BY d.created_at`
 	);
+	const day = (ms: unknown) => new Date(Number(ms)).toISOString().slice(0, 10);
 	console.log(
 		`${targetName(target)}: ${rows.length} open ${rows.length === 1 ? 'report' : 'reports'}`
 	);
 	for (const row of rows) {
+		console.log(`\n  ${row.shown ?? row.key}   (${row.events} events held under it)`);
 		console.log(
-			`\n  ${row.shown ?? row.key}   held by ${row.holder}   reported by ${row.reporter}   ${new Date(Number(row.at)).toISOString().slice(0, 10)}`
+			`    held by      ${row.holder} <${row.holder_email ?? '-'}>   claimed ${row.claimed ? day(row.claimed) : '-'}`
 		);
-		if (row.note) console.log(`    “${row.note}”`);
+		console.log(
+			`    reported by  ${row.reporter} <${row.reporter_email ?? '-'}>   on ${day(row.at)}`
+		);
+		if (row.note) console.log(`    note         “${row.note}”`);
 	}
+	if (rows.length > 0) console.log('\nHow to rule: docs/runbooks/melee-link-disputes.md');
 }
 
 async function rule(ruling: Ruling, summary: string) {
