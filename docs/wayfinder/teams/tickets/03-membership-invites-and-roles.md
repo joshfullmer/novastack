@@ -22,6 +22,12 @@ Ship the flows, with the abuse prevention that the other maps bake in per ticket
   invite creation.
 - No email is sent in v1 (links only), which also sidesteps the email-delivery dependency.
 
+Ticket 04 left two decisions here: whether **demoting** a Competitor to Viewer unfiles their decks (today
+they stay filed and the creator can still take them out), and the `can()` module in
+`src/lib/teams/permissions.ts`, which every action below must use. It takes a Role, so each write path
+re-derives the actor's Role from `team_members` first (`getDeckFiling` in
+`src/lib/server/db/team-access.ts` shows how).
+
 Keep it server-checked: every action goes through the permission module from ticket 04, not ad-hoc
 role comparisons in route files (follow the `requireOwnedDeck` precedent).
 

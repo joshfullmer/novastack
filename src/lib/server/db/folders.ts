@@ -2,7 +2,7 @@
  * Decklist Folders data access (`.scratch/decklist-folders/map.md`) — a user's own grouping of
  * their decks, independent of deck visibility. See `schema.ts` for the shape.
  */
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { normalizeShareCode } from '#lib/short-id.js';
 import { getLatestVersion } from './decks.js';
 import type { getDb } from './index.js';
@@ -69,7 +69,12 @@ export async function moveDeckToFolder(db: Db, deckId: string, folderId: string 
  * filters out `private` ones itself for a non-owner viewer, mirroring how `/decks/[id]` gates a
  * single deck's own `load`, rather than parameterizing the query. */
 export async function listDecksInFolder(db: Db, folderId: string) {
-	const rows = await db.select().from(decks).where(eq(decks.folderId, folderId));
+	// `team_folder_id IS NULL` is belt and braces: filing in a Team Folder clears `folder_id`, so a Team
+	// deck should never match, but a shared personal folder must not be one missed write from leaking one.
+	const rows = await db
+		.select()
+		.from(decks)
+		.where(and(eq(decks.folderId, folderId), isNull(decks.teamFolderId)));
 	return Promise.all(
 		rows.map(async (deck) => ({ deck, version: await getLatestVersion(db, deck.id) }))
 	);

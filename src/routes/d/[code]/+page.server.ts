@@ -18,6 +18,7 @@ import {
 } from '#lib/server/db/decks.js';
 import { featuresFor } from '#lib/server/db/entitlements.js';
 import { ensureDeckShareCode } from '#lib/server/db/share-codes.js';
+import { deckReadAccessFor, getDeckTeamInfo } from '#lib/server/db/team-access.js';
 import { DECK_VIEWS } from '#lib/decks/view.js';
 import { readViewPref } from '#lib/server/view-pref.js';
 import type { Actions, PageServerLoad } from './$types';
@@ -63,6 +64,15 @@ export const load: PageServerLoad = async (event) => {
 	const deck = await getDeckByRef(event.locals.db, event.params.code);
 	if (!deck) return error(404, 'Deck not found');
 
+	// One rule for the page, Copy and Like (`#lib/teams/permissions.ts`): a deck in a Team Folder is a
+	// 404 to anyone its folder's audience does not admit, so a code does not confirm the deck exists.
+	// **Before** the redirect below, so that a UUID is answered the same as a code: a 301 here would
+	// tell a stranger holding a Team deck's UUID that it exists, and hand them its share code.
+	const access = await deckReadAccessFor(event.locals.db, deck, event.locals.user?.id ?? null);
+	if (!access.ok) {
+		return error(access.status, access.status === 404 ? 'Deck not found' : 'This deck is private');
+	}
+
 	// Someone hand-edited a UUID into `/d/...`, or a code-less row has just been healed. Send them
 	// to the one URL that is this deck's own, so what they copy out of the address bar is short and
 	// so the page has exactly one address for caching and `rel=canonical`.
@@ -70,7 +80,9 @@ export const load: PageServerLoad = async (event) => {
 	if (event.params.code !== shareCode) return redirect(301, `/d/${shareCode}`);
 
 	const isOwner = event.locals.user?.id === deck.ownerId;
-	if (deck.visibility === 'private' && !isOwner) return error(403, 'This deck is private');
+	const teamInfo = await getDeckTeamInfo(event.locals.db, deck);
+	// A Team deck's page differs by who asks, so it is never stored or shared by a cache.
+	if (teamInfo) event.setHeaders({ 'cache-control': 'private, no-store' });
 
 	const version = await getLatestVersion(event.locals.db, deck.id);
 	const payload = v.parse(DeckVersionPayloadSchema, {
@@ -110,11 +122,14 @@ export const load: PageServerLoad = async (event) => {
 		/** The URL-facing id — share links, the canonical tag, and the editor link all use this. */
 		shareCode,
 		deckName: deck.name,
-		/** Markdown, rendered by `GuideBody`. Private decks never reach here for a non-owner (403 above),
-		 * so whoever receives this may read it. */
+		/** Markdown, rendered by `GuideBody`. A deck the reader may not see (private, or in a Team Folder
+		 * its audience excludes) never reaches here (the access check above), so whoever receives this
+		 * may read it: a Team deck's Guide and History go to everyone who can open the deck. */
 		guide: deck.guide ?? '',
 		ownerName: deck.ownerName,
 		visibility: deck.visibility,
+		/** Set when the deck is in a Team Folder: it is Team-only whatever `visibility` says (ADR 0005). */
+		teamInfo,
 		isOwner,
 		payload,
 		/**
@@ -183,8 +198,12 @@ export const actions: Actions = {
 		if (!event.locals.user) return redirect(302, '/auth/login');
 		const deck = await getDeckByRef(event.locals.db, event.params.code);
 		if (!deck) return error(404, 'Deck not found');
-		if (deck.visibility === 'private' && deck.ownerId !== event.locals.user.id) {
-			return error(403, 'This deck is private');
+		const access = await deckReadAccessFor(event.locals.db, deck, event.locals.user.id);
+		if (!access.ok) {
+			return error(
+				access.status,
+				access.status === 404 ? 'Deck not found' : 'This deck is private'
+			);
 		}
 		const copy = await duplicateDeck(event.locals.db, deck.id, event.locals.user.id);
 		if (!copy) return error(404, 'Deck not found');
@@ -203,6 +222,9 @@ export const actions: Actions = {
 		const deck = await getDeckByRef(event.locals.db, event.params.code);
 		if (!deck) return error(404, 'Deck not found');
 		if (deck.ownerId === event.locals.user.id) return error(403, "Can't like your own deck");
+		// Liking is not a way to learn a deck exists, nor to put a Team deck in a count anyone can see.
+		const access = await deckReadAccessFor(event.locals.db, deck, event.locals.user.id);
+		if (!access.ok) return error(404, 'Deck not found');
 
 		const formData = await event.request.formData();
 		if (formData.get('liked') === 'true') {

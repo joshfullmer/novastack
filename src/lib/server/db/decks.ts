@@ -3,7 +3,7 @@
  * directly. See `docs/spec/deckbuilder.md` §3.2: a deck's current state is its latest
  * `deck_versions` row; every save is a new row, never an update.
  */
-import { and, asc, count, desc, eq, gte, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gte, isNull, sql } from 'drizzle-orm';
 import * as v from 'valibot';
 import { DeckVersionPayloadSchema, type DeckVersionPayload } from '#lib/decks/schema.js';
 import { isSamePayload } from '#lib/decks/version-diff.js';
@@ -216,7 +216,9 @@ export async function listPublicDecks(
 	db: Db,
 	options: { ownerId?: string; starterOnly?: boolean; viewerId: string | null }
 ) {
-	const conditions = [eq(decks.visibility, 'public')];
+	// A deck in a Team Folder is Team-only whatever its own `visibility` says (ADR 0005), so it never
+	// belongs in a list anyone can browse. Filtered here, in the query, so a list pays no lookup per row.
+	const conditions = [eq(decks.visibility, 'public'), isNull(decks.teamFolderId)];
 	if (options.ownerId) conditions.push(eq(decks.ownerId, options.ownerId));
 	if (options.starterOnly) conditions.push(eq(decks.isStarterDeck, true));
 

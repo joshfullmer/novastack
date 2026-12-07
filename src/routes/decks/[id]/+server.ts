@@ -16,6 +16,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { getDeckByRef } from '#lib/server/db/decks.js';
 import { ensureDeckShareCode } from '#lib/server/db/share-codes.js';
+import { deckReadAccessFor } from '#lib/server/db/team-access.js';
 import type { RequestHandler } from './$types';
 
 // Overrides the root layout's `prerender = true` — which deck this is, and whether it still
@@ -30,8 +31,16 @@ export const GET: RequestHandler = async (event) => {
 	// someone onto a list of their own decks wondering what they were sent.
 	if (!deck) return error(404, 'Deck not found');
 
-	// Visibility is deliberately *not* checked here. This reveals only that some deck exists at a
-	// UUID the requester already held, and the destination applies the real rule — a private deck
-	// still 403s one hop later, with nothing extra leaked by the hop.
+	// Visibility is deliberately *not* checked here for an ordinary deck. This reveals only that some deck
+	// exists at a UUID the requester already held, and the destination applies the real rule: a private
+	// deck still 403s one hop later, with nothing extra leaked by the hop.
+	//
+	// A Team deck is the exception: its destination 404s a stranger, so a redirect here would be the one
+	// thing that confirmed the deck exists, and would hand over the share code it 404s on. Answer as the
+	// destination would.
+	if (deck.teamFolderId) {
+		const access = await deckReadAccessFor(event.locals.db, deck, event.locals.user?.id ?? null);
+		if (!access.ok) return error(404, 'Deck not found');
+	}
 	return redirect(301, `/d/${await ensureDeckShareCode(event.locals.db, deck)}`);
 };
