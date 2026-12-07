@@ -1,7 +1,7 @@
 # Runbook: putting the Teams tables on production
 
-Written 2026-12-07. **Every step that touches production is yours to run**; nothing here has been run
-against it. Local is the default for every command below unless it says `--remote`.
+Written 2026-12-07. **Every step that touches production is yours to run.** Applied to production
+2026-12-07; the user reported it successful. Local is the default for every command below unless it says `--remote`.
 
 What ships: one migration, `drizzle/0016_teams.sql`: four new tables (`teams`, `team_members`,
 `team_invites`, `team_folders`) and **one nullable column on `decks`** (`team_folder_id`, null for every

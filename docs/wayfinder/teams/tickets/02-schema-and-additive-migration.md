@@ -40,8 +40,8 @@ Check `drizzle/` journal conventions and update `docs/runbooks` if a deploy step
 ## Resolution
 
 Shipped in `drizzle/0016_teams.sql` (journal and snapshot `0016`), `src/lib/server/db/schema.ts` and
-`src/lib/teams/roles.ts` (`TEAM_ROLES`, `FOLDER_AUDIENCES`). Applied nowhere yet: the production steps are
-in `docs/runbooks/teams-rollout.md` and are the user's to run.
+`src/lib/teams/roles.ts` (`TEAM_ROLES`, `FOLDER_AUDIENCES`). **Applied to production 2026-12-07** (the user ran
+`docs/runbooks/teams-rollout.md` and reported it successful).
 
 **What it is.** Four new tables and one nullable column; no table is rebuilt, renamed or backfilled.
 
