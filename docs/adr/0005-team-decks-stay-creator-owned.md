@@ -43,6 +43,10 @@ returns decks must also account for team filing. A deck whose `visibility` is `p
 a Team Folder must not leak through any of them. Outsiders get a 404, not a 403, so a code does not
 confirm a deck exists. Ticket 04 owns the guard and its tests.
 
+**Who may read it depends on the folder's audience, not only on membership.** A Team Folder is visible
+to Everyone or to Owners and Competitors only, and a deck's effective visibility follows the folder
+it is in. A Viewer asking for a deck in an Owners-and-Competitors folder gets the same 404 as an outsider.
+
 **A Team Folder cannot be `shared`.** Its visibility is fixed to Team-only, so it has no share code.
 
 **Teams are not discoverable.** A Team has no public page, directory or name URL, which is why names are

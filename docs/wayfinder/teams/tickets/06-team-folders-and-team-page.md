@@ -9,10 +9,12 @@ blocked_by:
 
 Implement the winning prototype for real:
 
-- `/teams` and `/teams/[id]` (final route shape from ticket 05): roster, role controls, invite links,
-  the per-team "edit each other's decks" switch, leave and delete.
-- Team Folders on `/decks`: create, rename, delete, move decks in and out through the guards from
-  ticket 04.
+- `/teams` (a list showing "run by ..." under each team and your role) and the team page, per the verdict
+  in ticket 05: tabs for Decks, People and Settings with a right-hand sidebar. Roster, role controls,
+  invite links, leave and delete. No edit-each-other's-decks switch (not in Phase A).
+- Team Folders: create (with an audience), rename, delete an empty one, move decks in and out through the
+  guards from ticket 04. On `/decks` the only change is the Folder picker's `Team: {name}` section and the
+  Team-only pill; nothing else team-shaped lives on My decks.
 - A recent-changes feed from `deck_versions` (author, deck, when), built on `buildHistory`'s diffs
   (`src/lib/decks/history.ts`) so a change reads the same as it does on a deck's own History tab.
   Needs the author on the version row or a derivation; if `deck_versions` has no `savedBy`, decide whether

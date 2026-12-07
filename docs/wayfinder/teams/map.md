@@ -116,6 +116,10 @@ Phase C, Match records
     Invites per Team. Names are non-unique labels.
   - Nothing public. Tiered roster: Viewers see Owners, Competitors and a Viewer count, not each other.
   - Last Owner cannot leave. Team deletion unfiles every deck back to its creator.
+- **Prototype verdict, ticket 05, 2026-12-07.** Teams is its own area (nav item, `/teams` list, team page);
+  My decks changes only by a team section in its Folder picker and a Team-only pill. Team page layout is
+  tabs (Decks, People, Settings) plus a right-hand sidebar. Team Folders get an **audience** (Everyone, or
+  Owners and Competitors); a Competitor deletes only empty folders; Team Folders live in their own table.
 
 ## Out of scope
 

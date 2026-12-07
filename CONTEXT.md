@@ -408,6 +408,7 @@ _Avoid_: teammate, user (when you mean someone on a particular Team)
 
 **Role**:
 What a Member may do on one Team: **Owner**, **Competitor** or **Viewer**, one per Member per Team.
+
 - **Owner** manages the Team: Invites, Roles, removals, rename and delete. A Team always has at
   least one, and any Owner can promote anyone to Owner.
 - **Competitor** contributes: files their own decks in and out, and manages Team Folders. A Team role
@@ -418,7 +419,8 @@ _Avoid_: admin, editor, co-owner, collaborator
 
 **Team Folder**:
 A flat **Folder** owned by the Team, not by whoever made it. A deck is in at most one Folder, so filing
-a deck into a Team Folder replaces its personal Folder. The plain word Folder still means a personal one.
+a deck into a Team Folder replaces its personal Folder. Its **audience** is Everyone or Owners and
+Competitors: Viewers cannot see decks in the second kind. The plain word Folder still means a personal one.
 _Avoid_: shared folder (Shared is a visibility word), team collection
 
 **Team deck**:
@@ -428,7 +430,8 @@ returns it unfiled to its creator.
 _Avoid_: shared deck, co-owned deck
 
 **Team-only**:
-The **effective** visibility of a Team deck: readable by Members and its creator, absent from every
+The **effective** visibility of a Team deck: readable by the Members its folder's audience allows and by
+its creator, absent from every
 browse and search surface, and a 404 to anyone else. Computed from where the deck is filed and never
 written to the deck's own `visibility`, so taking the deck out restores whatever it was. A visibility
 state, not a fourth tier, and not **Shared** or **Unlisted**.
