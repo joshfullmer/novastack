@@ -14,6 +14,7 @@ import {
 	listVersions,
 	renameDeck,
 	setDeckVisibility,
+	TEAM_ONLY_MESSAGE,
 	unlikeDeck
 } from '#lib/server/db/decks.js';
 import { featuresFor } from '#lib/server/db/entitlements.js';
@@ -80,7 +81,7 @@ export const load: PageServerLoad = async (event) => {
 	if (event.params.code !== shareCode) return redirect(301, `/d/${shareCode}`);
 
 	const isOwner = event.locals.user?.id === deck.ownerId;
-	const teamInfo = await getDeckTeamInfo(event.locals.db, deck);
+	const teamInfo = await getDeckTeamInfo(event.locals.db, deck, event.locals.user?.id ?? null);
 	// A Team deck's page differs by who asks, so it is never stored or shared by a cache.
 	if (teamInfo) event.setHeaders({ 'cache-control': 'private, no-store' });
 
@@ -174,7 +175,9 @@ export const actions: Actions = {
 		} catch {
 			return fail(400, { message: 'Invalid visibility' });
 		}
-		await setDeckVisibility(event.locals.db, deckId, visibility);
+		if (!(await setDeckVisibility(event.locals.db, deckId, visibility))) {
+			return fail(400, { message: TEAM_ONLY_MESSAGE });
+		}
 	},
 
 	duplicate: async (event) => {

@@ -12,6 +12,7 @@
 	 * sits empty (falls back to the first Legend, or the first Main Deck entry, before anything's
 	 * been hovered).
 	 */
+	import { AUDIENCE_LABEL } from '#lib/teams/roles.js';
 	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
@@ -294,6 +295,20 @@
 
 			<!-- Main column -->
 			<div class="min-w-0">
+				{#if data.teamInfo}
+					<p
+						class="mb-4 rounded-md border border-neon-dim/60 bg-surface px-3 py-2 text-sm text-body"
+						role="note"
+					>
+						<span class="font-medium text-neon">Team deck.</span>
+						Shown to {AUDIENCE_LABEL[data.teamInfo.audience].toLowerCase()} of
+						{#if data.teamInfo.teamCode}
+							<a href="/teams/{data.teamInfo.teamCode}" class="text-bright hover:underline"
+								>{data.teamInfo.teamName}</a
+							>{:else}{data.teamInfo.teamName}{/if}, in “{data.teamInfo.folderName}”. It isn’t
+						public.
+					</p>
+				{/if}
 				<div class="mb-4 flex flex-wrap items-center justify-between gap-4">
 					<div class="min-w-0">
 						{#if renaming}
@@ -331,7 +346,13 @@
 						<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">
 							<span>by {data.ownerName}</span>
 							<span>·</span>
-							{#if data.isOwner}
+							{#if data.teamInfo}
+								<!-- In a Team Folder: Team-only, whatever the deck's own visibility says (ADR 0005). Not
+								     a choice while it is filed, so not a control: taking it out brings the choice back. -->
+								<span class="text-neon" title="Take it out of the team folder to choose"
+									>Team-only</span
+								>
+							{:else if data.isOwner}
 								<form method="POST" action={actionHref('visibility')} use:enhance>
 									<select
 										name="visibility"

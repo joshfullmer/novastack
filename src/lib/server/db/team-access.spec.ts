@@ -143,12 +143,26 @@ describe('Duplicate', () => {
 });
 
 describe('getDeckTeamInfo', () => {
-	it('names the folder and audience for a filed deck, and nothing for a plain one', async () => {
-		expect(await getDeckTeamInfo(db, await deck(WORLD.filedClosed.code))).toEqual({
+	it('names the folder, audience and Team for a filed deck, and nothing for a plain one', async () => {
+		expect(await getDeckTeamInfo(db, await deck(WORLD.filedClosed.code), WORLD.ana)).toEqual({
 			folderName: 'Closed',
 			audience: 'competitors',
-			teamId: WORLD.team
+			teamName: 'Night Shift',
+			teamCode: 'k7m2qx9v4t'
 		});
-		expect(await getDeckTeamInfo(db, await deck(WORLD.plainPublic.code))).toBeNull();
+		expect(await getDeckTeamInfo(db, await deck(WORLD.plainPublic.code), WORLD.ana)).toBeNull();
+	});
+
+	it('hands the Team’s code only to a Member of it, never to a signed-out or outside reader', async () => {
+		const filed = await deck(WORLD.filedPublic.code);
+		expect((await getDeckTeamInfo(db, filed, WORLD.vi))?.teamCode).toBe('k7m2qx9v4t');
+		expect((await getDeckTeamInfo(db, filed, WORLD.cy))?.teamCode).toBeNull();
+		expect((await getDeckTeamInfo(db, filed, null))?.teamCode).toBeNull();
+		expect((await getDeckTeamInfo(db, filed))?.teamCode).toBeNull();
+	});
+
+	it('never carries the Team’s internal id', async () => {
+		const info = await getDeckTeamInfo(db, await deck(WORLD.filedPublic.code), WORLD.ana);
+		expect(JSON.stringify(info)).not.toContain(WORLD.team);
 	});
 });

@@ -45,7 +45,8 @@ export type TeamFailure =
 	| 'invalid-invite'
 	| 'forbidden'
 	| 'not-found'
-	| 'last-owner';
+	| 'last-owner'
+	| 'not-empty';
 export type Failure = { ok: false; reason: TeamFailure; message: string };
 const fail = (reason: TeamFailure, message: string): Failure => ({ ok: false, reason, message });
 

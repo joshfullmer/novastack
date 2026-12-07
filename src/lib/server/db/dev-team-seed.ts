@@ -317,6 +317,50 @@ export function buildTeamSeedSql(options: SeedOptions) {
 	let deckCount = 0;
 	const usage = { teams: 0, members: 0, decks: 0, invites: 0 };
 
+	/**
+	 * A deck with one to three saves. Each save after the first swaps two cards of the one before, so the
+	 * Team's "recent changes" read like real tuning (+6 −6) rather than a different deck every time.
+	 */
+	const addDeck = (owner: string, folderId: string | null) => {
+		deckCount += 1;
+		usage.decks += 1;
+		const deckId = `${SEED_PREFIX}d_${String(deckCount).padStart(4, '0')}`;
+		const savedAt = now - Math.floor(rand() * 20) * DAY - Math.floor(rand() * 20) * 3600_000;
+		// Stored visibility varies on purpose: filing makes a deck Team-only whatever it says.
+		const visibility = (['private', 'unlisted', 'public'] as const)[deckCount % 3];
+		deckRows.push([
+			deckId,
+			owner,
+			`${titleCase(pick(ADJECTIVES))} ${pick(DECK_WORDS)}`,
+			visibility,
+			savedAt - 5 * DAY,
+			folderId,
+			randomShareCode()
+		]);
+		const legends = sample(options.legends, 3).map((cardSlug) => ({ cardSlug }));
+		const versions = 1 + (deckCount % 3);
+		let slugs = sample(options.cards, 14);
+		for (let v = 0; v < versions; v += 1) {
+			if (v > 0) {
+				const keep = slugs.slice(2);
+				slugs = [
+					...keep,
+					...sample(
+						options.cards.filter((slug) => !keep.includes(slug)),
+						2
+					)
+				];
+			}
+			versionRows.push([
+				`${deckId}_v${v + 1}`,
+				deckId,
+				JSON.stringify(slugs.map((cardSlug) => ({ cardSlug, quantity: 3 }))),
+				JSON.stringify(legends),
+				savedAt - (versions - 1 - v) * DAY
+			]);
+		}
+	};
+
 	const specs = [...TEAMS, ...(options.atCap && options.me ? FILLERS : [])];
 	let cursor = 0;
 	for (const spec of specs) {
@@ -374,36 +418,7 @@ export function buildTeamSeedSql(options: SeedOptions) {
 				folder.audience,
 				created + DAY
 			]);
-			for (let n = 0; n < folder.decks; n += 1) {
-				deckCount += 1;
-				usage.decks += 1;
-				const deckId = `${SEED_PREFIX}d_${String(deckCount).padStart(4, '0')}`;
-				const owner = pick(filers);
-				const savedAt = now - Math.floor(rand() * 20) * DAY - Math.floor(rand() * 20) * 3600_000;
-				// Stored visibility varies on purpose: filing makes a deck Team-only whatever it says.
-				const visibility = (['private', 'unlisted', 'public'] as const)[deckCount % 3];
-				deckRows.push([
-					deckId,
-					owner,
-					`${titleCase(pick(ADJECTIVES))} ${pick(DECK_WORDS)}`,
-					visibility,
-					savedAt - 5 * DAY,
-					folderId,
-					randomShareCode()
-				]);
-				const legends = sample(options.legends, 3).map((cardSlug) => ({ cardSlug }));
-				const versions = 1 + (deckCount % 3);
-				for (let v = 0; v < versions; v += 1) {
-					const entries = sample(options.cards, 14).map((cardSlug) => ({ cardSlug, quantity: 3 }));
-					versionRows.push([
-						`${deckId}_v${v + 1}`,
-						deckId,
-						JSON.stringify(entries),
-						JSON.stringify(legends),
-						savedAt - (versions - 1 - v) * DAY
-					]);
-				}
-			}
+			for (let n = 0; n < folder.decks; n += 1) addDeck(pick(filers), folderId);
 		});
 
 		if (spec.invites) {
@@ -433,6 +448,12 @@ export function buildTeamSeedSql(options: SeedOptions) {
 			invite('competitor', 'revoked', 2);
 			invite('viewer', 'used', 3);
 		}
+	}
+
+	// Decks of your own that are filed nowhere, for the "file a deck here" pickers to offer.
+	for (const owner of [signable.owner.id, signable.competitor.id, options.me?.id]) {
+		if (!owner) continue;
+		for (let n = 0; n < 3; n += 1) addDeck(owner, null);
 	}
 
 	statements.push(

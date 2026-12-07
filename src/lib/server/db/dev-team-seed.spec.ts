@@ -78,6 +78,17 @@ describe('the Teams mock data', () => {
 		).toEqual([]);
 	});
 
+	it('leaves the signable accounts and the developer a few unfiled decks to file', () => {
+		const { rows } = seeded();
+		const unfiled = rows<{ owner_id: string; n: number }>(
+			`SELECT owner_id, count(*) n FROM decks WHERE team_folder_id IS NULL GROUP BY owner_id`
+		);
+		expect(unfiled.map((r) => r.owner_id).sort()).toEqual(
+			[ME.id, `${SEED_PREFIX}u_001`, `${SEED_PREFIX}u_002`].sort()
+		);
+		expect(unfiled.every((r) => r.n === 3)).toBe(true);
+	});
+
 	it('gives every filed deck a version and leaves no personal folder set', () => {
 		const { rows } = seeded();
 		expect(

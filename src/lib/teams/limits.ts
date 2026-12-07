@@ -38,3 +38,17 @@ export function cleanTeamName(
 	}
 	return { ok: true, name };
 }
+
+/** A Team Folder's name, in the same words: trimmed, 1 to 40 characters, not unique within a Team. */
+export const FOLDER_NAME_MAX = 40;
+export function cleanFolderName(
+	raw: unknown
+): { ok: true; name: string } | { ok: false; message: string } {
+	if (typeof raw !== 'string') return { ok: false, message: 'Give the folder a name' };
+	const name = raw.trim();
+	if (name.length === 0) return { ok: false, message: 'Give the folder a name' };
+	if ([...name].length > FOLDER_NAME_MAX) {
+		return { ok: false, message: `A folder name is at most ${FOLDER_NAME_MAX} characters` };
+	}
+	return { ok: true, name };
+}

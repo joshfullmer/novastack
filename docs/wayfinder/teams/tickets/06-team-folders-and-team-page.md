@@ -1,5 +1,5 @@
 ---
-status: open
+status: closed
 type: task
 blocked_by:
   [03-membership-invites-and-roles, 04-permission-and-visibility-guards, 05-prototype-the-team-ui]
@@ -58,10 +58,46 @@ Carried over from ticket 03 (`src/lib/server/db/teams.ts` is the data layer; cal
 - Found while building: a form action's bare `?/name` drops the page's query, so a role change on page 2 of a search
   would reset it. People's forms build their action from the current query (`act()`), and the e2e asserts it.
 
-**Slice 2, Team Folders: open.** Folders (create, rename, delete, audience), filing and unfiling, the Decks section as
-the team's front door, the `/decks` Folder picker section and Team-only pill, disabling the visibility selector on a
-Team deck, and the recent-changes feed.
+**Slice 2, Team Folders: done.**
+
+- **Decks section** is the team's front door (`/teams/[code]`; People and Settings sit beside it). Per folder: name,
+  audience, deck count, the decks with Legend art and creator, a form to file one of your own unfiled decks, a "Take
+  out" on your own, and, for Owners and Competitors, Edit (rename, audience, delete). Creating a folder takes a name and
+  an audience (default Owners and Competitors).
+- **Rules held in the statement, not a count**: a Competitor's delete or audience change of an "empty" folder carries
+  `AND NOT EXISTS (a deck in it)`, so a deck filed in the gap stops it (tested by interleaving a write before the
+  statement); filing carries "you own this deck" and "you are an Owner or Competitor of that folder's Team _now_", so
+  someone removed or demoted mid-file cannot leave a deck filed. Filing clears `folder_id` in the same write and
+  `moveDeckToFolder` clears `team_folder_id`, so a deck is never in both. Unfiling is open to every Role, a Viewer
+  demoted since included.
+- **Filtered in the query by Role**: `listTeamFolders`, `listTeamDecks` and `listRecentChanges` take the reader's Role,
+  so a Viewer's response holds nothing from an Owners-and-Competitors folder (mutation-checked).
+- **Recent changes** are built on `diffVersions`, the same diff as a deck's History tab. **The author is the deck's
+  creator, derived, not a new column**: nobody edits another's deck in Phase A. If co-editing lands, the version row needs
+  its own author and `listRecentChanges` is the one place that assumes otherwise.
+- **My Decks**: Folder picker gains `Team: {name}` groups (Owner/Competitor folders, plus the one a deck is in; two
+  same-named teams are told apart by "run by"); a filed deck shows a **Team-only** pill and a static "Visibility:
+  Team-only" in its menu. Nothing else changed there.
+- **Deck page**: a "Team deck. Shown to ... of {Team}, in {folder}. It isn't public." note, a Team-only label instead of
+  the visibility selector, and a link to the team only for a Member (`getDeckTeamInfo` hands out the code only to one;
+  it never returns the team's internal id). `setDeckVisibility` refuses a filed deck **in the statement** (so a
+  hand-posted form is refused too), and the stored value is kept for when it comes out.
+- Tests: `team-folders.spec.ts` (41, with five mutation checks), `team-access.spec.ts` (+2),
+  `dev-team-seed.spec.ts` (14), and `e2e/teams.spec.ts` (5: the new one files a deck, sees Team-only, has a Viewer
+  refused then admitted when an Owner widens the folder, takes it out, and deletes the empty folder).
+- Seed data now gives `seed.owner`, `seed.competitor` and `--me` three unfiled decks each, and saves that swap two
+  cards, so the feed reads like tuning.
+
+**Not done, on purpose**: no cap on folders per team (only Owners and Competitors can create them, and they hold no
+data); no paging of the Decks section (300-deck guard); Competitors are not paged on People.
+
+**Local e2e note**: with a dev server open on the same local D1, Playwright runs now and then fail with miniflare's
+"internal error" (`scripts/lib/d1.ts` documents it). A rerun passes. It is not the app.
 
 ## Resolution
 
-_(open)_
+Closed. Phase A is shippable: a person can start a team, invite others by link, hold roles, file their decks in Team
+Folders (Team-only, creator-owned, taken back at will), and the team can read them and see what changed. Detail in
+Progress above; the decisions worth keeping are the in-statement guards (nothing relies on a count staying true), the
+derived author of a change, and that the Role filter lives in each query. What Phase A still has not had is a real
+user: that is the point of stopping here before Phase B.

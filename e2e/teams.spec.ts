@@ -22,6 +22,17 @@ async function register(page: Page, username: string, from = '/auth/register') {
 	await expect(page).toHaveURL(/\/decks/);
 }
 
+/**
+ * Opens `/teams` and starts a team. Waits for the page to be quiet first: the name field is a controlled
+ * input, so text typed before the page hydrates is reset by it, and a test is faster than a person.
+ */
+async function startTeam(page: Page, name: string) {
+	await page.goto('/teams');
+	await page.waitForLoadState('networkidle');
+	await page.getByLabel('Team name').fill(name);
+	await page.getByRole('button', { name: 'Create team' }).click();
+}
+
 async function newPerson(browser: Browser) {
 	const context = await browser.newContext();
 	return { page: await context.newPage(), username: unique() };
@@ -35,12 +46,11 @@ test.describe('teams', () => {
 		await register(owner.page, owner.username);
 
 		// Create a team.
-		await owner.page.goto('/teams');
 		const teamName = `Crew ${owner.username}`;
-		await owner.page.getByLabel('Team name').fill(teamName);
-		await owner.page.getByRole('button', { name: 'Create team' }).click();
-		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}\/people$/);
+		await startTeam(owner.page, teamName);
+		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}$/);
 		await expect(owner.page.getByRole('heading', { name: teamName, level: 1 })).toBeVisible();
+		await owner.page.getByRole('link', { name: 'People' }).click();
 
 		// Make a Viewer invite and read its link.
 		await owner.page.getByLabel('Join as').selectOption('viewer');
@@ -63,7 +73,8 @@ test.describe('teams', () => {
 		const joinPath = new URL(link).pathname;
 		await expect(joiner.page).toHaveURL(new RegExp(`${joinPath}$`));
 		await joiner.page.getByRole('button', { name: `Join ${teamName}` }).click();
-		await expect(joiner.page).toHaveURL(/\/teams\/[a-z0-9]{10}\/people$/);
+		await expect(joiner.page).toHaveURL(/\/teams\/[a-z0-9]{10}$/);
+		await joiner.page.getByRole('link', { name: 'People' }).click();
 
 		// A Viewer sees the people running the team and themselves, with no controls.
 		await expect(
@@ -81,7 +92,7 @@ test.describe('teams', () => {
 		).toBeVisible();
 
 		// The Owner finds the new Viewer by search, makes them a Competitor, then removes them.
-		const people = new URL(joiner.page.url()).pathname;
+		const people = `${new URL(joiner.page.url()).pathname}`;
 		await owner.page.goto(`${people}?q=${joiner.username}`);
 		const viewers = owner.page.locator('#viewers');
 		await expect(viewers.getByText(joiner.username, { exact: true })).toBeVisible();
@@ -112,9 +123,7 @@ test.describe('teams', () => {
 	}) => {
 		const owner = await newPerson(browser);
 		await register(owner.page, owner.username);
-		await owner.page.goto('/teams');
-		await owner.page.getByLabel('Team name').fill('Doomed');
-		await owner.page.getByRole('button', { name: 'Create team' }).click();
+		await startTeam(owner.page, 'Doomed');
 		await owner.page.getByRole('link', { name: 'Settings' }).click();
 
 		await expect(owner.page.getByText('You’re the only Owner')).toBeVisible();
@@ -129,10 +138,8 @@ test.describe('teams', () => {
 	test('a stranger gets a 404 for a team, and a dead invite says so', async ({ browser }) => {
 		const owner = await newPerson(browser);
 		await register(owner.page, owner.username);
-		await owner.page.goto('/teams');
-		await owner.page.getByLabel('Team name').fill('Private');
-		await owner.page.getByRole('button', { name: 'Create team' }).click();
-		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}\/people$/);
+		await startTeam(owner.page, 'Private');
+		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}$/);
 		const path = new URL(owner.page.url()).pathname;
 
 		const stranger = await newPerson(browser);
@@ -155,5 +162,90 @@ test.describe('teams', () => {
 		await person.page.getByLabel('Password').fill(PASSWORD);
 		await person.page.getByRole('button', { name: 'Sign in', exact: true }).click();
 		await expect(person.page).toHaveURL(/\/teams$/);
+	});
+
+	test('a Competitor files a deck, it turns Team-only, and an Owner decides who sees it', async ({
+		browser
+	}) => {
+		const owner = await newPerson(browser);
+		await register(owner.page, owner.username);
+
+		// A deck to file: "+ New deck" makes an empty one and opens its editor.
+		await owner.page.getByRole('button', { name: '+ New deck' }).click();
+		await expect(owner.page).toHaveURL(/\/decks\/[0-9a-f-]+\/edit/);
+
+		await startTeam(owner.page, 'Lists team');
+		await expect(owner.page).toHaveURL(/\/teams\/[a-z0-9]{10}$/);
+		const teamPath = new URL(owner.page.url()).pathname;
+		await expect(owner.page.getByText('No folders yet.')).toBeVisible();
+
+		// A folder only Owners and Competitors can see (the default).
+		await owner.page.getByLabel('Name').fill('Tournament lists');
+		await owner.page.getByRole('button', { name: 'Create folder' }).click();
+		await expect(owner.page.getByText('Created “Tournament lists”.')).toBeVisible();
+		const folder = owner.page.locator('section[data-folder]', { hasText: 'Tournament lists' });
+		await expect(
+			folder.getByText('Shown to owners and competitors', { exact: true })
+		).toBeVisible();
+
+		// File the deck: it is listed, and it is Team-only on My Decks and on its own page.
+		await folder.getByLabel('Deck to file').selectOption({ label: 'New deck' });
+		await folder.getByRole('button', { name: 'File deck' }).click();
+		await expect(folder.getByRole('link', { name: 'New deck' })).toBeVisible();
+		await expect(folder.getByRole('button', { name: 'Take out' })).toBeVisible();
+
+		await owner.page.goto('/decks');
+		await expect(owner.page.getByText('Team-only', { exact: true }).first()).toBeVisible();
+		await owner.page.goto(teamPath);
+		await folder.getByRole('link', { name: 'New deck' }).click();
+		await expect(owner.page.getByRole('note')).toContainText('Team deck.');
+		await expect(owner.page.getByRole('note')).toContainText('It isn’t public.');
+		await expect(owner.page.locator('select[name=visibility]')).toHaveCount(0);
+		const deckPath = new URL(owner.page.url()).pathname;
+
+		// A Viewer joins: the folder is not theirs to read, and nor is the deck.
+		await owner.page.goto(`${teamPath}/people`);
+		await owner.page.getByLabel('Join as').selectOption('viewer');
+		await owner.page.getByRole('button', { name: 'Create invite link' }).click();
+		const link = await owner.page.getByLabel('Invite link').first().inputValue();
+		const viewer = await newPerson(browser);
+		await viewer.page.goto(link);
+		await viewer.page.getByRole('link', { name: 'Create account' }).click();
+		await viewer.page.getByLabel('Username').fill(viewer.username);
+		await viewer.page.getByLabel('Password').fill(PASSWORD);
+		await viewer.page.getByLabel('Email').fill(`${viewer.username}@example.test`);
+		await viewer.page.getByRole('button', { name: 'Register', exact: true }).click();
+		await viewer.page.getByRole('button', { name: /^Join/ }).click();
+		await expect(viewer.page).toHaveURL(teamPath);
+		await expect(viewer.page.getByText('No folders yet.')).toBeVisible();
+		await expect(viewer.page.getByText('Tournament lists')).toHaveCount(0);
+		expect((await viewer.page.goto(deckPath))?.status()).toBe(404);
+
+		// The Owner widens the folder to everyone. It has a deck in it, which an Owner may do.
+		await owner.page.goto(teamPath);
+		await folder.getByText('Edit', { exact: true }).click();
+		await folder.getByLabel('Shown to').selectOption('everyone');
+		await expect(owner.page.getByText('Updated who sees that folder.')).toBeVisible();
+		await expect(folder.getByText('Shown to everyone on the team', { exact: true })).toBeVisible();
+
+		await viewer.page.goto(teamPath);
+		await expect(viewer.page.getByRole('link', { name: 'New deck' })).toBeVisible();
+		expect((await viewer.page.goto(deckPath))?.status()).toBe(200);
+		await expect(viewer.page.getByRole('note')).toContainText('Team deck.');
+
+		// The creator takes it back out: unfiled, and the visibility choice is theirs again.
+		await owner.page.goto(teamPath);
+		await folder.getByRole('button', { name: 'Take out' }).click();
+		await expect(folder.getByText('Nothing filed here yet.')).toBeVisible();
+		expect((await viewer.page.goto(deckPath))?.status()).toBe(403);
+		await owner.page.goto(deckPath);
+		await expect(owner.page.locator('select[name=visibility]')).toHaveCount(1);
+
+		// An empty folder can be deleted, after asking.
+		await owner.page.goto(teamPath);
+		await folder.getByText('Edit', { exact: true }).click();
+		await folder.locator('summary', { hasText: 'Delete folder' }).click();
+		await folder.getByRole('button', { name: 'Delete Tournament lists' }).click();
+		await expect(owner.page.getByText('No folders yet.')).toBeVisible();
 	});
 });

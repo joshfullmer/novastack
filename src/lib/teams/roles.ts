@@ -34,3 +34,9 @@ export const ROLE_BLURB: Record<TeamRole, string> = {
 	competitor: 'Files their own decks and manages team folders.',
 	viewer: 'Reads what the team shares. Files nothing.'
 };
+
+/** Who a folder's decks are shown to, in the words a person picks it by. */
+export const AUDIENCE_LABEL: Record<FolderAudience, string> = {
+	everyone: 'Everyone on the team',
+	competitors: 'Owners and Competitors'
+};

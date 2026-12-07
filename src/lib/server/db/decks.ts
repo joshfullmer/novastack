@@ -157,9 +157,23 @@ export async function setDeckGuide(db: Db, deckId: string, guide: string | null)
 	await db.update(decks).set({ guide }).where(eq(decks.id, deckId));
 }
 
+/**
+ * Sets what a deck's creator chose: public, unlisted or private. **Not while it is in a Team Folder**:
+ * there it is Team-only whatever it says (ADR 0005), and its stored value is kept as it was so that taking
+ * it out restores it. The condition is in the statement, so a form posted by hand is refused too, and a
+ * deck filed a moment before cannot have its choice rewritten. Returns whether it was set.
+ */
 export async function setDeckVisibility(db: Db, deckId: string, visibility: Visibility) {
-	await db.update(decks).set({ visibility }).where(eq(decks.id, deckId));
+	const set = await db
+		.update(decks)
+		.set({ visibility })
+		.where(and(eq(decks.id, deckId), isNull(decks.teamFolderId)))
+		.returning({ id: decks.id });
+	return set.length > 0;
 }
+
+export const TEAM_ONLY_MESSAGE =
+	'This deck is Team-only while it is filed in a team folder. Take it out to change who can see it';
 
 export async function deleteDeck(db: Db, deckId: string) {
 	await db.delete(decks).where(eq(decks.id, deckId));

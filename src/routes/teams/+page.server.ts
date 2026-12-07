@@ -16,6 +16,6 @@ export const actions: Actions = {
 		const made = await createTeam(event.locals.db, user.id, formData.get('name'));
 		if (!made.ok)
 			return fail(400, { message: made.message, name: String(formData.get('name') ?? '') });
-		return redirect(303, `/teams/${made.team.code}/people`);
+		return redirect(303, `/teams/${made.team.code}`);
 	}
 };

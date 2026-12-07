@@ -8,6 +8,7 @@
 
 	const base = $derived(`/teams/${data.team.code}`);
 	const sections = $derived([
+		{ href: base, label: 'Decks' },
 		{ href: `${base}/people`, label: 'People' },
 		{ href: `${base}/settings`, label: 'Settings' }
 	]);

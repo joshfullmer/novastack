@@ -49,7 +49,7 @@ describe('/d/[code] for a deck in an `everyone` Team Folder (stored public)', ()
 			const data = await open(code, reader);
 			expect(data).toMatchObject({
 				deckName: 'Filed public',
-				teamInfo: { folderName: 'Open', audience: 'everyone', teamId: WORLD.team }
+				teamInfo: { folderName: 'Open', audience: 'everyone', teamName: 'Night Shift' }
 			});
 		}
 		expect(headers['cache-control']).toBe('private, no-store');

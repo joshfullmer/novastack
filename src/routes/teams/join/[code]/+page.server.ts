@@ -20,6 +20,6 @@ export const actions: Actions = {
 		const joined = await redeemInvite(event.locals.db, user.id, event.params.code);
 		if (!joined.ok) return fail(400, { message: joined.message });
 		const code = await getTeamCode(event.locals.db, joined.teamId);
-		return redirect(303, code ? `/teams/${code}/people` : '/teams');
+		return redirect(303, code ? `/teams/${code}` : '/teams');
 	}
 };

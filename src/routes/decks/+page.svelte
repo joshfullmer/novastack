@@ -95,6 +95,43 @@
 	}
 	const visibleDecks = $derived(decksInFolder(currentFolderId));
 
+	/** Team Folders by id: names a deck's Team in its pill, and groups the picker by Team. */
+	const teamFolderById = $derived(new Map(data.teamFolders.map((folder) => [folder.id, folder])));
+	/** Where you may file: Owner and Competitor folders, plus the one a deck is already in, so the
+	 * picker always shows where it is even after a demotion. */
+	function pickableTeamFolders(deck: { teamFolderId: string | null }) {
+		return data.teamFolders.filter((folder) => folder.canFile || folder.id === deck.teamFolderId);
+	}
+	function teamGroups(deck: { teamFolderId: string | null }) {
+		const all: {
+			code: string;
+			label: string;
+			teamName: string;
+			folders: typeof data.teamFolders;
+		}[] = [];
+		for (const folder of pickableTeamFolders(deck)) {
+			let group = all.find((other) => other.code === folder.teamCode);
+			if (!group) {
+				group = {
+					code: folder.teamCode,
+					label: folder.teamName,
+					teamName: folder.teamName,
+					folders: []
+				};
+				all.push(group);
+			}
+			group.folders.push(folder);
+		}
+		// Same name twice: say who runs each, or the picker offers two identical groups.
+		for (const group of all) {
+			if (all.filter((other) => other.teamName === group.teamName).length > 1) {
+				const runBy = group.folders[0].runBy;
+				if (runBy) group.label = `${group.teamName}, run by ${runBy}`;
+			}
+		}
+		return all;
+	}
+
 	function submitMove(deckId: string, folderId: string | null) {
 		moveDeckIdInput.value = deckId;
 		moveFolderIdInput.value = folderId ?? '';
@@ -141,11 +178,30 @@
 	</form>
 {/snippet}
 
+{#snippet visibilityPill(
+	deck: { visibility: string; teamFolderId: string | null },
+	padding: string
+)}
+	{#if deck.teamFolderId}
+		{@const folder = teamFolderById.get(deck.teamFolderId)}
+		<!-- Filed in a Team Folder: shared with that Team only, whatever the deck's own visibility says
+		     (ADR 0005). It is not public, so it does not wear the word. -->
+		<span
+			class="rounded-full border border-neon-dim {padding} text-neon"
+			title={folder ? `In “${folder.name}”, ${folder.teamName}` : 'In a team folder'}
+			>Team-only</span
+		>
+	{:else}
+		<span class="rounded-full border border-edge {padding} capitalize">{deck.visibility}</span>
+	{/if}
+{/snippet}
+
 {#snippet actionsMenu(deck: {
 	id: string;
 	name: string;
 	visibility: string;
 	folderId: string | null;
+	teamFolderId: string | null;
 })}
 	<div class="relative shrink-0">
 		<button
@@ -194,29 +250,39 @@
 						>Duplicate</button
 					>
 				</form>
-				<form method="POST" action="?/visibility" use:enhance>
-					<input type="hidden" name="deckId" value={deck.id} />
-					<label
-						class="flex items-center justify-between gap-2 rounded px-2 py-1.5 text-body
-							hover:bg-raised"
+				{#if deck.teamFolderId}
+					<p
+						class="flex items-center justify-between gap-2 rounded px-2 py-1.5 text-muted"
+						title="Team-only while it is filed in a team folder. Take it out to choose."
 					>
 						Visibility
-						<select
-							name="visibility"
-							value={deck.visibility}
-							onchange={(event) => {
-								event.currentTarget.form?.requestSubmit();
-								openMenuId = null;
-							}}
-							class="rounded border border-edge bg-void px-1 py-0.5 text-xs capitalize"
+						<span class="text-xs text-neon">Team-only</span>
+					</p>
+				{:else}
+					<form method="POST" action="?/visibility" use:enhance>
+						<input type="hidden" name="deckId" value={deck.id} />
+						<label
+							class="flex items-center justify-between gap-2 rounded px-2 py-1.5 text-body
+								hover:bg-raised"
 						>
-							<option value="private">Private</option>
-							<option value="unlisted">Unlisted</option>
-							<option value="public">Public</option>
-						</select>
-					</label>
-				</form>
-				{#if sortedFolders.length > 0 || deck.folderId}
+							Visibility
+							<select
+								name="visibility"
+								value={deck.visibility}
+								onchange={(event) => {
+									event.currentTarget.form?.requestSubmit();
+									openMenuId = null;
+								}}
+								class="rounded border border-edge bg-void px-1 py-0.5 text-xs capitalize"
+							>
+								<option value="private">Private</option>
+								<option value="unlisted">Unlisted</option>
+								<option value="public">Public</option>
+							</select>
+						</label>
+					</form>
+				{/if}
+				{#if sortedFolders.length > 0 || deck.folderId || data.teamFolders.length > 0}
 					<form method="POST" action="?/move" use:enhance>
 						<input type="hidden" name="deckId" value={deck.id} />
 						<label
@@ -226,7 +292,7 @@
 							Folder
 							<select
 								name="folderId"
-								value={deck.folderId ?? ''}
+								value={deck.teamFolderId ? `team:${deck.teamFolderId}` : (deck.folderId ?? '')}
 								onchange={(event) => {
 									event.currentTarget.form?.requestSubmit();
 									openMenuId = null;
@@ -236,6 +302,15 @@
 								<option value="">No folder</option>
 								{#each sortedFolders as folder (folder.id)}
 									<option value={folder.id}>{folder.name}</option>
+								{/each}
+								<!-- A Team's folders, grouped by Team. Choosing one files the deck there, which
+								     makes it Team-only; choosing anything else takes it back out. -->
+								{#each teamGroups(deck) as group (group.code)}
+									<optgroup label="Team: {group.label}">
+										{#each group.folders as folder (folder.id)}
+											<option value="team:{folder.id}">{folder.name}</option>
+										{/each}
+									</optgroup>
 								{/each}
 							</select>
 						</label>
@@ -594,9 +669,7 @@
 								{#if deck.savedAt}· updated {deck.savedAt.toLocaleDateString()}{/if}
 							</p>
 							<div class="mt-2 flex items-center justify-between text-xs text-muted">
-								<span class="rounded-full border border-edge px-2 py-0.5 capitalize"
-									>{deck.visibility}</span
-								>
+								{@render visibilityPill(deck, 'px-2 py-0.5')}
 								{@render actionsMenu(deck)}
 							</div>
 						</div>
@@ -707,9 +780,7 @@
 							</a>
 						{/if}
 						<div class="flex items-center gap-3 text-sm text-muted sm:shrink-0">
-							<span class="rounded-full border border-edge px-3 py-1 capitalize"
-								>{deck.visibility}</span
-							>
+							{@render visibilityPill(deck, 'px-3 py-1')}
 							{@render actionsMenu(deck)}
 						</div>
 					</li>

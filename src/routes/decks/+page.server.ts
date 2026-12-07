@@ -6,7 +6,8 @@ import {
 	getDeck,
 	listDecksForOwner,
 	renameDeck,
-	setDeckVisibility
+	setDeckVisibility,
+	TEAM_ONLY_MESSAGE
 } from '#lib/server/db/decks.js';
 import {
 	createFolder,
@@ -17,6 +18,7 @@ import {
 	renameFolder,
 	setFolderVisibility
 } from '#lib/server/db/folders.js';
+import { fileDeck, listMyTeamFolders } from '#lib/server/db/team-folders.js';
 import { RESUME_COOKIE } from '#lib/decks/draft.js';
 import { legendRefsFromJson } from '#lib/decks/schema.js';
 import { readViewPref } from '#lib/server/view-pref.js';
@@ -82,6 +84,7 @@ export const load: PageServerLoad = async (event) => {
 
 	const owned = await listDecksForOwner(event.locals.db, event.locals.user.id);
 	const folders = await listFoldersForOwner(event.locals.db, event.locals.user.id);
+	const teamFolders = await listMyTeamFolders(event.locals.db, event.locals.user.id);
 
 	return {
 		decks: owned.map(({ deck, version }) => ({
@@ -90,6 +93,8 @@ export const load: PageServerLoad = async (event) => {
 			name: deck.name,
 			visibility: deck.visibility,
 			folderId: deck.folderId,
+			/** In a Team Folder: Team-only whatever `visibility` says (ADR 0005). */
+			teamFolderId: deck.teamFolderId,
 			cardCount: version?.entries.reduce((sum, entry) => sum + entry.quantity, 0) ?? 0,
 			// Kept out of `cardCount`: the 40–50 legal range is about the main deck alone, so
 			// folding the 7 in would make every finished deck read as oversized.
@@ -103,6 +108,9 @@ export const load: PageServerLoad = async (event) => {
 			name: folder.name,
 			visibility: folder.visibility
 		})),
+		/** Every Team Folder of your Teams: `canFile` ones are offered by the Folder picker; any one
+		 * names where an already-filed deck is. Only the picker and the Team-only pill use them. */
+		teamFolders,
 		// Shared with /explore — "how I like browsing a list of decks" is one preference, not two.
 		deckView: readViewPref(event.cookies, 'decks-list-view', ['list', 'grid'], 'grid')
 	};
@@ -126,7 +134,9 @@ export const actions: Actions = {
 		} catch {
 			return fail(400, { message: 'Invalid visibility' });
 		}
-		await setDeckVisibility(event.locals.db, deckId, visibility);
+		if (!(await setDeckVisibility(event.locals.db, deckId, visibility))) {
+			return fail(400, { message: TEAM_ONLY_MESSAGE });
+		}
 	},
 
 	duplicate: async (event) => {
@@ -142,6 +152,18 @@ export const actions: Actions = {
 	move: async (event) => {
 		const { deckId, userId, formData } = await requireOwnedDeck(event);
 		const rawFolderId = formData.get('folderId');
+		// `team:<id>` is a Team Folder, in the same picker as the personal ones. Filing clears the personal
+		// folder in the same write, and `moveDeckToFolder` below clears the Team Folder, so it is never both.
+		if (typeof rawFolderId === 'string' && rawFolderId.startsWith('team:')) {
+			const filed = await fileDeck(
+				event.locals.db,
+				userId,
+				deckId,
+				rawFolderId.slice('team:'.length)
+			);
+			if (!filed.ok) return fail(400, { message: filed.message });
+			return;
+		}
 		const folderId = typeof rawFolderId === 'string' && rawFolderId !== '' ? rawFolderId : null;
 		if (folderId) {
 			const folder = await getFolder(event.locals.db, folderId);

@@ -12,7 +12,7 @@ import { and, eq } from 'drizzle-orm';
 import { deckReadAccess, type DeckFiling, type DeckReadResult } from '#lib/teams/permissions.js';
 import type { getDb } from './index.js';
 import type { decks } from './schema.js';
-import { teamFolders, teamMembers } from './schema.js';
+import { teamFolders, teamMembers, teams } from './schema.js';
 
 type Db = ReturnType<typeof getDb>;
 
@@ -47,16 +47,44 @@ export async function deckReadAccessFor(
 	return deckReadAccess(deck, readerId, await getDeckFiling(db, deck, readerId));
 }
 
-/** The Team and folder a deck is filed in, for a page that has to say so; null when it is not filed. */
-export async function getDeckTeamInfo(db: Db, deck: { teamFolderId: string | null }) {
+/**
+ * The Team and folder a deck is filed in, for a page that has to say so; null when it is not filed.
+ *
+ * `teamCode` is for a link to the Team, which only a Member may follow, so it is returned **only when
+ * `readerId` is on that Team**: anyone else who reaches the page (the creator, never on the Team again) is
+ * told the deck is Team-only and where, not handed a code to try. Reading the deck at all has already
+ * been decided by `deckReadAccessFor`.
+ */
+export async function getDeckTeamInfo(
+	db: Db,
+	deck: { teamFolderId: string | null },
+	readerId: string | null = null
+) {
 	if (!deck.teamFolderId) return null;
 	const [row] = await db
 		.select({
 			folderName: teamFolders.name,
 			audience: teamFolders.audience,
-			teamId: teamFolders.teamId
+			teamId: teamFolders.teamId,
+			teamName: teams.name,
+			teamCode: teams.code
 		})
 		.from(teamFolders)
+		.innerJoin(teams, eq(teams.id, teamFolders.teamId))
 		.where(eq(teamFolders.id, deck.teamFolderId));
-	return row ?? null;
+	if (!row) return null;
+	const member = readerId
+		? (
+				await db
+					.select({ role: teamMembers.role })
+					.from(teamMembers)
+					.where(and(eq(teamMembers.teamId, row.teamId), eq(teamMembers.userId, readerId)))
+			)[0]
+		: undefined;
+	return {
+		folderName: row.folderName,
+		audience: row.audience,
+		teamName: row.teamName,
+		teamCode: member ? row.teamCode : null
+	};
 }

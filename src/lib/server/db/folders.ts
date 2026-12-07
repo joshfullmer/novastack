@@ -61,8 +61,13 @@ export async function deleteFolder(db: Db, folderId: string) {
 	await db.delete(deckFolders).where(eq(deckFolders.id, folderId));
 }
 
+/**
+ * Puts a deck in one of its owner's personal folders, or in none. **Also takes it out of any Team Folder**
+ * in the same write: a deck is in at most one of the two, and the personal picker is how its creator
+ * chooses where it lives (`team-folders.ts` is the other half).
+ */
 export async function moveDeckToFolder(db: Db, deckId: string, folderId: string | null) {
-	await db.update(decks).set({ folderId }).where(eq(decks.id, deckId));
+	await db.update(decks).set({ folderId, teamFolderId: null }).where(eq(decks.id, deckId));
 }
 
 /** Every deck in the folder, any visibility — the shared-folder route (`/decks/folders/[id]`)
