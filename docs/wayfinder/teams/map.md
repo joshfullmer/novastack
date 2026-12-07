@@ -10,9 +10,9 @@ tracker: local-markdown
 Players can form **Teams** on Novastack and work together on lists. Delivered in three phases, each
 shippable on its own; a later phase never blocks an earlier one.
 
-- **Phase A, Playgroup.** A signed-in user creates a Team, invites others by link, and assigns roles.
-  A Team owns **shared deck Folders**; members see, and (per role and a per-team switch) edit, what is
-  in them. Team decks never appear in any public surface. This is the swuforge-shaped half and the one
+- **Phase A, Playgroup.** A signed-in user creates a Team, invites others by single-use link, and assigns roles.
+  A Team owns **Team Folders**; Members see what is in them, and each deck stays editable only by its
+  creator. Team decks never appear in any public surface. This is the swuforge-shaped half and the one
   that ports cheaply.
 - **Phase B, Tournament layer.** A Team is a roster that can be read against the Melee data Novastack
   already ingests: members' Standings, Tournament Decks and a team-scoped meta view. swuforge has no
@@ -64,11 +64,13 @@ cheap proof; stop after it if nobody uses it.
      even for admins;
   2. a deck stays in the team and only its creator can take it out;
   3. team decks and their history never appear in public browse, search, sitemap or OG;
-  4. team names unique case-insensitively and distinct from usernames;
-  5. a hard cap on teams per person (swuforge: 3);
-  6. promote and demote a deck between personal and team only at the top level of a folder tree.
+  4. team names unique case-insensitively and distinct from usernames (**not adopted**, ticket 01: we
+     have no directory, so names are non-unique labels);
+  5. a hard cap on teams per person (swuforge: 3; ours is 5, counting Owner and Competitor only);
+  6. promote and demote a deck between personal and team only at the top level of a folder tree (moot:
+     Team Folders are flat).
 - **Roles.** swuforge has OWNER/ADMIN/EDITOR/VIEWER plus a per-folder override that can only lower a
-  role. Starting point here is three (owner, editor, viewer). Settled in ticket 01, not assumed.
+  role. Settled in ticket 01: three (Owner, Competitor, Viewer), no override, no Admin.
 - Consult `sveltekit-svelte5-tailwind` and `svelte-core-bestpractices` skills, and the `svelte` MCP
   server, for anything touching Svelte. Use `/grilling` and `/domain-modeling` for ticket 01 and 10,
   `/prototype` for ticket 05.
@@ -100,6 +102,18 @@ Phase C, Match records
 
 - **Scope settled with the user, 2026-12-06:** a Team means both a playgroup and a tournament roster,
   phased; the plan covers the replay path as Phase C.
+- **Domain model settled, ticket 01, 2026-12-07.** Full detail in the ticket's Resolution; terms in
+  `CONTEXT.md` ("Teams"); ADR `docs/adr/0005`. In short:
+  - Roles: **Owner, Competitor, Viewer**. Several Owners allowed, at least one always. Viewer from day one.
+  - Anyone on a Team is a **Member** (the role names are the three above).
+  - Decks stay creator-owned; the Team owns flat **Team Folders**; filed decks are **Team-only** by
+    effective visibility, never a rewrite. No co-editing in Phase A.
+  - Join by **single-use, revocable, 7-day Invite** the Owner makes and shares directly. Discord and
+    Metafy sign-up are later sources for the same membership.
+  - Caps: 5 teams per person (Owner/Competitor only; Viewer uncapped), no member cap, 200 unredeemed
+    Invites per Team. Names are non-unique labels.
+  - Nothing public. Tiered roster: Viewers see Owners, Competitors and a Viewer count, not each other.
+  - Last Owner cannot leave. Team deletion unfiles every deck back to its creator.
 
 ## Out of scope
 

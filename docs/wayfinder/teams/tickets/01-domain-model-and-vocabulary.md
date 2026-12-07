@@ -1,5 +1,5 @@
 ---
-status: open
+status: closed
 type: grilling
 blocked_by: []
 ---
@@ -37,4 +37,84 @@ Decide, with a recommendation to start from for each:
 
 ## Resolution
 
-_(open)_
+Settled in a grilling session with the user, 2026-12-07. Terms are in `CONTEXT.md` ("Teams (stage 5)");
+the one decision with a lasting reason is `docs/adr/0005-team-decks-stay-creator-owned.md`.
+
+**Terms.** Team; Member (anyone on a Team, any role); Role (Owner, Competitor, Viewer); Team Folder;
+Team deck; Team-only; Invite. Not "admin", "editor", "co-owner", "squad", "guild", "shared deck".
+
+**Roles.** Three, one per Member per Team. This replaces the draft owner/editor/viewer.
+- **Owner**: invites, roles, removals, rename and delete the Team. A Team always has at least one; any
+  Owner can promote anyone to Owner, so "transfer" is promote-then-step-down, with no feature of its own.
+  The last Owner cannot leave, be demoted or be removed.
+- **Competitor**: files their own decks in and out, creates, renames and deletes Team Folders.
+- **Viewer**: read-only, including history and Guides; Duplicate still works.
+- No per-folder override. No Admin. Nobody edits another person's deck in Phase A.
+
+| Action | Owner | Competitor | Viewer |
+|---|---|---|---|
+| See Team Folders and decks, read-only | yes | yes | yes |
+| File own deck in or out | yes | yes | no |
+| Create, rename, delete Team Folders | yes | yes | no |
+| Invites, roles, removals | yes | no | no |
+| Rename or delete the Team | yes | no | no |
+| Leave | yes (not the last Owner) | yes | yes |
+
+**Deck ownership.** The creator keeps `decks.ownerId` and is the only editor. The Team owns folders,
+not decks. When a creator leaves or is removed, their decks return **unfiled** to their personal space
+with their own visibility, and the removal confirmation says so. Duplicate is how a teammate keeps a copy.
+
+**Folder relationship.** A Team Folder is a flat Folder owned by the Team, surviving its creator.
+A deck is in at most one folder: filing replaces its personal folder, and exit lands it unfiled (the
+old folder is not remembered). Deleting a Team Folder unfiles its decks to their creators. No nesting;
+`parentFolderId` stays unused. **Open for ticket 02:** `deck_folders.owner_id` is `NOT NULL` and SQLite
+cannot relax that without rebuilding the table under live data; weigh a nullable `team_id` plus a
+non-null creator against a separate `team_folders` table. The domain answer is the same either way.
+
+**Visibility.** A Team deck is **Team-only** while filed: an effective visibility computed from
+`folderId`, never a rewrite of `decks.visibility`. Outsiders get a 404 (not 403), and the deck is absent
+from browse, search, sitemap, OG and the deck image route. The creator's visibility control is disabled
+with a note. A Team Folder cannot be `shared`.
+
+**Joining.**
+- **Invite**: single-use, revocable before use, expires 7 days after creation, role chosen by the Owner
+  who makes it. Redeemer must be signed in; signed-out visitors go through sign-in and return with the
+  code kept, and the username gate runs first for accounts without one. Redemption is atomic and
+  first-redeemer-wins. Failures (at cap) leave the link unspent. Opening a link for a Team you are
+  already on is a no-op and never changes your role. Links only create memberships; roles change from
+  the roster.
+- Only Owners create Invites. Phase A has no email invites and no join requests.
+- **Seam, not Phase A:** Discord-role and Metafy-status sign-up are future sources that mint a
+  membership through the same path. Roles do not record how someone joined.
+
+**Caps and names.** Constants in one file, so tuning is a code change.
+- **5 teams per person**, counting Owner and Competitor memberships only. Viewer memberships are
+  uncapped. A Viewer Invite is never blocked by the cap.
+- **No member cap**, Viewers especially.
+- **200 unredeemed, unexpired Invites per Team**, to bound a leaked Owner session.
+- Names are display labels: 1-40 characters, trimmed, **not unique**, no name-based URL. A Team is
+  addressed by an opaque short code. This departs from the map's guardrail 4 (swuforge's unique name
+  exists to support a directory, which we do not have). Add uniqueness if a directory ever ships.
+
+**Discovery.** Nothing public. The Team page is members-only and outsiders get a 404. No directory, no
+cross-links from public pages. An Invite preview shows only the Team name and the offered role; a used,
+revoked, expired or unknown code returns the same generic "this invite isn't valid" page.
+- **Tiered roster.** Owners and Competitors see everyone (usernames and roles). Viewers see Owners and
+  Competitors, a count of Viewers, and themselves.
+
+**End of life.**
+- Account deletion while the last Owner of a Team that has other Members: blocked until they promote
+  someone or delete the Team. Deleting the Team is always available.
+- Account deletion as the only Member: the Team is deleted with the account.
+- Account deletion as anyone else: leaves the Team; their decks go with the account (existing cascade),
+  their folders stay.
+- Deleting a Team (any Owner, confirmation names it): all decks return unfiled to their creators with
+  their own visibility, folders and Invites are deleted, Members removed. No deck, version, Guide or
+  Bookmark is lost. No undo.
+
+**For later tickets.** 02: the `owner_id` question above, and `team_invites` is single-use so
+`max_uses`/`uses` collapse to a `redeemed_at`/`redeemed_by` pair; there is no per-team edit switch and no
+`name_key`. 03: the "can a Viewer be pre-assigned by the Invite" question is answered (yes, the Owner
+picks the role), and the edge cases listed there are settled above. 04: 404 for outsiders, effective
+visibility, no co-edit. 05: bulk "make N Viewer links" is a UI question. Phase B: "Competitor" is a Team
+role and says nothing about tournament play; use "Player" for Melee data.

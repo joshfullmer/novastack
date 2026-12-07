@@ -391,6 +391,54 @@ how a Card is named never freezes a stale reading. A player with no registered l
 no Tournament Deck.
 _Avoid_: decklist (ambiguous with a pasted Deck), event deck, pro deck
 
+### Teams
+
+A **Team** lets a handful of players, or a creator and their audience, keep lists in one place without
+giving anyone else a way to change them. Nothing about a Team is public, and a Team never shares a
+**Collection** (`docs/adr/0003`).
+
+**Team**:
+A named group of signed-in users who share **Team Folders**. A display label, not unique, with no
+name-based URL; addressed by an opaque short code. Never listed, browsable or searchable.
+_Avoid_: group, squad, club, guild, org
+
+**Member**:
+Anyone on a Team, in any **Role**. Distinct from the Competitor role, which is only one kind of Member.
+_Avoid_: teammate, user (when you mean someone on a particular Team)
+
+**Role**:
+What a Member may do on one Team: **Owner**, **Competitor** or **Viewer**, one per Member per Team.
+- **Owner** manages the Team: Invites, Roles, removals, rename and delete. A Team always has at
+  least one, and any Owner can promote anyone to Owner.
+- **Competitor** contributes: files their own decks in and out, and manages Team Folders. A Team role
+  only; it says nothing about playing in a **Tournament** (Melee data says **Player**).
+- **Viewer** reads: Team Folders, decks, history and Guides. Cannot contribute.
+
+_Avoid_: admin, editor, co-owner, collaborator
+
+**Team Folder**:
+A flat **Folder** owned by the Team, not by whoever made it. A deck is in at most one Folder, so filing
+a deck into a Team Folder replaces its personal Folder. The plain word Folder still means a personal one.
+_Avoid_: shared folder (Shared is a visibility word), team collection
+
+**Team deck**:
+A **Deck** currently filed in a Team Folder. Its creator stays its owner and the only person who can
+edit it; the Team owns the Folder, never the Deck. Leaving the Team, being removed or deleting the Folder
+returns it unfiled to its creator.
+_Avoid_: shared deck, co-owned deck
+
+**Team-only**:
+The **effective** visibility of a Team deck: readable by Members and its creator, absent from every
+browse and search surface, and a 404 to anyone else. Computed from where the deck is filed and never
+written to the deck's own `visibility`, so taking the deck out restores whatever it was. A visibility
+state, not a fourth tier, and not **Shared** or **Unlisted**.
+
+**Invite**:
+A single-use link that makes whoever redeems it a Member with the Role its Owner chose. Revocable until
+used and expires after 7 days. Never changes an existing Member's Role. Other future ways in (a Discord
+role, a Metafy status) would mint the same membership.
+_Avoid_: join link, referral, join request
+
 ### Notation
 
 Nova Notation is a handwriting-first way to record a game's dice state, for scoresheets and for
