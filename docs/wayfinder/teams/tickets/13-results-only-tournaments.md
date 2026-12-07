@@ -1,0 +1,49 @@
+---
+status: open
+type: grilling
+blocked_by: [07-link-account-to-melee-player]
+---
+
+## Question
+
+Today an event where no player has a readable decklist is **not ingested** (`docs/spec/tournaments.md`
+§4.1 and §7.5, decision 2026-11-16: every page is built around decks, so there is no results-only path
+and no `--no-decks`). For a Team's tournament views that drops a Competitor's results at any event whose
+organizer never published lists. Reopen the decision, with the evidence below, and decide whether to
+change the ingest.
+
+**Measured 2026-12-07, on the local files only (re-measure on prod):**
+
+- Stored: 297 events, 4,548 players; about 20% of those players have no deck (`standings.deck_guid`
+  is null). A mixed event is already ingested, so a Competitor who didn't publish there is counted.
+- Refused as "no decklists" and waiting in `scripts/melee-pending.json`: **3,041 events covering about
+  33,000 players**, roughly ten times what is stored. The file holds everything `--discover` found, so
+  many are small locals; how many matter to Teams is unknown.
+- The job gives up on an event 3 days after it took place (§4.5).
+
+**What the change would involve (a starting point, not a decision):**
+
+- The schema mostly allows it: `standings.deck_guid` is already nullable. The `has_decks` flag was removed
+  with the original decision, so a results-only marker has to come back (additive column on
+  `tournaments`, default meaning "has decks" so existing rows are untouched).
+- Ingest writes standings and matches for an event with no readable list once the 3-day window lapses,
+  marked results-only. If lists appear later, a `--force` rewrite fills the decks in and clears the mark.
+- Every deck, Legend and meta query must ignore results-only events. The matchup code already excludes
+  matches whose player has no deck and counts them; check that the other aggregates do the same.
+- Cost: about ten times the rows (players, standings, matches). Re-read `docs/research/scale-audit.md`
+  and measure `rows_read` and write volume before backfilling thousands of events.
+- Reverses a written decision, so the spec (§4.1, §7.5) must be updated.
+
+**Decide:**
+
+- Ingest every results-only event, or only events involving a username that has been linked (07)? The
+  second avoids the growth but needs a way to find a player's events on Melee. Nothing in the repo
+  shows one; `Player/GetPlayerDetails?id=` is only known to return `decklists[]`. Look for it.
+- Whether a Team view shows results-only events at all in a first version, or just states "events with
+  no published lists aren't counted" (the minimum honesty either way).
+- Whether the per-event results (rank, record) are shown in the same place as deck-bearing ones, or
+  apart.
+
+## Resolution
+
+_(open)_

@@ -17,7 +17,8 @@ shippable on its own; a later phase never blocks an earlier one.
 - **Phase B, Tournament layer.** A Team is a roster that can be read against the Melee data Novastack
   already ingests: members' Standings, Tournament Decks and a team-scoped meta view. swuforge has no
   equivalent (it does not ingest tournaments). Needs accounts to be linked to Melee players, which
-  nothing does today.
+  nothing does today, and by `Username`, since a Melee `Player.ID` is per event. Events with no
+  published decklists are not ingested today (ticket 13 reopens that).
 - **Phase C, Match records.** Teams (and individuals) can record games and read win rates by Legend
   trio, opponent and deck. The route in is **user-uploaded replay files**, Cyberdeck Tools first, plus
   a request for a partner export. No browser-extension recorder. This is the swuforge Battle Log
@@ -90,6 +91,7 @@ Phase B, Tournament layer
 
 - [07 Link an account to a Melee player](tickets/07-link-account-to-melee-player.md)
 - [08 Team tournament views](tickets/08-team-tournament-views.md)
+- [13 Results-only tournaments](tickets/13-results-only-tournaments.md)
 
 Phase C, Match records
 
