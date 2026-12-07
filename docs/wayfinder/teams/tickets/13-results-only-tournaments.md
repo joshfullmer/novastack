@@ -36,7 +36,7 @@ change the ingest.
 
 **Decide:**
 
-- Ingest every results-only event, or only events involving a username that has been linked (07)? The
+- Ingest every results-only event, or only events involving a username that has been linked (ticket 14 holds the list)? The
   second avoids the growth but needs a way to find a player's events on Melee. Nothing in the repo
   shows one; `Player/GetPlayerDetails?id=` is only known to return `decklists[]`. Look for it.
 - Whether a Team view shows results-only events at all in a first version, or just states "events with

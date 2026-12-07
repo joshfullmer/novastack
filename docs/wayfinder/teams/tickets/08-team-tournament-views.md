@@ -1,7 +1,7 @@
 ---
 status: open
 type: task
-blocked_by: [06-team-folders-and-team-page, 07-link-account-to-melee-player]
+blocked_by: [06-team-folders-and-team-page, 14-melee-link-build]
 ---
 
 ## Question
@@ -19,8 +19,9 @@ and ticket 07), compared case-insensitively:
 results there are absent. Until ticket 13 decides otherwise, every view must say "events with no published
 lists aren't counted" so a missing event does not read as a missing result.
 
-Decide whether any of this is members-only or can be a public team page; recommend members-only to
-start so linked players are not newly exposed by a roster. Respect the period and meta machinery
+**Settled in ticket 07:** the views are **members-only**, and show only **Owners and Competitors** who have a Melee Link
+(a Viewer never appears, linked or not; leaving, demotion or unlinking removes someone; no per-team opt-in). Links come from
+ticket 14's read, keyed on `lower(username)`. Respect the period and meta machinery
 (`src/lib/tournaments/period.ts`, `metas`, `meta_version`) rather than reimplementing it, and keep the
 query budget in mind (`scale.spec.ts`, D1 row-read costs).
 

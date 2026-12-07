@@ -442,6 +442,13 @@ used and expires after 7 days. Never changes an existing Member's Role. Other fu
 role, a Metafy status) would mint the same membership.
 _Avoid_: join link, referral, join request
 
+**Melee Link**:
+An account's claim that a **Melee Username** is theirs, made on the Account page and never proven (self-declared). An
+account may hold several, because a Melee username can be changed and history under the old name keeps matching only if
+the old name stays linked; a username belongs to at most one account. Never public. A Team's tournament views use the
+Melee Links of its Owners and Competitors, and of nobody else.
+_Avoid_: claimed player, verified player (it is not verified), player profile
+
 ### Notation
 
 Nova Notation is a handwriting-first way to record a game's dice state, for scoresheets and for

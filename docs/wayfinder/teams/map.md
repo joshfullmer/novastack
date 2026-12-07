@@ -91,6 +91,7 @@ Phase B, Tournament layer
 
 - [07 Link an account to a Melee player](tickets/07-link-account-to-melee-player.md)
 - [08 Team tournament views](tickets/08-team-tournament-views.md)
+- [14 Melee link build](tickets/14-melee-link-build.md)
 - [13 Results-only tournaments](tickets/13-results-only-tournaments.md)
 
 Phase C, Match records
@@ -120,6 +121,11 @@ Phase C, Match records
   My decks changes only by a team section in its Folder picker and a Team-only pill. Team page layout is
   the Account page's (left-hand section nav: Decks, People, Settings), wider overall. Team Folders get an **audience** (Everyone, or
   Owners and Competitors); a Competitor deletes only empty folders; Team Folders live in their own table.
+
+- **Melee Links settled, ticket 07, 2026-12-07.** Account-wide and self-declared; several usernames per account, one account
+  per username (first claim wins); disputes judged by hand; a rename means adding the new name and keeping the old; never
+  public; team views show Owners and Competitors only. Evidence (hri.gg, CyberpunkTCG.com's own Melee link, Melee's profile
+  page being unreadable) is in the ticket. Build is ticket 14.
 
 ## Out of scope
 

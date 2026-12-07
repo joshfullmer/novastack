@@ -14,6 +14,10 @@ documented partner API and scraping an authenticated client breaches several sim
   exported or fetched with the user's consent.
 - **Cyberdeck Tools** (single dev, the only sim with published volume: ~66k games and ~4.7k players in
   a week): ask for blessing on replay-file import and for a stable schema or a versioned export.
+- **WeirdCo** (the publisher; cyberpunktcg.com): CyberpunkTCG.com accounts already link to Melee ("Connect Melee"), and the
+  Cyberpunk TCG ID is shared with them on registration. Ask whether a third party can offer "sign in with
+  CyberpunkTCG.com" or read that link with the player's consent. It would turn Melee Links (ticket 14) from self-declared
+  to proven, and nothing else in Phase B waits on the answer.
 - Do not ask CHOOMDECK/CHOOMDEX first: they ban scraping and automated tools outright, so only a
   commercial ask would fit.
 
