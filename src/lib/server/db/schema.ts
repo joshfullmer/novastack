@@ -18,6 +18,7 @@ import {
 	uniqueIndex
 } from 'drizzle-orm/sqlite-core';
 import type { DeckEntryPayload, LegendEntryPayload } from '#lib/decks/schema.js';
+import { FOLDER_AUDIENCES, TEAM_ROLES } from '#lib/teams/roles.js';
 import { EVENT_KINDS } from '../../tournaments/kind.ts';
 import { user } from './auth.schema.js';
 
@@ -56,6 +57,119 @@ export const deckFolders = sqliteTable(
 	]
 );
 
+/**
+ * A Team (`CONTEXT.md`, "Teams"): a named group of signed-in users who share Team Folders.
+ *
+ * `name` is a display label and is **not unique** (ticket 01): nothing is browsable, so there is no
+ * namespace to protect, and a Team is reached by `code` or an Invite. `code` is the opaque identifier in
+ * the Team's URL, drawn from `#lib/short-id.ts` like a deck's share code. Unlike `decks.share_code` it is
+ * `NOT NULL` from the start: the table is new, so there is no row to backfill and no mid-deploy window
+ * to tolerate.
+ */
+export const teams = sqliteTable(
+	'teams',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		code: text('code').notNull(),
+		name: text('name').notNull(),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull().default(now)
+	},
+	(table) => [uniqueIndex('teams_code_idx').on(table.code)]
+);
+
+/**
+ * One Member's Role on one Team. Deleting a Team or a user removes the row, never anything the Member
+ * made: decks are `decks.owner_id`, and `team_folders.created_by` is `SET NULL`.
+ *
+ * "A Team always has at least one Owner" is **not** enforced here: no SQL constraint can say it, and a
+ * trigger would be a second place for the rule to live. It is held by the write path (ticket 03) and
+ * tested there.
+ *
+ * Indexed `(team_id, role, joined_at)` for the roster's split, Owners and Competitors first and Viewers
+ * paged, and `(user_id)` for "my Teams" and the cap count.
+ */
+export const teamMembers = sqliteTable(
+	'team_members',
+	{
+		teamId: text('team_id')
+			.notNull()
+			.references(() => teams.id, { onDelete: 'cascade' }),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		role: text('role', { enum: TEAM_ROLES }).notNull(),
+		joinedAt: integer('joined_at', { mode: 'timestamp_ms' }).notNull().default(now)
+	},
+	(table) => [
+		primaryKey({ columns: [table.teamId, table.userId] }),
+		index('team_members_roster_idx').on(table.teamId, table.role, table.joinedAt),
+		index('team_members_user_idx').on(table.userId)
+	]
+);
+
+/**
+ * An Invite: a single-use link that makes whoever redeems it a Member with `role`.
+ *
+ * `code` is the primary key and a capability: whoever holds it can join, so it is the 10-character
+ * code from `#lib/short-id.ts` (~50 bits), not a counter. State is derived, not stored: open means
+ * `redeemed_at IS NULL AND revoked_at IS NULL AND expires_at > now`. Redeeming is one conditional
+ * `UPDATE ... WHERE redeemed_at IS NULL AND revoked_at IS NULL AND expires_at > ?` plus the
+ * membership insert, so two people clicking at once cannot both get in (ticket 03).
+ *
+ * `created_by` and `redeemed_by` are `SET NULL`: an Invite outlives the account that made or used it
+ * only as an audit row, and must not block that account's deletion.
+ */
+export const teamInvites = sqliteTable(
+	'team_invites',
+	{
+		code: text('code').primaryKey(),
+		teamId: text('team_id')
+			.notNull()
+			.references(() => teams.id, { onDelete: 'cascade' }),
+		role: text('role', { enum: TEAM_ROLES }).notNull(),
+		createdBy: text('created_by').references(() => user.id, { onDelete: 'set null' }),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull().default(now),
+		expiresAt: integer('expires_at', { mode: 'timestamp_ms' }).notNull(),
+		revokedAt: integer('revoked_at', { mode: 'timestamp_ms' }),
+		redeemedAt: integer('redeemed_at', { mode: 'timestamp_ms' }),
+		redeemedBy: text('redeemed_by').references(() => user.id, { onDelete: 'set null' })
+	},
+	// Counts the Team's open Invites against the cap of 200, and lists them.
+	(table) => [index('team_invites_team_idx').on(table.teamId, table.expiresAt)]
+);
+
+/**
+ * A Team Folder: flat, owned by the Team and not by whoever made it.
+ *
+ * A separate table from `deck_folders` on purpose (ticket 02, from the prototype). `deck_folders.owner_id`
+ * is `NOT NULL` with `ON DELETE CASCADE`, so reusing it would delete a Team's folders, and unfile every
+ * Member's decks, when the account that made one is deleted; relaxing it means rebuilding a table that
+ * `decks.folder_id` points at, on live data. Here `created_by` is nullable and `SET NULL`: the folder
+ * outlives its creator and the UI says "(former member)". There is also no `visibility` or `share_code`:
+ * a Team Folder is never `shared`.
+ *
+ * `audience` defaults to the narrower one, `competitors`: a leaked draft cannot be taken back, and a
+ * hidden one can be fixed. Changing it once decks are in is Owner-only (ticket 01).
+ */
+export const teamFolders = sqliteTable(
+	'team_folders',
+	{
+		id: text('id')
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		teamId: text('team_id')
+			.notNull()
+			.references(() => teams.id, { onDelete: 'cascade' }),
+		name: text('name').notNull(),
+		createdBy: text('created_by').references(() => user.id, { onDelete: 'set null' }),
+		audience: text('audience', { enum: FOLDER_AUDIENCES }).notNull().default('competitors'),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull().default(now)
+	},
+	(table) => [index('team_folders_team_idx').on(table.teamId)]
+);
+
 export const decks = sqliteTable(
 	'decks',
 	{
@@ -80,6 +194,23 @@ export const decks = sqliteTable(
 		 * conventions. `set null` on folder delete: deleting a folder un-groups its decks rather
 		 * than deleting them. */
 		folderId: text('folder_id').references(() => deckFolders.id, { onDelete: 'set null' }),
+		/**
+		 * The Team Folder this deck is filed in (`CONTEXT.md`: Team deck), or null. **Independent of
+		 * `folderId`, and at most one of the two is ever set**: filing in a Team Folder clears
+		 * `folderId` in the same write, and taking it out clears this one, so the deck lands unfiled.
+		 * No `CHECK` says so, because adding one means Drizzle rebuilds this table on live data; the one
+		 * write path (ticket 03/04) holds the rule, and a test pins it.
+		 *
+		 * A deck stays its creator's (`ownerId`), and its stored `visibility` is never rewritten while
+		 * filed: Team-only is computed from this column (`docs/adr/0005`). `SET NULL` on folder delete,
+		 * so deleting a Team Folder or a Team returns the decks unfiled to their creators and never
+		 * deletes one. The `ON DELETE set null` is hand-added to the migration (`0016_teams.sql`):
+		 * drizzle-kit drops it from an `ADD COLUMN ... REFERENCES`, which is why `deleteFolder` unfiles
+		 * `folder_id` by hand; here the database does it and `migration-teams.spec.ts` pins it. Additive and nullable: every existing row is null, which is correct, no backfill.
+		 */
+		teamFolderId: text('team_folder_id').references(() => teamFolders.id, {
+			onDelete: 'set null'
+		}),
 		/**
 		 * The public identifier in a share URL — `/d/k7m2qx9v4t` (`#lib/short-id.ts`).
 		 *
@@ -123,6 +254,7 @@ export const decks = sqliteTable(
 	(table) => [
 		index('decks_owner_idx').on(table.ownerId),
 		index('decks_folder_idx').on(table.folderId),
+		index('decks_team_folder_idx').on(table.teamFolderId),
 		// Unique rather than plain: this is an identifier, and a duplicate would silently serve one
 		// person's deck on another's link. SQLite permits many NULLs in a unique index, which is what
 		// makes a staged backfill possible at all.

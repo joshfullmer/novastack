@@ -1,5 +1,5 @@
 ---
-status: open
+status: closed
 type: task
 blocked_by: [01-domain-model-and-vocabulary]
 ---
@@ -39,4 +39,43 @@ Check `drizzle/` journal conventions and update `docs/runbooks` if a deploy step
 
 ## Resolution
 
-_(open)_
+Shipped in `drizzle/0016_teams.sql` (journal and snapshot `0016`), `src/lib/server/db/schema.ts` and
+`src/lib/teams/roles.ts` (`TEAM_ROLES`, `FOLDER_AUDIENCES`). Applied nowhere yet: the production steps are
+in `docs/runbooks/teams-rollout.md` and are the user's to run.
+
+**What it is.** Four new tables and one nullable column; no table is rebuilt, renamed or backfilled.
+
+- `teams` (`id`, `code` unique and not null, `name` not unique, `created_at`).
+- `team_members` (PK `(team_id, user_id)`, `role`, `joined_at`; indexes `(team_id, role, joined_at)` and
+  `(user_id)`). Cascades from both the team and the user.
+- `team_invites` (`code` PK, `team_id`, `role`, `created_by`, `created_at`, `expires_at`, `revoked_at`,
+  `redeemed_at`, `redeemed_by`; index `(team_id, expires_at)`). `created_by` and `redeemed_by` are `SET NULL`.
+- `team_folders` (`id`, `team_id` cascade, `name`, `created_by` nullable `SET NULL`, `audience` default
+  `competitors`, `created_at`; index `(team_id)`).
+- `decks.team_folder_id` nullable, `ON DELETE SET NULL`, indexed.
+
+**Decisions made and why**
+
+- **No `CHECK` that a deck is in one folder at a time**, and no `CHECK` on the role or audience sets:
+  adding either makes Drizzle rebuild the table. The write path holds the rule (ticket 03/04): filing in a
+  Team Folder clears `folder_id` in the same write, and taking out clears `team_folder_id`.
+- **"A Team always has an Owner" is not a constraint either**, for the same reason, plus no SQL can say it.
+- **Invite state is derived**, not stored: open is `redeemed_at IS NULL AND revoked_at IS NULL AND
+expires_at > now`.
+- **Hand edit to the generated SQL.** `drizzle-kit` writes `ALTER TABLE ... ADD COLUMN ... REFERENCES`
+  without the `ON DELETE` clause (the cause of `deleteFolder` unfiling decks by hand since 0004). The
+  migration adds `ON DELETE set null` itself; the spec fails without it (deleting a Team Folder or a Team
+  raised a foreign-key error). The existing `decks.folder_id` still has no action, unchanged.
+- **`teams.code` is `NOT NULL` from the start**, unlike `decks.share_code`: the table is new, so there is
+  nothing to backfill and no mid-deploy window to tolerate.
+
+**Proof.** `src/lib/server/db/migration-teams.spec.ts` (13 tests, foreign keys on): existing tables and
+rows untouched, `decks` gains exactly one nullable column, nothing dropped or renamed, indexes present,
+two Teams may share a name but not a code, a Team Folder survives its creator's deletion, a deck is never
+deleted by deleting a folder or a Team. Also rehearsed by hand on a copy of the local database (12 users,
+20 decks): no other table's rows changed, every deck kept its row with the column null, `foreign_key_check`
+empty. Full unit suite: 96 files, 1601 passed. That is `node:sqlite`, not D1; e2e was not run.
+
+**Not done here, by design.** No data-layer functions and no account-deletion hook (ticket 03), no
+permission module or read-path guards (ticket 04). Nothing reads these tables yet, so the live app is
+unchanged.
