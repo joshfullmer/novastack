@@ -66,6 +66,9 @@ const build = (overrides: Partial<Parameters<typeof buildTournament>[0]> = {}) =
 		...overrides
 	});
 
+const noLists = standings.map((standing) => ({ ...standing, Decklists: [] }));
+const kept = () => build({ standings: noLists, deckTexts: new Map(), resultsOnly: true });
+
 const count = (db: DatabaseSync, table: string) =>
 	Number(db.prepare(`SELECT count(*) AS n FROM ${table}`).get()?.n);
 
@@ -386,5 +389,45 @@ describe('--promote: local rows copied to another database', () => {
 		production.exec(toFile(promoteStatements(ID, from.event, from.players)));
 		const copied = production.prepare('SELECT text FROM tournament_decks').get()?.text;
 		expect(String(copied)).toMatch(/Don't Call Me Simon$/);
+	});
+});
+
+describe('an event kept for its results alone (tickets 13, 15)', () => {
+	it('writes the mark, its standings and its matches, and no decks', () => {
+		const db = migrated();
+		for (const statement of writeStatements(kept())) db.exec(statement);
+		expect(db.prepare('SELECT results_only r FROM tournaments').get()).toEqual({ r: 1 });
+		expect(count(db, 'standings')).toBe(14);
+		expect(count(db, 'tournament_matches')).toBeGreaterThan(0);
+		expect(count(db, 'tournament_decks')).toBe(0);
+	});
+
+	it('writes an ordinary event as not marked', () => {
+		const db = migrated();
+		for (const statement of writeStatements(build())) db.exec(statement);
+		expect(db.prepare('SELECT results_only r FROM tournaments').get()).toEqual({ r: 0 });
+	});
+
+	it('is replaced whole, and the mark cleared, when its lists turn up and it is written again', () => {
+		const db = migrated();
+		for (const statement of writeStatements(kept())) db.exec(statement);
+		for (const statement of writeStatements(build())) db.exec(statement);
+		expect(db.prepare('SELECT results_only r FROM tournaments').get()).toEqual({ r: 0 });
+		expect(count(db, 'tournaments')).toBe(1);
+		expect(count(db, 'tournament_decks')).toBe(1);
+	});
+
+	it('is current to --check when stored as written, and not when the mark is wrong', () => {
+		const db = migrated();
+		const built = kept();
+		for (const statement of writeStatements(built)) db.exec(statement);
+		const queries = storedQueries(ID);
+		const stored = () =>
+			new Map(
+				OWNED_TABLES.map((table) => [table, db.prepare(queries[table]).all() as never] as const)
+			);
+		expect(diffAgainstStored(built, stored())).toEqual([]);
+		db.exec('UPDATE tournaments SET results_only = 0');
+		expect(diffAgainstStored(built, stored()).join(' ')).toMatch(/tournaments/);
 	});
 });

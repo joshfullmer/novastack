@@ -60,8 +60,12 @@ import {
  * The scope as a condition on the Tournament: its start within the window, and, when set, its kinds and
  * size. No condition for anything unbounded.
  */
-export const inPeriod = (period: Period): SQL | undefined =>
+export const inPeriod = (period: Period, withResultsOnly = false): SQL | undefined =>
 	and(
+		// An event kept for its results alone (`results_only`: nobody published a list) is in no statistic about
+		// decks, and there are ten of them to every ordinary event, so leaving it out is the default and
+		// including it, which only a Team's results views do, is asked for.
+		withResultsOnly ? undefined : eq(tournaments.resultsOnly, false),
 		period.from === null ? undefined : gte(tournaments.startsAt, new Date(period.from)),
 		period.to === null ? undefined : lt(tournaments.startsAt, new Date(period.to)),
 		period.kinds.length === 0 ? undefined : inArray(tournaments.kind, [...period.kinds]),
@@ -75,7 +79,10 @@ const one = (condition: SQL) => sql`case when ${condition} then 1 else 0 end`;
 
 /** The kinds of event ingested so far, so a selector offers only choices that can match something. */
 export async function getEventKinds(db: Db): Promise<EventKind[]> {
-	const rows = await db.selectDistinct({ kind: tournaments.kind }).from(tournaments);
+	const rows = await db
+		.selectDistinct({ kind: tournaments.kind })
+		.from(tournaments)
+		.where(eq(tournaments.resultsOnly, false));
 	return EVENT_KINDS.filter((kind) => rows.some((row) => row.kind === kind));
 }
 

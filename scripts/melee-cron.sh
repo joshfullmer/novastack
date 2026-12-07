@@ -69,6 +69,9 @@ pnpm install --frozen-lockfile --silent || die "pnpm install failed"
 
 step discover pnpm melee:discover
 step pending pnpm melee:pending
+# Opt-in: keeps the events whose wait for lists has run out, for their results (`docs/runbooks/melee-cron.md`). Each
+# run is capped by the request budget, so a large backlog is worked off over several runs. Set in the plist or by hand.
+if [ "${MELEE_RESULTS_ONLY:-}" = 1 ]; then step results-only pnpm melee:pending --results-only; fi
 
 # Committed even after a failure: what the state files say is what happened.
 node scripts/melee-state-changed.ts

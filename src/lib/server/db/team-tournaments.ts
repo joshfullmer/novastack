@@ -85,7 +85,9 @@ function teamStandings<T extends Record<string, unknown>>(
 		.innerJoin(user, eq(user.id, meleeLinks.userId))
 		.innerJoin(tournaments, eq(tournaments.id, standings.tournamentId))
 		.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
-		.where(and(inArray(standings.playerId, teamPlayerIds(db, teamId)), inPeriod(period), also));
+		.where(
+			and(inArray(standings.playerId, teamPlayerIds(db, teamId)), inPeriod(period, true), also)
+		);
 }
 
 const resultColumns = {

@@ -134,6 +134,13 @@
       "when": 1796657557582,
       "tag": "0018_team_tournament_lookups",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796661299391,
+      "tag": "0019_results_only",
+      "breakpoints": true
     }
   ]
 }

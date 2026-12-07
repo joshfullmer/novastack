@@ -42,6 +42,11 @@ export type BuildInput = {
 	 */
 	fallbackDecklists?: ReadonlyMap<number, readonly string[]>;
 	cards: readonly Card[];
+	/**
+	 * No player published a list, so the event is kept for its results alone (`tournaments.results_only`). Always
+	 * written, true or false, so `--check` compares like with like.
+	 */
+	resultsOnly?: boolean;
 };
 
 type Row<T extends { $inferInsert: unknown }> = T['$inferInsert'];
@@ -217,7 +222,8 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 			tournamentType: input.info.tournamentType,
 			entryFee: input.info.entryFee,
 			registration: input.info.registration,
-			capacity: input.info.capacity
+			capacity: input.info.capacity,
+			resultsOnly: input.resultsOnly ?? false
 		},
 		rounds: rounds.map((round) => ({
 			tournamentId,

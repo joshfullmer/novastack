@@ -17,6 +17,7 @@ const event = (id: number, startsAt: string, name = `Event ${id}`, kind: EventKi
 	entryFee: '$20.00',
 	registration: 'Open Registration',
 	capacity: 32,
+	resultsOnly: false,
 	ingestedAt: new Date(0)
 });
 

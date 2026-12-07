@@ -40,6 +40,7 @@ function rowsFor(
 			entryFee: built.tournament.entryFee ?? null,
 			registration: built.tournament.registration ?? null,
 			capacity: built.tournament.capacity ?? null,
+			resultsOnly: false,
 			ingestedAt: new Date(0)
 		},
 		rounds: built.rounds,

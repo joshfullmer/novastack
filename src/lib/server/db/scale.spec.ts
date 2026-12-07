@@ -31,6 +31,12 @@ function emit(text: string) {
 		appendFileSync(process.env.TOURNAMENT_SCALE_OUT, `${text}\n`);
 }
 
+/**
+ * `TOURNAMENT_RESULTS_ONLY=10` adds that many results-only events (no lists; `tournaments.results_only`) beside each
+ * ordinary one, the real ratio being about ten: how much does keeping them cost the queries that ignore them?
+ */
+const resultsOnlyPerEvent = Number(process.env.TOURNAMENT_RESULTS_ONLY ?? 0) || 0;
+
 const base: DeckFilters = {
 	legend: null,
 	line: null,
@@ -68,12 +74,15 @@ describe.skipIf(sizes.length === 0)('scale audit', () => {
 			});
 
 			const t0 = performance.now();
-			seedCorpus(sqlite, { events });
+			seedCorpus(sqlite, { events, resultsOnlyPerEvent });
 			const seedSeconds = ((performance.now() - t0) / 1000).toFixed(1);
 			const count = (table: string) =>
 				Number(sqlite.prepare(`SELECT count(*) AS n FROM ${table}`).get()?.n);
 			const rows = {
 				events: count('tournaments'),
+				resultsOnly: Number(
+					sqlite.prepare('SELECT count(*) AS n FROM tournaments WHERE results_only = 1').get()?.n
+				),
 				players: count('players'),
 				decks: count('tournament_decks'),
 				deckCards: count('tournament_deck_cards'),

@@ -543,10 +543,20 @@ export const tournaments = sqliteTable(
 		registration: text('registration'),
 		/** The registration cap. */
 		capacity: integer('capacity'),
+		/**
+		 * **No player published a decklist**, so the event is kept for its results alone: standings, rounds and
+		 * matches, no decks (`docs/wayfinder/teams/tickets/13-*`, `15-*`). Every statistic about decks, the event list
+		 * and its counts leave it out; its own page and a Team's tournament views include it. `DEFAULT 0` so every
+		 * row written before this existed is, correctly, an event with decks. Cleared by `pnpm melee <id> --force`
+		 * when lists turn up late. Migration 0019.
+		 */
+		resultsOnly: integer('results_only', { mode: 'boolean' }).notNull().default(false),
 		ingestedAt: integer('ingested_at', { mode: 'timestamp_ms' }).notNull().default(now)
 	},
 	(table) => [
 		index('tournaments_starts_at_idx').on(table.startsAt),
+		// The event list and every statistic ask for `results_only = 0` within a window of time.
+		index('tournaments_results_only_idx').on(table.resultsOnly, table.startsAt),
 		index('tournaments_kind_idx').on(table.kind, table.startsAt)
 	]
 );

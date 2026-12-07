@@ -10,7 +10,7 @@ import { MeleeSignInError } from './html.ts';
 import { Refusal, SkipEvent, ingestTournament } from './ingest.ts';
 import { ID, fakeClock, fakeMelee, standings, type Fake } from './testing.ts';
 
-function run(fake: Fake = {}) {
+function run(fake: Fake = {}, options: { resultsOnly?: boolean } = {}) {
 	const requests: string[] = [];
 	const clock = fakeClock();
 	const client = new MeleeClient({
@@ -21,7 +21,7 @@ function run(fake: Fake = {}) {
 	return {
 		requests,
 		client,
-		ingested: ingestTournament(client, ID, { cards: dataset.cards })
+		ingested: ingestTournament(client, ID, { cards: dataset.cards, ...options })
 	};
 }
 
@@ -233,6 +233,60 @@ describe('an event that is not ready', () => {
 			data: page.data.map((row) => ({ ...(row as object), Decklists: [] }))
 		});
 		await expect(run({ standings: blank }).ingested).rejects.toThrow(Refusal);
+	});
+});
+
+describe('keeping an event for its results (docs/wayfinder/teams/tickets/13-*)', () => {
+	const noLists = (page: { recordsTotal: number; data: unknown[] }) => ({
+		...page,
+		data: page.data.map((row) => ({ ...(row as object), Decklists: [] }))
+	});
+
+	it('keeps an event nobody published a list for: standings, rounds and matches, marked, no decks', async () => {
+		const { ingested, requests } = run({ standings: noLists }, { resultsOnly: true });
+		const { built, violations } = await ingested;
+		expect(violations).toEqual([]);
+		expect(built.tournament.resultsOnly).toBe(true);
+		expect(built.decks).toEqual([]);
+		expect(built.standings).toHaveLength(14);
+		expect(built.standings.every((row) => row.deckGuid === null)).toBe(true);
+		expect(built.matches.length).toBeGreaterThan(0);
+		expect(built.rounds).toHaveLength(4);
+		expect(requests.filter((line) => line.includes('GetRoundMatches'))).toHaveLength(4);
+	});
+
+	it('does not ask Melee about each player again: the refusal that put it here already did', async () => {
+		const { ingested, requests } = run({ standings: noLists }, { resultsOnly: true });
+		await ingested;
+		expect(requests.some((line) => line.includes('GetPlayerDetails'))).toBe(false);
+		expect(requests.some((line) => line.includes('Decklist/View'))).toBe(false);
+	});
+
+	it('is still a refusal without the option, so nothing changes for a run that did not ask', async () => {
+		await expect(run({ standings: noLists }).ingested).rejects.toThrow(Refusal);
+	});
+
+	it('is an ordinary ingest when a list has appeared in the meantime: lists are never thrown away', async () => {
+		const { ingested } = run({}, { resultsOnly: true });
+		const { built } = await ingested;
+		expect(built.tournament.resultsOnly).toBe(false);
+		expect(built.decks.length).toBeGreaterThan(0);
+	});
+
+	it('keeps an event whose only lists are blank, as results-only', async () => {
+		const { ingested } = run({ standings: noLists }, { resultsOnly: true });
+		expect((await ingested).built.tournament.resultsOnly).toBe(true);
+	});
+
+	it('still refuses what has no standings to keep, however it is asked', async () => {
+		const noRounds = (html: string) =>
+			html.replace(/<button[^>]*round-selector[^>]*>[\s\S]*?<\/button>/g, '');
+		await expect(run({ view: noRounds }, { resultsOnly: true }).ingested).rejects.toThrow(Refusal);
+	});
+
+	it('writes an ordinary event as not results-only, so --check compares like with like', async () => {
+		const { built } = await run().ingested;
+		expect(built.tournament.resultsOnly).toBe(false);
 	});
 });
 

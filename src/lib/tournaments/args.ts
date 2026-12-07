@@ -23,6 +23,12 @@ export type Args = {
 	pending: boolean;
 	/** `--pending`: retry ids tried within the last few hours too, not only the ones that have rested. */
 	now: boolean;
+	/**
+	 * Keep an event with no published lists for its results (`docs/wayfinder/teams/tickets/13-*`). With `--pending`:
+	 * the ids whose 3-day window has **lapsed**, which are otherwise never retried. With ids: those ids, however
+	 * old, as results-only if no list is found.
+	 */
+	resultsOnly: boolean;
 	/** Show the remembered ids and why each is waiting; touches no database and no network. */
 	list: boolean;
 	/** Stop remembering the ids given. */
@@ -56,6 +62,10 @@ export const USAGE = `usage: pnpm melee <id> [id …] [--force] [--check] [--rem
        pnpm melee --promote [id …] [--check] [--yes]
        pnpm melee --pending [--now] [--remote [--yes]]
                                                    try again every id that wasn't ready; --now skips the rest period
+       pnpm melee --pending --results-only [--remote [--yes]]
+                                                   keep the events whose wait for lists has run out, for their
+                                                   results (standings, rounds, matches; no decks)
+       pnpm melee <id> --results-only              the same for one event, if it still shows no list
        pnpm melee --discover [--search words] [--name word …] [--pages N | --deep] [--min-players N] [--since YYYY-MM-DD]
                   [--ingest [--check] [--remote [--yes]]]
                                                    list tournaments Melee has that we don't, or ingest them
@@ -78,6 +88,7 @@ export function parseCli(argv: readonly string[]): Args {
 			promote: { type: 'boolean', default: false },
 			pending: { type: 'boolean', default: false },
 			now: { type: 'boolean', default: false },
+			'results-only': { type: 'boolean', default: false },
 			list: { type: 'boolean', default: false },
 			forget: { type: 'boolean', default: false },
 			discover: { type: 'boolean', default: false },
@@ -187,6 +198,14 @@ export function parseCli(argv: readonly string[]): Args {
 		throw new Error('--list and --forget take no other flags.');
 	}
 	if (values.now && !pending) throw new Error('--now only goes with --pending.');
+	if (values['results-only'] && (reparse || promote || list || forget || discover)) {
+		throw new Error('--results-only goes with event ids or --pending.');
+	}
+	if (values['results-only'] && values.now) {
+		throw new Error(
+			'--now retries ids still inside their wait; --results-only is for those past it.'
+		);
+	}
 	if ((pending || list) && ids.length > 0) {
 		throw new Error(`--${pending ? 'pending' : 'list'} takes no ids; it uses the ones remembered.`);
 	}
@@ -209,6 +228,7 @@ export function parseCli(argv: readonly string[]): Args {
 		promote,
 		pending,
 		now: values.now,
+		resultsOnly: values['results-only'],
 		list,
 		forget,
 		discover,

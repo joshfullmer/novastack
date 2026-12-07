@@ -197,6 +197,26 @@ describe('the results themselves', () => {
 	});
 });
 
+describe('events kept for their results alone', () => {
+	it('are in a Team’s views, as results with no list, though they are in no deck statistic', async () => {
+		sqlite.exec(`DELETE FROM tournament_decks WHERE tournament_id = 3`);
+		sqlite.exec(`UPDATE standings SET deck_guid = NULL WHERE tournament_id = 3`);
+		sqlite.exec(`UPDATE tournaments SET results_only = 1 WHERE id = 3`);
+		const { rows } = await getTeamResults(db, 't1', ALL_TIME);
+		const kept = rows.find((row) => row.eventId === 3);
+		expect(kept).toMatchObject({
+			meleeName: 'Anaconda',
+			rank: 3,
+			deckGuid: null,
+			legendLine: null
+		});
+		expect((await getTeamEvent(db, 't1', 3))?.rows).toHaveLength(1);
+		expect(
+			(await getTeamMemberSummary(db, 't1', ALL_TIME)).find((m) => m.memberId === 'ana')?.events
+		).toBe(3);
+	});
+});
+
 describe('the Team’s meta', () => {
 	it('groups the Team’s decks by Legend line, with a record, and leaves out entries with no deck', async () => {
 		const rows = await getTeamLineRows(db, 't1', ALL_TIME);

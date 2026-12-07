@@ -82,3 +82,36 @@ Not covered by any of those, so check by hand now and then, say weekly:
 - **The local database is busy** (dev server or tests holding it). Writes aren't retried; a rerun repairs.
 - **Not logged in, or the Mac is off.** A LaunchAgent only runs in your login session.
 - **The clone can't fast-forward** (someone force-pushed `main`): delete the clone and reinstall.
+
+## Keeping events that no one published lists for (results-only)
+
+Added 2026-12-07 (`docs/wayfinder/teams/tickets/13-*`, `15-*`). An event with no decklists is still refused and retried
+for 3 days, as before. **After that** it used to be given up on for good; now `--results-only` keeps it for its results
+(standings, rounds and matches, no decks), marked `tournaments.results_only`, so a Team can show a member's results at a
+local. It is in no deck statistic and not in the event list.
+
+```sh
+pnpm melee --pending --results-only                  # LOCAL, newest first, up to the request budget (2,000)
+pnpm melee:pending --results-only                    # production, as the job runs it (--remote --yes)
+pnpm melee <id> --results-only                       # one event, if it still shows no list
+```
+
+- **Migration first.** `drizzle/0019_results_only.sql` adds the column and an index. Apply it to production before the
+  first `--remote` run (`wrangler d1 migrations apply DB --remote`, with 0017 and 0018 if they are not on yet).
+- **What it costs.** Measured on a real event: **6 requests** for a 3-round event (details, the page, standings, a request
+  per round of matches; it does not ask Melee about each player again, because the refusal that put it here already did).
+  The 3,041 events waiting are therefore **about 20,000 requests**, at the client's 500 ms pace, and about ten times the rows
+  in `players`, `standings` and `tournament_matches`. The scale audit with ten results-only events beside each ordinary one
+  (`TOURNAMENT_RESULTS_ONLY=10 TOURNAMENT_SCALE=300`) shows every public query within a few percent of what it was and **no
+  query scanning the tables that grew**, thanks to `tournaments_results_only_idx`. Real `rows_read` on D1 is the number to
+  check after the first production batch.
+- **Run it in batches.** A run stops at its request budget and says so; the next run carries on with what is left. The
+  scheduled job does **not** do this unless you set `MELEE_RESULTS_ONLY=1` where it runs (the plist), because a backfill of
+  this size writing to production unattended is something to opt into. Once the backlog is gone, leaving it on keeps new
+  events flowing as their wait lapses.
+- **Stopping it.** Interrupt, or unset the variable. Nothing is half-written: each event is written whole (`DELETE`, then
+  every row) and forgotten from the waiting list only after it succeeds.
+- **Undoing one.** `pnpm melee --forget <id>` does not remove a stored event; delete it with
+  `DELETE FROM tournaments WHERE id = <id>` (everything it owns cascades), or re-ingest it with `--force` once lists exist.
+- **Not for events that were never played.** The ones refused for "no rounds", "no standings" or "not Ended" stay as they
+  are: there is nothing to keep.

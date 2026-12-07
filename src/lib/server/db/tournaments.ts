@@ -92,7 +92,8 @@ export async function getEventList(
 		asked.q === null
 			? undefined
 			: or(contains(tournaments.name, asked.q), contains(tournaments.organizerName, asked.q));
-	const others = and(inYear, matchesText);
+	// Events kept for their results alone have no decks, and the list, its counts and its filters are about decks.
+	const others = and(eq(tournaments.resultsOnly, false), inYear, matchesText);
 	const where = and(
 		others,
 		asked.kinds.length === 0 ? undefined : inArray(tournaments.kind, [...asked.kinds])
@@ -111,6 +112,7 @@ export async function getEventList(
 		db
 			.select({ first: min(tournaments.startsAt), last: max(tournaments.startsAt) })
 			.from(tournaments)
+			.where(eq(tournaments.resultsOnly, false))
 	]);
 	const total = totals?.total ?? 0;
 	const pages = eventPageCount(total);

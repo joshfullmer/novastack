@@ -113,6 +113,14 @@ async function allRows<T>(
 export type IngestOptions = {
 	cards: readonly Card[];
 	log?: (line: string) => void;
+	/**
+	 * The event was already refused for having no lists, and its window for them has closed
+	 * (`docs/wayfinder/teams/tickets/13-*`): **keep it for its results**. An event that shows no list is then built
+	 * without decks and marked `resultsOnly`, and Melee is not asked about each player's list again (the refusal
+	 * already asked). An event that does show a list is an ordinary ingest, so a late list is never thrown away.
+	 * Left off, an event with no list is refused as it always was.
+	 */
+	resultsOnly?: boolean;
 };
 
 export type Ingested = {
@@ -291,8 +299,11 @@ export async function ingestTournament(
 		standing.Decklists.some((list) => list.FormatId === formatId);
 	const anyShown = standings.some(hasOwnList);
 	let asked = 0;
+	// Results-only and nothing shows a list: the earlier refusal already asked, and asking each player again is
+	// the one cost that would multiply across thousands of events.
+	const alreadyAsked = options.resultsOnly === true && !anyShown;
 	for (const standing of standings) {
-		if (hasOwnList(standing)) continue;
+		if (alreadyAsked || hasOwnList(standing)) continue;
 		const player = standing.Team.Players[0];
 		const found = await client.json(
 			`/Player/GetPlayerDetails?id=${player.ID}`,
@@ -328,7 +339,8 @@ export async function ingestTournament(
 	}
 	// A Tournament without decklists isn't worth keeping: decks are what every page is built around.
 	// Lists can appear after an event ends, so this is "not yet", and rerunning later is the retry.
-	if (![...deckTexts.values()].some((text) => text.trim() !== '')) {
+	const hasLists = [...deckTexts.values()].some((text) => text.trim() !== '');
+	if (!hasLists && options.resultsOnly !== true) {
 		throw new Refusal(
 			`${id} has no decklists (none of its ${standings.length} players has one up), so it isn't ingested. ` +
 				`Lists can appear after an event ends; try again later.`,
@@ -345,7 +357,8 @@ export async function ingestTournament(
 		matches,
 		deckTexts,
 		fallbackDecklists,
-		cards: options.cards
+		cards: options.cards,
+		resultsOnly: !hasLists
 	});
 	return {
 		built,

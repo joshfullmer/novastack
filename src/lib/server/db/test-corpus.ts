@@ -19,6 +19,12 @@ export type CorpusSize = {
 	deckRate?: number;
 	/** First event's start; the rest follow every ~43 hours. */
 	start?: string;
+	/**
+	 * Results-only events (no lists; `tournaments.results_only`) to generate **per ordinary event**, beside it and
+	 * in the same period. The real ratio is about ten (3,041 refused beside 297 kept), and it is the ratio the
+	 * ten-times-the-rows claim rests on, so the scale audit can set it.
+	 */
+	resultsOnlyPerEvent?: number;
 };
 
 /** Small, fast, seedable PRNG (mulberry32). */
@@ -46,7 +52,8 @@ function ramOfLegends(slugs: string[]): string {
 const skewed = (random: () => number, n: number) => Math.min(n - 1, Math.floor(n * random() ** 3));
 
 export function seedCorpus(sqlite: DatabaseSync, size: CorpusSize) {
-	const random = rng(42);
+	// The ordinary events draw from one stream, so adding results-only events leaves them exactly as they were.
+	const mainRandom = rng(42);
 	const playerPool = size.playerPool ?? 3000;
 	const legendCount = size.legends ?? 40;
 	const cardCount = size.cards ?? 150;
@@ -55,8 +62,8 @@ export function seedCorpus(sqlite: DatabaseSync, size: CorpusSize) {
 
 	const stmt = (sql: string) => sqlite.prepare(sql);
 	const insertEvent = stmt(
-		`INSERT INTO tournaments (id, name, kind, starts_at, organizer_id, organizer_name, format, format_id, player_count, venue, tournament_type, registration, capacity)
-		 VALUES (?, ?, ?, ?, ?, ?, 'Constructed', 'f', ?, 'Venue', 'Tabletop', 'Open Registration', 64)`
+		`INSERT INTO tournaments (id, name, kind, starts_at, organizer_id, organizer_name, format, format_id, player_count, venue, tournament_type, registration, capacity, results_only)
+		 VALUES (?, ?, ?, ?, ?, ?, 'Constructed', 'f', ?, 'Venue', 'Tabletop', 'Open Registration', 64, ?)`
 	);
 	const insertRound = stmt(
 		`INSERT INTO tournament_rounds (tournament_id, number, melee_round_id, name) VALUES (?, ?, ?, ?)`
@@ -79,9 +86,23 @@ export function seedCorpus(sqlite: DatabaseSync, size: CorpusSize) {
 		 VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'played')`
 	);
 
+	// The ordinary events, each followed in time by its results-only neighbours (ids far above the ordinary ones).
+	const specs: { id: number; at: number; resultsOnly: boolean }[] = [];
+	for (let e = 1; e <= size.events; e += 1) {
+		specs.push({ id: e, at: start + e * 43 * 3600_000, resultsOnly: false });
+		for (let k = 0; k < (size.resultsOnlyPerEvent ?? 0); k += 1) {
+			specs.push({
+				id: 1_000_000 + e * 100 + k,
+				at: start + e * 43 * 3600_000 + (k + 1) * 600_000,
+				resultsOnly: true
+			});
+		}
+	}
+
 	let decks = 0;
 	sqlite.exec('BEGIN');
-	for (let e = 1; e <= size.events; e += 1) {
+	for (const { id: e, at, resultsOnly } of specs) {
+		const random = resultsOnly ? rng(e) : mainRandom;
 		const players = 12 + Math.floor(random() * 40); // 12..51, about 30 on average
 		const rounds = Math.max(3, Math.ceil(Math.log2(players)));
 		// Mostly Showdowns, a Regional now and then, as the real mix is expected to be.
@@ -89,11 +110,12 @@ export function seedCorpus(sqlite: DatabaseSync, size: CorpusSize) {
 		insertEvent.run(
 			e,
 			regional ? `Night City Regional ${e}` : `Night City Showdown ${e}`,
-			regional ? 'Regional' : 'Showdown',
-			start + e * 43 * 3600_000,
+			regional ? 'Regional' : resultsOnly ? 'Brawl' : 'Showdown',
+			at,
 			1 + (e % 25),
 			`Organizer ${e % 25}`,
-			players
+			players,
+			resultsOnly ? 1 : 0
 		);
 		for (let r = 1; r <= rounds; r += 1) insertRound.run(e, r, e * 100 + r, `Round ${r}`);
 
@@ -108,7 +130,7 @@ export function seedCorpus(sqlite: DatabaseSync, size: CorpusSize) {
 			const rank = i + 1;
 			const wins = Math.round(rounds * (1 - (rank - 1) / players));
 			let guid: string | null = null;
-			if (random() < deckRate) {
+			if (!resultsOnly && random() < deckRate) {
 				guid = `d${(decks += 1)}`;
 				const legends = new Set<string>();
 				while (legends.size < 3) legends.add(`legend-${skewed(random, legendCount)}`);

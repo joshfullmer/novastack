@@ -63,6 +63,7 @@ import {
 	forget,
 	giveUpAt,
 	idsOf,
+	lapsed,
 	parsePending,
 	RECHECK_HOURS,
 	remember,
@@ -85,6 +86,8 @@ const say = (line = '') => console.log(line);
 
 /** How `ingestTournament` words the refusal of an event that isn't over (`ingest.ts`). */
 const NOT_ENDED = /, not Ended\./;
+/** The refusal for an event no player has a list for: the ones `--results-only` keeps once their wait has run out. */
+const NO_LISTS = /has no decklists/;
 
 /** Ids that weren't ready, remembered between runs so they are only ever looked up once. */
 const PENDING_PATH = process.env.MELEE_PENDING ?? path.join('scripts', 'melee-pending.json');
@@ -393,7 +396,23 @@ async function main(): Promise<number> {
 	const now = new Date();
 	const rest = { ignoreWait: args.now };
 	let ids = args.pending ? dueFirst(waiting, now, rest) : args.ids;
-	if (args.pending) {
+	if (args.pending && args.resultsOnly) {
+		// The ones whose wait for lists has run out: otherwise never retried. Newest first, because a team's recent
+		// results are the ones anyone reads, and a run stops at its request budget.
+		ids = lapsed(waiting, now)
+			.filter((id) => NO_LISTS.test(waiting[String(id)].reason))
+			.sort(
+				(a, b) =>
+					(waiting[String(b)].startedAt ?? '').localeCompare(waiting[String(a)].startedAt ?? '') ||
+					b - a
+			);
+		say(
+			paint.dim(
+				`${ids.length} events past their wait for lists, to keep for their results (newest first, up to the request budget)`
+			)
+		);
+		if (ids.length === 0) return 0;
+	} else if (args.pending) {
 		const { total, due, resting, upcoming, gaveUp } = tally(waiting, now, rest);
 		say(
 			paint.dim(
@@ -480,6 +499,7 @@ async function main(): Promise<number> {
 		}
 		try {
 			const { built, violations, findings } = await ingestTournament(client, id, {
+				resultsOnly: args.resultsOnly,
 				cards,
 				log: (line) => say(paint.dim(`  ${line}`))
 			});
@@ -498,6 +518,7 @@ async function main(): Promise<number> {
 				`  ${tournament.name}` +
 					paint.dim(
 						`\n  ${standings.length} standings · ${matches.length} matches · ${decks.length} decks` +
+							(tournament.resultsOnly ? ' · kept for its results (no lists)' : '') +
 							(notes.zeroRecordPlayers.length
 								? ` · ${notes.zeroRecordPlayers.length} played nothing`
 								: '')

@@ -320,7 +320,18 @@ GET  /Decklist/View/{guid}  × decks             → pre#decklist-text  (see §5
 Learned from swubase's production experience (`.ai/planning/feature-live-tournaments/live-flow.md`),
 not from our one measured event:
 
-- **An event with no decklists is not ingested** (decision 2026-11-16). Decks are what every page is
+- **An event with no decklists is refused while it is young, and kept for its results once its wait has run
+  out.** _(Decision 2026-11-16 was "never ingested"; **reversed 2026-12-07**, tickets 13 and 15 of the Teams map.)_
+  Decks are what every deck page is built around, so a refused event is **not** ingested at first: lists can appear
+  after the status flips to Ended, so the refusal is "not yet" and `--pending` retries it for 3 days
+  (`GIVE_UP_DAYS`). After that, `pnpm melee --pending --results-only` ingests it **in full, standings, rounds and
+  matches, with no decks, marked `tournaments.results_only`**, so a Team can show a member's results at a local that
+  never published lists (3,041 of them were waiting beside 297 kept). If lists have appeared meanwhile it is an
+  ordinary ingest; one that appears later is repaired with `--force`, which clears the mark. A results-only event is in
+  **no** deck, meta, trend, card or matchup statistic and not in the event list or its counts; it has its own page and
+  appears in a Team's views (`team-tournaments.ts`). `results-only-exclusion.spec.ts` proves the exclusion by comparing
+  every read function with and without them.
+  _(The original wording follows, kept for the record.)_ Decks are what every page is
   built around, so a results-only Tournament isn't kept; there is no `--no-decks` and no results-only
   path. Lists can appear after the status flips to Ended, so the refusal is "not yet": whoever ran the
   job runs it again later, and the rewrite fills the decks in. "No decklists" means no player has a
@@ -741,8 +752,10 @@ a shared-cache header, a site-nav link, and production (the tournament migration
    a 200-player event are untested and unneeded now. The invariant in §4.2 (`recordsTotal` equals rows
    collected) makes a surprise fail loudly rather than truncate.
 4. **Storage.** D1 (§2), over committed JSON, because the statistics are filtered queries.
-5. **Events without decklists.** Not ingested (§4.1). No results-only Tournaments and no `--no-decks`;
-   the `has_decks` column that recorded the distinction is gone from the schema and the migration.
+5. **Events without decklists.** _Reversed 2026-12-07 (§4.1):_ kept in full as results-only once their wait for lists
+   has run out, marked `tournaments.results_only` (the old `has_decks` column came back as the opposite flag, with the
+   default that leaves every existing event as it was). Originally: not ingested, no results-only Tournaments and no
+   `--no-decks`.
 
 ### Open
 

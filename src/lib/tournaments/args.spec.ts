@@ -10,6 +10,7 @@ describe('pnpm melee arguments', () => {
 			check: false,
 			force: false,
 			reparse: false,
+			resultsOnly: false,
 			promote: false,
 			pending: false,
 			now: false,
@@ -160,5 +161,25 @@ describe('pnpm melee arguments', () => {
 		expect(() => parseCli(['--discover', '--deep', '--pages', '5'])).toThrow(/takes no --pages/);
 		expect(() => parseCli(['5', '--deep'])).toThrow(/only go with --discover/);
 		expect(() => parseCli(['--discover', '--min-players', 'many'])).toThrow(/--min-players wants/);
+	});
+});
+
+describe('--results-only', () => {
+	it('goes with --pending, or with event ids', () => {
+		expect(parseCli(['--pending', '--results-only', '--remote', '--yes']).resultsOnly).toBe(true);
+		expect(parseCli(['485070', '--results-only']).resultsOnly).toBe(true);
+		expect(parseCli(['485070']).resultsOnly).toBe(false);
+	});
+
+	it('refuses the runs it means nothing to, and --now, which retries ids still inside their wait', () => {
+		for (const argv of [
+			['--reparse', '--results-only'],
+			['--promote', '--results-only'],
+			['--list', '--results-only'],
+			['--discover', '--results-only'],
+			['--pending', '--now', '--results-only']
+		]) {
+			expect(() => parseCli(argv), argv.join(' ')).toThrow(/results-only|--now/);
+		}
 	});
 });

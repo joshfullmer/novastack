@@ -60,6 +60,18 @@
 				>
 			</p>
 
+			{#if event.resultsOnly}
+				<!-- Kept for its results alone (`tournaments.results_only`): nobody published a list, so it is in no
+				     deck statistic and not in the event list. This page is how a team's results link to it. -->
+				<p
+					class="mt-3 rounded-md border border-edge bg-surface px-3 py-2 text-sm text-muted"
+					role="note"
+				>
+					No lists were published for this event, so it has standings and matches but no decks, and
+					it isn’t counted in the meta.
+				</p>
+			{/if}
+
 			{#if details.length > 0 || event.kind !== 'Other'}
 				<ul class="mt-3 flex flex-wrap gap-1.5 text-[11px]" aria-label="Event details">
 					{#if event.kind !== 'Other'}
