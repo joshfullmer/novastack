@@ -5,6 +5,7 @@ import { isBlockedCrawler } from '#lib/server/blocked-crawlers.js';
 import { getDb } from '#lib/server/db/index.js';
 import { isPublicRead } from '#lib/server/public-routes.js';
 import { createQueryCache } from '#lib/server/query-cache.js';
+import { safeReturnTo } from '#lib/return-to.js';
 import { syncSignedInHint } from '#lib/server/signed-in-hint.js';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
@@ -34,6 +35,7 @@ const DYNAMIC_PREFIXES = [
 	'/meta',
 	'/auth',
 	'/account',
+	'/teams',
 	'/api',
 	'/d/',
 	'/f/',
@@ -94,9 +96,16 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 			!session.user.username &&
 			!NEEDS_USERNAME_EXEMPT_PREFIXES.some((prefix) => event.url.pathname.startsWith(prefix))
 		) {
+			// A page someone was sent to (a Team Invite) is picked up again once the username is set.
+			const here = `${event.url.pathname}${event.url.search}`;
+			const back = event.request.method === 'GET' ? safeReturnTo(here) : null;
 			return new Response(null, {
 				status: 302,
-				headers: { location: '/auth/choose-username' }
+				headers: {
+					location: back
+						? `/auth/choose-username?next=${encodeURIComponent(back)}`
+						: '/auth/choose-username'
+				}
 			});
 		}
 	}

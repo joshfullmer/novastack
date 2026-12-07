@@ -17,6 +17,7 @@
 	</p>
 
 	<form method="post" action="?/setUsername" use:enhance class="flex flex-col gap-3">
+		{#if data.next}<input type="hidden" name="next" value={data.next} />{/if}
 		<label class="flex flex-col gap-1 text-sm text-body">
 			Username
 			<input

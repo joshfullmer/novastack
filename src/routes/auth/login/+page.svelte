@@ -2,9 +2,10 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import DiscordSignInButton from '#lib/components/DiscordSignInButton.svelte';
-	import type { ActionData } from './$types';
+	import { signInHref } from '#lib/return-to.js';
+	import type { ActionData, PageData } from './$types';
 
-	let { form }: { form: ActionData } = $props();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	const justReset = $derived(page.url.searchParams.get('reset') === '1');
 
@@ -37,6 +38,7 @@
 	{/if}
 
 	<form method="post" action="?/signIn" use:enhance class="flex flex-col gap-3">
+		{#if data.next}<input type="hidden" name="next" value={data.next} />{/if}
 		<label class="flex flex-col gap-1 text-sm text-body">
 			Email/username
 			<input
@@ -75,12 +77,14 @@
 		<div class="h-px flex-1 bg-edge"></div>
 	</div>
 
-	<DiscordSignInButton />
+	<DiscordSignInButton next={data.next} />
 
 	<div class="mt-4 flex flex-col gap-1">
 		<a href="/auth/forgot-password" class="text-sm text-muted hover:text-bright"
 			>Forgot your password?</a
 		>
-		<a href="/auth/register" class="text-sm text-muted hover:text-bright">New here? Register</a>
+		<a href={signInHref(data.next, '/auth/register')} class="text-sm text-muted hover:text-bright"
+			>New here? Register</a
+		>
 	</div>
 </div>

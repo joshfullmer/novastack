@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import DiscordSignInButton from '#lib/components/DiscordSignInButton.svelte';
-	import type { ActionData } from './$types';
+	import { signInHref } from '#lib/return-to.js';
+	import type { ActionData, PageData } from './$types';
 
-	let { form }: { form: ActionData } = $props();
+	let { data, form }: { data: PageData; form: ActionData } = $props();
 </script>
 
 <svelte:head>
@@ -15,6 +16,7 @@
 	<p class="mb-6 text-sm text-muted">Create an account to build and save decks.</p>
 
 	<form method="post" action="?/signUpEmail" use:enhance class="flex flex-col gap-3">
+		{#if data.next}<input type="hidden" name="next" value={data.next} />{/if}
 		<label class="flex flex-col gap-1 text-sm text-body">
 			Username
 			<input
@@ -62,9 +64,9 @@
 		<div class="h-px flex-1 bg-edge"></div>
 	</div>
 
-	<DiscordSignInButton />
+	<DiscordSignInButton next={data.next} />
 
-	<a href="/auth/login" class="mt-4 text-sm text-muted hover:text-bright"
+	<a href={signInHref(data.next)} class="mt-4 text-sm text-muted hover:text-bright"
 		>Already have an account? Sign in</a
 	>
 </div>

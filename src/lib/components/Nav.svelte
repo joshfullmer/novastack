@@ -357,6 +357,18 @@
 				>
 			</li>
 
+			<!-- Only for someone signed in (the hint cookie, as the Account link below): a Team is not
+			     something a visitor can use, and the page itself sends them to sign in. -->
+			<li data-when-signed-in>
+				<a
+					href="/teams"
+					class="transition-colors hover:text-bright"
+					class:text-bright={isCurrent('/teams')}
+					class:text-muted={!isCurrent('/teams')}
+					aria-current={isCurrent('/teams') ? 'page' : undefined}>Teams</a
+				>
+			</li>
+
 			<li>
 				<a
 					href="/notation"
@@ -555,6 +567,16 @@
 					</li>
 				{/each}
 
+				<li data-when-signed-in>
+					<a
+						href="/teams"
+						onclick={closeMobileMenu}
+						class="block rounded-md px-2 py-2 transition-colors hover:bg-raised"
+						class:text-bright={isCurrent('/teams')}
+						class:text-muted={!isCurrent('/teams')}
+						aria-current={isCurrent('/teams') ? 'page' : undefined}>Teams</a
+					>
+				</li>
 				<li>
 					<a
 						href="/notation"

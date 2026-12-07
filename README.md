@@ -38,6 +38,7 @@ when refreshing the data.
 | `pnpm ingest:check` | report what a refresh _would_ change, and write nothing                |
 | `pnpm prices`       | refetch TCGplayer + Cardmarket prices, rewrite `static/prices.json`    |
 | `pnpm prices:check` | report what a price refresh _would_ change, and write nothing          |
+| `pnpm seed:teams`   | mock Teams data in the **local** database (`--me <you>`, `--clear`)    |
 
 ---
 

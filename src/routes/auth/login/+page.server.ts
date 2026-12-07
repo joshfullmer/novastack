@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { attemptAuth } from '#lib/server/attempt.js';
+import { safeReturnTo } from '#lib/return-to.js';
 import { signInDiscord } from '#lib/server/social-sign-in.js';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -8,8 +9,9 @@ import type { Actions, PageServerLoad } from './$types';
 export const prerender = false;
 
 export const load: PageServerLoad = (event) => {
-	if (event.locals.user) return redirect(302, '/decks');
-	return {};
+	const next = safeReturnTo(event.url.searchParams.get('next'));
+	if (event.locals.user) return redirect(302, next ?? '/decks');
+	return { next };
 };
 
 export const actions: Actions = {
@@ -28,6 +30,7 @@ export const actions: Actions = {
 		const formData = await event.request.formData();
 		const identifier = formData.get('identifier')?.toString() ?? '';
 		const password = formData.get('password')?.toString() ?? '';
+		const next = safeReturnTo(formData.get('next'));
 
 		const failure = await attemptAuth(() =>
 			identifier.includes('@')
@@ -36,8 +39,11 @@ export const actions: Actions = {
 		);
 		if (failure) return failure;
 
-		return redirect(302, '/decks');
+		return redirect(302, next ?? '/decks');
 	},
 
-	signInDiscord: (event) => signInDiscord(event.locals.auth)
+	signInDiscord: async (event) => {
+		const formData = await event.request.formData();
+		return signInDiscord(event.locals.auth, safeReturnTo(formData.get('next')));
+	}
 };

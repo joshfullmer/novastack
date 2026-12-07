@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { attemptAuth } from '#lib/server/attempt.js';
+import { safeReturnTo } from '#lib/return-to.js';
 import type { Actions, PageServerLoad } from './$types';
 
 // Overrides the root layout's `prerender = true` — this route reads request-scoped session
@@ -14,8 +15,9 @@ function suggestUsername(name: string) {
 
 export const load: PageServerLoad = (event) => {
 	if (!event.locals.user) return redirect(302, '/auth/login');
-	if (event.locals.user.username) return redirect(302, '/decks');
-	return { suggestion: suggestUsername(event.locals.user.name) };
+	const next = safeReturnTo(event.url.searchParams.get('next'));
+	if (event.locals.user.username) return redirect(302, next ?? '/decks');
+	return { suggestion: suggestUsername(event.locals.user.name), next };
 };
 
 export const actions: Actions = {
@@ -23,6 +25,7 @@ export const actions: Actions = {
 		const { auth } = event.locals;
 		const formData = await event.request.formData();
 		const username = formData.get('username')?.toString() ?? '';
+		const next = safeReturnTo(formData.get('next'));
 
 		const failure = await attemptAuth(() =>
 			auth.api.updateUser({
@@ -32,6 +35,6 @@ export const actions: Actions = {
 		);
 		if (failure) return failure;
 
-		return redirect(302, '/decks');
+		return redirect(302, next ?? '/decks');
 	}
 };

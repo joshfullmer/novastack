@@ -21,17 +21,23 @@ async function completeOAuthRedirect(run: () => Promise<{ url?: string }>, secti
 /**
  * Shared by `/auth/login` and `/auth/register` — social sign-in and sign-up are the same
  * better-auth call, there's no separate "register with Discord" flow.
+ *
+ * `next` is where to land afterwards (`#lib/return-to.ts`, already checked), for a link that needed an
+ * account: a new Discord sign-up carries it through the username picker. A *failed* Discord sign-in goes
+ * back to `/auth/login` without it: better-auth appends its own `?error=` to that URL.
  */
-export function signInDiscord(auth: App.Locals['auth']) {
+export function signInDiscord(auth: App.Locals['auth'], next: string | null = null) {
 	return completeOAuthRedirect(() =>
 		auth.api.signInSocial({
 			body: {
 				provider: 'discord',
-				callbackURL: '/decks',
+				callbackURL: next ?? '/decks',
 				// A brand-new sign-up has no `username` yet — the hook-level guard in
 				// `hooks.server.ts` would redirect to the picker regardless, but landing there
 				// directly skips an unnecessary bounce through `/decks`.
-				newUserCallbackURL: '/auth/choose-username',
+				newUserCallbackURL: next
+					? `/auth/choose-username?next=${encodeURIComponent(next)}`
+					: '/auth/choose-username',
 				// Explicit-only linking (see auth.ts's `disableImplicitLinking`) means the most
 				// likely real failure here is "this email already has a password account" —
 				// better-auth appends `?error=account_not_linked` to this URL, which

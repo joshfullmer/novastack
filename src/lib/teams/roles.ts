@@ -22,3 +22,15 @@ export type TeamRole = (typeof TEAM_ROLES)[number];
  */
 export const FOLDER_AUDIENCES = ['everyone', 'competitors'] as const;
 export type FolderAudience = (typeof FOLDER_AUDIENCES)[number];
+
+/** How a Role is written to a person (`CONTEXT.md`), and what it lets them do, in one line. */
+export const ROLE_LABEL: Record<TeamRole, string> = {
+	owner: 'Owner',
+	competitor: 'Competitor',
+	viewer: 'Viewer'
+};
+export const ROLE_BLURB: Record<TeamRole, string> = {
+	owner: 'Runs the team: invites and removes people, changes roles, manages every folder.',
+	competitor: 'Files their own decks and manages team folders.',
+	viewer: 'Reads what the team shares. Files nothing.'
+};
