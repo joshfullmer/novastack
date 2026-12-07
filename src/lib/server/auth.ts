@@ -10,6 +10,7 @@ import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { username } from 'better-auth/plugins';
 import { getRequestEvent } from '$app/server';
 import { getDb } from '#lib/server/db/index.js';
+import { beforeAccountDelete } from '#lib/server/account-deletion.js';
 import { sendEmail } from '#lib/server/mail.js';
 
 const authConfig = {
@@ -84,11 +85,21 @@ const authConfig = {
 	]
 } satisfies Omit<Parameters<typeof betterAuth>[0], 'database'>;
 
-export const createAuth = (d1: D1Database) =>
-	betterAuth({
+export const createAuth = (d1: D1Database) => {
+	const db = getDb(d1);
+	return betterAuth({
 		...authConfig,
-		database: drizzleAdapter(getDb(d1), { provider: 'sqlite' })
+		user: {
+			...authConfig.user,
+			deleteUser: {
+				...authConfig.user.deleteUser,
+				// Stops the last Owner of a Team with other people on it; see `beforeAccountDelete`.
+				beforeDelete: beforeAccountDelete(db)
+			}
+		},
+		database: drizzleAdapter(db, { provider: 'sqlite' })
 	});
+};
 
 /**
  * DO NOT USE!

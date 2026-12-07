@@ -23,6 +23,16 @@ Implement the winning prototype for real:
 - e2e coverage with a real form submission for every mutating action (a query-only form action drops
   the page's query string; page.request.post misses that, per the project's own notes).
 
+Carried over from ticket 03 (`src/lib/server/db/teams.ts` is the data layer; call it, do not re-implement):
+
+- the join landing page and **returning to the Invite after sign-in**, which has no mechanism today (only the
+  deck-draft `RESUME_COOKIE`); it has to cover email sign-in, registration, Discord and the username gate;
+- the roster query, tiered by Role, with Viewers searchable and paged, and the `/teams` list with "run by";
+- removal and Team-deletion confirmations that say how many decks go back (`countFiledDecks`);
+- Team Folder writes (create, rename, delete, audience, file and unfile a deck) are **not** in `teams.ts`
+  yet: they are this ticket's, through `can()`, `canFileDeck`, `canDeleteFolder` and `canSetAudience`, and
+  filing must clear `decks.folder_id` in the same write as it sets `team_folder_id`, and the reverse.
+
 ## Resolution
 
 _(open)_
