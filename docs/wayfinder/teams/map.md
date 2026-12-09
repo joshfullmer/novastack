@@ -137,6 +137,8 @@ Phase C, Match records
   list, but in a Team's views. Chosen over a standings-only version on the strength of what hri.gg builds from matches.
   Build is ticket 15.
 
+- **ChoomBattler found as a replay source, 2026-12-09** (user-supplied link): JSON seed + action log, partial decklists (`hidden-card`), public API, **but its About page bans collecting replays by script**. Nothing built until ticket 11 gets an answer; the Game Record must allow an optional, partial decklist. See `docs/research/choombattler-replays.md`.
+
 ## Out of scope
 
 - Browser-extension game recording (Kara Tracker style): fragile, ToS exposure, one adapter per sim,
