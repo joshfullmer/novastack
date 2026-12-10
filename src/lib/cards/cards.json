@@ -2632,6 +2632,39 @@
 			"tournamentLegal": true
 		},
 		{
+			"cardType": "Legend",
+			"classifications": [],
+			"color": "Blue",
+			"cost": null,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "David Martinez: Built Different",
+			"power": null,
+			"printings": [
+				{
+					"artist": "Pandart Studio",
+					"collectorNumber": "003",
+					"id": "327e8f40-89c0-4311-ab47-bb3f021c417e",
+					"key": "PRM01-003",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-10",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/327e8f40-89c0-4311-ab47-bb3f021c417e/render-msyii6h9.webp",
+					"thumbhash": "nAiKFAQPgVmJB0qFKHA3EHaEgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": null,
+			"rawRulesText": null,
+			"rulesText": [],
+			"slug": "david-martinez-built-different",
+			"subtitle": "Built Different",
+			"tournamentLegal": false
+		},
+		{
 			"cardType": "Gear",
 			"classifications": [
 				"Cyberware",
@@ -12667,18 +12700,6 @@
 			"power": null,
 			"printings": [
 				{
-					"artist": "Narupiti Harunsong",
-					"collectorNumber": "005",
-					"id": "71a35836-e604-4d98-ab56-58bfb4581033",
-					"key": "PRM01-005",
-					"locale": "en",
-					"rarity": "Nova Rare",
-					"revealedAt": "2026-08-21",
-					"setId": "PRM01",
-					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/71a35836-e604-4d98-ab56-58bfb4581033/render-msyihf1e.webp",
-					"thumbhash": "4TmGHAQPN/hh6Qrhkvr0/LmDgYGICBiIAA=="
-				},
-				{
 					"artist": "Pandart Studio",
 					"collectorNumber": "007",
 					"id": "f625d2ac-3007-48f4-82b3-b521fc11a172",
@@ -12689,6 +12710,30 @@
 					"setId": "PRM01",
 					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/f625d2ac-3007-48f4-82b3-b521fc11a172/render-msyii4oh.webp",
 					"thumbhash": "lziGFAQPaXdI5zh/hsn4uHqPgYGICBiIAA=="
+				},
+				{
+					"artist": "Asano",
+					"collectorNumber": "001",
+					"id": "d2b3f59f-6cc8-444f-96a5-20cee87c6bae",
+					"key": "PRM01-001",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-10",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/d2b3f59f-6cc8-444f-96a5-20cee87c6bae/render-msyijbw4.webp",
+					"thumbhash": "pSiGNAYPBsiIF1eJhAenVqCCgYGICBiIAA=="
+				},
+				{
+					"artist": "Narupiti Harunsong",
+					"collectorNumber": "005",
+					"id": "71a35836-e604-4d98-ab56-58bfb4581033",
+					"key": "PRM01-005",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-08-21",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/71a35836-e604-4d98-ab56-58bfb4581033/render-msyihf1e.webp",
+					"thumbhash": "4TmGHAQPN/hh6Qrhkvr0/LmDgYGICBiIAA=="
 				}
 			],
 			"ramProvided": null,
@@ -16470,7 +16515,7 @@
 			"power": null,
 			"printings": [
 				{
-					"artist": "Mooncolony",
+					"artist": "Dardo Studios",
 					"collectorNumber": "138",
 					"id": "15920617-a06f-4302-9dfb-c85d3470c7eb",
 					"key": "MS01-WNC-138",
@@ -16518,7 +16563,7 @@
 					"thumbhash": "3RiKLAQPZ/hnB3iCdXgIeIWAgYGICBiIAA=="
 				},
 				{
-					"artist": "Mooncolony",
+					"artist": "Dardo Studios",
 					"collectorNumber": "138",
 					"id": "7b7ad582-cc40-4d20-899e-2aaec1eddc72",
 					"key": "MS01-WNC-138-FR",
@@ -17296,6 +17341,18 @@
 					"setId": "MS01-WNC",
 					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/20debd66-ff1c-42c3-9869-928cba33ccb5/render-mpxm5mbr.webp",
 					"thumbhash": "0ieGHAYP5Kd2CXaWVlv2xHePgYGICBiIAA=="
+				},
+				{
+					"artist": "Marta Dettlaff",
+					"collectorNumber": "002",
+					"id": "373eb249-d39a-4705-a15a-8b150c297ee4",
+					"key": "PRM01-002",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-10",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/373eb249-d39a-4705-a15a-8b150c297ee4/render-msyijvpf.webp",
+					"thumbhash": "kveBDAQPVsoN0s2mdRX2p0WPgHB3CAiHAA=="
 				},
 				{
 					"artist": "Envar Studio",
@@ -19279,7 +19336,7 @@
 			"sortOrder": 2500
 		}
 	],
-	"generatedAt": "2026-11-26T21:33:52.303Z",
+	"generatedAt": "2026-12-10T23:48:30.033Z",
 	"ramPerLegend": 2,
 	"sets": [
 		{
@@ -19424,7 +19481,7 @@
 		},
 		{
 			"announcement": null,
-			"cardCount": 4,
+			"cardCount": 6,
 			"category": "PRM01",
 			"cycle": null,
 			"id": "PRM01",
@@ -19432,7 +19489,7 @@
 			"name": "Set 1 Promos",
 			"parentId": "MS01-WNC",
 			"printed": "PRM01",
-			"printingCount": 6,
+			"printingCount": 9,
 			"releaseWindow": null,
 			"setCode": null
 		},
@@ -19480,8 +19537,8 @@
 		}
 	],
 	"stats": {
-		"cards": 153,
-		"printings": 864,
+		"cards": 154,
+		"printings": 867,
 		"sets": 1
 	}
 }
