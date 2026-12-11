@@ -35,6 +35,8 @@ export type Args = {
 	forget: boolean;
 	/** List tournaments Melee has that the local database doesn't: read-only, ingests nothing. */
 	discover: boolean;
+	/** What the event catalog says is done and missing, against the databases: no request to Melee, nothing written. */
+	coverage: boolean;
 	/** `--discover`: words to search tournament names for; empty lists every Cyberpunk TCG event. */
 	search: string;
 	/** `--discover`: the most pages of eight to read; by default as many as it takes to reach events already held. */
@@ -69,6 +71,8 @@ export const USAGE = `usage: pnpm melee <id> [id …] [--force] [--check] [--rem
        pnpm melee --discover [--search words] [--name word …] [--pages N | --deep] [--min-players N] [--since YYYY-MM-DD]
                   [--ingest [--check] [--remote [--yes]]]
                                                    list tournaments Melee has that we don't, or ingest them
+       pnpm melee --coverage [--remote] [--min-players N]
+                                                   the event catalog against what is held, waiting and skipped
        pnpm melee --list                           which ids are waiting, and why
        pnpm melee --forget <id> [id …]             stop waiting for those, or skipping them
   Writes the LOCAL database; --remote writes PRODUCTION as well. A database that already has an id
@@ -92,6 +96,7 @@ export function parseCli(argv: readonly string[]): Args {
 			list: { type: 'boolean', default: false },
 			forget: { type: 'boolean', default: false },
 			discover: { type: 'boolean', default: false },
+			coverage: { type: 'boolean', default: false },
 			search: { type: 'string' },
 			name: { type: 'string', multiple: true },
 			pages: { type: 'string' },
@@ -137,13 +142,14 @@ export function parseCli(argv: readonly string[]): Args {
 	const pages = values.deep ? Infinity : whole('pages', values.pages, Infinity, 1);
 	const minPlayers = whole('min-players', values['min-players'], MIN_PLAYERS, 0);
 	const discover = values.discover;
+	const coverage = values.coverage;
 	if (
 		!discover &&
 		(values.search !== undefined ||
 			values.name !== undefined ||
 			values.pages ||
 			values.deep ||
-			values['min-players'] ||
+			(values['min-players'] && !coverage) ||
 			values.since ||
 			values.ingest)
 	) {
@@ -173,10 +179,13 @@ export function parseCli(argv: readonly string[]): Args {
 		throw new Error('--promote makes no requests to Melee, so --max-requests means nothing.');
 	}
 	const { pending, list, forget } = values;
-	if ([reparse, promote, pending, list, forget, discover].filter(Boolean).length > 1) {
+	if ([reparse, promote, pending, list, forget, discover, coverage].filter(Boolean).length > 1) {
 		throw new Error(
-			'--reparse, --promote, --pending, --list, --forget and --discover are each their own run.'
+			'--reparse, --promote, --pending, --list, --forget, --discover and --coverage are each their own run.'
 		);
+	}
+	if (coverage && (ids.length > 0 || values.check || values.force || values.yes)) {
+		throw new Error('--coverage takes no ids, and only --remote and --min-players with it.');
 	}
 	// Listing is read-only; ingesting takes the flags a normal run does, except --force (what is stored
 	// is what tells it to stop).
@@ -210,7 +219,16 @@ export function parseCli(argv: readonly string[]): Args {
 		throw new Error(`--${pending ? 'pending' : 'list'} takes no ids; it uses the ones remembered.`);
 	}
 	if (forget && ids.length === 0) throw new Error('--forget wants the ids to forget.');
-	if (!reparse && !promote && !pending && !list && !forget && !discover && ids.length === 0)
+	if (
+		!reparse &&
+		!promote &&
+		!pending &&
+		!list &&
+		!forget &&
+		!discover &&
+		!coverage &&
+		ids.length === 0
+	)
 		throw new Error('Give at least one Melee tournament id.');
 	if (values.remote && values['persist-to'] !== undefined) {
 		throw new Error(
@@ -232,6 +250,7 @@ export function parseCli(argv: readonly string[]): Args {
 		list,
 		forget,
 		discover,
+		coverage,
 		search: values.search?.trim() ?? '',
 		pages,
 		names: (values.name ?? []).map((word) => word.trim()).filter(Boolean),

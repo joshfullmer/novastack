@@ -17,6 +17,7 @@ describe('pnpm melee arguments', () => {
 			list: false,
 			forget: false,
 			discover: false,
+			coverage: false,
 			search: '',
 			names: [],
 			pages: Infinity,
@@ -149,6 +150,24 @@ describe('pnpm melee arguments', () => {
 		expect(() => parseCli(['--discover', '--ingest', '5'])).toThrow(/no ids/);
 		expect(() => parseCli(['--ingest'])).toThrow(/only go with --discover/);
 		expect(() => parseCli(['--discover', '--since', 'last week'])).toThrow(/--since wants/);
+	});
+
+	it('reads --coverage as its own read-only run, with --remote and a player floor', () => {
+		expect(parseCli(['--coverage'])).toMatchObject({
+			coverage: true,
+			discover: false,
+			remote: false
+		});
+		expect(parseCli(['--coverage', '--remote', '--min-players', '16'])).toMatchObject({
+			coverage: true,
+			remote: true,
+			minPlayers: 16
+		});
+		expect(() => parseCli(['--coverage', '5'])).toThrow(/takes no ids/);
+		expect(() => parseCli(['--coverage', '--discover'])).toThrow(/each their own run/);
+		expect(() => parseCli(['--coverage', '--check'])).toThrow(/only --remote and --min-players/);
+		expect(() => parseCli(['--coverage', '--deep'])).toThrow(/only go with --discover/);
+		expect(parseCli(['--discover'])).toMatchObject({ coverage: false });
 	});
 
 	it('refuses --discover with anything that writes, and its flags without it', () => {

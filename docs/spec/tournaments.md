@@ -258,11 +258,16 @@ pnpm melee:discover         the everyday run: `--discover --ingest --remote --ye
 pnpm melee:pending          `--pending --remote --yes`: retry what was not ready, writing both databases (`--now` passes through)
 pnpm melee:promote          `--promote --yes`: bring production up to what local holds, no trip to Melee
 pnpm melee --list           which ids are waiting and why; --forget <id …> stops waiting for some
-pnpm melee --discover       list Melee's ended Cyberpunk events the LOCAL database lacks, newest first, until it
-                            reaches events it already holds, however many pages that is (or --since YYYY-MM-DD, or
-                            --pages N of eight); prints the `pnpm melee <ids…>` that ingests them: read-only.
-                            --search words, --name word (any of the event's name; repeatable), --min-players N
-                            (default 8), --max-requests N
+pnpm melee --discover       read the search from the top until a page of only known ground (the event catalog, held,
+                            waiting or skipped), record every Ended or Canceled event it showed in the catalog
+                            (`scripts/melee-events.json`, §4.6), and list the events in the catalog the LOCAL database
+                            lacks (filters apply to that query: --since YYYY-MM-DD, --name word (repeatable),
+                            --min-players N (default 8)); prints the `pnpm melee <ids…>` that ingests them. Writes the
+                            catalog file and the pending list (it remembers every open event it saw, to retry once ended).
+                            --deep reads on to the last page, from where a cut-off
+                            one stopped (budget 2,500); --pages N caps the top walk; --search words, --max-requests N
+pnpm melee --coverage [--remote]   the catalog against what is held, waiting and skipped, and what is missing by month;
+                            no request to Melee. `pnpm melee:events` is `--coverage --remote`
 pnpm melee --discover --ingest   the same, then ingests what it found as a normal run would, plus events that were not
                             over when last seen (`--pending`'s "not Ended" ones, due again) and those still not over
                             now, so they aren't lost behind the walk's stopping point; takes --check,
@@ -457,6 +462,27 @@ ordering problems (not needed here: inserts follow dependency order). Statement 
 bound parameters per query, so deck text (about 1 KB) is far under.
 
 ---
+
+### 4.6 The event catalog
+
+Finding ids to ingest is the hard part of the job, so the ids are recorded rather than recomputed
+(`src/lib/tournaments/catalog.ts`). `scripts/melee-events.json` holds every **Ended or Canceled** event the search has
+shown, one line each (`id → {name, date, players, organizer, canceled?}`) plus `walk` (`complete`, or `seededThrough`: the
+page a deep walk has read to). Only settled facts are stored, so a row is never rewritten and the file only grows; open
+events are not stored (the top pages show them on every run, and `--pending` holds the ones being waited for). It is a
+committed state file, with the pending and skipped lists.
+
+- **To do** = catalog − held (by every database being written) − pending − skipped, filtered. A query, so a changed
+  filter never re-reads Melee. This replaced a rule that derived the to-do list from the pages of one run, which could
+  strand events behind a page that read as covered once ingest had caught up to it.
+- **The top walk stops** at the first page whose final events are all known (catalog, held, waiting or skipped). Pages are
+  written to the catalog as they arrive, so a walk that dies keeps what it read.
+- **Ingest order** is oldest first (`ingestOrder`), so a request budget that runs out leaves the newest.
+- **Open events** (not stored in the catalog) go into the pending list the moment a walk sees them, as "not Ended" with the
+  start date: the search is newest _created_ first and events are often made weeks ahead, so a finished event's page is deep
+  in the list and only a note made while it was open finds its result. The top walk therefore also refuses to stop in front
+  of an open event nobody is tracking.
+- **`--coverage`** answers "how far behind are we" without touching Melee.
 
 ## 5. Where this departs from Melee's published rules
 

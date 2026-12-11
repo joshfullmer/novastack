@@ -16,8 +16,15 @@
 # checkout, or with anything else at stake, it refuses and leaves the repository alone.
 
 sync_clone() {
-	# State pushed from elsewhere wins over this clone's retry bookkeeping.
-	if ! git diff --quiet HEAD origin/main -- "$@"; then git checkout --quiet -- "$@"; fi
+	# State pushed from elsewhere wins over this clone's retry bookkeeping. (A state file that is not committed yet,
+	# like the event catalog before its first run, has nothing to restore.)
+	local file tracked=()
+	for file in "$@"; do
+		if git cat-file -e "HEAD:$file" 2>/dev/null; then tracked+=("$file"); fi
+	done
+	if ! git diff --quiet HEAD origin/main -- "$@"; then
+		if [ "${#tracked[@]}" -gt 0 ]; then git checkout --quiet -- "${tracked[@]}"; fi
+	fi
 	git merge --ff-only --quiet origin/main 2>/dev/null && return 0
 
 	if [ ! -L .wrangler ]; then

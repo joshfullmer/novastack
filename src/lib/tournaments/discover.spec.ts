@@ -14,12 +14,12 @@ import {
 	PAGE_SIZE,
 	parseFrame,
 	searchFrame,
-	settled,
 	sift,
 	walk,
 	type Found,
 	type Socket
 } from './discover.ts';
+import { asFound, catalogIds, covered, emptyCatalog, record, type Catalog } from './catalog.ts';
 import { fakeClock } from './testing.ts';
 
 const row = (id: number, status = 'Ended', players = 12, extra: object = {}) => ({
@@ -161,7 +161,14 @@ describe('which events are candidates', () => {
 	it('counts a canceled event apart: not a candidate, and not worth waiting for', () => {
 		const found = [event(2, 'Canceled'), event(1)];
 		expect(sift(found, none)).toMatchObject({ candidates: [event(1)], notEnded: [], canceled: 1 });
-		expect(settled([event(2, 'Canceled')], { ...none, stored: new Set([9]) })).toBe(false);
+		expect(
+			covered([event(2, 'Canceled')], {
+				catalog: new Set(),
+				stored: new Set([9]),
+				waiting: new Set(),
+				skipped: new Set()
+			})
+		).toBe(false);
 	});
 
 	it('leaves alone what is waiting to be ready, and what started before --since', () => {
@@ -193,42 +200,6 @@ describe('which events are candidates', () => {
 		const lines = listing([event(7), event(6)]);
 		expect(lines.at(-1)).toBe('pnpm melee 7 6');
 		expect(lines[0]).toContain('Event 7');
-	});
-});
-
-describe('where new events end', () => {
-	const held = { ...none, stored: new Set([3]) };
-
-	it('is not on a page with something to ingest, even beside an event already held', () => {
-		expect(settled([event(4), event(3)], held)).toBe(false);
-	});
-
-	it('is the first page with nothing new that shows an event already held', () => {
-		expect(settled([event(3), event(2, 'Ended', 1)], { ...held, minPlayers: 5 })).toBe(true);
-	});
-
-	it('is a page that reaches an event already waiting in the pending list', () => {
-		expect(settled([event(5), event(4)], { ...none, waiting: new Set([4, 5]) })).toBe(true);
-		expect(settled([event(6), event(5)], { ...none, waiting: new Set([5]) })).toBe(false);
-	});
-
-	it('is a page that reaches an event skipped for good', () => {
-		expect(settled([event(5), event(4)], { ...none, skipped: new Set([4, 5]) })).toBe(true);
-		expect(sift([event(5)], { ...none, skipped: new Set([5]) })).toMatchObject({
-			skipped: 1,
-			candidates: []
-		});
-	});
-
-	it('is not a page of events in progress or too small, which proves nothing', () => {
-		expect(
-			settled([event(9, 'In Progress'), event(8, 'Ended', 1)], { ...none, minPlayers: 5 })
-		).toBe(false);
-	});
-
-	it('is not a page of events that start before --since: made earlier, one can start later', () => {
-		const old = { ...event(1), date: '2026-10-01' };
-		expect(settled([old], { ...none, since: '2026-11-01' })).toBe(false);
 	});
 });
 
@@ -415,7 +386,7 @@ describe('the connection', () => {
 });
 
 describe('a backlog bigger than one run can ingest', () => {
-	// Melee lists newest created first, eight to a page: ids 40 down to 1, with 41 and up already held.
+	// Melee lists newest created first, eight to a page: ids 45 down to 1, with 41 and up already held.
 	const TOTAL = 40;
 	const all = Array.from({ length: TOTAL + 5 }, (_, i) => event(TOTAL + 5 - i));
 	const pageOf = (number: number) => all.slice((number - 1) * PAGE_SIZE, number * PAGE_SIZE);
@@ -426,43 +397,75 @@ describe('a backlog bigger than one run can ingest', () => {
 		}
 	};
 
-	/** One discover run the way `scripts/melee.ts` does it: walk until a settled page, then ingest up to a budget. */
-	async function run(stored: Set<number>, budget: number, order: (found: Found[]) => Found[]) {
-		for (let id = TOTAL + 1; id <= TOTAL + 5; id += 1) stored.add(id);
-		const filters = { ...none, stored };
-		const found = await walk(search, Infinity, (_, page) => settled(page.found, filters));
-		const { candidates } = sift(found, filters);
+	/** One discover run the way `scripts/melee.ts` does it: walk to covered ground, record, ingest up to a budget. */
+	async function run(
+		state: { stored: Set<number>; catalog: Catalog },
+		budget: number,
+		order: (found: Found[]) => Found[]
+	) {
+		const before = new Set(catalogIds(state.catalog));
+		await walk(search, Infinity, (_, page) => {
+			const stop = covered(page.found, {
+				catalog: before,
+				stored: state.stored,
+				waiting: none.waiting,
+				skipped: none.skipped
+			});
+			state.catalog = record(state.catalog, page.found);
+			return stop;
+		});
+		const { candidates } = sift(asFound(state.catalog), { ...none, stored: state.stored });
 		const written = order(candidates).slice(0, budget);
-		for (const { id } of written) stored.add(id);
+		for (const { id } of written) state.stored.add(id);
 		return written.map((e) => e.id);
 	}
 
-	/** Runs until one finds nothing, and returns every id written. */
 	async function catchUp(order: (found: Found[]) => Found[], budget: number) {
-		const stored = new Set<number>();
+		const state = { stored: new Set([41, 42, 43, 44, 45]), catalog: emptyCatalog() };
 		const written: number[] = [];
-		for (let runNumber = 0; runNumber < 20; runNumber += 1) {
-			const batch = await run(stored, budget, order);
+		let runs = 0;
+		for (; runs < 20; runs += 1) {
+			const batch = await run(state, budget, order);
 			if (batch.length === 0) break;
 			written.push(...batch);
 		}
-		return written;
+		return { written, runs, catalog: state.catalog };
 	}
 
 	it('ingests candidates oldest first: the reverse of how the search lists them', () => {
 		expect(ingestOrder([event(9), event(8), event(7)]).map((e) => e.id)).toEqual([7, 8, 9]);
 	});
 
-	it('is caught up in the end, over runs that each stop at the budget, when oldest goes first', async () => {
-		const written = await catchUp(ingestOrder, 12);
-		expect([...written].sort((a, b) => a - b)).toEqual(
-			Array.from({ length: TOTAL }, (_, i) => i + 1)
-		);
+	it('is caught up in the end, over runs that each stop at the budget, in either order', async () => {
+		const everything = Array.from({ length: TOTAL }, (_, i) => i + 1);
+		for (const order of [ingestOrder, (found: Found[]) => found]) {
+			const { written } = await catchUp(order, 12);
+			expect([...written].sort((a, b) => a - b)).toEqual(everything);
+		}
 	});
 
-	it('would strand the older events if the newest went first (why the order matters)', async () => {
-		const written = await catchUp((found) => found, 12);
-		expect(written).toHaveLength(12);
-		expect(written).toEqual(Array.from({ length: 12 }, (_, i) => TOTAL - i));
+	it('reads the list once: later runs stop at its first page and still finish the backlog', async () => {
+		let pagesRead = 0;
+		const counting = { page: (n: number) => (pagesRead++, search.page(n)) };
+		const state = { stored: new Set([41, 42, 43, 44, 45]), catalog: emptyCatalog() };
+		const walkOnce = async () => {
+			const before = new Set(catalogIds(state.catalog));
+			await walk(counting, Infinity, (_, page) => {
+				const stop = covered(page.found, {
+					catalog: before,
+					stored: state.stored,
+					waiting: none.waiting,
+					skipped: none.skipped
+				});
+				state.catalog = record(state.catalog, page.found);
+				return stop;
+			});
+		};
+		await walkOnce();
+		expect(pagesRead).toBe(Math.ceil(all.length / PAGE_SIZE));
+		pagesRead = 0;
+		await walkOnce();
+		expect(pagesRead).toBe(1);
+		expect(catalogIds(state.catalog)).toHaveLength(TOTAL + 5);
 	});
 });

@@ -25,13 +25,25 @@ import { SnapshotSchema, type Card } from '../src/lib/cards/schema.ts';
 import { parseCli, USAGE } from '../src/lib/tournaments/args.ts';
 import { MeleeClient, RequestLimitError } from '../src/lib/tournaments/client.ts';
 import {
+	asFound,
+	catalogIds,
+	coverage,
+	covered,
+	deepStart,
+	isFinal,
+	parseCatalog,
+	record,
+	serializeCatalog,
+	walked,
+	type Catalog
+} from '../src/lib/tournaments/catalog.ts';
+import {
 	commandFor,
 	eventLines,
 	ingestOrder,
 	openSearch,
 	PAGE_SIZE,
 	reconnecting,
-	settled,
 	sift,
 	walk,
 	type Found
@@ -257,9 +269,34 @@ async function promote(args: { ids: number[]; check: boolean; yes: boolean }): P
 }
 
 /**
- * `--discover`: the tournaments Melee lists (the Find Events search) that the databases being written
- * lack, newest first, until it reaches events already held. Reads Melee and the databases; writes
- * nothing. `--ingest` then ingests what it found, through the ordinary run.
+ * The event catalog: every final event the search has shown, kept between runs (`src/lib/tournaments/catalog.ts`). A
+ * state file like the other two, so it is committed: it took a deep walk of ~1,100 pages to learn.
+ */
+const CATALOG_PATH = process.env.MELEE_CATALOG ?? path.join('scripts', 'melee-events.json');
+
+async function loadCatalog(): Promise<Catalog> {
+	const text = await readFile(CATALOG_PATH, 'utf8').catch((error: NodeJS.ErrnoException) => {
+		if (error.code === 'ENOENT') return null;
+		throw error;
+	});
+	return parseCatalog(text);
+}
+
+/** The catalog is a megabyte or two, so a walk saves it every this many pages (and when it ends, however it ends). */
+const SAVE_EVERY = 25;
+/** A deep walk reads on the order of a thousand pages; the default 600 would stop it halfway. */
+const DEEP_MAX_REQUESTS = 2500;
+
+/**
+ * `--discover`: read the search, record what it shows in the catalog, and list the events in the catalog that the
+ * databases being written lack, oldest first to ingest (`ingestOrder`). Reads Melee and the databases; writes the
+ * catalog file and nothing else. `--ingest` then ingests what it found, through the ordinary run.
+ *
+ * Two walks. The **frontier** starts at the top and stops at the first page that shows only ground already covered:
+ * events in the catalog, held, waiting or skipped. That is the normal run, a page or two. A **deep** walk (`--deep`)
+ * then reads on to the last page, from where an earlier one stopped, which is how the catalog is first filled and
+ * how a gap in it is found. What is still to do is not "what these pages showed" but "what the catalog holds that the
+ * databases lack", so an event seen by one walk and not ingested stays on the list for every run after.
  */
 async function discoverNew(
 	client: MeleeClient,
@@ -273,34 +310,112 @@ async function discoverNew(
 	},
 	targets: readonly Target[],
 	waiting: Pending,
-	skipped: Skipped
-): Promise<{ candidates: Found[]; later: Found[] }> {
-	// Known means every database being written holds it: one that lacks it still wants the event.
-	const heldByAll = (ids: readonly number[]) => {
-		if (ids.length === 0) return new Set<number>();
-		const held = targets.map((target) => heldIn(target, ids));
-		return new Set(ids.filter((id) => held.every((set) => set.has(id))));
+	skipped: Skipped,
+	/** Remember open events in the pending list. Called as the walk goes, so a walk that dies keeps them. */
+	track: (events: readonly Found[]) => Promise<void>
+): Promise<{ candidates: Found[] }> {
+	let catalog = await loadCatalog();
+	const before = new Set(catalogIds(catalog));
+	const sizeBefore = before.size;
+	const wasComplete = catalog.walk.complete;
+	const waitingIds = new Set(idsOf(waiting));
+	const skippedSet = new Set(skippedIds(skipped));
+	// What the databases hold, asked once: a question per page is a `wrangler` process each.
+	const stored = heldEverywhere(targets);
+	let unsaved = 0;
+	// Open events this walk has seen that nothing tracks yet. Their pages may be deep in the list by the time they end,
+	// so they are remembered now, in the pending list, as the catalog is saved.
+	const fresh: Found[] = [];
+	let tracked = 0;
+	const collect = (page: readonly Found[]) => {
+		for (const event of page) {
+			if (isFinal(event) || waitingIds.has(event.id) || skippedSet.has(event.id)) continue;
+			if (stored.has(event.id)) continue;
+			fresh.push(event);
+			waitingIds.add(event.id);
+		}
+	};
+	const save = async (force = false) => {
+		if (!force && unsaved < SAVE_EVERY) return;
+		if (unsaved > 0) await writeFile(CATALOG_PATH, serializeCatalog(catalog));
+		unsaved = 0;
+		if (fresh.length > 0) {
+			const batch = fresh.splice(0);
+			tracked += batch.length;
+			await track(batch);
+		}
 	};
 
-	const stored = new Set<number>();
+	const read: Found[] = [];
+	let stoppedAt: number | null = null;
+	let deepFrom: number | null = null;
+	let deepTo = 0;
+	const search = await reconnecting(() => openSearch(client, { search: args.search }));
+	try {
+		// The frontier: from the top to the first page that is all ground covered.
+		read.push(
+			...(await walk(search, args.pages, async (number, page) => {
+				say(paint.dim(`  page ${number}: ${page.found.length} events`));
+				const stop = covered(page.found, {
+					catalog: before,
+					stored,
+					waiting: waitingIds,
+					skipped: skippedSet
+				});
+				// From the top, so what it has read is a prefix of the list: a later deep walk carries on after it.
+				catalog = walked(record(catalog, page.found), number, page.last);
+				collect(page.found);
+				unsaved += 1;
+				await save();
+				if (stop) stoppedAt = number;
+				return stop;
+			}))
+		);
+		await save(true);
+
+		// The deep walk: on to the last page, from where the last one stopped.
+		if (args.deep && (wasComplete || !catalog.walk.complete)) {
+			deepFrom = deepStart(wasComplete ? { ...catalog, walk: { complete: false } } : catalog);
+			read.push(
+				...(await walk(
+					search,
+					Infinity,
+					async (number, page) => {
+						say(paint.dim(`  page ${number}: ${page.found.length} events`));
+						catalog = walked(record(catalog, page.found), number, page.last);
+						collect(page.found);
+						deepTo = number;
+						unsaved += 1;
+						await save();
+					},
+					deepFrom
+				))
+			);
+		}
+	} catch (error) {
+		if (error instanceof RequestLimitError) {
+			await save(true);
+			say(
+				paint.dim(
+					`\nThe catalog keeps what was read (${catalogIds(catalog).length} events). Run again to carry on` +
+						`${args.deep ? ' (--deep resumes where this stopped, with --max-requests higher)' : ''}.`
+				)
+			);
+		}
+		throw error;
+	} finally {
+		await save(true);
+		search.close();
+	}
+
+	// Everything the catalog holds, plus the open events these pages showed (now in the pending list).
+	const everything = [...read.filter((event) => !isFinal(event)), ...asFound(catalog)];
 	const filters = {
 		stored,
-		waiting: new Set(idsOf(waiting)),
-		skipped: new Set(skippedIds(skipped)),
+		waiting: waitingIds,
+		skipped: skippedSet,
 		...args
 	};
-	let stoppedAt: number | null = null;
-	const search = await reconnecting(() => openSearch(client, { search: args.search }));
-	const found = await walk(search, args.pages, (number, page) => {
-		// A deep walk never stops early, so it has no use for asking per page (a subprocess each, ~1,700
-		// of them); it asks once, in batches, when the walk is done.
-		if (!args.deep) for (const id of heldByAll(page.found.map((event) => event.id))) stored.add(id);
-		say(paint.dim(`  page ${number}: ${page.found.length} events`));
-		if (!args.deep && settled(page.found, filters)) stoppedAt = number;
-		return stoppedAt !== null;
-	}).finally(() => search.close());
-	if (args.deep) for (const id of heldByAll(found.map((event) => event.id))) stored.add(id);
-
 	const {
 		candidates,
 		known,
@@ -311,27 +426,39 @@ async function discoverNew(
 		older,
 		small,
 		unnamed
-	} = sift(found, filters);
+	} = sift(everything, filters);
 	const into = targets.map(targetName).join(' and ');
+	const total = catalogIds(catalog).length;
 	say();
 	say(
 		paint.dim(
-			args.deep
-				? `Read every page (${Math.ceil(found.length / PAGE_SIZE)}).`
-				: stoppedAt === null
-					? `Read ${Math.ceil(found.length / PAGE_SIZE)} pages${Number.isFinite(args.pages) ? ` (--pages ${args.pages})` : ''} without reaching an event already held (--deep reads all).`
-					: `Stopped at page ${stoppedAt}: events from there on are already held, waiting or skipped, or older than --since.`
+			stoppedAt === null
+				? `The top walk read ${Math.ceil(read.length / PAGE_SIZE)} pages${Number.isFinite(args.pages) ? ` (--pages ${args.pages})` : ''} without reaching ground already covered.`
+				: `Stopped at page ${stoppedAt}: events from there on are already in the catalog, held, waiting or skipped.`
+		)
+	);
+	if (deepFrom !== null) {
+		say(paint.dim(`The deep walk read pages ${deepFrom} to ${deepTo}.`));
+	}
+	say(
+		paint.dim(
+			`Catalog: ${total} events (${total - sizeBefore >= 0 ? '+' : ''}${total - sizeBefore} this run). ` +
+				(catalog.walk.complete
+					? 'The whole list has been read.'
+					: `Not the whole list yet: read through page ${catalog.walk.seededThrough ?? 0}. Run with --deep to carry on.`)
 		)
 	);
 	say(
 		paint.dim(
-			`${found.length} events read · ${known} already in ${into} · ${notEnded.length} not ended · ${canceled} canceled · ${waits} waiting · ${skips} skipped · ${older} before --since · ${unnamed} named otherwise · ${small} under ${args.minPlayers} players`
+			`${known} already in ${into} · ${notEnded.length} not ended · ${canceled} canceled · ${waits} waiting · ${skips} skipped · ${older} before --since · ${unnamed} named otherwise · ${small} under ${args.minPlayers} players`
 		)
 	);
 	if (notEnded.length > 0) {
 		say(
 			paint.dim(
-				`Not ended (Melee refuses these until they are): ${notEnded.map((event) => event.id).join(' ')}`
+				`${notEnded.length} not ended (Melee refuses these until they are)` +
+					(tracked > 0 ? `; ${tracked} newly remembered in the pending list` : '') +
+					(notEnded.length <= 20 ? `: ${notEnded.map((event) => event.id).join(' ')}` : '.')
 			)
 		);
 	}
@@ -342,12 +469,7 @@ async function discoverNew(
 		say(paint.bold(`${candidates.length} not in the ${into} database yet:`));
 		for (const line of eventLines(candidates)) say(line);
 	}
-	// Events not over yet are not candidates, but a later run may never read this far back again (the walk
-	// stops at the newest events it holds), so `--ingest` hands them to `--pending`, which does.
-	const later = notEnded.filter(
-		(event) => !filters.waiting.has(event.id) && !filters.skipped.has(event.id)
-	);
-	return { candidates, later };
+	return { candidates };
 }
 
 /**
@@ -360,9 +482,76 @@ function targetsFor(args: { remote: boolean; persistTo: string | undefined }): T
 		: [{ remote: false, persistTo: args.persistTo }];
 }
 
+/** Every id these databases all hold: one question per database, however many events the walk then looks at. */
+function heldEverywhere(targets: readonly Target[]): Set<number> {
+	const sets = targets.map(
+		(target) =>
+			new Set(
+				v
+					.parse(
+						v.array(v.object({ id: v.number() })),
+						select(target, 'SELECT id FROM tournaments')
+					)
+					.map((row) => row.id)
+			)
+	);
+	return new Set([...sets[0]].filter((id) => sets.every((set) => set.has(id))));
+}
+
+/**
+ * `--coverage`: the catalog against what the databases hold, what is waiting and what is skipped. Reads the catalog
+ * and the databases; makes no request to Melee and writes nothing. "Held" means every database being read holds it.
+ */
+async function coverageReport(args: { remote: boolean; minPlayers: number }): Promise<number> {
+	const catalog = await loadCatalog();
+	const waiting = new Set(idsOf(await loadPending()));
+	const skipped = new Set(skippedIds(await loadSkipped()));
+	const targets = targetsFor({ remote: args.remote, persistTo: undefined });
+	const stored = heldEverywhere(targets);
+	const c = coverage(catalog, { stored, waiting, skipped }, args.minPlayers);
+	const n = (count: number) => count.toLocaleString('en');
+	say(
+		`Catalog: ${n(c.total)} events` +
+			(c.first ? `, starting ${c.first} to ${c.last}` : '') +
+			(catalog.walk.complete
+				? '. The whole list has been read.'
+				: `. Not the whole list yet (read through page ${catalog.walk.seededThrough ?? 0}): \`pnpm melee --discover --deep\` carries on.`)
+	);
+	say(paint.dim(`In ${targets.map(targetName).join(' and ')}: ${n(stored.size)} events held.`));
+	say();
+	say(`  held       ${n(c.held).padStart(7)}`);
+	say(
+		`  waiting    ${n(c.waiting).padStart(7)}   (pending list: not ready yet, or kept for results)`
+	);
+	say(`  skipped    ${n(c.skipped).padStart(7)}   (never ingested: Sealed and the like)`);
+	say(`  canceled   ${n(c.canceled).padStart(7)}`);
+	say(
+		(c.missing.total > 0 ? paint.change : paint.ok)(
+			`  missing    ${n(c.missing.total).padStart(7)}   (${n(c.missing.small)} of them under ${args.minPlayers} players, which a default run leaves alone)`
+		)
+	);
+	if (c.outside > 0)
+		say(
+			paint.dim(
+				`  ${n(c.outside)} ids we hold or wait for are not in the catalog (older than it, or still open).`
+			)
+		);
+	if (c.missing.byMonth.length > 0) {
+		say(paint.dim('\nMissing, by month the event started:'));
+		for (const [month, count] of c.missing.byMonth) say(`  ${month}  ${n(count).padStart(6)}`);
+		say(
+			paint.dim(
+				'\n`pnpm melee --discover --ingest --remote --yes` ingests them, oldest first, up to its request budget.'
+			)
+		);
+	}
+	return 0;
+}
+
 async function main(): Promise<number> {
 	const args = parseCli(process.argv.slice(2));
 	if (args.promote) return promote(args);
+	if (args.coverage) return coverageReport(args);
 	if (args.list || args.forget) {
 		const waiting = await loadPending();
 		const skipped = await loadSkipped();
@@ -392,7 +581,9 @@ async function main(): Promise<number> {
 	const client = new MeleeClient({
 		delayMs: process.env.MELEE_DELAY_MS ? Number(process.env.MELEE_DELAY_MS) : undefined,
 		cookie: process.env.MELEE_COOKIE,
-		maxRequests: args.maxRequests ?? (args.pending ? PENDING_MAX_REQUESTS : undefined)
+		maxRequests:
+			args.maxRequests ??
+			(args.pending ? PENDING_MAX_REQUESTS : args.deep ? DEEP_MAX_REQUESTS : undefined)
 	});
 	const now = new Date();
 	const rest = { ignoreWait: args.now };
@@ -430,7 +621,25 @@ async function main(): Promise<number> {
 		}
 	}
 	if (args.discover) {
-		const { candidates, later } = await discoverNew(client, args, targets, waiting, skipped);
+		// An event still open is remembered the moment it is seen, with or without `--ingest`: the search is newest
+		// *created* first and an event is often made weeks before it is played, so once it ends nothing walks that far
+		// back to find it. The pending list retries it once it has started.
+		const track = async (events: readonly Found[]) => {
+			for (const event of events) {
+				waiting = remember(
+					waiting,
+					event.id,
+					{
+						name: event.name,
+						reason: `${event.id} is "${event.status}", not Ended. Try again when it's over.`,
+						startedAt: `${event.date}T00:00:00.000Z`
+					},
+					now
+				);
+			}
+			await writeFile(PENDING_PATH, serializePending(waiting));
+		};
+		const { candidates } = await discoverNew(client, args, targets, waiting, skipped, track);
 		if (!args.ingest) {
 			if (candidates.length > 0) say(`\n${commandFor(candidates)}`);
 			return 0;
@@ -438,13 +647,7 @@ async function main(): Promise<number> {
 		// Besides what is new: events that were not over when last seen and may be now. Only those, not
 		// every id waiting: most of the rest are events that will never have lists, a trip each to learn.
 		const retry = dueFirst(waiting, now).filter((id) => NOT_ENDED.test(waiting[String(id)].reason));
-		ids = [
-			...new Set([
-				...retry,
-				...ingestOrder(candidates).map((event) => event.id),
-				...later.map((e) => e.id)
-			])
-		];
+		ids = [...new Set([...retry, ...ingestOrder(candidates).map((event) => event.id)])];
 		if (ids.length === 0) return 0;
 		say(paint.dim('\nIngesting them:'));
 	}

@@ -20,7 +20,8 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const SCRIPT = path.resolve('scripts/launchd/sync-clone.sh');
-const STATE = ['pending.json', 'skipped.json'];
+// The third is the event catalog, which does not exist anywhere until the first discover writes it.
+const STATE = ['pending.json', 'skipped.json', 'events.json'];
 const env = {
 	...process.env,
 	GIT_AUTHOR_NAME: 'test',
@@ -79,6 +80,21 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe('sync_clone', () => {
+	it('handles a state file that origin has gained and the clone has not got yet', () => {
+		commit(
+			other,
+			{ 'events.json': '{"walk":{"complete":false},"events":{}}' },
+			'the first catalog'
+		);
+		expect(sync()).toMatchObject({ code: 0 });
+		expect(read(clone, 'events.json')).toMatch(/"events"/);
+	});
+
+	it('handles a state file that exists nowhere (the catalog before its first run)', () => {
+		commit(other, { 'app.ts': 'v2' }, 'code moved');
+		expect(sync()).toMatchObject({ code: 0 });
+	});
+
 	it('fast-forwards a clone that is only behind, and keeps its retry bookkeeping', () => {
 		writeFileSync(path.join(clone, 'pending.json'), '{"lastTried":1}');
 		commit(other, { 'app.ts': 'v2' }, 'code moved');

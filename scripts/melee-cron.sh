@@ -5,7 +5,7 @@
 #   1. bring this clone up to date with origin/main
 #   2. pnpm melee:discover   new events, written to local D1 and then to PRODUCTION
 #   3. pnpm melee:pending    retry the events that weren't ready
-#   4. commit and push the two state files, if they moved in a way that matters
+#   4. commit and push the state files (pending, skipped, the event catalog), if they moved in a way that matters
 #
 # Runs in a dedicated clone whose `.wrangler` is a symlink to your working checkout's, so the local
 # database it writes is the one you develop against. The two JSON files are owned by this job: it
@@ -19,7 +19,7 @@
 # launchd runs this under /bin/bash 3.2, where an empty array expanded under `set -u` is an error.
 set -uo pipefail
 
-STATE=(scripts/melee-pending.json scripts/melee-skipped.json)
+STATE=(scripts/melee-pending.json scripts/melee-skipped.json scripts/melee-events.json)
 LOG="$(mktemp -t melee-cron)"
 failed=()
 committed=
@@ -78,8 +78,11 @@ if [ "${MELEE_RESULTS_ONLY:-}" = 1 ]; then step results-only pnpm melee:pending 
 node scripts/melee-state-changed.ts
 case $? in
 	0)
-		git add -- "${STATE[@]}"
-		if ! git commit --quiet -m 'chore(tournaments): update pending tournaments' -- "${STATE[@]}"; then
+		# The catalog does not exist until the first discover has written it.
+		present=()
+		for file in "${STATE[@]}"; do [ -e "$file" ] && present+=("$file"); done
+		git add -- "${present[@]}"
+		if ! git commit --quiet -m 'chore(tournaments): update pending tournaments' -- "${present[@]}"; then
 			failed+=("couldn't commit the state files")
 		elif git push --quiet origin HEAD:main; then
 			committed=1

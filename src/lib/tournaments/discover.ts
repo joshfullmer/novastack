@@ -409,40 +409,26 @@ export function sift(found: readonly Found[], filters: Filters): Discovery {
 }
 
 /**
- * Whether a page of results is where new events end. Results run newest *created* first, so the first
- * page with nothing to ingest that shows ground already covered (an event we hold, one already waiting
- * in the pending list or skipped for good) means every later page was created earlier still. A page of
- * in-progress or tiny events is not such a sign: it has no candidates but proves nothing, so the walk
- * goes on past it. Nor is a page of events that *start* before `since`: an event made earlier can start
- * up to a couple of months later, so start dates say nothing about what lies deeper.
- */
-export function settled(page: readonly Found[], filters: Filters): boolean {
-	const { candidates, known, waiting, skipped } = sift(page, filters);
-	return candidates.length === 0 && (known > 0 || waiting > 0 || skipped > 0);
-}
-
-/**
- * The order to ingest candidates in: **oldest first**, which is the reverse of how the search lists them.
- *
- * A run has a request budget and a big backlog can outlast it. The walk of the next run stops at the first page with
- * nothing new on it (`settled`), so what a cut-off run leaves behind must lie *above* what it wrote, where that walk
- * still goes. Newest first would write the top of the list and leave the older events below a page that now reads as
- * covered ground: never reached again, and discover would say "nothing new" while they were missing. Oldest first
- * leaves the newest ones for the next run, which carries on from page 1.
+ * The order to ingest candidates in: **oldest first**, the reverse of how the search lists them. A run has a request
+ * budget and a big backlog can outlast it; the events left over are the newest ones, which the next run takes up from
+ * the catalog (`catalog.ts`). Newest first would put the freshest results in first, but leave a cut-off run's older
+ * events for last, and they are the ones a stalled walk never looked at again, so the order is oldest first.
  */
 export const ingestOrder = (candidates: readonly Found[]): Found[] => [...candidates].reverse();
 
 /**
- * Walks pages until `pages` are read, Melee has no more, or `onPage` answers `true` (the walk is over).
+ * Walks pages from `from` until page `pages` is read, Melee has no more, or `onPage` answers `true` (the walk is over).
  * `onPage` runs as each page arrives and may be asynchronous.
  */
 export async function walk(
 	search: Pick<Search, 'page'>,
 	pages: number,
-	onPage: (number: number, page: Page) => boolean | void | Promise<boolean | void> = () => {}
+	onPage: (number: number, page: Page) => boolean | void | Promise<boolean | void> = () => {},
+	/** The page to start at, to carry on a walk that was cut off. */
+	from = 1
 ): Promise<Found[]> {
 	const found: Found[] = [];
-	for (let number = 1; number <= pages; number += 1) {
+	for (let number = from; number <= pages; number += 1) {
 		const page = await search.page(number);
 		found.push(...page.found);
 		if ((await onPage(number, page)) === true || page.last) break;

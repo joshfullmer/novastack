@@ -24,15 +24,46 @@ whose lists appear after its 3-day give-up window: `pnpm melee <id>` repairs it 
   macOS notification with the log path, and the wrapper exits 2. "Not ready yet" is not a failure for a
   sweep. A push to `main` deploys, like any other, so each commit of state is a deploy.
 
-## A backlog bigger than one run
+## The event catalog: knowing what to ask about
 
-A run has a request budget (600 for `melee:discover`: pages walked and events ingested share it, about 20 requests an
-event with lists, so roughly 25 events). A catch-up bigger than that takes several runs, and it works because discover
-ingests **oldest first**: the next run's walk stops at the first page with nothing new on it, so what a cut-off run
-leaves must lie above what it wrote. Newest first would have stranded the older events, with discover reporting
-"nothing new" (`src/lib/tournaments/discover.spec.ts` pins both). A cut-off run exits 2, so the cron job notifies; it
-is not a failure, only "run again". To drain a big backlog at once: `pnpm melee:discover --max-requests 3000` repeated
-until it says nothing is new.
+Finding the event ids to ingest is the hard part, so it is recorded, not recomputed. `scripts/melee-events.json` is the
+**catalog**: every Ended or Canceled event the Melee search has ever shown us, one line each (id, name, date, players,
+organizer), whether or not it was ingested. It is a committed state file like the pending and skipped lists, and only
+grows: only facts that cannot change are stored, so a row is never rewritten and a commit is a few lines.
+
+- **What is left to do** is the catalog minus what the databases hold, the pending list and the skipped list. Changing
+  `--since`, the player floor or `--name` only changes that query; it never means reading Melee again.
+- **Why open events are remembered too.** The search lists events newest _created_ first, and an event is often made
+  weeks before it is played, so once it ends its page is deep in the list and no top walk looks there. The only way to
+  find its result is to have noted it while it was open. Every open event a run sees goes into the **pending list**
+  (reason "not Ended", with its start date), whether or not `--ingest` is given; `melee:pending` retries it once it has
+  started. This is what the 872 December events missed by the old walk would have needed.
+- **A normal run** (`pnpm melee:discover`) reads the search from the top and stops at the first page of only known
+  ground (catalog, held, waiting, skipped): a page or two. It records what it saw as it goes, so a walk that dies keeps
+  every page it read.
+- **A deep run** (`--deep`) reads on to the last page, from where an earlier one stopped (the file says how far:
+  `walk.seededThrough`), and marks the catalog `complete` at the end. It is how the catalog is first filled, and how a gap
+  is found. The default 600-request budget is raised to 2,500 for it.
+- **Ingest order** is oldest first, so a run cut off by its request budget leaves the newest events, which the next run
+  takes from the catalog. A cut-off run exits 2 (the cron job notifies); it means "run again".
+- **How far behind are we?** `pnpm melee:events` (local and production, no request to Melee): how many events the catalog
+  holds, how many are held, waiting, skipped, and **missing**, by month.
+
+### Catching up
+
+```sh
+pnpm melee --discover --deep          # fill the catalog: ~1,100 pages, ~10 minutes; rerun to resume if cut off
+pnpm melee:events                     # how many are missing, by month
+pnpm melee:discover --max-requests 3000   # ingest them (local, then production), ~140 events a run; repeat until 0
+```
+
+Each event with lists costs about 20 requests; the default budget of 600 is about 25 events a run, which the scheduled job
+works off at ~100 a day. Rerun the last command to go faster, or let the schedule do it.
+
+### Checking the schedule is working
+
+`pnpm melee:status` (exit 0 healthy) for whether it ran; `pnpm melee:events` for whether it kept up (missing trending to 0 and the
+catalog's newest event within a few days); `git log origin/main -3 -- scripts/melee-events.json` for the commits it makes.
 
 ## Install
 
