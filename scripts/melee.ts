@@ -16,7 +16,8 @@
  * - `0` — done / `--check`: what is stored is what would be written
  * - `1` — `--check` only: it would change (a normal answer, not a failure)
  * - `2` — a Tournament was refused or failed an invariant, or something could not be reached. (A sweep,
- *   `--pending` or `--discover`, doesn't count "not ready yet" as a refusal: that is its normal answer.)
+ *   `--pending` or `--discover`, doesn't count "not ready yet" as a refusal: that is its normal answer, nor
+ *   a failed invariant it has already recorded.)
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -82,6 +83,7 @@ import {
 	remember,
 	serializePending,
 	tally,
+	violationReason,
 	type Pending
 } from '../src/lib/tournaments/pending.ts';
 import {
@@ -716,8 +718,34 @@ async function main(): Promise<number> {
 			if (violations.length > 0) {
 				for (const violation of violations) say(paint.remove(`  ✗ ${violation}`));
 				say(paint.remove(`  not written: ${violations.length} invariant(s) violated`));
-				say(paint.dim(`  → ${outcome('not recorded; a rerun tries it again')}`));
-				raise(2);
+				// Remembered like an event that isn't ready: retried while it might still be fixed, given up on
+				// after the same days, and never offered again by `--discover`. A sweep hears about it once: a
+				// repeat of what is already recorded is old news (the next run would only fail the same way); an
+				// id you named is always worth hearing about.
+				const reason = violationReason(violations);
+				const repeat = waiting[String(id)]?.reason === reason;
+				const at = new Date();
+				const next = remember(
+					waiting,
+					id,
+					{
+						name: built.tournament.name,
+						reason,
+						startedAt: built.tournament.startsAt.toISOString()
+					},
+					at
+				);
+				say(
+					paint.dim(
+						`  → ${outcome(
+							giveUpAt(next[String(id)]) <= at
+								? `recorded, not retried: ${GIVE_UP_DAYS} days have passed since the event`
+								: `recorded: ${describeSchedule(next[String(id)], at)}`
+						)}`
+					)
+				);
+				if (!args.check) await settle(next);
+				if (!(repeat && sweeping)) raise(2);
 				continue;
 			}
 

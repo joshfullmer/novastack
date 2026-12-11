@@ -22,7 +22,9 @@ whose lists appear after its 3-day give-up window: `pnpm melee <id>` repairs it 
   wins over the clone's bookkeeping. Don't hand-edit these files in your checkout without pushing them.
 - **A failure notifies.** Any step exiting 2 (an invariant violated, wrangler or Melee unreachable) raises a
   macOS notification with the log path, and the wrapper exits 2. "Not ready yet" is not a failure for a
-  sweep. A push to `main` deploys, like any other, so each commit of state is a deploy.
+  sweep, and neither is an invariant violation the job has already recorded in `melee-pending.json` (reason
+  `Invariant violated: …`): it notifies the first time, or when the violations change, then retries quietly until
+  the event is 3 days old. `pnpm melee --list` shows them; look at one with `pnpm melee <id> --check`. A push to `main` deploys, like any other, so each commit of state is a deploy.
 
 ## The event catalog: knowing what to ask about
 

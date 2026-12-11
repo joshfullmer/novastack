@@ -13,7 +13,8 @@ import {
 	lapsed,
 	nextTry,
 	tally,
-	upcoming
+	upcoming,
+	violationReason
 } from './pending.ts';
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n));
@@ -178,5 +179,33 @@ describe('the list of events that were not ready', () => {
 		).toBe(true);
 		// One swapped for another keeps the count the same.
 		expect(changedMeaningfully(before, remember({}, 2, refusal, day(2)))).toBe(true);
+	});
+});
+
+describe('an event refused for breaking an invariant', () => {
+	it('is remembered with what it broke, so the same failure reads as a repeat', () => {
+		const broke = ['Player 1: standings say 1-0-0 but the matches add up to 0-1-0.'];
+		expect(violationReason(broke)).toBe(
+			'Invariant violated: Player 1: standings say 1-0-0 but the matches add up to 0-1-0.'
+		);
+		expect(violationReason(broke)).toBe(violationReason([...broke]));
+		const first = remember(
+			{},
+			508041,
+			{ name: 'Showdown', reason: violationReason(broke) },
+			day(18)
+		);
+		expect(first['508041'].attempts).toBe(1);
+		expect(
+			remember(first, 508041, { name: null, reason: violationReason(broke) }, day(19))['508041']
+		).toMatchObject({ attempts: 2, firstTried: day(18).toISOString() });
+	});
+
+	it('shows the first few violations and counts the rest', () => {
+		const many = Array.from({ length: 40 }, (_, n) => `Player ${n} is wrong.`);
+		const reason = violationReason(many);
+		expect(reason).toContain('Player 2 is wrong.');
+		expect(reason).not.toContain('Player 3 is wrong.');
+		expect(reason).toMatch(/\(and 37 more\)$/);
 	});
 });

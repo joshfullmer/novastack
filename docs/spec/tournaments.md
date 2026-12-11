@@ -408,6 +408,14 @@ time. Everything is sequential, so the gap is global.
 With several ids, an invariant failure skips only that Tournament and the others are still written, but
 the exit is `2`, so one bad event never blocks the rest and is never silent.
 
+**A failed invariant is recorded, not dropped.** The event goes into the same list as one that isn't ready
+(`scripts/melee-pending.json`), its `reason` being `Invariant violated:` and the first three violations
+(the rest counted). It is then retried on the same schedule (Melee fixes its own data now and then), given up on
+the same 3 days after the event, and never offered again by `--discover`; `--list` shows it and `--forget`
+clears it. A sweep (`--pending`, `--discover`) exits `2` for it only when the violations are news: the first time, or
+when they changed. The same ones again are not, or the job would fail every run until the event aged out. An
+id you named always exits `2`.
+
 ### 4.3 Network
 
 `scripts/lib/http.ts` already gives retry, backoff and the HTML-instead-of-JSON content-type check; the
@@ -444,8 +452,7 @@ yet: every `Refusal`) it is written to `scripts/melee-pending.json`, keyed by id
 reason, when it was first and last tried and how many times. `pnpm melee --pending` retries the ones that are
 due, least recently tried first: an id tried in the last 6h is skipped, one whose event has not started is skipped until it does (organizers open events months early, and `--discover` lists newest-_created_ first, so it finds them early; `--now` doesn't override this), and one still not ready 3 days after its event took place (Melee's start date, kept in the entry; for an older entry without one, 3 days after it was first tried) is assumed never to be and is no longer retried (most never get lists, and would otherwise spend the whole request budget). An event already that old when first refused gets that one check and no more. `--pending` defaults to 2000 requests, not 600. It stays in the file, so `--discover` doesn't offer the event again; `--forget <id>` clears it. `--pending --now` ignores the 6h rest but still skips an id that has given up; `pnpm melee <id>` tries one regardless; `--list` shows when each is due and when it gives up. With whatever flags a normal run takes (`--remote`, `--yes`, `--check`); one that gets written, or is
 found already stored, is removed; one still not ready has its reason and count updated. The file is saved
-after every id, so an interrupted run keeps what it learned. Not recorded: a failed invariant or an
-unreachable Melee (not "wait", a bug or an outage), and anything under `--check`, which never changes
+after every id, so an interrupted run keeps what it learned. Not recorded: an unreachable Melee (not "wait", an outage), and anything under `--check`, which never changes
 state. The file is plain JSON in git, so it follows you between machines; `MELEE_PENDING` points a run at
 another file.
 

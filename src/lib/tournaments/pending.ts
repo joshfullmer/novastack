@@ -110,6 +110,21 @@ export function serializePending(pending: Pending): string {
 	return `${JSON.stringify(sorted, null, '\t')}\n`;
 }
 
+const SHOWN_VIOLATIONS = 3;
+
+/**
+ * Why an event that read cleanly was still refused: the invariants it broke (`assertions.ts`), the first few
+ * in full and the rest counted, so one very broken event can't bloat a file that is read on every run. The same
+ * violations give the same reason, which is how a run tells a repeat from news.
+ */
+export function violationReason(violations: readonly string[]): string {
+	const rest = violations.length - SHOWN_VIOLATIONS;
+	return (
+		`Invariant violated: ${violations.slice(0, SHOWN_VIOLATIONS).join(' ')}` +
+		(rest > 0 ? ` (and ${rest} more)` : '')
+	);
+}
+
 /** The event wasn't ready this time: remember it, or bump what is already remembered. */
 export function remember(
 	pending: Pending,
