@@ -507,6 +507,58 @@ describe('mapCardmarket tie-break: noise between near-equal arts', () => {
 	});
 });
 
+describe('mapCardmarket tie-break: an art TCGplayer does not list', () => {
+	// Maman Brigitte in Night City Brawl (numbers kept as in the beta fixtures): three arts and three products, and
+	// TCGplayer's group stops one short.
+	const trio = cardWith(
+		'Maman Brigitte',
+		{ collectorNumber: 'β015' },
+		{ collectorNumber: 'β033' },
+		{ collectorNumber: 'β037' }
+	);
+	const [first, brawlChamp, third] = trio.printings;
+	const products = [922577, 922599, 922603].map((id) => cmProduct(id, 'Maman Brigitte'));
+	const prices = [cmRow(922577, 0, 1.77), cmRow(922599, 0, 16.63), cmRow(922603, 0, 1.61)];
+	const market = (listed: Record<string, number>) => (id: string) => listed[id] ?? null;
+
+	it('checks the arts it can and gives the unlisted one what is left', () => {
+		const { quotes, report } = mapCardmarket(
+			[trio],
+			{ products, prices },
+			market({ [first.id]: 589, [brawlChamp.id]: 4250 })
+		);
+		expect(quotes.get(first.id)?.productId).toBe(922577);
+		expect(quotes.get(brawlChamp.id)?.productId).toBe(922599);
+		expect(quotes.get(third.id)).toEqual({ productId: 922603, trend: 161 });
+		expect(report.paired).toBe(3);
+		expect(report.tied).toEqual([]);
+	});
+
+	it('still rejects when the arts it can check contradict the order', () => {
+		const { quotes } = mapCardmarket(
+			[trio],
+			{ products, prices },
+			market({ [first.id]: 4250, [brawlChamp.id]: 589 })
+		);
+		expect(quotes.size).toBe(0);
+	});
+
+	it('does not stretch to two unlisted arts, or to a group of two', () => {
+		expect(
+			mapCardmarket([trio], { products, prices }, market({ [first.id]: 589 })).quotes.size
+		).toBe(0);
+		const pair = cardWith('Adam Smasher', { collectorNumber: 'β001' }, { collectorNumber: 'β002' });
+		const pairProducts = [1, 2].map((id) => cmProduct(id, 'Adam Smasher'));
+		expect(
+			mapCardmarket(
+				[pair],
+				{ products: pairProducts, prices: [cmRow(1, 0.5), cmRow(2, 100)] },
+				market({ [pair.printings[0].id]: 91 })
+			).quotes.size
+		).toBe(0);
+	});
+});
+
 describe('buildPrices', () => {
 	const card = cardWith('Chrome Fang', { collectorNumber: 'β012' });
 	const built = buildPrices(

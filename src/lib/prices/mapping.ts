@@ -204,8 +204,9 @@ function cardmarketPrice(row: CardmarketPriceRow | undefined): number | null {
  *   worth being afraid of, and a gap of 1.03x against 100x is not confirmation. A gap of 2.9x
  *   against 3.4x is: it is the same story told a hair under the line (`Towerfall`, 2026-10-17).
  *
- * A missing price on either side also rejects: it cannot be checked. Rejected groups are left
- * unjoined, as before.
+ * A missing price on either side also rejects: it cannot be checked. The one exception is a single art
+ * TCGplayer does not list, in a group of three or more: the rest are checked among themselves and it
+ * takes the product that is left. Rejected groups are left unjoined, as before.
  *
  * It is corroboration and not proof, and strict agreement used to be required of *every* pair. That
  * dropped the Iconic Legend of `V: Streetkid` — €120 on Cardmarket, unmistakable on both sides —
@@ -233,8 +234,19 @@ function pairTies(
 
 	const tcg = pairs.map(([printing]) => tcgplayerMarket(printing.id));
 	const cm = pairs.map(([, product]) => cardmarketPrice(priceById.get(product.idProduct)));
+
+	// One art TCGplayer doesn't list at all (Maman Brigitte's 037: its group stops at 036) cannot be
+	// checked, but it need not stop the others being: the arts that can be are checked among themselves,
+	// and it takes the one product left. It may swap with a sibling the checks can't tell it from, which
+	// costs the gap between them, as for any pair that is close on both. With two or more arts unpriced
+	// there is nothing to leave out; and a missing *Cardmarket* price is not this (no one's trading it
+	// there, and a pairing can't be told from the price either).
+	const unlisted = tcg.flatMap((price, index) => (price === null ? [index] : []));
+	if (unlisted.length > 1 || (unlisted.length === 1 && pairs.length < 3)) return null;
+
 	for (let i = 0; i < pairs.length; i += 1) {
 		for (let j = i + 1; j < pairs.length; j += 1) {
+			if (unlisted.includes(i) || unlisted.includes(j)) continue;
 			const [ti, tj, ci, cj] = [tcg[i], tcg[j], cm[i], cm[j]];
 			if (ti === null || tj === null || ci === null || cj === null) return null;
 			if (Math.max(ti, tj, ci, cj) < NOISE_FLOOR) continue;

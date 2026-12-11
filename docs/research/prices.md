@@ -442,6 +442,15 @@ trends so far; the rest map and price on their own. TCGplayer gained `24928` Pre
 purpose: Cardmarket `6722` "Alpha" (35 products on its own art, the same kit as TCGplayer `24881`),
 `EOR01` on Cardmarket, `PRM-DD1`/`PRM-DD2`/`NCS01-WNC` on TCGplayer, and every French run.
 
+**Update, 2026-12-11 (one art TCGplayer doesn't list).** `Maman Brigitte: Spirit of Death` in Night City
+Brawl had no Cardmarket price on any of its three arts. Cardmarket lists three products (`922577`,
+`922599`, `922603`, all foil), but TCGplayer's `24884` stops at number 036 and we have a 037, so the missing
+TCGplayer price rejected the whole group. A group of **three or more** with exactly **one** art TCGplayer
+doesn't price is now checked among the other arts, and the unlisted one takes the product left over; it can
+swap with a sibling the checks can't tell it from (here 015 and 037, EUR 1.77 against 1.61). A missing
+_Cardmarket_ price, two unlisted arts and a group of two still reject. Against the 2026-12-11 source files
+this joins those three printings and moves nothing else (524 to 527 of the English printings).
+
 ### 4.4 Failure modes (what will actually bite)
 
 - **Retail prices arrive unevenly.** Both marketplaces listed it as presale until 2026-11-06; some runs
