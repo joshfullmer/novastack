@@ -386,13 +386,23 @@ time. Everything is sequential, so the gap is global.
   `/Account/SignIn`, or the page's title). swubase's docs say a stale cookie "can produce a login page
   instead of tournament markup", and a login page that parsed as an empty Tournament is the quiet way
   this goes wrong. It fails the run loudly, naming `MELEE_COOKIE` as the thing to supply.
-- `standings.length` is `playerCount` (or smaller only by the reported `0-0-0` skips).
+- `standings.length` is `playerCount` (or smaller only by the reported `0-0-0` skips). **Melee's count is the
+  weakest witness, so it only refuses in one direction.** Melee saying _fewer_ than the standings hold (a stale
+  header: 12 against 14 rows, on an event whose records add up) is accepted when every standing has a match to its
+  name, and the run says `Melee says N players but lists M; using M`. Melee saying _more_ is still refused: that is
+  what a truncated read looks like, and nothing vouches for the missing rows.
 - Every `Standing.deckGuid` is in `tournament_decks`; every match `playerA/B` is a `Standing.playerId`.
+  The one exception is a match between two players Melee doesn't rank with not one game or draw in it (508041: two
+  entries paired at table 2 and gone before round 1): nobody's record holds it, so it is left out and reported. A
+  game played, or one side ranked, is a standing that was dropped, and is still refused.
 - Per Standing, `wins + losses + draws === GameCount`; match counts agree with the standings row. That
   last one is the strongest check: the standings and the matches are two separate Melee endpoints, so
   a dropped, doubled or misattributed match shows as a record that doesn't add up. A drawn _playoff_
   match counts as a loss for both players, as Melee's records do (470955's Finals, `0-0-3 Draw`: both
-  finalists' records gained a loss); a drawn Swiss round is a draw. A player with a forfeit is skipped.
+  finalists' records gained a loss); a drawn Swiss round is a draw. A player with a forfeit is skipped. So is one whose bye the standings give
+  nothing for (no points, no game won): a real bye is always worth a win (none of the 1,054 stored is not), so that
+  one was voided, as for a player who dropped (479262: a round 1 bye, standing 0-1-0). The standing is Melee's to
+  decide, and the run reports it.
 - Ids are unique; the rounds are contiguous.
 
 With several ids, an invariant failure skips only that Tournament and the others are still written, but

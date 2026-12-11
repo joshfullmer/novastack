@@ -48,7 +48,10 @@ export function recordsFromMatches(
 				skip.add(b);
 			}
 		} else if (match.kind === 'bye') {
-			of(a).wins += 1;
+			// A win, unless the organizer entered it as a drawn result (491048: a bye of 0-0-3 "Draw",
+			// which Melee's standings score as a draw: no real bye has a drawn game).
+			if (match.draws > 0 && match.gamesA === 0) of(a).draws += 1;
+			else of(a).wins += 1;
 		} else if (b !== null) {
 			const draw = match.kind === 'draw' || match.gamesA === match.gamesB;
 			if (draw && playoff.has(match.round)) {
@@ -73,6 +76,34 @@ export function recordsFromMatches(
 	return records;
 }
 
+/** Is there a match, and does every standing have one to its name? A player invented by a bad read would not. */
+function matchesVouchForStandings(built: BuiltTournament): boolean {
+	const played = new Set<number>();
+	for (const match of built.matches) {
+		played.add(match.playerA);
+		if (match.playerB != null) played.add(match.playerB);
+	}
+	return built.matches.length > 0 && built.standings.every((row) => played.has(row.playerId));
+}
+
+/**
+ * Players holding a bye that Melee's standings give nothing for: no points, no game won. A bye is always
+ * worth a win (none of the 1,054 stored byes is a player with no points), so one worth nothing was
+ * voided after the pairing was published, as for a player who dropped (479262: a round 1 bye, then a
+ * standing of 0-1-0). Melee decides what a voided bye is worth, and it doesn't say; the standing is
+ * what it ranks by, so it is taken as given and the player's record is not recomputed from the matches.
+ */
+function voidedByes(built: BuiltTournament): Set<number> {
+	const holders = new Set(
+		built.matches.filter((match) => match.kind === 'bye').map((match) => match.playerA)
+	);
+	return new Set(
+		built.standings
+			.filter((row) => holders.has(row.playerId) && row.points === 0 && row.gameWins === 0)
+			.map((row) => row.playerId)
+	);
+}
+
 export function checkTournament(
 	built: BuiltTournament,
 	/** The standings as Melee sent them, before any were dropped. */
@@ -81,12 +112,16 @@ export function checkTournament(
 	const violations: string[] = [];
 	const add = (message: string) => violations.push(message);
 
-	// A count Melee gave and a count we hold must agree, or something was dropped or doubled. One off is
-	// Melee disagreeing with itself (every such event's matches and standings do agree), which
-	// `reviewCounts` reports; the rows themselves are checked to be all there where they are fetched.
+	// A count Melee gave and a count we hold must agree, or something was dropped or doubled. Melee's
+	// header count is the weakest witness we have, though: it counts the registered, so it is stale by a
+	// drop or a late entry, and it has been one off, two off either way (12 against 14 rows, 25 against 23)
+	// on events whose standings and matches agree to the game. So when the matches vouch for the standings
+	// (every standing played, so none was invented; and no match names a player without one, which is
+	// refused below, so none was dropped), the rows win and `reviewCounts` says so. Without matches to
+	// vouch, a count that is off is refused: it is what a truncated read looks like.
 	const expected = built.notes.reportedPlayers;
 	const held = built.standings.length + built.notes.zeroRecordPlayers.length;
-	if (Math.abs(held - expected) > PLAYER_COUNT_SLACK)
+	if (Math.abs(held - expected) > PLAYER_COUNT_SLACK && !matchesVouchForStandings(built))
 		add(
 			`${held} players in the standings (counting ${built.notes.zeroRecordPlayers.length} who played nothing), but Melee says ${expected}.`
 		);
@@ -155,9 +190,10 @@ export function checkTournament(
 		built.rounds.filter((round) => isPlayoffRound(round.name)).map((round) => round.number)
 	);
 	const fromMatches = recordsFromMatches(built.matches, playoff);
+	const voided = voidedByes(built);
 	for (const row of built.standings) {
 		const computed = fromMatches.get(row.playerId);
-		if (!computed) continue;
+		if (!computed || voided.has(row.playerId)) continue;
 		if (
 			computed.wins !== row.matchWins ||
 			computed.losses !== row.matchLosses ||
@@ -180,6 +216,24 @@ export function reviewCounts(built: BuiltTournament): string[] {
 	return held === reportedPlayers
 		? []
 		: [`Melee says ${reportedPlayers} players but lists ${held} in the standings; using ${held}.`];
+}
+
+/** Worth saying, never blocking: a bye Melee's standings give nothing for (`voidedByes`). */
+export function reviewByes(built: BuiltTournament): string[] {
+	return [...voidedByes(built)].map(
+		(id) =>
+			`Player ${id} has a bye that Melee's standings count for nothing; their record is Melee's.`
+	);
+}
+
+/** Worth saying, never blocking: matches left out because both players are unranked and no game was played. */
+export function reviewGhostMatches(built: BuiltTournament): string[] {
+	const { ghostMatches } = built.notes;
+	return ghostMatches === 0
+		? []
+		: [
+				`${ghostMatches} ${ghostMatches === 1 ? 'match' : 'matches'} between players with no standing and no game played; left out.`
+			];
 }
 
 /**

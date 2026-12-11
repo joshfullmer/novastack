@@ -67,6 +67,8 @@ export type BuiltTournament = {
 		reportedPlayers: number;
 		/** Matches without a result yet; not written. */
 		unplayedMatches: number;
+		/** Matches between two players who have no standing and no game: never played, not written. */
+		ghostMatches: number;
 		/** Lists a player registered but left empty; treated as no deck. */
 		blankDecks: string[];
 		/** Per deck: how it read. See `reviewDecks`. */
@@ -179,6 +181,8 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 
 	const matchRows: Row<typeof tournamentMatches>[] = [];
 	let unplayedMatches = 0;
+	let ghostMatches = 0;
+	const ranking = new Set(input.standings.map((standing) => standing.Team.Players[0].ID));
 	for (const match of input.matches) {
 		const kind = matchKind(match);
 		if (kind === null) {
@@ -190,6 +194,18 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 			throw new Error(`A match is in round ${match.RoundId}, which the page doesn't list.`);
 
 		const [a, b] = match.Competitors;
+		// Two players Melee doesn't rank, paired and with not one game between them: they were entered, paired,
+		// and gone before round 1 began (508041). Nobody's record holds it, so it is no match; it is not
+		// written. One side unranked, or a game played, is not this, and stays for the checks to refuse.
+		if (
+			b &&
+			!ranking.has(a.Team.Players[0].ID) &&
+			!ranking.has(b.Team.Players[0].ID) &&
+			a.GameWins + b.GameWins + match.GameDraws === 0
+		) {
+			ghostMatches += 1;
+			continue;
+		}
 		addPlayer(a.Team.Players[0]);
 		if (b) addPlayer(b.Team.Players[0]);
 		matchRows.push({
@@ -240,6 +256,7 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 			zeroRecordPlayers,
 			reportedPlayers: details.ParticipatorCount,
 			unplayedMatches,
+			ghostMatches,
 			deckReadings,
 			blankDecks
 		}

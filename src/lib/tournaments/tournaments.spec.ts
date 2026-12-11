@@ -10,7 +10,14 @@ import { parse } from 'node-html-parser';
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { dataset } from '../cards/index.ts';
-import { checkTournament, recordsFromMatches, reviewCounts, reviewDecks } from './assertions.ts';
+import {
+	checkTournament,
+	recordsFromMatches,
+	reviewByes,
+	reviewCounts,
+	reviewDecks,
+	reviewGhostMatches
+} from './assertions.ts';
 import { buildTournament, matchKind, type BuildInput } from './build.ts';
 import {
 	MeleeSignInError,
@@ -279,6 +286,26 @@ describe('how a match ended', () => {
 		expect(recordsFromMatches([row('bye')]).get(1)).toEqual({ wins: 1, losses: 0, draws: 0 });
 	});
 
+	it('a bye entered as a drawn result is a draw, as Melee scores it (491048)', () => {
+		const bye = {
+			tournamentId: 1,
+			round: 5,
+			tableNumber: null,
+			playerA: 1,
+			playerB: null,
+			gamesA: 0,
+			gamesB: 0,
+			draws: 3,
+			kind: 'bye' as const
+		};
+		expect(recordsFromMatches([bye]).get(1)).toEqual({ wins: 0, losses: 0, draws: 1 });
+		expect(recordsFromMatches([{ ...bye, gamesA: 2, draws: 0 }]).get(1)).toEqual({
+			wins: 1,
+			losses: 0,
+			draws: 0
+		});
+	});
+
 	it('synthetic: a draw the players agreed to has no result entered but is still a draw', () => {
 		expect(matchKind(match({ HasResult: false, ResultString: '0-0-3 Draw' }))).toBe('draw');
 	});
@@ -485,6 +512,42 @@ describe('synthetic: what Melee ranks but the results shouldn`t', () => {
 		expect(built.matches[0]).toMatchObject({ kind: 'bye', playerA: 1, playerB: null });
 	});
 
+	describe('a match between players Melee does not rank', () => {
+		const competitor = (ID: number, GameWins: number) => ({
+			Team: { Players: [{ ID, DisplayName: `P${ID}`, Username: `p${ID}` }] },
+			GameWins,
+			GameByes: null
+		});
+		const ghost = (a: number, b: number, wins: [number, number] = [0, 0]) =>
+			match({ Competitors: [competitor(a, wins[0]), competitor(b, wins[1])], RoundId: 1727271 });
+
+		it('with not one game played was never a match: left out, and said so (508041)', () => {
+			const built = buildTournament(input({ matches: [...matches, ghost(901, 902)] }));
+			expect(built.notes.ghostMatches).toBe(1);
+			expect(built.matches).toHaveLength(matches.length);
+			expect(built.players.some((player) => player.id === 901)).toBe(false);
+			expect(checkTournament(built, onlyWinnerHasADeck)).toEqual([]);
+			expect(reviewGhostMatches(built).join('\n')).toMatch(
+				/1 match between players with no standing/
+			);
+		});
+
+		it('with a game played is a dropped standing, and still refused', () => {
+			const built = buildTournament(input({ matches: [...matches, ghost(901, 902, [2, 0])] }));
+			expect(built.notes.ghostMatches).toBe(0);
+			expect(checkTournament(built, onlyWinnerHasADeck).join('\n')).toMatch(
+				/names player 901, who has no standing/
+			);
+		});
+
+		it('against a ranked player is still refused', () => {
+			const ranked = standings[0].Team.Players[0].ID;
+			const built = buildTournament(input({ matches: [...matches, ghost(901, ranked)] }));
+			expect(built.notes.ghostMatches).toBe(0);
+			expect(checkTournament(built, onlyWinnerHasADeck).join('\n')).toMatch(/names player 901/);
+		});
+	});
+
 	it('refuses a match in a round the page does not list', () => {
 		expect(() => buildTournament(input({ matches: [match({ RoundId: 5 })] }))).toThrow(/round 5/);
 	});
@@ -501,9 +564,68 @@ describe('the invariants catch what a bad run would produce', () => {
 		expect(reviewCounts(good())).toEqual([]);
 	});
 
-	it('a player count that disagrees with the standings', () => {
+	it('a player count below the standings, which the matches vouch for, is a stale header, however far off', () => {
+		const low = buildTournament(input({ details: { ...details, ParticipatorCount: 12 } }));
+		expect(checkTournament(low, onlyWinnerHasADeck)).toEqual([]);
+		expect(reviewCounts(low).join('\n')).toMatch(/Melee says 12 players but lists 14/);
+		expect(low.tournament.playerCount).toBe(14);
+	});
+
+	it('a player count below the standings is still refused when no match vouches for them', () => {
+		const low = buildTournament(input({ details: { ...details, ParticipatorCount: 12 } }));
+		const unvouched = { ...low, matches: [] };
+		expect(checkTournament(unvouched, onlyWinnerHasADeck).join('\n')).toMatch(/Melee says 12/);
+	});
+
+	describe('a bye Melee gives nothing for', () => {
+		/** 479262: a round 1 bye on top of whatever the player played, and a standing with no points and no game won. */
+		const withBye = (standing: { points: number; gameWins: number }) => {
+			const built = good();
+			const player = built.standings.at(-1)!.playerId;
+			const bye = {
+				tournamentId: ID,
+				round: 1,
+				tableNumber: null,
+				playerA: player,
+				playerB: null,
+				gamesA: 0,
+				gamesB: 0,
+				draws: 0,
+				kind: 'bye' as const
+			};
+			return {
+				...built,
+				matches: [...built.matches, bye],
+				standings: built.standings.map((row) =>
+					row.playerId === player ? { ...row, ...standing } : row
+				)
+			};
+		};
+
+		it('takes the standing as given, and says so', () => {
+			const voided = withBye({ points: 0, gameWins: 0 });
+			expect(checkTournament(voided, onlyWinnerHasADeck)).toEqual([]);
+			expect(reviewByes(voided).join('\n')).toMatch(/bye that Melee's standings count for nothing/);
+		});
+
+		it('still refuses a bye worth points whose record does not add up', () => {
+			const paid = withBye({ points: 3, gameWins: 0 });
+			expect(checkTournament(paid, onlyWinnerHasADeck).join('\n')).toMatch(/matches add up to/);
+			expect(reviewByes(paid)).toEqual([]);
+		});
+	});
+
+	it('a player count above the standings, with every player in the matches ranked, is the registered who never played (485923)', () => {
+		const high = buildTournament(input({ details: { ...details, ParticipatorCount: 20 } }));
+		expect(checkTournament(high, onlyWinnerHasADeck)).toEqual([]);
+		expect(reviewCounts(high).join('\n')).toMatch(/Melee says 20 players but lists 14/);
+	});
+
+	it('a player count that disagrees with the standings is refused when no matches vouch for them', () => {
 		const built = buildTournament(input({ details: { ...details, ParticipatorCount: 20 } }));
-		expect(checkTournament(built, onlyWinnerHasADeck).join('\n')).toMatch(/Melee says 20/);
+		expect(checkTournament({ ...built, matches: [] }, onlyWinnerHasADeck).join('\n')).toMatch(
+			/Melee says 20/
+		);
 	});
 
 	it('a game record that does not add up', () => {
