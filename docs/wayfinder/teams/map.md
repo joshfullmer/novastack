@@ -5,6 +5,18 @@ tracker: local-markdown
 
 # Teams Map
 
+## Where we are (2026-12-11)
+
+- **Phases A and B are built and committed, nothing pushed or deployed**: tickets 01-08 and 13-15 are closed. Migrations
+  0017, 0018 and 0019 are applied to the local database only; production has 0016. The user owns applying them, deploying,
+  and running the results-only backfill (`docs/runbooks/melee-cron.md`).
+- **Next: ticket 09** (Game Record model, a grilling; unblocked). It is designed around the two real samples in hand:
+  a ChoomBattler replay (decklist partial, see `docs/research/choombattler-replays.md`) and, still missing, a Cyberdeck Tools file.
+- **Then 10 and 12**: 10 is blocked on 09 and on ticket 11's answers (ChoomBattler forbids scripted collection); 12 on 09 and 10.
+- **Ticket 11 is the user's** (outreach to ChoomBattler, Cyberdeck Tools, WeirdCo). Nothing else waits on it except 10.
+- Features not on this map, if the user wants more before Phase C: head-to-head and round tables from ingested matches,
+  Discord/Metafy joining, deck comments, an event lock-list snapshot.
+
 ## Destination
 
 Players can form **Teams** on Novastack and work together on lists. Delivered in three phases, each
