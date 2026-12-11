@@ -117,6 +117,23 @@ play. Melee is the official organized-play platform and does **no validation** f
   stay. The near-term model is one format plus Night City's Most Wanted, which is built
   (`docs/runbooks/most-wanted.md`). Revisit when a rotation is announced; it still needs a curated
   table, since the API exposes no cycle data (`CONTEXT.md`, "Cycle").
+- **Matchups / Trends: which decks are drawn** — held off 2026-12-11. Today both pick the most-played
+  groups (`MATRIX_SIZE` 10 in `meta.ts`, `TOP` 8 in `trend.ts`). Ideas, none built:
+  - **Pick by tier** (power, the tier list's Wilson bound) instead of share. On the local data it drops YYY
+    and BBR (D tier) and adds GGY (A tier, 2% share), which share never shows. Costs: popular-but-weak decks
+    you will meet vanish; a deck needs 5 decks and 100 matches to have a power, so thin periods must fill
+    from share; power leans toward big samples anyway. Matchups only: on Trends it would hide small decks'
+    share lines and leave gaps in win rate (a point needs 30 matches that week).
+  - **Let the reader choose** (`?pick=` in the address, a × on each column or key entry, a searchable
+    picker, presets "Most played" / "Best performing", which makes a share-vs-tier toggle unnecessary).
+    Selection lives in two places that must agree: the `top` list bounding `getMatchups` in
+    `tournament-stats.ts` and `matrixLines` in `buildMeta`. Trends already receives every group's rows, so
+    `buildTrend` only needs a key list. Watch: sort and cap the keys (cache fragmentation, query size),
+    clear the pick when `by` changes, keep `?pick=` `noindex` (`metaNoindex`), key Legends colours by trio so
+    removing a line does not recolour the rest, and a phone fits about 10 columns (360px is tight).
+    Legends trios outside the top `LINE_LIMIT` (100) are never sent, so cannot be added.
+  - Open: URL only or a cookie too (as `tournaments-nav` is)? One selection for both pages or two?
+  - Known, separate: the Trends chart is a fixed 880-wide SVG, so on a phone its text is tiny.
 - **Tournament-readiness check** for a Melee submission (Night City's Most Wanted is now the main thing it would check), plus a printable decklist form (SWUDB has a
   "Tournament Deck Form"). Client-side and deterministic; builds on the Melee export.
 - **Deck compare / diff.** Two decks side by side: in A only, in B only, a similarity score. The
