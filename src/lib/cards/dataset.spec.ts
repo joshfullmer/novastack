@@ -46,12 +46,12 @@ describe('the snapshot', () => {
 		expect(snapshot.stats.sets).toBeLessThan(snapshot.sets.length);
 	});
 
-	it('collapses eighteen API sets to thirteen printed Set Identifiers, plus one Announced', () => {
+	it('collapses the API sets to fourteen printed Set Identifiers, every one with printings', () => {
 		expect(snapshot.sets).toHaveLength(14);
 		expect(snapshot.sets.filter((set) => set.kind === 'main')).toHaveLength(2);
-		expect(snapshot.sets.filter((set) => set.printingCount === 0).map((set) => set.id)).toEqual([
-			'MS02-BBR'
-		]);
+		// MS02-BUR was Announced, with none, until 2026-12-11, when two cards of it were revealed.
+		expect(snapshot.sets.filter((set) => set.printingCount === 0)).toEqual([]);
+		expect(snapshot.sets.find((set) => set.id === 'MS02-BUR')?.printingCount).toBeGreaterThan(0);
 	});
 
 	it('carries the derived orderings rather than hardcoded ones', () => {

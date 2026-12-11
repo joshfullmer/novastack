@@ -229,7 +229,7 @@ describe('checkModelInvariants', () => {
 
 	it('lets an Announced Main Set have no printings', () => {
 		const violations = checkModelInvariants(contiguousDataset());
-		expect(violations.map((entry) => entry.detail).join('\n')).not.toContain('MS02-BBR');
+		expect(violations.map((entry) => entry.detail).join('\n')).not.toContain('MS02-BUR');
 	});
 
 	it('fails when a Set cannot be placed under a Main Set', () => {

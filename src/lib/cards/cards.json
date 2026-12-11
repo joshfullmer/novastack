@@ -2632,6 +2632,39 @@
 			"tournamentLegal": true
 		},
 		{
+			"cardType": "Legend",
+			"classifications": [],
+			"color": "Blue",
+			"cost": null,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "David Martinez: Built Different",
+			"power": null,
+			"printings": [
+				{
+					"artist": "Pandart Studio",
+					"collectorNumber": "003",
+					"id": "327e8f40-89c0-4311-ab47-bb3f021c417e",
+					"key": "PRM01-003",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-11",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/327e8f40-89c0-4311-ab47-bb3f021c417e/render-msyii6h9.webp",
+					"thumbhash": "nAiKFAQPgVmJB0qFKHA3EHaEgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": null,
+			"rawRulesText": null,
+			"rulesText": [],
+			"slug": "david-martinez-built-different",
+			"subtitle": "Built Different",
+			"tournamentLegal": false
+		},
+		{
 			"cardType": "Gear",
 			"classifications": [
 				"Cyberware",
@@ -12667,18 +12700,6 @@
 			"power": null,
 			"printings": [
 				{
-					"artist": "Narupiti Harunsong",
-					"collectorNumber": "005",
-					"id": "71a35836-e604-4d98-ab56-58bfb4581033",
-					"key": "PRM01-005",
-					"locale": "en",
-					"rarity": "Nova Rare",
-					"revealedAt": "2026-08-21",
-					"setId": "PRM01",
-					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/71a35836-e604-4d98-ab56-58bfb4581033/render-msyihf1e.webp",
-					"thumbhash": "4TmGHAQPN/hh6Qrhkvr0/LmDgYGICBiIAA=="
-				},
-				{
 					"artist": "Pandart Studio",
 					"collectorNumber": "007",
 					"id": "f625d2ac-3007-48f4-82b3-b521fc11a172",
@@ -12689,6 +12710,30 @@
 					"setId": "PRM01",
 					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/f625d2ac-3007-48f4-82b3-b521fc11a172/render-msyii4oh.webp",
 					"thumbhash": "lziGFAQPaXdI5zh/hsn4uHqPgYGICBiIAA=="
+				},
+				{
+					"artist": "Asano",
+					"collectorNumber": "001",
+					"id": "d2b3f59f-6cc8-444f-96a5-20cee87c6bae",
+					"key": "PRM01-001",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-11",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/d2b3f59f-6cc8-444f-96a5-20cee87c6bae/render-msyijbw4.webp",
+					"thumbhash": "pSiGNAYPBsiIF1eJhAenVqCCgYGICBiIAA=="
+				},
+				{
+					"artist": "Narupiti Harunsong",
+					"collectorNumber": "005",
+					"id": "71a35836-e604-4d98-ab56-58bfb4581033",
+					"key": "PRM01-005",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-08-21",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/71a35836-e604-4d98-ab56-58bfb4581033/render-msyihf1e.webp",
+					"thumbhash": "4TmGHAQPN/hh6Qrhkvr0/LmDgYGICBiIAA=="
 				}
 			],
 			"ramProvided": null,
@@ -16470,7 +16515,7 @@
 			"power": null,
 			"printings": [
 				{
-					"artist": "Mooncolony",
+					"artist": "Dardo Studios",
 					"collectorNumber": "138",
 					"id": "15920617-a06f-4302-9dfb-c85d3470c7eb",
 					"key": "MS01-WNC-138",
@@ -16518,7 +16563,7 @@
 					"thumbhash": "3RiKLAQPZ/hnB3iCdXgIeIWAgYGICBiIAA=="
 				},
 				{
-					"artist": "Mooncolony",
+					"artist": "Dardo Studios",
 					"collectorNumber": "138",
 					"id": "7b7ad582-cc40-4d20-899e-2aaec1eddc72",
 					"key": "MS01-WNC-138-FR",
@@ -17296,6 +17341,18 @@
 					"setId": "MS01-WNC",
 					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/20debd66-ff1c-42c3-9869-928cba33ccb5/render-mpxm5mbr.webp",
 					"thumbhash": "0ieGHAYP5Kd2CXaWVlv2xHePgYGICBiIAA=="
+				},
+				{
+					"artist": "Marta Dettlaff",
+					"collectorNumber": "002",
+					"id": "373eb249-d39a-4705-a15a-8b150c297ee4",
+					"key": "PRM01-002",
+					"locale": "en",
+					"rarity": "Nova Rare",
+					"revealedAt": "2026-12-11",
+					"setId": "PRM01",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/373eb249-d39a-4705-a15a-8b150c297ee4/render-msyijvpf.webp",
+					"thumbhash": "kveBDAQPVsoN0s2mdRX2p0WPgHB3CAiHAA=="
 				},
 				{
 					"artist": "Envar Studio",
@@ -18483,6 +18540,60 @@
 			"cardType": "Unit",
 			"classifications": [
 				"Ganger",
+				"Maelstrom"
+			],
+			"color": "Yellow",
+			"cost": 4,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [
+				"Spend"
+			],
+			"name": "Wired Reaver",
+			"power": 5,
+			"printings": [
+				{
+					"artist": "Mooncolony",
+					"collectorNumber": "057",
+					"id": "8ba2fcd7-d5a9-4d4b-a08d-e071d69d555e",
+					"key": "MS02-BUR-057",
+					"locale": "en",
+					"rarity": "Common",
+					"revealedAt": "2026-12-11",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/8ba2fcd7-d5a9-4d4b-a08d-e071d69d555e/render-64313d95-64e6-471a-93ad-8fd947b012e1.webp",
+					"thumbhash": "UdiJBAQPV6d2CJaiWQfyjJCJgHB4CAiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 3,
+			"rawRulesText": "{Spend} [BREACH] If you do, a Rival discards 1. If the card's cost equals the value of a friendly Gig, that Rival discards 1 more. (This Unit steals a Gig with value equal to its power.)",
+			"rulesText": [
+				[
+					{
+						"keyword": "Spend",
+						"kind": "keyword",
+						"text": "{Spend}"
+					},
+					{
+						"kind": "text",
+						"text": " [BREACH] If you do, a Rival discards 1. If the card's cost equals the value of a friendly Gig, that Rival discards 1 more. "
+					},
+					{
+						"kind": "reminder",
+						"text": "(This Unit steals a Gig with value equal to its power.)"
+					}
+				]
+			],
+			"slug": "wired-reaver",
+			"subtitle": null,
+			"tournamentLegal": false
+		},
+		{
+			"cardType": "Unit",
+			"classifications": [
+				"Ganger",
 				"Nomad",
 				"Raffen Shiv"
 			],
@@ -19113,6 +19224,64 @@
 			"slug": "zetatech-faceplate",
 			"subtitle": null,
 			"tournamentLegal": true
+		},
+		{
+			"cardType": "Gear",
+			"classifications": [
+				"Kang Tao",
+				"Weapon"
+			],
+			"color": "Red",
+			"cost": 4,
+			"eddiable": true,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "Zhuo: Maine's Answer",
+			"power": 2,
+			"printings": [
+				{
+					"artist": "Kyrie Escala",
+					"collectorNumber": "028",
+					"id": "2ef0899e-916a-4d3d-9f4a-e53691e80306",
+					"key": "MS02-BUR-028",
+					"locale": "en",
+					"rarity": "Uncommon",
+					"revealedAt": "2026-12-11",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/2ef0899e-916a-4d3d-9f4a-e53691e80306/render-58f84f88-d947-4da6-b642-3f10b6e144ac.webp",
+					"thumbhash": "DhiGFAYPL9hoSqNwkQ14xnCMgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 4,
+			"rawRulesText": "(Equip to a friendly Unit or face-up Legend.)\n[CHROME 2] When you play \"ZHUO: MAINE'S ANSWER\" to this Unit or Legend, this Unit may attack ready Units the first time it attacks this turn.",
+			"rulesText": [
+				[
+					{
+						"kind": "reminder",
+						"text": "(Equip to a friendly Unit or face-up Legend.)"
+					}
+				],
+				[
+					{
+						"kind": "text",
+						"text": "[CHROME 2] When you play "
+					},
+					{
+						"kind": "cardRef",
+						"slug": "zhuo-maine-s-answer",
+						"text": "\"ZHUO: MAINE'S ANSWER\""
+					},
+					{
+						"kind": "text",
+						"text": " to this Unit or Legend, this Unit may attack ready Units the first time it attacks this turn."
+					}
+				]
+			],
+			"slug": "zhuo-maine-s-answer",
+			"subtitle": "Maine's Answer",
+			"tournamentLegal": false
 		}
 	],
 	"cardTypeOrder": [
@@ -19279,7 +19448,7 @@
 			"sortOrder": 2500
 		}
 	],
-	"generatedAt": "2026-11-26T21:33:52.303Z",
+	"generatedAt": "2026-12-11T18:01:16.637Z",
 	"ramPerLegend": 2,
 	"sets": [
 		{
@@ -19298,17 +19467,17 @@
 		},
 		{
 			"announcement": "https://cyberpunktcg.com/blog/set-2-announcement",
-			"cardCount": 0,
+			"cardCount": 2,
 			"category": "MS02",
 			"cycle": null,
-			"id": "MS02-BBR",
+			"id": "MS02-BUR",
 			"kind": "main",
 			"name": "Edgerunners: Burn Bright",
 			"parentId": null,
-			"printed": "MS02 - BBR",
-			"printingCount": 0,
+			"printed": "MS02 - BUR",
+			"printingCount": 2,
 			"releaseWindow": "Spring 2027",
-			"setCode": "BBR"
+			"setCode": "BUR"
 		},
 		{
 			"announcement": null,
@@ -19424,7 +19593,7 @@
 		},
 		{
 			"announcement": null,
-			"cardCount": 4,
+			"cardCount": 6,
 			"category": "PRM01",
 			"cycle": null,
 			"id": "PRM01",
@@ -19432,7 +19601,7 @@
 			"name": "Set 1 Promos",
 			"parentId": "MS01-WNC",
 			"printed": "PRM01",
-			"printingCount": 6,
+			"printingCount": 9,
 			"releaseWindow": null,
 			"setCode": null
 		},
@@ -19480,8 +19649,8 @@
 		}
 	],
 	"stats": {
-		"cards": 153,
-		"printings": 864,
-		"sets": 1
+		"cards": 156,
+		"printings": 869,
+		"sets": 2
 	}
 }

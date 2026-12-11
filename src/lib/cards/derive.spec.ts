@@ -171,7 +171,7 @@ describe('placeSets', () => {
 	it('makes a Main Set of any printed MS Category, even with no cards (Announced)', () => {
 		const { placements } = placeSets([]);
 		expect(placements.get('MS01-WNC')).toEqual({ kind: 'main', parentId: null });
-		expect(placements.get('MS02-BBR')).toEqual({ kind: 'main', parentId: null });
+		expect(placements.get('MS02-BUR')).toEqual({ kind: 'main', parentId: null });
 	});
 
 	it('parents a Derivative Set to the one Main Set its Cards overlap', () => {
@@ -186,14 +186,14 @@ describe('placeSets', () => {
 	it('makes a Set Misc when no single Main Set contains all its Main-Set Cards', () => {
 		const { placements } = placeSets([
 			inSets('wnc-card', 'MS01-WNC', 'PRM01'),
-			inSets('bbr-card', 'MS02-BBR', 'PRM01')
+			inSets('bur-card', 'MS02-BUR', 'PRM01')
 		]);
 		expect(placements.get('PRM01')).toEqual({ kind: 'misc', parentId: null });
 	});
 
 	it('does not make a starter deck Misc just because one of its Cards was reprinted later', () => {
 		const { placements } = placeSets([
-			inSets('reprinted', 'MS01-WNC', 'MS02-BBR', 'SD01-HEI'),
+			inSets('reprinted', 'MS01-WNC', 'MS02-BUR', 'SD01-HEI'),
 			inSets('original', 'MS01-WNC', 'SD01-HEI')
 		]);
 		expect(placements.get('SD01-HEI')).toEqual({ kind: 'derivative', parentId: 'MS01-WNC' });

@@ -5,12 +5,13 @@
  * a slugified set *name*. So the mapping from API set to printed Set Identifier is curated
  * here, and ingest asserts that every API set code it sees has an entry (`assertions.ts`).
  *
- * Twenty-four API sets collapse to **thirteen** printed identifiers: the API models retail and beta
+ * Twenty-five API sets collapse to **fourteen** printed identifiers: the API models retail and beta
  * as separate sets, which is its own invention, and mirrors retail sets in French under a `-fr`
  * code (see `API_SET_CODE_TO_LOCALE`). On the cards they carry the identical printed
  * identifier and differ only by a `β` prefix on the Collector Number — see CONTEXT.md,
- * "Print Treatment". A fourteenth, `MS02-BBR`, is a Main Set that is Announced: curated here
- * ahead of any API set or card, which is the one thing ingest lets a Set do.
+ * "Print Treatment". `MS02-BUR` was curated here as a Main Set that is Announced, ahead of any
+ * API set or card (the one thing ingest lets a Set do), and gained its API set (`SET-EDGERUNNERS-BURN-BRIGHT`) with its
+ * first printings.
  *
  * Whether a Set is a Main, Derivative or Misc Set is **not curated** — it is derived from what
  * the Set contains (`deriveSets`), except that a printed `MS` Category is what makes a Set Main.
@@ -75,9 +76,9 @@ const CURATED: readonly CuratedSet[] = [
 		name: 'Welcome to Night City'
 	},
 	{
-		id: 'MS02-BBR',
+		id: 'MS02-BUR',
 		category: 'MS02',
-		setCode: 'BBR',
+		setCode: 'BUR',
 		// Unknown — WNC is `[A]` but the source exposes no cycle data, so nothing is guessed.
 		cycle: null,
 		name: 'Edgerunners: Burn Bright',
@@ -192,6 +193,13 @@ export const SET_IDENTIFIERS: readonly SetIdentifier[] = CURATED.map((set) => ({
 	printed: printedForm(set)
 }));
 
+/**
+ * Set ids that were published under another name and have since been corrected, old → current. `MS02-BUR` was
+ * curated as `MS02-BBR` (guessed from the set's name) until its first cards showed the printed code, 2026-12-11; the
+ * old page may be linked or indexed, so its URL redirects.
+ */
+export const RENAMED_SET_IDS: Readonly<Record<string, string>> = { 'MS02-BBR': 'MS02-BUR' };
+
 /** API `set.code` → printed Set Identifier id. Retail and beta share one entry. */
 export const API_SET_CODE_TO_SET_ID: Readonly<Record<string, string>> = {
 	welcometonightcityretail: 'MS01-WNC',
@@ -218,7 +226,9 @@ export const API_SET_CODE_TO_SET_ID: Readonly<Record<string, string>> = {
 	'nightcitybrawls1-FR': 'NCB01-WNC',
 	nightcityshowdowns1: 'NCS01-WNC',
 	'nightcityshowdowns1-FR': 'NCS01-WNC',
-	judgepromos: 'JDG-WNC'
+	judgepromos: 'JDG-WNC',
+	// Set 2's first printings (two cards, 2026-12-11): its API code is the upper-case name, unlike every other set's slug.
+	'SET-EDGERUNNERS-BURN-BRIGHT': 'MS02-BUR'
 };
 
 /**
