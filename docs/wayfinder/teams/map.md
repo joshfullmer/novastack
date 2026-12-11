@@ -10,6 +10,9 @@ tracker: local-markdown
 - **Phases A and B are built and committed, nothing pushed or deployed**: tickets 01-08 and 13-15 are closed. Migrations
   0017, 0018 and 0019 are applied to the local database only; production has 0016. The user owns applying them, deploying,
   and running the results-only backfill (`docs/runbooks/melee-cron.md`).
+- **Not released: the Teams link is out of the nav** (desktop and mobile, removed 2026-12-11 at the user's request). `/teams`
+  and the Account page's Melee panel are still reachable by URL. To restore the link, revert the commit that removed it from
+  `src/lib/components/Nav.svelte`.
 - **Next: ticket 09** (Game Record model, a grilling; unblocked). It is designed around the two real samples in hand:
   a ChoomBattler replay (decklist partial, see `docs/research/choombattler-replays.md`) and, still missing, a Cyberdeck Tools file.
 - **Then 10 and 12**: 10 is blocked on 09 and on ticket 11's answers (ChoomBattler forbids scripted collection); 12 on 09 and 10.
