@@ -11,6 +11,7 @@
  *   P4 rank 4  0-3  Z
  */
 import { describe, expect, it } from 'vitest';
+import { MATRIX_SIZE } from '#lib/tournaments/meta.js';
 import { ALL_TIME, type Period, ANY_EVENTS } from '#lib/tournaments/period.js';
 import {
 	getEventKinds,
@@ -211,15 +212,16 @@ describe('getMeta, by RAM', () => {
 });
 
 describe('getMeta, with more lines than the matrix draws', () => {
-	// Ten players, ten different one-deck lines, each meeting the next: nine matches between decks
-	// of different lines, but the matrix only draws eight lines.
+	const PLAYERS = MATRIX_SIZE + 2;
+	// Two more players than the matrix has lines, each a different one-deck line meeting the next: a match
+	// between decks of different lines for every pair of neighbours, but the matrix draws only MATRIX_SIZE.
 	function crowded() {
 		const { db, sqlite } = createTestDb();
 		seedEvent(sqlite, {
 			id: 1,
 			name: 'Crowded',
 			startsAt: '2026-11-15T12:00:00Z',
-			players: Array.from({ length: 10 }, (_, i) => ({
+			players: Array.from({ length: PLAYERS }, (_, i) => ({
 				id: i + 1,
 				name: `P${i + 1}`,
 				rank: i + 1,
@@ -227,7 +229,7 @@ describe('getMeta, with more lines than the matrix draws', () => {
 				losses: 0,
 				deck: { guid: `G${i + 1}`, legends: [`l${i + 1}a`, `l${i + 1}b`, `l${i + 1}c`] }
 			})),
-			matches: Array.from({ length: 9 }, (_, i) => ({
+			matches: Array.from({ length: PLAYERS - 1 }, (_, i) => ({
 				round: 1,
 				a: i + 1,
 				b: i + 2,
@@ -240,12 +242,12 @@ describe('getMeta, with more lines than the matrix draws', () => {
 
 	it('counts every cross-line match as the total, and only the drawn lines in the matrix', async () => {
 		const meta = await getMeta(crowded(), ALL_TIME);
-		expect(meta.matrixLines).toHaveLength(8);
-		expect(meta.crossMatchesTotal).toBe(9);
+		expect(meta.matrixLines).toHaveLength(MATRIX_SIZE);
+		expect(meta.crossMatchesTotal).toBe(PLAYERS - 1);
 		// a match counts in the matrix only when BOTH its lines are drawn
 		const drawn = new Set(meta.matrixLines);
 		const line = (n: number) => [`l${n}a`, `l${n}b`, `l${n}c`].sort().join('+');
-		const expected = Array.from({ length: 9 }, (_, i) => i + 1).filter(
+		const expected = Array.from({ length: PLAYERS - 1 }, (_, i) => i + 1).filter(
 			(n) => drawn.has(line(n)) && drawn.has(line(n + 1))
 		).length;
 		expect(meta.crossMatches).toBe(expected);

@@ -602,7 +602,7 @@ their list empty (2 of the 5 events ingested so far); the page says which rank's
 read-only, dynamic and `noindex`:
 
 - **`/meta`** (tier list: group by RAM, Legends or By Legend; count all decks, top 8 or
-  winners; conversion columns), **`/meta/matchups`** (the matrix, for the eight most-played RAMs or lines; all rounds, only the Swiss rounds or only the top cut) and
+  winners; conversion columns), **`/meta/matchups`** (the matrix, for the ten most-played RAMs or lines; all rounds, only the Swiss rounds or only the top cut) and
   **`/meta/cards`** ("card breakdown", optionally within one RAM or set of Legends). Their pill toggles
   live in the address (`?by=`, `?count=top8|wins` on the tier list, `?rounds=swiss|cut` on the matrix, `?sort=count`; the default is no param), so a view can be
   linked to; a value that is none of the options means the default.

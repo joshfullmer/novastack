@@ -45,7 +45,7 @@ export const MIN_FIELD = 20;
 /** A bucket needs this many matches before a win rate is quoted. */
 export const MIN_MATCHES = 30;
 /** How many groups are drawn: more lines than this cannot be told apart. */
-export const TOP = 6;
+export const TOP = 8;
 
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;

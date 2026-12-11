@@ -37,7 +37,9 @@
 		'oklch(82% 0.15 105)',
 		'oklch(72% 0.15 150)',
 		'oklch(72% 0.15 300)',
-		'oklch(76% 0.14 60)'
+		'oklch(76% 0.14 60)',
+		'oklch(74% 0.15 350)',
+		'oklch(72% 0.14 250)'
 	];
 
 	/** A line's colour stops, first colour first; one stop is a plain line. */
@@ -187,11 +189,11 @@
 			.length}.
 	</p>
 {:else}
-	<ul class="mt-4 flex flex-wrap gap-x-2 gap-y-1">
+	<ul class="mt-4 flex flex-wrap gap-x-2 md:gap-y-1">
 		{#each trend.series as s, i (s.key)}
 			<li>
 				<button
-					class="flex items-center gap-2 rounded-md px-2 py-1 font-mono text-sm hover:bg-surface"
+					class="flex items-center gap-2 rounded-md px-2 py-1 font-mono text-xs hover:bg-surface md:text-sm"
 					style:color={data.by === 'ram' ? undefined : stops[i][0].color}
 					onmouseenter={() => (focus = s.key)}
 					onmouseleave={() => (focus = null)}

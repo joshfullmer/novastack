@@ -64,7 +64,7 @@ export function tierOf(decks: number, winRate: number | null, matches: number): 
 export const LINE_LIMIT = 100;
 
 /** How many Legend lines the matchup matrix is drawn for. */
-export const MATRIX_SIZE = 8;
+export const MATRIX_SIZE = 10;
 
 export type LineRow = {
 	line: string | null;
