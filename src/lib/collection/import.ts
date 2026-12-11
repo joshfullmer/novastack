@@ -183,7 +183,8 @@ const printingById = new Map(
 
 /**
  * Set names as choom.gg's collection export writes them, where they differ from ours. Its demo
- * decks and "Set 1 Promos" already match a Set's name; these don't. Retail is the Main Set (a
+ * decks already match a Set's name; these don't. "Set 1 Promos" did until PRM01 was renamed "Promos"
+ * (it holds Set 2 cards too, so a Set 1 name was wrong). Retail is the Main Set (a
  * beta copy is a Print Treatment of it, not a Set), and the two Prerelease runs are distinct
  * Sets — see `sets.ts`. Exported so a spec can hold every target to a real Set.
  */
@@ -192,7 +193,8 @@ export const CHOOM_SET_NAMES: Readonly<Record<string, string>> = {
 	'Pre-Release Beta': 'PRR01-WNC',
 	'Pre-Release Retail': 'PRR02-WNC',
 	'Night City Brawl S 1': 'NCB01-WNC',
-	'Night City Showdown S1': 'NCS01-WNC'
+	'Night City Showdown S1': 'NCS01-WNC',
+	'Set 1 Promos': 'PRM01'
 };
 
 /**

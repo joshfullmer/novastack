@@ -19448,7 +19448,7 @@
 			"sortOrder": 2500
 		}
 	],
-	"generatedAt": "2026-12-11T18:01:16.637Z",
+	"generatedAt": "2026-12-11T18:04:53.892Z",
 	"ramPerLegend": 2,
 	"sets": [
 		{
@@ -19598,7 +19598,7 @@
 			"cycle": null,
 			"id": "PRM01",
 			"kind": "derivative",
-			"name": "Set 1 Promos",
+			"name": "Promos",
 			"parentId": "MS01-WNC",
 			"printed": "PRM01",
 			"printingCount": 9,

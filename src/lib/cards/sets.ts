@@ -146,7 +146,7 @@ const CURATED: readonly CuratedSet[] = [
 		category: 'PRM01',
 		setCode: null,
 		cycle: null,
-		name: 'Set 1 Promos'
+		name: 'Promos'
 	},
 	{
 		id: 'NCB01-WNC',
