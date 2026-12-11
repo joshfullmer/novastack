@@ -62,9 +62,10 @@ trap finish EXIT
 
 echo "== sync ($(date -u +%FT%TZ))"
 git fetch --quiet origin main || die "git fetch failed"
-# State pushed from elsewhere (a hand-run `--forget`, say) wins over this clone's bookkeeping.
-if ! git diff --quiet HEAD origin/main -- "${STATE[@]}"; then git checkout --quiet -- "${STATE[@]}"; fi
-git merge --ff-only --quiet origin/main || die "clone can't fast-forward to origin/main"
+# State pushed from elsewhere (a hand-run `--forget`, say) wins over this clone's bookkeeping, and a clone that has
+# diverged from origin/main is put back on it (`scripts/launchd/sync-clone.sh` says when).
+. scripts/launchd/sync-clone.sh
+sync_clone "${STATE[@]}" || die "clone can't fast-forward to origin/main"
 pnpm install --frozen-lockfile --silent || die "pnpm install failed"
 
 step discover pnpm melee:discover

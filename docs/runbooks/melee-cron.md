@@ -91,7 +91,12 @@ Not covered by any of those, so check by hand now and then, say weekly:
 - **wrangler login lapsed.** `pnpm exec wrangler login` again. Runs fail with a notification until then.
 - **The local database is busy** (dev server or tests holding it). Writes aren't retried; a rerun repairs.
 - **Not logged in, or the Mac is off.** A LaunchAgent only runs in your login session.
-- **The clone can't fast-forward** (someone force-pushed `main`): delete the clone and reinstall.
+- **The clone can't fast-forward.** The job now puts a diverged clone back on `origin/main` by itself (`scripts/launchd/sync-clone.sh`,
+  pinned by `clone-sync.spec.ts`), but only when everything it holds that origin lacks is a commit of the two state files, and
+  only in its own clone (the one whose `.wrangler` is a link). Otherwise it still stops with "clone can't fast-forward"; then
+  look at `git log origin/main..HEAD` in the clone, and delete it and reinstall if nothing there matters. **A clone already
+  stuck runs its own old copy of the script, so it needs one hand reset to pick this fix up:**
+  `git -C ~/.local/share/novastack-melee reset --hard origin/main` (after the fix is pushed).
 
 ## Keeping events that no one published lists for (results-only)
 
