@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { MeleeClient, RequestLimitError } from './client.ts';
 import {
 	antiForgeryToken,
+	ingestOrder,
 	listing,
 	openSearch,
 	reconnecting,
@@ -410,5 +411,58 @@ describe('the connection', () => {
 		const { client, open } = world({ silent: true });
 		const search = await openSearch(client, { search: '', open, timeoutMs: 20 });
 		await expect(search.page(1)).rejects.toThrow(/said nothing/);
+	});
+});
+
+describe('a backlog bigger than one run can ingest', () => {
+	// Melee lists newest created first, eight to a page: ids 40 down to 1, with 41 and up already held.
+	const TOTAL = 40;
+	const all = Array.from({ length: TOTAL + 5 }, (_, i) => event(TOTAL + 5 - i));
+	const pageOf = (number: number) => all.slice((number - 1) * PAGE_SIZE, number * PAGE_SIZE);
+	const search = {
+		async page(number: number) {
+			const found = pageOf(number);
+			return { found, last: found.length < PAGE_SIZE || number * PAGE_SIZE >= all.length };
+		}
+	};
+
+	/** One discover run the way `scripts/melee.ts` does it: walk until a settled page, then ingest up to a budget. */
+	async function run(stored: Set<number>, budget: number, order: (found: Found[]) => Found[]) {
+		for (let id = TOTAL + 1; id <= TOTAL + 5; id += 1) stored.add(id);
+		const filters = { ...none, stored };
+		const found = await walk(search, Infinity, (_, page) => settled(page.found, filters));
+		const { candidates } = sift(found, filters);
+		const written = order(candidates).slice(0, budget);
+		for (const { id } of written) stored.add(id);
+		return written.map((e) => e.id);
+	}
+
+	/** Runs until one finds nothing, and returns every id written. */
+	async function catchUp(order: (found: Found[]) => Found[], budget: number) {
+		const stored = new Set<number>();
+		const written: number[] = [];
+		for (let runNumber = 0; runNumber < 20; runNumber += 1) {
+			const batch = await run(stored, budget, order);
+			if (batch.length === 0) break;
+			written.push(...batch);
+		}
+		return written;
+	}
+
+	it('ingests candidates oldest first: the reverse of how the search lists them', () => {
+		expect(ingestOrder([event(9), event(8), event(7)]).map((e) => e.id)).toEqual([7, 8, 9]);
+	});
+
+	it('is caught up in the end, over runs that each stop at the budget, when oldest goes first', async () => {
+		const written = await catchUp(ingestOrder, 12);
+		expect([...written].sort((a, b) => a - b)).toEqual(
+			Array.from({ length: TOTAL }, (_, i) => i + 1)
+		);
+	});
+
+	it('would strand the older events if the newest went first (why the order matters)', async () => {
+		const written = await catchUp((found) => found, 12);
+		expect(written).toHaveLength(12);
+		expect(written).toEqual(Array.from({ length: 12 }, (_, i) => TOTAL - i));
 	});
 });

@@ -27,6 +27,7 @@ import { MeleeClient, RequestLimitError } from '../src/lib/tournaments/client.ts
 import {
 	commandFor,
 	eventLines,
+	ingestOrder,
 	openSearch,
 	PAGE_SIZE,
 	reconnecting,
@@ -438,7 +439,11 @@ async function main(): Promise<number> {
 		// every id waiting: most of the rest are events that will never have lists, a trip each to learn.
 		const retry = dueFirst(waiting, now).filter((id) => NOT_ENDED.test(waiting[String(id)].reason));
 		ids = [
-			...new Set([...retry, ...candidates.map((event) => event.id), ...later.map((e) => e.id)])
+			...new Set([
+				...retry,
+				...ingestOrder(candidates).map((event) => event.id),
+				...later.map((e) => e.id)
+			])
 		];
 		if (ids.length === 0) return 0;
 		say(paint.dim('\nIngesting them:'));
@@ -574,7 +579,13 @@ async function main(): Promise<number> {
 		} catch (error) {
 			if (error instanceof RequestLimitError) {
 				say(paint.remove(`  ✗ ${error.message}`));
-				say(paint.dim(`\nRun again to carry on: --pending tries the longest-waiting ids first.`));
+				say(
+					paint.dim(
+						args.discover
+							? `\nRun again to carry on: discover ingests oldest first, so the next run finds the rest.`
+							: `\nRun again to carry on: --pending tries the longest-waiting ids first.`
+					)
+				);
 				return 2;
 			}
 			if (error instanceof SkipEvent) {

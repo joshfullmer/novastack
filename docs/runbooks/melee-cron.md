@@ -24,6 +24,16 @@ whose lists appear after its 3-day give-up window: `pnpm melee <id>` repairs it 
   macOS notification with the log path, and the wrapper exits 2. "Not ready yet" is not a failure for a
   sweep. A push to `main` deploys, like any other, so each commit of state is a deploy.
 
+## A backlog bigger than one run
+
+A run has a request budget (600 for `melee:discover`: pages walked and events ingested share it, about 20 requests an
+event with lists, so roughly 25 events). A catch-up bigger than that takes several runs, and it works because discover
+ingests **oldest first**: the next run's walk stops at the first page with nothing new on it, so what a cut-off run
+leaves must lie above what it wrote. Newest first would have stranded the older events, with discover reporting
+"nothing new" (`src/lib/tournaments/discover.spec.ts` pins both). A cut-off run exits 2, so the cron job notifies; it
+is not a failure, only "run again". To drain a big backlog at once: `pnpm melee:discover --max-requests 3000` repeated
+until it says nothing is new.
+
 ## Install
 
 From your working checkout, with a local database already there (`pnpm melee` once creates it):

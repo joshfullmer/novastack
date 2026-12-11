@@ -359,7 +359,7 @@ export const named = (name: string, names: readonly string[]): boolean =>
 	names.length === 0 || names.some((word) => squash(name).includes(squash(word)));
 
 export type Discovery = {
-	/** Ended, big enough, recent enough, and not stored yet, in the order found (newest first). */
+	/** Ended, big enough, recent enough, and not stored yet, in the order found (newest first); `ingestOrder` reverses it. */
 	candidates: Found[];
 	/** Ended but already stored. */
 	known: number;
@@ -420,6 +420,17 @@ export function settled(page: readonly Found[], filters: Filters): boolean {
 	const { candidates, known, waiting, skipped } = sift(page, filters);
 	return candidates.length === 0 && (known > 0 || waiting > 0 || skipped > 0);
 }
+
+/**
+ * The order to ingest candidates in: **oldest first**, which is the reverse of how the search lists them.
+ *
+ * A run has a request budget and a big backlog can outlast it. The walk of the next run stops at the first page with
+ * nothing new on it (`settled`), so what a cut-off run leaves behind must lie *above* what it wrote, where that walk
+ * still goes. Newest first would write the top of the list and leave the older events below a page that now reads as
+ * covered ground: never reached again, and discover would say "nothing new" while they were missing. Oldest first
+ * leaves the newest ones for the next run, which carries on from page 1.
+ */
+export const ingestOrder = (candidates: readonly Found[]): Found[] => [...candidates].reverse();
 
 /**
  * Walks pages until `pages` are read, Melee has no more, or `onPage` answers `true` (the walk is over).
