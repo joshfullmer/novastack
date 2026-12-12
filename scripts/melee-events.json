@@ -18362,7 +18362,15 @@
 		"527570": {"name":"Dueling Area","date":"2026-12-12","players":7,"organizer":"Dueling Area"},
 		"527598": {"name":"Brawl Homelands","date":"2026-12-12","players":4,"organizer":"Homelands"},
 		"527616": {"name":"Night City Brawl en DDC","date":"2026-12-12","players":2,"organizer":"Dioses del Cartón"},
+		"527617": {"name":"Night City Brawl at FB DC","date":"2026-12-12","players":2,"organizer":"Final Boss - Cards and Tabletop"},
+		"527634": {"name":"Night City Brawl","date":"2026-12-12","players":5,"organizer":"Athena Games"},
+		"527636": {"name":"WTNC Pre release 2 Funnyko 12 12","date":"2026-12-12","players":7,"organizer":"Funnyko Store"},
 		"527638": {"name":"ZukaCards Cyberpunk Night City Brawl","date":"2026-12-12","players":5,"organizer":"ZukaCards"},
-		"527644": {"name":"12/12/26 Extra","date":"2026-12-12","players":6,"organizer":"EmpireGames"}
+		"527644": {"name":"12/12/26 Extra","date":"2026-12-12","players":6,"organizer":"EmpireGames"},
+		"527646": {"name":"Night City Brawl","date":"2026-12-12","players":6,"organizer":"1st Capital Gaming MD"},
+		"527652": {"name":"Cyberpunk TCG Weekly Tournament clone","date":"2026-12-12","players":4,"organizer":"Legends of the Hidden Table"},
+		"527683": {"name":"VSA NIGHT CITY BRAWL","date":"2026-12-12","players":4,"organizer":"VSA Games LLC"},
+		"527685": {"name":"Night city brawl na nerdforge extra","date":"2026-12-12","players":4,"organizer":"NerdForge"},
+		"527721": {"name":"Card Colosseum Saturday Locals!","date":"2026-12-12","players":1,"organizer":"Card Colosseum by RJBreaks"}
 	}
 }

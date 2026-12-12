@@ -13854,6 +13854,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T01:42:12.733Z"
 	},
+	"482424": {
+		"name": "EOR Chicago - Afterlife Mixer Sealed (2/4)",
+		"format": "Sealed",
+		"skippedAt": "2026-12-12T22:11:03.425Z"
+	},
 	"482427": {
 		"name": "Cyberpunk TCG Retail Prerelease Event",
 		"format": "Sealed",
@@ -13869,10 +13874,20 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T20:09:23.796Z"
 	},
+	"482433": {
+		"name": "EOR Chicago - Chroming Up Sealed (3/4)",
+		"format": "Sealed",
+		"skippedAt": "2026-12-12T22:11:03.928Z"
+	},
 	"482435": {
 		"name": "EOR Chicago - Chroming Up Sealed (2/4)",
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T09:11:25.850Z"
+	},
+	"482437": {
+		"name": "EOR Chicago - Night City Beta Afterimage",
+		"format": "Sealed",
+		"skippedAt": "2026-12-12T22:11:04.431Z"
 	},
 	"482486": {
 		"name": "PhantomCandC's Cyberpunk Pre-Release!",
@@ -18354,6 +18369,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"506113": {
+		"name": "EOR Chicago - Afterlife Mixer Sealed (3/4)",
+		"format": "Sealed",
+		"skippedAt": "2026-12-12T23:50:29.618Z"
+	},
 	"506294": {
 		"name": "House Rules Gaming Night City Brawl 11/29",
 		"format": "Canceled",
@@ -19578,5 +19598,10 @@
 		"name": "Tournois Cyber",
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T13:21:55.044Z"
+	},
+	"527539": {
+		"name": "CyberPunk Scellé",
+		"format": "Sealed",
+		"skippedAt": "2026-12-12T22:10:41.263Z"
 	}
 }
