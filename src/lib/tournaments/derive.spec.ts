@@ -218,6 +218,60 @@ describe('the tiebreaks, by hand', () => {
 		expect(b.OpponentMatchWinPercentage).toBeCloseTo((2 / 3 + 1 / 3) / 2, 6);
 	});
 
+	it('counts a double forfeit as a loss for each, not a draw, and a single one as a win for the other', () => {
+		const forfeit = (a: number, b: number, who: number[]): MeleeMatch => ({
+			Competitors: [
+				{ Team: { Players: [player(a)] }, GameWins: 0, GameByes: 0 },
+				{ Team: { Players: [player(b)] }, GameWins: 0, GameByes: 0 }
+			],
+			ResultString: who.map((id) => `P${id} forfeited the match`).join(', '),
+			GameDraws: 0,
+			HasResult: true,
+			RoundId: 1,
+			TableNumber: 1
+		});
+		const both = standingsAfter(
+			template,
+			[{ name: 'Round 1', matches: [forfeit(A, B, [A, B]), forfeit(C, D, [D])] }],
+			1
+		);
+		if (!both.ok) throw new Error(both.reason);
+		const of = (id: number) => both.standings.find((row) => idOf(row) === id)!;
+		expect(of(A)).toMatchObject({ MatchLosses: 1, MatchDraws: 0, Points: 0 });
+		expect(of(B)).toMatchObject({ MatchLosses: 1, MatchDraws: 0, Points: 0 });
+		expect(of(C)).toMatchObject({ MatchWins: 1, Points: 3 });
+		expect(of(D)).toMatchObject({ MatchLosses: 1, Points: 0 });
+	});
+
+	it('counts a lone "X won 2-0" as a win with its two games, a lone "Not reported" as a draw, but not in a round being ranked', () => {
+		const alone = (id: number, result: string, games: number): MeleeMatch => ({
+			Competitors: [{ Team: { Players: [player(id)] }, GameWins: games, GameByes: 0 }],
+			ResultString: result,
+			GameDraws: 0,
+			HasResult: true,
+			RoundId: 1,
+			TableNumber: null
+		});
+		const round: SwissRound = {
+			name: 'Round 1',
+			matches: [alone(A, 'P1 won 2-0', 2), alone(B, 'Not reported', 0), match(C, D, 2, 0)]
+		};
+		const published = standingsAfter(template, [round], 1, Infinity);
+		if (!published.ok) throw new Error(published.reason);
+		const of = (id: number) => published.standings.find((row) => idOf(row) === id)!;
+		expect(of(A)).toMatchObject({ MatchWins: 1, GameWins: 2, Points: 3 });
+		expect(of(B)).toMatchObject({ MatchDraws: 1, MatchLosses: 0, Points: 1 });
+		// Ranking a round, an unreported match is unfinished: no ranking rests on it.
+		const ranking = standingsAfter(template, [round], 1, 0);
+		expect(ranking.ok === false && ranking.reason).toMatch(/not reported/);
+	});
+
+	it('declines a forfeit that names nobody it can attribute it to', () => {
+		const unclear: MeleeMatch = { ...match(A, B, 0, 0), ResultString: 'the match was forfeited' };
+		const result = standingsAfter(template, [{ name: 'Round 1', matches: [unclear] }], 1);
+		expect(result.ok).toBe(false);
+	});
+
 	it('counts a bye as a win worth two games, with no opponent, so it adds nothing to anyone’s opponents’ win %', () => {
 		const three = template.slice(0, 3);
 		const bye = (id: number): MeleeMatch => ({

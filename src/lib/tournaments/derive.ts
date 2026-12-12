@@ -42,16 +42,21 @@ type Tally = {
 
 const idOf = (standing: Pick<MeleeStanding, 'Team'>) => standing.Team.Players[0].ID;
 
-/** Every player's record over `rounds`, or why it can't be read. `strict` refuses a match with no result. */
+/**
+ * Every player's record over `rounds`, or why it can't be read. From round index `strictFrom` on, a match with no
+ * result (or "Not reported") refuses: those are the rounds being ranked. Before it, Melee has already ranked the round,
+ * so whatever it counted is taken as it counted it.
+ */
 function tabulate(
 	players: ReadonlySet<number>,
 	rounds: readonly SwissRound[],
-	strict: boolean
+	strictFrom: number
 ): { ok: true; tallies: Map<number, Tally> } | { ok: false; reason: string } {
 	const tallies = new Map<number, Tally>(
 		[...players].map((id) => [id, { w: 0, l: 0, d: 0, gw: 0, gl: 0, gd: 0, opponents: [] }])
 	);
-	for (const round of rounds) {
+	for (const [index, round] of rounds.entries()) {
+		const strict = index >= strictFrom;
 		for (const match of round.matches) {
 			const kind = matchKind(match);
 			if (kind === null) {
@@ -66,12 +71,19 @@ function tabulate(
 				return { ok: false, reason: `${round.name} names a player the standings don't` };
 			}
 			if (!b) {
-				// Alone: handed a bye (a win, and the games Melee credits for it: two, as `GameByes`), or a
-				// forfeit (a loss). 482141's round 4 shows the credit: byes are in the published game record.
+				// Alone. A forfeit is a loss. "Not reported" is a draw in Melee's records (466870), which a round we are
+				// ranking can't rest on: that match is unfinished. Anything else is a win with no opponent to show for it:
+				// a bye (credited two games as `GameByes`) or a win over someone since removed ("X won 2-0", the games
+				// as `GameWins`).
+				const result = match.ResultString ?? '';
 				if (kind === 'forfeit') mine.l += 1;
-				else {
+				else if (/not reported/i.test(result)) {
+					if (strict)
+						return { ok: false, reason: `${round.name} has a match that was not reported` };
+					mine.d += 1;
+				} else {
 					mine.w += 1;
-					mine.gw += a.GameByes;
+					mine.gw += a.GameByes + a.GameWins;
 				}
 				continue;
 			}
@@ -87,7 +99,20 @@ function tabulate(
 				x.gl += lost;
 				x.gd += draws;
 			}
-			if (kind === 'draw' || a.GameWins === b.GameWins) {
+			if (kind === 'forfeit') {
+				// Nobody played: "X forfeited the match", and, when both did, "X forfeited the match, Y forfeited
+				// the match", which Melee counts a loss for each (482415), not the draw that no games would suggest.
+				const result = match.ResultString ?? '';
+				const forfeited = (side: typeof a) =>
+					result.includes(`${side.Team.Players[0].DisplayName} forfeited the match`);
+				const [fa, fb] = [forfeited(a), forfeited(b)];
+				if (!fa && !fb)
+					return { ok: false, reason: `${round.name} has a forfeit it can't attribute` };
+				if (fa) mine.l += 1;
+				else mine.w += 1;
+				if (fb) theirs.l += 1;
+				else theirs.w += 1;
+			} else if (kind === 'draw' || a.GameWins === b.GameWins) {
 				mine.d += 1;
 				theirs.d += 1;
 			} else if (a.GameWins > b.GameWins) {
@@ -147,14 +172,14 @@ function rank(tallies: ReadonlyMap<number, Tally>, teamIds: ReadonlyMap<number, 
 
 /**
  * Everyone in `template`, ranked by the matches of `rounds`, as standings after the last of them. Each row keeps
- * what the template knew about the player (team, decklists); only the results are recomputed. `strict` refuses a
- * match with no result.
+ * what the template knew about the player (team, decklists); only the results are recomputed. Rounds from index
+ * `strictFrom` on refuse a match with no result; by default every round does.
  */
 export function standingsAfter(
 	template: readonly MeleeStanding[],
 	rounds: readonly SwissRound[],
 	roundId: number,
-	strict = true
+	strictFrom = 0
 ): { ok: true; standings: MeleeStanding[] } | { ok: false; reason: string } {
 	const teamIds = new Map<number, number>();
 	for (const row of template) {
@@ -162,7 +187,7 @@ export function standingsAfter(
 			return { ok: false, reason: 'Melee sent no team ids, which break its last ties' };
 		teamIds.set(idOf(row), row.TeamId);
 	}
-	const counted = tabulate(new Set(teamIds.keys()), rounds, strict);
+	const counted = tabulate(new Set(teamIds.keys()), rounds, strictFrom);
 	if (!counted.ok) return counted;
 	const byId = new Map(template.map((row) => [idOf(row), row]));
 	return {
@@ -213,7 +238,7 @@ export function deriveSwissStandings(
 	}
 
 	// Proof first: the rule must reproduce what Melee did publish.
-	const before = tabulate(players, rounds.slice(0, publishedThrough), false);
+	const before = tabulate(players, rounds.slice(0, publishedThrough), Infinity);
 	if (!before.ok) return no(before.reason);
 	const check = new Map(rank(before.tallies, teamIds).map((row) => [row.id, row]));
 	for (const row of published) {
@@ -246,7 +271,7 @@ export function deriveSwissStandings(
 		}
 	}
 
-	const after = standingsAfter(published, rounds, finalRoundId, true);
+	const after = standingsAfter(published, rounds, finalRoundId, publishedThrough);
 	if (!after.ok) return no(after.reason);
 	const standings = after.standings;
 	const unpublished = rounds.slice(publishedThrough).map((round) => round.name);
