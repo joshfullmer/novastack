@@ -3,6 +3,7 @@
 	import Meta from '#lib/components/Meta.svelte';
 	import { metaNoindex } from '#lib/meta/launch.js';
 	import { buildBracket } from '#lib/tournaments/bracket.js';
+	import { hasEventMatrix } from '#lib/tournaments/meta.js';
 	import { formatDate } from '#lib/tournaments/present.js';
 
 	let { data, children } = $props();
@@ -14,6 +15,11 @@
 	const views = $derived([
 		{ href: base, label: 'Standings' },
 		{ href: `${base}/podium`, label: buildBracket(event) ? 'Bracket' : 'Podium' },
+		// What was played, and who beat whom: both need decks, and the matrix a field big enough to fill it.
+		...(event.deckCount > 0 ? [{ href: `${base}/meta`, label: 'Meta' }] : []),
+		...(event.deckCount > 0 && hasEventMatrix(event.playerCount)
+			? [{ href: `${base}/matchups`, label: 'Matchups' }]
+			: []),
 		{ href: `${base}/rounds`, label: 'Rounds' }
 	]);
 

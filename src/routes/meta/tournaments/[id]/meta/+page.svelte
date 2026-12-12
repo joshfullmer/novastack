@@ -1,0 +1,41 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import MetaPie from '#lib/components/tournaments/MetaPie.svelte';
+	import Pills from '#lib/components/tournaments/Pills.svelte';
+	import { withParams } from '#lib/tournaments/url.js';
+
+	let { data } = $props();
+	const meta = $derived(data.meta);
+	const groups = $derived(data.by === 'ram' ? meta.byRam : meta.byLine);
+	const unread = $derived(data.event.deckCount - meta.decks);
+
+	const BY = [
+		['ram', 'RAM'],
+		['line', 'Legends']
+	] as const;
+</script>
+
+<header class="flex flex-wrap items-end justify-between gap-3 border-b border-edge pb-4">
+	<div>
+		<h2 class="sr-only">Meta share</h2>
+		<p class="font-mono text-xs text-muted">
+			What {meta.decks} of this event's {data.event.deckCount} decks played{unread > 0
+				? `; ${unread} with Legends we could not read are left out`
+				: ''}
+		</p>
+	</div>
+	<Pills
+		label="Group by"
+		options={BY}
+		value={data.by}
+		href={(key) => withParams(page.url, { by: key === 'ram' ? null : key })}
+	/>
+</header>
+
+{#if groups.length === 0}
+	<p class="mt-8 text-center text-sm text-muted">No decks with readable Legends to chart.</p>
+{:else}
+	<div class="mt-6">
+		<MetaPie {groups} by={data.by} decks={meta.decks} />
+	</div>
+{/if}

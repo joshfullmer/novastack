@@ -3,7 +3,15 @@
  * proven), banded into S to D. A group needs `MIN_DECKS` decks and `MIN_MATCHES` matches to be ranked.
  */
 import { describe, expect, it } from 'vitest';
-import { MIN_DECKS, MIN_MATCHES, power, TIER_FLOORS, tierOf } from './meta.ts';
+import {
+	EVENT_MATRIX_OVER,
+	hasEventMatrix,
+	MIN_DECKS,
+	MIN_MATCHES,
+	power,
+	TIER_FLOORS,
+	tierOf
+} from './meta.ts';
 
 describe('power', () => {
 	it('approaches the win rate over a very long record', () => {
@@ -70,5 +78,14 @@ describe('tierOf', () => {
 		// 61% over 100 matches proves less than 61% over 1000.
 		expect(tierOf(MIN_DECKS, 0.58, 100)).toBe('A');
 		expect(tierOf(MIN_DECKS, 0.58, 1000)).toBe('S');
+	});
+});
+
+describe('which events get their own matchup matrix', () => {
+	it('is the ones with more than 32 players: 32 itself is too few', () => {
+		expect(hasEventMatrix(33)).toBe(true);
+		expect(hasEventMatrix(32)).toBe(false);
+		expect(hasEventMatrix(0)).toBe(false);
+		expect(EVENT_MATRIX_OVER).toBe(32);
 	});
 });

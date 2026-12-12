@@ -245,3 +245,10 @@ export function buildMeta(input: {
 		crossMatchesTotal: input.crossMatchesTotal ?? crossMatches
 	};
 }
+
+/**
+ * An event's own matchup matrix is drawn only for a field bigger than this: with 32 players or fewer a deck
+ * meets too few of the others for a cell to mean anything, and the pairings are the whole story anyway.
+ */
+export const EVENT_MATRIX_OVER = 32;
+export const hasEventMatrix = (players: number): boolean => players > EVENT_MATRIX_OVER;
