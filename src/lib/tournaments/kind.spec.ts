@@ -24,6 +24,9 @@ describe('eventKind', () => {
 	it.each([
 		['Cyberpunk TCG West Regional Championship', 'Regional'],
 		['Night City Regionals 2027', 'Regional'],
+		['EOR Chicago - Major Leagues Badge (Main Event Entry)', 'Regional'],
+		['EOR Chicago Main Event - Late Decklists', 'Regional'],
+		['Edgerunner Open Chicago - Main Event', 'Regional'],
 		['Cyberpunk TCG Prerelease', 'Prerelease'],
 		['Pre-Release Weekend @ Nexus', 'Prerelease'],
 		['Edgerunners pre release event', 'Prerelease'],
@@ -47,6 +50,21 @@ describe('eventKind', () => {
 	it('matches whole words, not parts of other words', () => {
 		expect(eventKind('Brawlers Club Night')).toBe('Other');
 		expect(eventKind('Regionality Studies')).toBe('Other');
+	});
+
+	it('takes the EOR main event and nothing else under that banner', () => {
+		for (const name of [
+			'EOR Chicago - Goro Takemura Open (1/4)',
+			'EOR Chicago - Afterlife Mixer Sealed (2/4)',
+			'EOR Chicago - Nova Win-A-Box (3/3)',
+			'EOR Chicago - 3v3 Chooms Teams (1/2)',
+			'EOR Chicago - STREETKID Badge (Attendee Entry)',
+			'Main Event at the Game Shop',
+			'Major Leagues Hobby Night',
+			'EOREO Main Event'
+		]) {
+			expect(eventKind(name), name).toBe('Other');
+		}
 		expect(eventKind('Prereleased Cards Swap')).toBe('Other');
 	});
 

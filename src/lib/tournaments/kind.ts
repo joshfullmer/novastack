@@ -9,12 +9,21 @@
  * The categories are the program's own, named by the project owner: Regional, Showdown, Brawl,
  * Prerelease, and `Other` for anything no rule matches (a guess would be worse than "Other").
  *
- * **Only Showdown has been seen in real data** (all five ingested events). The other patterns are
- * the obvious spellings, not observed names: check them against the first real Regional, Brawl or
- * Prerelease before trusting them, and add whatever an organizer actually types.
+ * Showdown and Brawl are seen in volume; the Regional, Prerelease patterns are the obvious spellings, except the
+ * EOR main event (an observed name, above). Check the rest against the first real one and add whatever an
+ * organizer actually types.
  */
 export const EVENT_KINDS = ['Regional', 'Showdown', 'Brawl', 'Prerelease', 'Other'] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
+
+/**
+ * An **Edgerunner Open Regional** (EOR) is a weekend of dozens of events under one banner, and only its main event
+ * is the Regional: "EOR Chicago - Major Leagues Badge (Main Event Entry)", "EOR Chicago Main Event - Late Decklists".
+ * The side events (Sealed, Win-A-Box, Goro Takemura Open, Teams) share the "EOR" in their names and are not. So the
+ * name must say EOR (or Edgerunner Open) **and** Main Event or Major Leagues, which keeps another organizer's "Main
+ * Event" out. Decided 2026-12-12 with the project owner; side events may be added if they want them.
+ */
+const EOR_MAIN_EVENT = /\b(?:EOR|Edgerunner Open)\b.*\b(?:Main Event|Major Leagues)\b/i;
 
 /**
  * In priority order; the first match wins. Most specific first: a name that says both ("Regional
@@ -23,6 +32,7 @@ export type EventKind = (typeof EVENT_KINDS)[number];
  */
 const RULES: readonly { kind: Exclude<EventKind, 'Other'>; pattern: RegExp }[] = [
 	{ kind: 'Regional', pattern: /\bregionals?\b/i },
+	{ kind: 'Regional', pattern: EOR_MAIN_EVENT },
 	{ kind: 'Prerelease', pattern: /\bpre[- ]?releases?\b/i },
 	{ kind: 'Brawl', pattern: /\bbrawls?\b/i },
 	{ kind: 'Showdown', pattern: /\bshowdowns?\b/i }
