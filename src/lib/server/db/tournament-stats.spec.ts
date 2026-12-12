@@ -310,6 +310,45 @@ describe('getMeta, by period', () => {
 	});
 });
 
+describe('getMeta, scoped to one event', () => {
+	const only = (eventId: number): Period => ({ ...ALL_TIME, eventId });
+
+	it('counts the decks of that event alone: event 1 has X twice, Y and Z once', async () => {
+		const meta = await getMeta(world(), only(1));
+		expect(meta.decks).toBe(4);
+		expect(meta.byLine.map((g) => [g.key, g.decks])).toEqual([
+			['a+b+c', 2],
+			['a+b+d', 1],
+			['e+f+g', 1]
+		]);
+		expect(meta.byLine.map((g) => g.share)).toEqual([2 / 4, 1 / 4, 1 / 4]);
+	});
+
+	it('shares by RAM the same way', async () => {
+		const meta = await getMeta(world(), only(1), { legends: false, rams: true, matchups: 'ram' });
+		expect(meta.byRam.map((g) => [g.key, g.decks])).toEqual([
+			[X_RAM, 2],
+			['bbbbgg', 1], // a tie on decks and wins goes to the name
+			[Y_RAM, 1]
+		]);
+	});
+
+	it('draws a matrix from that event’s matches only', async () => {
+		const meta = await getMeta(world(), only(1));
+		const cell = (a: string, b: string) => meta.matrix.find((c) => c.a === a && c.b === b);
+		// X v Y in event 1: P1 (X) beat P3 (Y) in R1, P3 beat P2 (X) in R3. Event 2's P5 (Y) v P6 (X) is not counted.
+		expect(cell('a+b+c', 'a+b+d')).toMatchObject({ matches: 2, winRate: 1 / 2 });
+		expect(cell('a+b+c', 'e+f+g')).toMatchObject({ matches: 2, winRate: 1 });
+		expect(meta.crossMatches).toBe(5); // and Y v Z once
+	});
+
+	it('is empty for an event that is not there', async () => {
+		const meta = await getMeta(world(), only(999));
+		expect(meta.decks).toBe(0);
+		expect(meta.byLine).toEqual([]);
+	});
+});
+
 describe('getMetas', () => {
 	it('reads the metas table (empty until someone seeds it)', async () => {
 		const { db, sqlite } = createTestDb();

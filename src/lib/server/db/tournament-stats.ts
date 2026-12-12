@@ -69,7 +69,8 @@ export const inPeriod = (period: Period, withResultsOnly = false): SQL | undefin
 		period.from === null ? undefined : gte(tournaments.startsAt, new Date(period.from)),
 		period.to === null ? undefined : lt(tournaments.startsAt, new Date(period.to)),
 		period.kinds.length === 0 ? undefined : inArray(tournaments.kind, [...period.kinds]),
-		period.minPlayers === null ? undefined : gte(tournaments.playerCount, period.minPlayers)
+		period.minPlayers === null ? undefined : gte(tournaments.playerCount, period.minPlayers),
+		period.eventId == null ? undefined : eq(tournaments.id, period.eventId)
 	);
 
 /** `SUM(expr)` that is 0 rather than NULL for an empty group, as a number. */

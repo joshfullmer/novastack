@@ -17,6 +17,11 @@ export type Narrowing = {
 	kinds: readonly EventKind[];
 	/** Only events with at least this many players; null for any. */
 	minPlayers: number | null;
+	/**
+	 * Only this event (a Melee tournament id): an event's own page asks the statistics about itself. Never read from
+	 * a URL, and absent means any, so nothing that builds a `Narrowing` by hand has to say it.
+	 */
+	eventId?: number | null;
 };
 
 export const ANY_EVENTS: Narrowing = { kinds: [], minPlayers: null };
