@@ -18334,6 +18334,7 @@
 		"527372": {"name":"NG AMB NIGHT CITY BRAWL","date":"2026-12-12","players":6,"organizer":"AMB COMMUNITY"},
 		"527373": {"name":"Home - Brawl 12th Dec, 2026","date":"2026-12-12","players":5,"organizer":"Dang Minh Hoang"},
 		"527379": {"name":"Cyberpunk Night City Brawl","date":"2026-12-12","players":8,"organizer":"Singleton TCG"},
+		"527395": {"name":"Saturday Afternoon Melee Cyberpunk","date":"2026-12-12","players":6,"organizer":"Hground Hobbies and Toys Shop"},
 		"527399": {"name":"Cerberus Night City Brawl","date":"2026-12-12","players":6,"organizer":"Cerberus Games"},
 		"527400": {"name":"LIGA CHROME CRASH J6","date":"2026-12-12","players":8,"organizer":"Arte 9"},
 		"527406": {"name":"City Brawl","date":"2026-12-12","players":4,"organizer":"Toysplanets / Dragon Comics"},
@@ -18341,7 +18342,9 @@
 		"527408": {"name":"Night city Brawl cartinha","date":"2026-12-12","players":7,"organizer":"Cartinha Brilhante"},
 		"527410": {"name":"CITY BRAWL","date":"2026-12-12","players":5,"organizer":"HOBBY"},
 		"527411": {"name":"Semanal en Wild Mana","date":"2026-12-12","players":4,"organizer":"Wild Mana"},
+		"527462": {"name":"Weekly Temple Du Jeu Poitiers","date":"2026-12-12","players":2,"organizer":"Le Temple Du Jeu Poitiers"},
 		"527471": {"name":"卡之洞 CyberpunkTCG週賽","date":"2026-12-12","players":4,"organizer":"Cardscave"},
-		"527512": {"name":"Saturday Brawl","date":"2026-12-12","players":4,"organizer":"Dice Box Retailers Inc."}
+		"527512": {"name":"Saturday Brawl","date":"2026-12-12","players":4,"organizer":"Dice Box Retailers Inc."},
+		"527516": {"name":"Saturday Brawl","date":"2026-12-12","players":4,"organizer":"Dice Box Retailers Inc."}
 	}
 }
