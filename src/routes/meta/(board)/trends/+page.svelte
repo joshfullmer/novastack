@@ -14,7 +14,7 @@
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import { legendNames, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 	import { ramParts, ramShorthand } from '#lib/tournaments/ram.js';
-	import type { Color } from '#lib/cards/vocabulary.js';
+	import { CARD_COLOURS as CARD, stopsFor } from '#lib/tournaments/colours.js';
 	import { buildTrend, MIN_FIELD, MIN_MATCHES, type Point } from '#lib/tournaments/trend.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
@@ -23,39 +23,8 @@
 	const trend = $derived(buildTrend(data.rows, data.now));
 	const metric = $derived(data.metric);
 
-	/** The game's colours, as the site paints them. */
-	const CARD: Record<Color, string> = {
-		Red: 'var(--color-card-red)',
-		Yellow: 'var(--color-card-yellow)',
-		Green: 'var(--color-card-green)',
-		Blue: 'var(--color-card-blue)'
-	};
-	/** For Legends lines, which have no RAM colours: distinct hues at one lightness, so none outweighs another. */
-	const PALETTE = [
-		'oklch(76% 0.15 195)',
-		'oklch(74% 0.17 27)',
-		'oklch(82% 0.15 105)',
-		'oklch(72% 0.15 150)',
-		'oklch(72% 0.15 300)',
-		'oklch(76% 0.14 60)',
-		'oklch(74% 0.15 350)',
-		'oklch(72% 0.14 250)'
-	];
-
 	/** A line's colour stops, first colour first; one stop is a plain line. */
-	type Stop = { color: string; at: number };
-	function stopsOf(key: string, i: number): Stop[] {
-		if (data.by !== 'ram') return [{ color: PALETTE[i % PALETTE.length], at: 0 }];
-		const parts = ramParts(key);
-		const total = parts.reduce((n, part) => n + part.amount, 0);
-		// Each colour is at its purest in the middle of its share of the RAM, and blends between.
-		let before = 0;
-		return parts.map((part) => {
-			const at = (before + part.amount / 2) / total;
-			before += part.amount;
-			return { color: CARD[part.colour], at };
-		});
-	}
+	const stopsOf = (key: string, i: number) => stopsFor(data.by === 'ram' ? 'ram' : 'line', key, i);
 	const stops = $derived(trend.series.map((s, i) => stopsOf(s.key, i)));
 	/** What to paint line `i` with in a given drawing: its gradient there, or its one colour. */
 	const paint = (where: string, i: number) =>
