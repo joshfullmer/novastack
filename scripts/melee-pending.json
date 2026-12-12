@@ -17,11 +17,11 @@
 	},
 	"454247": {
 		"name": "Night City Brawl at the Cardboard Colosseum",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "454247 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:00:00Z",
 		"firstTried": "2026-11-25T20:06:34.072Z",
-		"lastTried": "2026-11-27T22:24:28.759Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:40.417Z",
+		"attempts": 3
 	},
 	"454248": {
 		"name": "Night City Brawl at the Cardboard Colosseum",
@@ -433,11 +433,11 @@
 	},
 	"455298": {
 		"name": "CyberPunk Weekly Play @AngleGamingLounge",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "455298 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T19:00:00Z",
 		"firstTried": "2026-11-25T20:03:01.675Z",
-		"lastTried": "2026-11-27T22:03:27.243Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:45:32.957Z",
+		"attempts": 3
 	},
 	"455306": {
 		"name": "Beta event",
@@ -585,11 +585,11 @@
 	},
 	"455818": {
 		"name": "CyberPunk Weekly Locals",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "455818 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:30:00Z",
 		"firstTried": "2026-11-25T20:01:50.378Z",
-		"lastTried": "2026-11-27T22:02:19.130Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:30.346Z",
+		"attempts": 3
 	},
 	"455887": {
 		"name": "Card Brawlers - Cyberpunk TCG - Weekly Play",
@@ -1041,11 +1041,11 @@
 	},
 	"458296": {
 		"name": "Cyberpunk Tournament",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "458296 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-25T19:57:40.548Z",
-		"lastTried": "2026-11-27T21:58:52.320Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:46.576Z",
+		"attempts": 3
 	},
 	"458313": {
 		"name": "Cyberpunk Night City Brawl",
@@ -1105,11 +1105,11 @@
 	},
 	"458677": {
 		"name": "Cardhub Hackham Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "458677 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T08:15:00Z",
 		"firstTried": "2026-11-25T19:57:12.261Z",
-		"lastTried": "2026-11-27T21:58:31.292Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:50:53.819Z",
+		"attempts": 3
 	},
 	"458678": {
 		"name": "Cardhub Hackham Night City Brawl",
@@ -1385,11 +1385,11 @@
 	},
 	"460451": {
 		"name": "Cyberpunk TCG Weekly Tournament",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "460451 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T19:00:00Z",
 		"firstTried": "2026-11-25T19:54:37.797Z",
-		"lastTried": "2026-11-27T21:56:20.578Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:58:03.539Z",
+		"attempts": 3
 	},
 	"460452": {
 		"name": "Cyberpunk TCG Weekly Tournament",
@@ -1729,11 +1729,11 @@
 	},
 	"462503": {
 		"name": "Saturday Afternoon City Brawl at Grail And Grade",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "462503 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-22T00:00:00Z",
 		"firstTried": "2026-11-25T19:52:04.519Z",
-		"lastTried": "2026-11-27T21:53:58.854Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:42:37.649Z",
+		"attempts": 3
 	},
 	"462504": {
 		"name": "Saturday Afternoon City Brawl at Grail And Grade",
@@ -3009,11 +3009,11 @@
 	},
 	"467378": {
 		"name": "MEGAZORD CITY SHOWDOWN",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "467378 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T10:00:00Z",
 		"firstTried": "2026-11-25T19:45:18.045Z",
-		"lastTried": "2026-11-27T21:43:04.302Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:02.508Z",
+		"attempts": 3
 	},
 	"467382": {
 		"name": "Demo decks",
@@ -3200,11 +3200,11 @@
 	},
 	"467769": {
 		"name": "Night City Showdown",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "467769 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T14:00:00Z",
 		"firstTried": "2026-11-25T19:44:28.597Z",
-		"lastTried": "2026-11-27T21:42:04.684Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:18.364Z",
+		"attempts": 3
 	},
 	"467771": {
 		"name": "NIGHT CITY SHOWDOWN",
@@ -3526,11 +3526,11 @@
 	},
 	"468082": {
 		"name": "Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "468082 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T01:00:00Z",
 		"firstTried": "2026-11-25T19:31:26.254Z",
-		"lastTried": "2026-11-27T21:38:43.303Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:59:47.900Z",
+		"attempts": 3
 	},
 	"468092": {
 		"name": "Cyberpunk TCG - Night City Showdown @MagicFranco",
@@ -3550,11 +3550,11 @@
 	},
 	"468116": {
 		"name": "Harrison's Weekly Tournament",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "468116 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T21:00:00Z",
 		"firstTried": "2026-11-25T19:31:18.079Z",
-		"lastTried": "2026-11-27T21:38:29.758Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:23.455Z",
+		"attempts": 3
 	},
 	"468117": {
 		"name": "Cyberpunk TCG Night City Showdown | Boostermania",
@@ -3606,11 +3606,11 @@
 	},
 	"468159": {
 		"name": "Cyberpunk Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "468159 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-05T23:15:00Z",
 		"firstTried": "2026-12-11T18:31:33.075Z",
-		"lastTried": "2026-12-11T18:31:33.075Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:47.791Z",
+		"attempts": 2
 	},
 	"468167": {
 		"name": "Cyberpunk Night City",
@@ -4693,11 +4693,11 @@
 	},
 	"469863": {
 		"name": "Night City Showdown ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "469863 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T22:30:00Z",
 		"firstTried": "2026-11-25T19:26:17.414Z",
-		"lastTried": "2026-11-27T21:31:17.543Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:32.693Z",
+		"attempts": 3
 	},
 	"469865": {
 		"name": "Night City Showdown",
@@ -4733,11 +4733,11 @@
 	},
 	"469961": {
 		"name": "Cyberpunk Weekly Constructed",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "469961 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T02:30:00Z",
 		"firstTried": "2026-11-25T19:26:08.663Z",
-		"lastTried": "2026-11-27T21:31:04.047Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:40.076Z",
+		"attempts": 3
 	},
 	"469995": {
 		"name": "Cyberpunk Beta Event",
@@ -5205,11 +5205,11 @@
 	},
 	"470656": {
 		"name": "[NCB] Cyberpunk TCG Night City Brawl (16/11/2026)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "470656 has no decklists (none of the first 7 of its 22 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T12:00:00Z",
 		"firstTried": "2026-11-25T12:29:57.407Z",
-		"lastTried": "2026-11-27T09:45:50.440Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:51.803Z",
+		"attempts": 3
 	},
 	"470657": {
 		"name": "[NCB] Cyberpunk TCG Night City Brawl (23/11/2026)",
@@ -6653,11 +6653,11 @@
 	},
 	"473128": {
 		"name": "Cyberpunk Night City Brawl [Constructed] @ Taps Games",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "473128 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T01:30:00Z",
 		"firstTried": "2026-11-25T19:18:37.399Z",
-		"lastTried": "2026-11-27T21:16:32.821Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:47.267Z",
+		"attempts": 3
 	},
 	"473130": {
 		"name": "Cyberpunk Night City Brawl [Constructed] @ Taps Games",
@@ -6869,11 +6869,11 @@
 	},
 	"473466": {
 		"name": "Weekly Brawl at Play or Draw Surprise",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "473466 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T01:30:00Z",
 		"firstTried": "2026-11-25T19:17:53.113Z",
-		"lastTried": "2026-11-27T21:15:25.714Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:59:41.355Z",
+		"attempts": 3
 	},
 	"473467": {
 		"name": "Weekly Brawl at Play or Draw Surprise",
@@ -7308,11 +7308,11 @@
 	},
 	"473967": {
 		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "473967 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T14:30:00Z",
 		"firstTried": "2026-11-25T19:16:23.282Z",
-		"lastTried": "2026-11-27T21:13:11.622Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:01.321Z",
+		"attempts": 3
 	},
 	"473981": {
 		"name": "LUDI&CO CYB Night City Showdown",
@@ -7340,11 +7340,11 @@
 	},
 	"474009": {
 		"name": "Lotus Grounds' Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "474009 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:30:00Z",
 		"firstTried": "2026-11-25T19:16:18.752Z",
-		"lastTried": "2026-11-27T21:13:04.116Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:14.349Z",
+		"attempts": 3
 	},
 	"474047": {
 		"name": "Dragons HQ Cyberpunk Night City Brawl",
@@ -7420,11 +7420,11 @@
 	},
 	"474239": {
 		"name": "Weekly Night City Brawl at The Gaming Guild",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "474239 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:15:00Z",
 		"firstTried": "2026-11-25T19:16:03.080Z",
-		"lastTried": "2026-11-27T21:12:43.076Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:05.498Z",
+		"attempts": 3
 	},
 	"474259": {
 		"name": "Magitek Games Cyber Punk TCG Beta Locals",
@@ -7452,11 +7452,11 @@
 	},
 	"474332": {
 		"name": "Cyberpunk TCG Weekly Locals at X-Ray Games",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "474332 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-06T01:00:00Z",
 		"firstTried": "2026-12-11T18:35:23.448Z",
-		"lastTried": "2026-12-11T18:35:23.448Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:41.237Z",
+		"attempts": 2
 	},
 	"474379": {
 		"name": "CyberPunk Night City Showdown Event @AngleGamingLounge",
@@ -7788,11 +7788,11 @@
 	},
 	"475003": {
 		"name": "Night City Showdown - Cyberpunk TCG",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-22T09:30:00Z",
 		"firstTried": "2026-11-25T19:14:23.641Z",
-		"lastTried": "2026-11-27T21:10:42.861Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:42:30.310Z",
+		"attempts": 3
 	},
 	"475010": {
 		"name": "Night City Brawl 2",
@@ -8172,11 +8172,11 @@
 	},
 	"475494": {
 		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "475494 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T19:30:00Z",
 		"firstTried": "2026-11-25T19:12:38.987Z",
-		"lastTried": "2026-11-27T20:45:30.069Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:09.612Z",
+		"attempts": 3
 	},
 	"475510": {
 		"name": "7/10/26 Casuals @ Team Board Game",
@@ -8491,11 +8491,11 @@
 	},
 	"475907": {
 		"name": "11.17 Cyberpunk TCG Tuesday Night City Brawl at CoolStuffGames - Miami",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "475907 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:00:00Z",
 		"firstTried": "2026-11-25T19:11:30.834Z",
-		"lastTried": "2026-11-27T20:43:45.950Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:33.924Z",
+		"attempts": 3
 	},
 	"475909": {
 		"name": "11.24 Cyberpunk TCG Tuesday Night City Brawl at CoolStuffGames - Miami",
@@ -8515,11 +8515,11 @@
 	},
 	"475940": {
 		"name": "XP Store Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "475940 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T23:00:00Z",
 		"firstTried": "2026-11-25T19:11:26.316Z",
-		"lastTried": "2026-11-27T20:43:38.442Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:36.530Z",
+		"attempts": 3
 	},
 	"475953": {
 		"name": "Night City Brawl",
@@ -9785,11 +9785,11 @@
 	},
 	"478987": {
 		"name": "Night City Showdown!",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (the tiebreak rule doesn't reproduce Round 3: gabrielecasarino's tiebreak percentages). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-14T14:00:00Z",
 		"firstTried": "2026-11-25T19:05:24.242Z",
-		"lastTried": "2026-11-27T20:35:32.641Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:11.081Z",
+		"attempts": 3
 	},
 	"478992": {
 		"name": "Cyberpunk Night City Showdown @ Legends & Loot!",
@@ -9809,11 +9809,11 @@
 	},
 	"478996": {
 		"name": "Night City Showdown at Cardco",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "478996 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T23:00:00Z",
 		"firstTried": "2026-11-25T19:05:22.731Z",
-		"lastTried": "2026-11-27T20:35:30.137Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:53.480Z",
+		"attempts": 3
 	},
 	"478998": {
 		"name": "Eastridge: Cyberpunk Thursdays",
@@ -9873,19 +9873,19 @@
 	},
 	"479050": {
 		"name": "Night City Showdown",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479050 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T13:00:00Z",
 		"firstTried": "2026-11-25T19:05:11.298Z",
-		"lastTried": "2026-11-27T20:35:12.606Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:58:57.232Z",
+		"attempts": 3
 	},
 	"479065": {
 		"name": "Night City Showdown - 2 Dudes Gaming",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479065 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T19:00:00Z",
 		"firstTried": "2026-11-25T19:05:08.894Z",
-		"lastTried": "2026-11-27T20:35:09.124Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:56.018Z",
+		"attempts": 3
 	},
 	"479074": {
 		"name": "Cyberpunk - Night City Brawls",
@@ -9953,11 +9953,11 @@
 	},
 	"479122": {
 		"name": "BuiBui Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479122 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T16:00:00Z",
 		"firstTried": "2026-11-25T19:04:54.739Z",
-		"lastTried": "2026-11-27T20:34:46.568Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:46:53.138Z",
+		"attempts": 3
 	},
 	"479123": {
 		"name": "Kurogami Showdown",
@@ -10065,11 +10065,11 @@
 	},
 	"479228": {
 		"name": "SPGC NIGHT CITY SHOWDOWN ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (the tiebreak rule doesn't reproduce Round 2: mattk1987's tiebreak percentages). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-14T18:00:00Z",
 		"firstTried": "2026-11-25T19:04:23.475Z",
-		"lastTried": "2026-11-27T20:34:11.014Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:39.942Z",
+		"attempts": 3
 	},
 	"479229": {
 		"name": "Night City Showdown @ Atlantis Norfolk",
@@ -10153,11 +10153,11 @@
 	},
 	"479302": {
 		"name": "Night City Showdown!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479302 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T18:00:00Z",
 		"firstTried": "2026-11-25T19:04:04.501Z",
-		"lastTried": "2026-11-27T20:33:40.957Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:36.693Z",
+		"attempts": 3
 	},
 	"479318": {
 		"name": "Night City Showdown",
@@ -10225,11 +10225,11 @@
 	},
 	"479363": {
 		"name": "Kitsap Comics Presents - Cyberpunk Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479363 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T01:30:00Z",
 		"firstTried": "2026-11-25T19:03:54.274Z",
-		"lastTried": "2026-11-27T20:33:24.946Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:43:41.769Z",
+		"attempts": 3
 	},
 	"479366": {
 		"name": "Night City Showdown @ Kartelles",
@@ -10313,11 +10313,11 @@
 	},
 	"479422": {
 		"name": "Night City Showdown @ FlukeandBox",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479422 has no decklists (none of the first 7 of its 20 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T23:00:00Z",
 		"firstTried": "2026-11-25T12:24:44.787Z",
-		"lastTried": "2026-11-27T09:41:15.979Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:29.993Z",
+		"attempts": 3
 	},
 	"479423": {
 		"name": "Night City Showdown at NG GH",
@@ -10385,11 +10385,11 @@
 	},
 	"479504": {
 		"name": "DiablesTCG: Cyberpunk Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479504 has no decklists (none of the first 7 of its 21 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T11:00:00Z",
 		"firstTried": "2026-11-25T12:24:38.783Z",
-		"lastTried": "2026-11-27T09:41:10.481Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:04:42.967Z",
+		"attempts": 3
 	},
 	"479507": {
 		"name": "Night City Showdown - Puolenkuun Pelit Lahti",
@@ -10465,11 +10465,11 @@
 	},
 	"479567": {
 		"name": "Spielgetuschel Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479567 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T10:00:00Z",
 		"firstTried": "2026-11-25T19:03:07.043Z",
-		"lastTried": "2026-11-27T20:32:10.243Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:04:55.982Z",
+		"attempts": 3
 	},
 	"479572": {
 		"name": "Friday Night City Brawl",
@@ -10537,11 +10537,11 @@
 	},
 	"479616": {
 		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479616 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T16:00:00Z",
 		"firstTried": "2026-11-25T19:02:42.503Z",
-		"lastTried": "2026-11-27T20:31:40.199Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:46:45.661Z",
+		"attempts": 3
 	},
 	"479632": {
 		"name": "Night City Brawl - Puolenkuun Pelit Lahti",
@@ -10593,11 +10593,11 @@
 	},
 	"479645": {
 		"name": "Cyberpunk TCG: Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479645 has no decklists (none of the first 7 of its 15 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:00:00Z",
 		"firstTried": "2026-11-25T12:24:07.685Z",
-		"lastTried": "2026-11-27T09:40:48.943Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:54:50.994Z",
+		"attempts": 3
 	},
 	"479647": {
 		"name": "Cyberpunk TCG: Night City Brawl",
@@ -10672,11 +10672,11 @@
 	},
 	"479703": {
 		"name": "Środowy Brawl w Cube",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479703 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T16:30:00Z",
 		"firstTried": "2026-11-25T19:02:11.208Z",
-		"lastTried": "2026-11-27T20:31:02.632Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:46:32.575Z",
+		"attempts": 3
 	},
 	"479704": {
 		"name": "Środowy Brawl w Cube",
@@ -10736,11 +10736,11 @@
 	},
 	"479741": {
 		"name": "RSG - Cyberpunk Weekly Play",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479741 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T02:00:00Z",
 		"firstTried": "2026-11-25T19:02:01.585Z",
-		"lastTried": "2026-11-27T20:30:47.610Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:43:35.252Z",
+		"attempts": 3
 	},
 	"479743": {
 		"name": "RSG - Cyberpunk Brawl Night",
@@ -10904,11 +10904,11 @@
 	},
 	"479937": {
 		"name": "Games Explosion Night City Showdown!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "479937 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:30:00Z",
 		"firstTried": "2026-11-25T19:01:12.349Z",
-		"lastTried": "2026-11-27T19:43:47.699Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:07.830Z",
+		"attempts": 3
 	},
 	"479938": {
 		"name": "Night City Showdown 1",
@@ -11028,14 +11028,6 @@
 		"firstTried": "2026-11-30T19:46:09.432Z",
 		"lastTried": "2026-12-01T09:14:40.570Z",
 		"attempts": 2
-	},
-	"480075": {
-		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
-		"startedAt": "2026-11-25T21:00:00Z",
-		"firstTried": "2026-11-30T19:46:04.439Z",
-		"lastTried": "2026-11-30T19:46:04.439Z",
-		"attempts": 1
 	},
 	"480124": {
 		"name": "Weekly Cyberpunk",
@@ -11421,11 +11413,11 @@
 	},
 	"480597": {
 		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "480597 has no decklists (none of the first 7 of its 22 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:30:00Z",
 		"firstTried": "2026-11-25T12:23:37.911Z",
-		"lastTried": "2026-11-27T09:40:07.379Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:00.330Z",
+		"attempts": 3
 	},
 	"480602": {
 		"name": "Weeb Box Games and Collectibles CyberPunk Showdown",
@@ -11469,11 +11461,11 @@
 	},
 	"480660": {
 		"name": "Night City Showdown - Lomas ",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "480660 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T01:00:00Z",
 		"firstTried": "2026-11-25T18:58:57.465Z",
-		"lastTried": "2026-11-27T19:40:49.414Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:45.952Z",
+		"attempts": 3
 	},
 	"480670": {
 		"name": "Night City Showdown - Rio Rancho ",
@@ -11645,11 +11637,11 @@
 	},
 	"480822": {
 		"name": "NIGHT CITY SHOWDOWN - FOREVER AFTER ANTIQUES AND COLLECTIBLES",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "480822 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T19:00:00Z",
 		"firstTried": "2026-11-25T18:58:12.991Z",
-		"lastTried": "2026-11-27T19:39:57.325Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:49.525Z",
+		"attempts": 3
 	},
 	"480823": {
 		"name": "November 20th Night City Brawl ",
@@ -11693,11 +11685,11 @@
 	},
 	"480858": {
 		"name": "Welcome to Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "480858 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T18:00:00Z",
 		"firstTried": "2026-11-25T18:57:53.180Z",
-		"lastTried": "2026-11-27T19:39:39.792Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:58.846Z",
+		"attempts": 3
 	},
 	"480883": {
 		"name": "Night City Showdown @ Tabletop Village",
@@ -11845,11 +11837,11 @@
 	},
 	"481169": {
 		"name": "Cyberpunk TCG Weekly Night City Brawl @ Good Games Rockingham",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "481169 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T09:30:00Z",
 		"firstTried": "2026-11-25T18:57:13.759Z",
-		"lastTried": "2026-11-27T19:38:58.215Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:12.347Z",
+		"attempts": 3
 	},
 	"481170": {
 		"name": "Cyberpunk TCG Weekly Night City Brawl @ Good Games Rockingham",
@@ -12108,11 +12100,11 @@
 	},
 	"481473": {
 		"name": "Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "481473 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:00:00Z",
 		"firstTried": "2026-11-25T18:56:11.187Z",
-		"lastTried": "2026-11-27T19:37:42.558Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:52.867Z",
+		"attempts": 3
 	},
 	"481477": {
 		"name": "Saturday Weekly Gigs",
@@ -12219,11 +12211,11 @@
 	},
 	"481605": {
 		"name": "Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-27T20:00:00Z",
 		"firstTried": "2026-11-30T19:41:57.950Z",
-		"lastTried": "2026-11-30T19:41:57.950Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:41:55.208Z",
+		"attempts": 2
 	},
 	"481617": {
 		"name": "CyberPunk Night City Showdown @ Black Panther",
@@ -12354,11 +12346,11 @@
 	},
 	"481958": {
 		"name": "Cyberpunk Weekly Game Night at Grand J Games Melbourne",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "481958 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T07:45:00Z",
 		"firstTried": "2026-11-25T18:54:57.744Z",
-		"lastTried": "2026-11-27T19:36:05.915Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:25.358Z",
+		"attempts": 3
 	},
 	"481959": {
 		"name": "Cyberpunk Weekly Game Night at Grand J Games Melbourne",
@@ -12386,11 +12378,11 @@
 	},
 	"481994": {
 		"name": "Cyberpunk TCG Locals @ Otaku Nation!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "481994 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T19:00:00Z",
 		"firstTried": "2026-11-25T18:54:50.231Z",
-		"lastTried": "2026-11-27T19:35:55.899Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:43.000Z",
+		"attempts": 3
 	},
 	"482024": {
 		"name": "Good Games Castle Hill - Cyberpunk TCG Competitive Night City Showdown!",
@@ -12447,14 +12439,6 @@
 		"firstTried": "2026-11-25T18:54:37.586Z",
 		"lastTried": "2026-11-27T19:35:41.379Z",
 		"attempts": 2
-	},
-	"482141": {
-		"name": "EOR Chicago - Goro Takemura Open (2/4)",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
-		"startedAt": "2026-12-11T19:00:00Z",
-		"firstTried": "2026-12-11T19:14:10.313Z",
-		"lastTried": "2026-12-12T08:59:54.196Z",
-		"attempts": 3
 	},
 	"482142": {
 		"name": "Local CACTUS TCG",
@@ -12538,11 +12522,11 @@
 	},
 	"482231": {
 		"name": "Titan Runners",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "482231 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T14:00:00Z",
 		"firstTried": "2026-11-25T18:54:18.652Z",
-		"lastTried": "2026-11-27T19:35:11.842Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:07.844Z",
+		"attempts": 3
 	},
 	"482233": {
 		"name": "Cyberpunk TCG Night City Showdown",
@@ -12578,11 +12562,11 @@
 	},
 	"482280": {
 		"name": "Cyberpunk TCG - Night City Showdown!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "482280 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T18:10:00Z",
 		"firstTried": "2026-11-25T18:53:59.817Z",
-		"lastTried": "2026-11-27T19:34:54.289Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:29.187Z",
+		"attempts": 3
 	},
 	"482285": {
 		"name": "Cyberpunk Night City Showdown",
@@ -12728,6 +12712,22 @@
 		"lastTried": "2026-12-11T19:44:57.707Z",
 		"attempts": 1
 	},
+	"482444": {
+		"name": "EOR Chicago - 3v3 Chooms Teams (1/2)",
+		"reason": "482444 has no decklists (none of the first 7 of its 43 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-11T20:30:00Z",
+		"firstTried": "2026-12-12T09:10:57.433Z",
+		"lastTried": "2026-12-12T09:10:57.433Z",
+		"attempts": 1
+	},
+	"482448": {
+		"name": "EOR Chicago - 3v3 Chooms Teams Sealed",
+		"reason": "482448 has no decklists (none of the first 7 of its 24 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-11T21:30:00Z",
+		"firstTried": "2026-12-12T09:10:10.461Z",
+		"lastTried": "2026-12-12T09:10:10.461Z",
+		"attempts": 1
+	},
 	"482487": {
 		"name": "Showdown at 4th Planet Games",
 		"reason": "482487 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
@@ -12738,11 +12738,11 @@
 	},
 	"482509": {
 		"name": "Pro Hobby Collectibles Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "482509 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T20:30:00Z",
 		"firstTried": "2026-11-25T18:53:29.422Z",
-		"lastTried": "2026-11-27T19:34:05.731Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:29.983Z",
+		"attempts": 3
 	},
 	"482522": {
 		"name": "[Le Cercle du Jeu] Night City Brawl",
@@ -12992,14 +12992,6 @@
 		"lastTried": "2026-11-27T09:37:45.473Z",
 		"attempts": 2
 	},
-	"483001": {
-		"name": "NRG Night City Showdown November 15th 2026",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
-		"startedAt": "2026-11-15T18:30:00Z",
-		"firstTried": "2026-11-25T09:10:46.308Z",
-		"lastTried": "2026-11-27T09:37:39.454Z",
-		"attempts": 2
-	},
 	"483002": {
 		"name": "Night City Showdown @ APC",
 		"reason": "483002 has no decklists (none of the first 7 of its 20 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
@@ -13074,11 +13066,11 @@
 	},
 	"483237": {
 		"name": "Cyberpunk Local Play",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "483237 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T16:30:00Z",
 		"firstTried": "2026-11-25T18:52:12.193Z",
-		"lastTried": "2026-11-27T19:32:24.563Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:43:21.215Z",
+		"attempts": 3
 	},
 	"483247": {
 		"name": "BitBlitz",
@@ -13497,11 +13489,11 @@
 	},
 	"483885": {
 		"name": "AD Chandler Cyberpunk TCG Night City Showdown",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "483885 has no decklists (none of the first 7 of its 24 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T01:00:00Z",
 		"firstTried": "2026-11-25T09:09:58.219Z",
-		"lastTried": "2026-11-27T09:36:57.894Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:54.096Z",
+		"attempts": 3
 	},
 	"483887": {
 		"name": "Night City Brawl (Win-a-box edition) 11/27",
@@ -13833,11 +13825,11 @@
 	},
 	"484400": {
 		"name": "Midland November Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "484400 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T18:30:00Z",
 		"firstTried": "2026-11-25T18:32:49.486Z",
-		"lastTried": "2026-11-27T19:28:32.151Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:22.659Z",
+		"attempts": 3
 	},
 	"484401": {
 		"name": "night city showdown",
@@ -14009,11 +14001,11 @@
 	},
 	"484814": {
 		"name": "NIGHT CITY SHOWDOWN",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "484814 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T10:30:00Z",
 		"firstTried": "2026-11-25T18:31:55.366Z",
-		"lastTried": "2026-11-27T18:47:15.702Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:04:49.492Z",
+		"attempts": 3
 	},
 	"484824": {
 		"name": "Night City Brawl",
@@ -14025,11 +14017,11 @@
 	},
 	"484825": {
 		"name": "Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "484825 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T16:30:00Z",
 		"firstTried": "2026-11-25T09:09:22.028Z",
-		"lastTried": "2026-11-27T09:36:45.358Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:50:20.224Z",
+		"attempts": 3
 	},
 	"484826": {
 		"name": "Night City Brawl",
@@ -14153,11 +14145,11 @@
 	},
 	"484919": {
 		"name": "Cyberpunk TCG: Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "484919 has no decklists (none of the first 7 of its 23 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:20:00Z",
 		"firstTried": "2026-11-25T09:08:51.981Z",
-		"lastTried": "2026-11-27T09:36:15.304Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:54:18.390Z",
+		"attempts": 3
 	},
 	"484920": {
 		"name": "Cyberpunk TCG: Night City Brawl",
@@ -14257,11 +14249,11 @@
 	},
 	"485106": {
 		"name": "Weekly Night City Brawl at Alternate Universes Blue Bell",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "485106 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:00:00Z",
 		"firstTried": "2026-11-25T18:31:22.938Z",
-		"lastTried": "2026-11-27T18:46:37.072Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:46.365Z",
+		"attempts": 3
 	},
 	"485107": {
 		"name": "Weekly Night City Brawl at Alternate Universes Blue Bell",
@@ -14337,11 +14329,11 @@
 	},
 	"485247": {
 		"name": "Cyberpunk TCG Night City Brawl Weekly Play 11-14",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "485247 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T22:00:00Z",
 		"firstTried": "2026-11-25T18:31:04.844Z",
-		"lastTried": "2026-11-27T18:46:08.496Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:50.556Z",
+		"attempts": 3
 	},
 	"485260": {
 		"name": "Night City Showdown",
@@ -14457,11 +14449,11 @@
 	},
 	"485465": {
 		"name": "Imaginaire St-Bruno Night City Showdown ",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 5 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-21T14:30:00Z",
 		"firstTried": "2026-11-25T18:30:34.704Z",
-		"lastTried": "2026-11-27T18:45:23.852Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:42:45.894Z",
+		"attempts": 3
 	},
 	"485469": {
 		"name": "Imaginaire Trois-Rivières Night City Showdown ",
@@ -14633,11 +14625,11 @@
 	},
 	"485749": {
 		"name": "Night City Showdown ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "485749 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T22:00:00Z",
 		"firstTried": "2026-11-25T18:29:43.819Z",
-		"lastTried": "2026-11-27T18:44:19.150Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:44.043Z",
+		"attempts": 3
 	},
 	"485797": {
 		"name": "Hyper Tampa Locals",
@@ -14968,11 +14960,11 @@
 	},
 	"486363": {
 		"name": "(Toronto) Cyberpunk TCG Night City Showdown",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "486363 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T16:00:00Z",
 		"firstTried": "2026-11-25T18:28:02.754Z",
-		"lastTried": "2026-11-27T18:42:03.237Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:58:36.695Z",
+		"attempts": 3
 	},
 	"486384": {
 		"name": "Constructed Beta Brawl Tournament",
@@ -15024,11 +15016,11 @@
 	},
 	"486451": {
 		"name": "Neon Dreams Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "486451 has no decklists (none of the first 7 of its 15 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T23:00:00Z",
 		"firstTried": "2026-11-25T18:27:41.646Z",
-		"lastTried": "2026-11-27T18:41:30.160Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:20.463Z",
+		"attempts": 3
 	},
 	"486468": {
 		"name": "Night City Showdown ",
@@ -15328,11 +15320,11 @@
 	},
 	"487096": {
 		"name": "TAPPZEIT - Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487096 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:00:00Z",
 		"firstTried": "2026-11-25T18:26:22.230Z",
-		"lastTried": "2026-11-27T18:39:41.812Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:50:00.653Z",
+		"attempts": 3
 	},
 	"487135": {
 		"name": "Night City Brawl #1",
@@ -15392,11 +15384,11 @@
 	},
 	"487193": {
 		"name": "Night CIty Brawl @Bad Moon Cafe",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487193 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-01T19:00:00Z",
 		"firstTried": "2026-12-11T19:48:52.694Z",
-		"lastTried": "2026-12-11T19:48:52.694Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:40:37.817Z",
+		"attempts": 2
 	},
 	"487195": {
 		"name": "Night City Brawl - GameSpirit",
@@ -15455,11 +15447,11 @@
 	},
 	"487283": {
 		"name": "Franklin - Weekly Cyberpunk TCG",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487283 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:30:00Z",
 		"firstTried": "2026-11-25T18:25:53.840Z",
-		"lastTried": "2026-11-27T18:38:58.176Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:22.827Z",
+		"attempts": 3
 	},
 	"487284": {
 		"name": "Franklin - Weekly Cyberpunk TCG",
@@ -15567,11 +15559,11 @@
 	},
 	"487450": {
 		"name": "Cyberpunk TCG Weekly @ Good Games Belconnen",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487450 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T07:00:00Z",
 		"firstTried": "2026-11-25T18:25:23.335Z",
-		"lastTried": "2026-11-27T18:38:25.552Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:13.401Z",
+		"attempts": 3
 	},
 	"487451": {
 		"name": "Cyberpunk TCG Weekly @ Good Games Belconnen",
@@ -15639,11 +15631,11 @@
 	},
 	"487563": {
 		"name": "Weekly $10",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487563 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:30:00Z",
 		"firstTried": "2026-11-25T18:25:13.072Z",
-		"lastTried": "2026-11-27T18:38:10.513Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:12.140Z",
+		"attempts": 3
 	},
 	"487598": {
 		"name": "LUDOTECA MALDITA: Prerelease",
@@ -15735,11 +15727,11 @@
 	},
 	"487746": {
 		"name": "17.11 CyberPunk TCG Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "487746 has no decklists (none of the first 7 of its 20 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T16:45:00Z",
 		"firstTried": "2026-11-25T09:06:54.222Z",
-		"lastTried": "2026-11-27T09:34:56.669Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:50:07.178Z",
+		"attempts": 3
 	},
 	"487747": {
 		"name": "01.12 CyberPunk TCG Night City Brawl",
@@ -16046,11 +16038,11 @@
 	},
 	"488328": {
 		"name": "Night City Showdown - CardzHouse",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "488328 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T10:30:00Z",
 		"firstTried": "2026-11-25T18:23:36.872Z",
-		"lastTried": "2026-11-27T18:35:49.803Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:59:07.761Z",
+		"attempts": 3
 	},
 	"488333": {
 		"name": "Cyberpunk Night City Brawl",
@@ -16262,11 +16254,11 @@
 	},
 	"488609": {
 		"name": "CyberPunk Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "488609 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T20:00:00Z",
 		"firstTried": "2026-11-25T18:22:51.308Z",
-		"lastTried": "2026-11-27T18:34:41.182Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:03.099Z",
+		"attempts": 3
 	},
 	"488642": {
 		"name": " Night City Badger Brawl!",
@@ -16286,11 +16278,11 @@
 	},
 	"488655": {
 		"name": "Cyberpunk Night City Brawls #2 @ REG",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "488655 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T01:00:00Z",
 		"firstTried": "2026-11-25T18:22:38.753Z",
-		"lastTried": "2026-11-27T18:34:32.683Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:45.884Z",
+		"attempts": 3
 	},
 	"488656": {
 		"name": "Cyberpunk Night City Brawls #3 @ REG",
@@ -16789,11 +16781,11 @@
 	},
 	"489594": {
 		"name": "Metagame Welcome to Night City Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "489594 has no decklists (none of the first 7 of its 17 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:00:00Z",
 		"firstTried": "2026-11-25T09:05:00.438Z",
-		"lastTried": "2026-11-27T09:33:56.557Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:54.124Z",
+		"attempts": 3
 	},
 	"489595": {
 		"name": "Metagame Welcome to Night City Weekly Brawl",
@@ -16853,11 +16845,11 @@
 	},
 	"489682": {
 		"name": "Cyberpunk TCG: Weekly Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "489682 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:00:00Z",
 		"firstTried": "2026-11-25T18:20:52.296Z",
-		"lastTried": "2026-11-27T18:32:03.920Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:25.175Z",
+		"attempts": 3
 	},
 	"489725": {
 		"name": "GG CLEARFIELD Night City Showdown",
@@ -17093,11 +17085,11 @@
 	},
 	"490194": {
 		"name": "Tuesday Night City Brawl ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "490194 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T01:00:00Z",
 		"firstTried": "2026-11-25T18:19:52.995Z",
-		"lastTried": "2026-11-27T17:57:27.412Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:53.797Z",
+		"attempts": 3
 	},
 	"490218": {
 		"name": "Weekly Cyberpunk",
@@ -17148,11 +17140,11 @@
 	},
 	"490369": {
 		"name": "Cyberpunk TCG Night City Brawls @ Nexus",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "490369 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T01:30:00Z",
 		"firstTried": "2026-11-25T18:19:41.378Z",
-		"lastTried": "2026-11-27T17:57:19.495Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:59:34.831Z",
+		"attempts": 3
 	},
 	"490370": {
 		"name": "Cyberpunk TCG Night City Brawls @ Nexus",
@@ -17172,11 +17164,11 @@
 	},
 	"490395": {
 		"name": "Nedzvault Monday Night Locals",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "490395 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T07:30:00Z",
 		"firstTried": "2026-11-25T18:19:33.227Z",
-		"lastTried": "2026-11-27T17:57:05.946Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:39.375Z",
+		"attempts": 3
 	},
 	"490412": {
 		"name": "Cyberpunk Demo",
@@ -17516,11 +17508,11 @@
 	},
 	"490903": {
 		"name": "HeldenTaverne Jena - Night City Brawl November 2026",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "490903 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T13:30:00Z",
 		"firstTried": "2026-11-25T09:04:25.903Z",
-		"lastTried": "2026-11-27T23:19:32.874Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:02:24.893Z",
+		"attempts": 4
 	},
 	"490905": {
 		"name": "Rarion.pl ChromeUp Challenge #1 ",
@@ -17540,11 +17532,11 @@
 	},
 	"490918": {
 		"name": "Cyberpunk TCG Weekly",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "490918 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T12:30:00Z",
 		"firstTried": "2026-11-25T18:18:11.892Z",
-		"lastTried": "2026-11-27T17:55:11.641Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:53.992Z",
+		"attempts": 3
 	},
 	"490921": {
 		"name": "Cyberpunk TCG Weekly",
@@ -17868,11 +17860,11 @@
 	},
 	"491371": {
 		"name": "Legends weekly cyberpunk",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-29T03:00:00Z",
 		"firstTried": "2026-11-30T19:30:33.812Z",
-		"lastTried": "2026-12-02T02:02:07.497Z",
-		"attempts": 4
+		"lastTried": "2026-12-12T09:41:35.935Z",
+		"attempts": 5
 	},
 	"491372": {
 		"name": "Legends weekly cyberpunk",
@@ -17996,11 +17988,11 @@
 	},
 	"491482": {
 		"name": "Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "491482 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:00:00Z",
 		"firstTried": "2026-11-25T18:16:46.862Z",
-		"lastTried": "2026-11-27T17:53:12.780Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:27.374Z",
+		"attempts": 3
 	},
 	"491488": {
 		"name": "Carnage at the Kolosseum",
@@ -18028,11 +18020,11 @@
 	},
 	"491540": {
 		"name": "CYBERPUNK TCG – Night City Brawls – 17 novembre 2026",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "491540 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T20:00:00Z",
 		"firstTried": "2026-11-25T18:16:39.635Z",
-		"lastTried": "2026-11-27T17:53:02.788Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:07.484Z",
+		"attempts": 3
 	},
 	"491541": {
 		"name": "CYBERPUNK TCG – Night City Brawls – 24 novembre 2026",
@@ -18164,11 +18156,11 @@
 	},
 	"491622": {
 		"name": "Cyberpunk Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "491622 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:30:00Z",
 		"firstTried": "2026-11-25T18:16:17.665Z",
-		"lastTried": "2026-11-27T17:52:27.067Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:04.615Z",
+		"attempts": 3
 	},
 	"491626": {
 		"name": "Pan Mysza Cyberpunk Night City Showdown",
@@ -18427,11 +18419,11 @@
 	},
 	"491981": {
 		"name": "Cyberpunk Night City Brawl!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "491981 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T18:30:00Z",
 		"firstTried": "2026-11-25T18:15:21.977Z",
-		"lastTried": "2026-11-27T17:50:58.826Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:58:10.028Z",
+		"attempts": 3
 	},
 	"491982": {
 		"name": "Cyberpunk Night City Brawl!",
@@ -18507,11 +18499,11 @@
 	},
 	"492079": {
 		"name": "Cyberpunk TCG - Monday Night Weekly [Constructed] ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "492079 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T07:30:00Z",
 		"firstTried": "2026-11-25T18:15:03.326Z",
-		"lastTried": "2026-11-27T17:50:28.745Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:31.864Z",
+		"attempts": 3
 	},
 	"492080": {
 		"name": "Cyberpunk TCG - Monday Night Weekly [Constructed]",
@@ -19018,11 +19010,11 @@
 	},
 	"492911": {
 		"name": "Weekly Night City Brawl - November 18",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-19T00:00:00Z",
 		"firstTried": "2026-11-25T18:13:20.670Z",
-		"lastTried": "2026-11-27T17:48:08.778Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:40.053Z",
+		"attempts": 3
 	},
 	"492912": {
 		"name": "Weekly Night City Brawl - December 9",
@@ -19066,11 +19058,11 @@
 	},
 	"492972": {
 		"name": "GGC Weekly Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "492972 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T10:30:00Z",
 		"firstTried": "2026-11-25T18:13:15.560Z",
-		"lastTried": "2026-11-27T17:48:01.163Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:05.834Z",
+		"attempts": 3
 	},
 	"492973": {
 		"name": "GGC Weekly Night City Brawl",
@@ -19122,11 +19114,11 @@
 	},
 	"493014": {
 		"name": "Cyberpunk TCG Weekly Play - Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "493014 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:30:00Z",
 		"firstTried": "2026-11-25T18:13:04.713Z",
-		"lastTried": "2026-11-27T17:47:43.639Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:27.038Z",
+		"attempts": 3
 	},
 	"493016": {
 		"name": "Cyberpunk TCG Weekly Play - Night City Brawl",
@@ -19154,11 +19146,11 @@
 	},
 	"493037": {
 		"name": "Cyberpunk TCG Showdown",
-		"reason": "Round 6 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 6 has results but Melee has no standings for it, and the final ranking can't be read from them (the tiebreak rule doesn't reproduce Round 5: TomHappy's tiebreak percentages). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-15T12:30:00Z",
 		"firstTried": "2026-11-25T09:03:06.271Z",
-		"lastTried": "2026-11-27T23:18:22.741Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:59:01.536Z",
+		"attempts": 4
 	},
 	"493039": {
 		"name": "Night City Brawl",
@@ -19849,11 +19841,11 @@
 	},
 	"494074": {
 		"name": "C&H Cyberpunk Night City Brawl ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494074 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T06:30:00Z",
 		"firstTried": "2026-11-25T09:02:08.688Z",
-		"lastTried": "2026-11-27T23:17:46.610Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:59:20.781Z",
+		"attempts": 4
 	},
 	"494085": {
 		"name": "Night city brawl",
@@ -19945,11 +19937,11 @@
 	},
 	"494202": {
 		"name": "DreamDazeCFG's Night City Showdown - Nov, 2026",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (the tiebreak rule doesn't reproduce Round 2: LuigiS's record). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-15T17:30:00Z",
 		"firstTried": "2026-11-25T18:10:25.095Z",
-		"lastTried": "2026-11-27T17:43:55.941Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:58:30.380Z",
+		"attempts": 3
 	},
 	"494205": {
 		"name": "Weekly Brawl",
@@ -20009,11 +20001,11 @@
 	},
 	"494228": {
 		"name": "Kurogami TCG",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494228 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:30:00Z",
 		"firstTried": "2026-11-25T18:10:14.598Z",
-		"lastTried": "2026-11-27T17:43:38.407Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:18.059Z",
+		"attempts": 3
 	},
 	"494232": {
 		"name": "Kurogami TCG",
@@ -20161,11 +20153,11 @@
 	},
 	"494499": {
 		"name": "Cards Corner Night City Brawls",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-21T00:00:00Z",
 		"firstTried": "2026-11-25T18:09:39.953Z",
-		"lastTried": "2026-11-27T17:42:46.827Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:42:48.698Z",
+		"attempts": 3
 	},
 	"494523": {
 		"name": "Grand J Games - Night City Showdown",
@@ -20257,11 +20249,11 @@
 	},
 	"494635": {
 		"name": "Cyberpunk TCG Weekly Bonanza",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494635 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-25T18:09:21.107Z",
-		"lastTried": "2026-11-27T17:42:16.762Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:40.097Z",
+		"attempts": 3
 	},
 	"494636": {
 		"name": "Cyberpunk TCG Weekly Bonanza",
@@ -20345,11 +20337,11 @@
 	},
 	"494751": {
 		"name": "KROLM Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494751 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:30:00Z",
 		"firstTried": "2026-11-25T09:01:32.585Z",
-		"lastTried": "2026-11-27T23:17:28.091Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:55:10.539Z",
+		"attempts": 4
 	},
 	"494752": {
 		"name": "KROLM Night City Brawl",
@@ -20441,11 +20433,11 @@
 	},
 	"494781": {
 		"name": "Brawl LTS",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494781 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:00:00Z",
 		"firstTried": "2026-11-25T18:08:41.083Z",
-		"lastTried": "2026-11-27T17:41:16.662Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:54:44.494Z",
+		"attempts": 3
 	},
 	"494786": {
 		"name": "The Venue Plymouth Night City Brawl Locals",
@@ -20513,11 +20505,11 @@
 	},
 	"494873": {
 		"name": "Cyberpunk TCG - Tournoi Construit Brawl - Gambetta - Mardi 17 Novembre à 18h45",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494873 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:45:00Z",
 		"firstTried": "2026-11-25T18:08:23.626Z",
-		"lastTried": "2026-11-27T17:24:51.538Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:20.513Z",
+		"attempts": 3
 	},
 	"494905": {
 		"name": "Game Corner Night City Brawl",
@@ -20529,11 +20521,11 @@
 	},
 	"494906": {
 		"name": "Game Corner Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494906 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T02:30:00Z",
 		"firstTried": "2026-11-25T18:08:21.512Z",
-		"lastTried": "2026-11-27T17:24:48.301Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:32.919Z",
+		"attempts": 3
 	},
 	"494907": {
 		"name": "Game Corner Night City Brawl",
@@ -20601,11 +20593,11 @@
 	},
 	"494980": {
 		"name": "Highlander Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "494980 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T18:30:00Z",
 		"firstTried": "2026-11-25T18:07:55.948Z",
-		"lastTried": "2026-11-27T17:24:08.699Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:45:39.488Z",
+		"attempts": 3
 	},
 	"494983": {
 		"name": "Highlander Weekly Brawl",
@@ -20713,11 +20705,11 @@
 	},
 	"495106": {
 		"name": "Card Cosmos Denver Weekly Cyberpunk Event",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "495106 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T02:00:00Z",
 		"firstTried": "2026-11-25T18:07:38.480Z",
-		"lastTried": "2026-11-27T17:23:42.632Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:47.578Z",
+		"attempts": 3
 	},
 	"495107": {
 		"name": "Casual Night City Brawl",
@@ -20761,11 +20753,11 @@
 	},
 	"495188": {
 		"name": "Night City Brawl @ Zenith Gaming clone",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "495188 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T00:00:00Z",
 		"firstTried": "2026-11-25T18:07:25.822Z",
-		"lastTried": "2026-11-27T17:23:22.093Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:06:14.645Z",
+		"attempts": 3
 	},
 	"495224": {
 		"name": "PreRelease Cyberpunk",
@@ -20825,11 +20817,11 @@
 	},
 	"495261": {
 		"name": "Cyberpunk TCG Weekly Play",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "495261 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:00:00Z",
 		"firstTried": "2026-11-25T18:07:00.714Z",
-		"lastTried": "2026-11-27T17:22:54.062Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:46:26.077Z",
+		"attempts": 3
 	},
 	"495262": {
 		"name": "Cyberpunk TCG Weekly Play",
@@ -20913,11 +20905,11 @@
 	},
 	"495378": {
 		"name": "Night city ShowDown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "495378 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T00:00:00Z",
 		"firstTried": "2026-11-25T18:06:40.778Z",
-		"lastTried": "2026-11-27T17:22:23.515Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:48:20.865Z",
+		"attempts": 3
 	},
 	"495384": {
 		"name": "Saturday Shippin Night City Brawl",
@@ -21009,11 +21001,11 @@
 	},
 	"495461": {
 		"name": "Fabled Tavern's Back Alley Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-16T00:00:00Z",
 		"firstTried": "2026-11-25T18:06:19.042Z",
-		"lastTried": "2026-11-27T17:21:49.970Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:49.140Z",
+		"attempts": 3
 	},
 	"495464": {
 		"name": "Fabled Tavern's Night City Showdown",
@@ -21113,11 +21105,11 @@
 	},
 	"495620": {
 		"name": "Night City Brawl - House of Games",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "495620 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:00:00Z",
 		"firstTried": "2026-11-25T18:06:03.654Z",
-		"lastTried": "2026-11-27T17:21:25.419Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:45.295Z",
+		"attempts": 3
 	},
 	"495621": {
 		"name": "Night City Brawl - House of Games",
@@ -21545,11 +21537,11 @@
 	},
 	"496004": {
 		"name": "Cyberpunk TCG: Night City Brawl Weekly Play - 30.11 o g. 18:00",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496004 has no decklists (none of the first 7 of its 15 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-30T17:00:00Z",
 		"firstTried": "2026-11-30T20:01:39.358Z",
-		"lastTried": "2026-12-03T07:40:33.819Z",
-		"attempts": 7
+		"lastTried": "2026-12-12T09:41:03.865Z",
+		"attempts": 8
 	},
 	"496038": {
 		"name": "Night City Brawl bei Unboxed TCG",
@@ -21577,11 +21569,11 @@
 	},
 	"496072": {
 		"name": "16/11/26 Cyberpunk Weekly Play ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496072 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T18:30:00Z",
 		"firstTried": "2026-11-25T18:04:42.968Z",
-		"lastTried": "2026-11-27T17:19:13.835Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:52.334Z",
+		"attempts": 3
 	},
 	"496073": {
 		"name": "23/11/26 Cyberpunk Weekly Play  ",
@@ -21665,11 +21657,11 @@
 	},
 	"496119": {
 		"name": "Weekly Brawl! Ride or Die Choom!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496119 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T20:00:00Z",
 		"firstTried": "2026-11-25T18:04:28.835Z",
-		"lastTried": "2026-11-27T17:18:51.325Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:00.969Z",
+		"attempts": 3
 	},
 	"496127": {
 		"name": "Weekly Brawl! Ride or Die Choom!",
@@ -21745,11 +21737,11 @@
 	},
 	"496191": {
 		"name": "Cyberpunk TCG - Tournoi Construit Brawl - Gambetta - Samedi 14 Novembre à 10h30",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496191 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T09:30:00Z",
 		"firstTried": "2026-11-25T18:04:09.518Z",
-		"lastTried": "2026-11-27T17:18:19.263Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:07.525Z",
+		"attempts": 3
 	},
 	"496192": {
 		"name": "Cyberpunk TCG",
@@ -21769,11 +21761,11 @@
 	},
 	"496228": {
 		"name": "UCG Cyberpunk Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496228 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T18:00:00Z",
 		"firstTried": "2026-11-25T18:04:04.711Z",
-		"lastTried": "2026-11-27T17:18:11.742Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:13.998Z",
+		"attempts": 3
 	},
 	"496233": {
 		"name": "The Forge Weekly Cyberpunk TCG Open Play",
@@ -22001,11 +21993,11 @@
 	},
 	"496476": {
 		"name": "Cyberpunk TCG Night City Brawl @ RSC",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496476 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T23:00:00Z",
 		"firstTried": "2026-11-25T18:03:28.904Z",
-		"lastTried": "2026-11-27T17:17:12.654Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:45:25.439Z",
+		"attempts": 3
 	},
 	"496478": {
 		"name": "Cyberpunk TCG Night City Brawl @ RSC",
@@ -22121,11 +22113,11 @@
 	},
 	"496564": {
 		"name": "AD Chandler Weekly Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496564 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T22:00:00Z",
 		"firstTried": "2026-11-25T18:03:12.948Z",
-		"lastTried": "2026-11-27T17:16:46.605Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:55.420Z",
+		"attempts": 3
 	},
 	"496592": {
 		"name": "Croma Brawl Nights",
@@ -22345,11 +22337,11 @@
 	},
 	"496756": {
 		"name": "Turniej NCB w Pegazie 2/11",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496756 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T14:30:00Z",
 		"firstTried": "2026-11-25T18:01:58.986Z",
-		"lastTried": "2026-11-27T17:14:58.697Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:54.785Z",
+		"attempts": 3
 	},
 	"496758": {
 		"name": "\tTurniej NCB w Pegazie 3/11",
@@ -22521,11 +22513,11 @@
 	},
 	"496839": {
 		"name": "Epic Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496839 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T16:00:00Z",
 		"firstTried": "2026-11-25T18:01:24.925Z",
-		"lastTried": "2026-11-27T17:14:03.118Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:46:39.093Z",
+		"attempts": 3
 	},
 	"496886": {
 		"name": "Cyberpunk TCG: Night City Brawl",
@@ -22537,11 +22529,11 @@
 	},
 	"496888": {
 		"name": "Cyberpunk TCG: Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496888 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:00:00Z",
 		"firstTried": "2026-11-25T18:01:14.456Z",
-		"lastTried": "2026-11-27T17:13:58.105Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:49:46.614Z",
+		"attempts": 3
 	},
 	"496889": {
 		"name": "Cyberpunk TCG: Night City Brawl",
@@ -22689,11 +22681,11 @@
 	},
 	"496989": {
 		"name": "Cyberpunk | Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "496989 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T13:00:00Z",
 		"firstTried": "2026-11-25T18:00:45.670Z",
-		"lastTried": "2026-11-27T17:13:22.566Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:47.469Z",
+		"attempts": 3
 	},
 	"496996": {
 		"name": "OMG Weekly Cyberpunk",
@@ -22913,11 +22905,11 @@
 	},
 	"497225": {
 		"name": "Only Gamez Cyberpunk Night City Brawl ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497225 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T00:00:00Z",
 		"firstTried": "2026-11-25T08:56:55.333Z",
-		"lastTried": "2026-11-27T23:12:28.908Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:06:07.118Z",
+		"attempts": 4
 	},
 	"497226": {
 		"name": "Only Gamez Cyberpunk Night City Brawl ",
@@ -23081,11 +23073,11 @@
 	},
 	"497377": {
 		"name": "ParadoxTCG Cyberpunk Monday Locals",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497377 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:30:00Z",
 		"firstTried": "2026-11-25T17:59:29.247Z",
-		"lastTried": "2026-11-27T17:11:17.585Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:58.113Z",
+		"attempts": 3
 	},
 	"497378": {
 		"name": "ParadoxTCG Cyberpunk Monday Locals",
@@ -23329,11 +23321,11 @@
 	},
 	"497760": {
 		"name": "Cyberpunk Post-prerelease",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497760 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T07:30:00Z",
 		"firstTried": "2026-11-25T17:58:59.466Z",
-		"lastTried": "2026-11-27T17:10:30.358Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:07.146Z",
+		"attempts": 3
 	},
 	"497762": {
 		"name": "Cyberpunk Weekly Brawl",
@@ -23449,11 +23441,11 @@
 	},
 	"497848": {
 		"name": "ACard Tcg 14/11 8pm Night City Brawl Weekly Play",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497848 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T12:00:00Z",
 		"firstTried": "2026-11-25T17:58:25.778Z",
-		"lastTried": "2026-11-27T17:09:34.335Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:03:00.515Z",
+		"attempts": 3
 	},
 	"497849": {
 		"name": "Night City Brawl",
@@ -23577,11 +23569,11 @@
 	},
 	"497966": {
 		"name": "Night City Brawl Púlsar Store",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497966 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:25:00Z",
 		"firstTried": "2026-11-25T17:58:05.928Z",
-		"lastTried": "2026-11-27T17:09:01.781Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:54:11.880Z",
+		"attempts": 3
 	},
 	"497969": {
 		"name": "Night City Brawl Púlsar Store",
@@ -23617,11 +23609,11 @@
 	},
 	"497982": {
 		"name": "Cyberpunk TCG Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "497982 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T05:00:00Z",
 		"firstTried": "2026-11-25T17:57:58.091Z",
-		"lastTried": "2026-11-27T17:08:48.815Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:05:27.063Z",
+		"attempts": 3
 	},
 	"497983": {
 		"name": "Cyberpunk TCG Night City Brawl",
@@ -23793,11 +23785,11 @@
 	},
 	"498133": {
 		"name": "CP Night City Brawl - 19.11",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "498133 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T16:30:00Z",
 		"firstTried": "2026-11-25T08:56:04.238Z",
-		"lastTried": "2026-11-27T23:11:37.834Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:14.701Z",
+		"attempts": 4
 	},
 	"498134": {
 		"name": "TokyoToys Glasgow Locals",
@@ -24081,11 +24073,11 @@
 	},
 	"498584": {
 		"name": "Crossroads Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "498584 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-25T17:56:19.070Z",
-		"lastTried": "2026-11-27T12:48:10.234Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:32.561Z",
+		"attempts": 3
 	},
 	"498585": {
 		"name": "Crossroads Night City Brawl",
@@ -24105,11 +24097,11 @@
 	},
 	"498603": {
 		"name": "Cyberpunk Night City Brawl CONSTRUCTED",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "498603 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T00:00:00Z",
 		"firstTried": "2026-11-25T17:56:14.558Z",
-		"lastTried": "2026-11-27T12:48:02.731Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:00:07.424Z",
+		"attempts": 3
 	},
 	"498604": {
 		"name": "Cyberpunk Night City Brawl CONSTRUCTED",
@@ -24433,11 +24425,11 @@
 	},
 	"498971": {
 		"name": "Night City Brawl (Weekly)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "498971 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T16:00:00Z",
 		"firstTried": "2026-11-25T17:55:03.275Z",
-		"lastTried": "2026-11-27T12:46:18.554Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:50:33.259Z",
+		"attempts": 3
 	},
 	"498972": {
 		"name": "Night City Brawl (Weekly)",
@@ -24673,11 +24665,11 @@
 	},
 	"499215": {
 		"name": "Cyberpunk - Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499215 has no decklists (none of the first 7 of its 17 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T23:00:00Z",
 		"firstTried": "2026-11-25T08:55:18.670Z",
-		"lastTried": "2026-11-27T23:10:53.259Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:48:46.923Z",
+		"attempts": 4
 	},
 	"499221": {
 		"name": "Thursday Night City Brawl @ Imperial Games 19th November",
@@ -24825,11 +24817,11 @@
 	},
 	"499341": {
 		"name": "Sully's Abode Night City Brawl (11/14/2026)",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499341 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T19:00:00Z",
 		"firstTried": "2026-11-25T17:53:58.985Z",
-		"lastTried": "2026-11-27T12:44:34.385Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:01:16.160Z",
+		"attempts": 3
 	},
 	"499399": {
 		"name": "Cyberpunk Weekly",
@@ -24953,11 +24945,11 @@
 	},
 	"499557": {
 		"name": "CyberPunk Weekly Brawl @ Good Games Ballarat",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499557 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T07:30:00Z",
 		"firstTried": "2026-11-25T17:53:30.929Z",
-		"lastTried": "2026-11-27T12:44:01.849Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:06.867Z",
+		"attempts": 3
 	},
 	"499559": {
 		"name": "CyberPunk Weekly Brawl @ Good Games Ballarat",
@@ -25169,11 +25161,11 @@
 	},
 	"499813": {
 		"name": "Cyberpunk Night City Brawl - The Games District",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499813 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T08:00:00Z",
 		"firstTried": "2026-11-25T17:52:45.083Z",
-		"lastTried": "2026-11-27T12:42:47.245Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:00.338Z",
+		"attempts": 3
 	},
 	"499814": {
 		"name": "Night City Brawl Weeklies",
@@ -25225,11 +25217,11 @@
 	},
 	"499854": {
 		"name": "Welcome to Night City Retail Release (Tickets at TheHavenTabletop.com)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499854 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T00:30:00Z",
 		"firstTried": "2026-11-25T08:54:46.129Z",
-		"lastTried": "2026-11-27T23:10:20.708Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:59:54.491Z",
+		"attempts": 4
 	},
 	"499855": {
 		"name": "Locals  clone",
@@ -25289,11 +25281,11 @@
 	},
 	"499884": {
 		"name": "Night City Brawl 2111",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499884 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-21T15:30:00Z",
 		"firstTried": "2026-11-25T20:08:19.683Z",
-		"lastTried": "2026-11-27T22:29:29.774Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:42:42.644Z",
+		"attempts": 4
 	},
 	"499891": {
 		"name": "Cyberpunk TCG – Night City Showdown",
@@ -25377,11 +25369,11 @@
 	},
 	"499939": {
 		"name": "SG - Night City Brawl - Listopad #2",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499939 has no decklists (none of the first 7 of its 29 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:15:00Z",
 		"firstTried": "2026-11-25T08:54:41.109Z",
-		"lastTried": "2026-11-27T23:10:15.725Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:55:24.747Z",
+		"attempts": 4
 	},
 	"499941": {
 		"name": "SG - Night City Brawl - Listopad #3",
@@ -25433,11 +25425,11 @@
 	},
 	"499957": {
 		"name": "Smilytoys Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499957 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:00:00Z",
 		"firstTried": "2026-11-25T17:51:47.641Z",
-		"lastTried": "2026-11-27T12:41:26.114Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:38.782Z",
+		"attempts": 3
 	},
 	"499958": {
 		"name": "Smilytoys Night City Brawl",
@@ -25449,11 +25441,11 @@
 	},
 	"499959": {
 		"name": "Night City Brawl (weekly)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "499959 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:30:00Z",
 		"firstTried": "2026-11-25T17:51:42.516Z",
-		"lastTried": "2026-11-27T12:41:17.612Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:54:05.374Z",
+		"attempts": 3
 	},
 	"499961": {
 		"name": "Night City Brawl (weekly)",
@@ -25505,11 +25497,11 @@
 	},
 	"500005": {
 		"name": "Cyberpunk X Cardonaut — Night City Brawl #1",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500005 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T13:00:00Z",
 		"firstTried": "2026-11-25T17:51:33.475Z",
-		"lastTried": "2026-11-27T12:41:02.590Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:02:40.938Z",
+		"attempts": 3
 	},
 	"500024": {
 		"name": "Card Horizon Night City Showdown 21.11",
@@ -25712,11 +25704,11 @@
 	},
 	"500285": {
 		"name": "11-13 | Friday Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500285 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T00:00:00Z",
 		"firstTried": "2026-11-25T17:51:05.718Z",
-		"lastTried": "2026-11-27T12:40:18.023Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T10:06:00.600Z",
+		"attempts": 3
 	},
 	"500291": {
 		"name": "Tournoi construit Cyber punk",
@@ -25840,11 +25832,11 @@
 	},
 	"500414": {
 		"name": "Cardtropolis TCG Cyberpunk Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500414 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T21:00:00Z",
 		"firstTried": "2026-11-25T17:50:36.451Z",
-		"lastTried": "2026-11-27T12:39:29.934Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:57:14.947Z",
+		"attempts": 3
 	},
 	"500436": {
 		"name": "Night City Brawl #1 — CAP Games",
@@ -26208,11 +26200,11 @@
 	},
 	"500776": {
 		"name": "Games For Meeple - Cyberpunk TCG Retail Release Weekly Local Event",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500776 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T02:30:00Z",
 		"firstTried": "2026-11-25T17:49:09.805Z",
-		"lastTried": "2026-11-27T12:37:08.206Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:27.709Z",
+		"attempts": 3
 	},
 	"500800": {
 		"name": "Weekly Cyberpunk Brawl @ One Five One",
@@ -26256,11 +26248,11 @@
 	},
 	"500812": {
 		"name": "Xpoly Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500812 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:30:00Z",
 		"firstTried": "2026-11-25T17:48:51.020Z",
-		"lastTried": "2026-11-27T12:36:49.684Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:04.032Z",
+		"attempts": 3
 	},
 	"500817": {
 		"name": "Cyberpunk TCG: Night City Brawl",
@@ -26336,11 +26328,11 @@
 	},
 	"500879": {
 		"name": "401 Games Downtown - Monday Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "500879 has no decklists (none of the first 7 of its 26 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:30:00Z",
 		"firstTried": "2026-11-25T17:48:36.545Z",
-		"lastTried": "2026-11-27T12:36:26.156Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:52:51.593Z",
+		"attempts": 3
 	},
 	"500881": {
 		"name": "401 Games Downtown - Monday Night City Brawl",
@@ -26480,11 +26472,11 @@
 	},
 	"501084": {
 		"name": "Card Cosmos Denver Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501084 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T01:30:00Z",
 		"firstTried": "2026-11-25T17:48:15.419Z",
-		"lastTried": "2026-11-27T12:35:53.585Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:40.771Z",
+		"attempts": 3
 	},
 	"501088": {
 		"name": "Night City Brawl",
@@ -26600,11 +26592,11 @@
 	},
 	"501206": {
 		"name": "Weekly Night City Brawl at The Guild House",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501206 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T01:00:00Z",
 		"firstTried": "2026-11-25T08:53:28.496Z",
-		"lastTried": "2026-11-27T23:09:03.050Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:44:09.811Z",
+		"attempts": 4
 	},
 	"501209": {
 		"name": "Night city brawl 11/19",
@@ -26664,11 +26656,11 @@
 	},
 	"501263": {
 		"name": "Games of Fremont Night City Brawl 11/16/26",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501263 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T02:30:00Z",
 		"firstTried": "2026-11-25T17:47:42.540Z",
-		"lastTried": "2026-11-27T12:35:00.919Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:51:26.412Z",
+		"attempts": 3
 	},
 	"501267": {
 		"name": "Night City Showdown",
@@ -26696,11 +26688,11 @@
 	},
 	"501287": {
 		"name": "HitDragons Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501287 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T06:00:00Z",
 		"firstTried": "2026-11-25T17:47:37.404Z",
-		"lastTried": "2026-11-27T12:34:52.394Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:59:28.321Z",
+		"attempts": 3
 	},
 	"501302": {
 		"name": "Legends Showdown",
@@ -26888,11 +26880,11 @@
 	},
 	"501508": {
 		"name": "Cyberpunk Torneo del Lunedi' al Jolly San Martino",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501508 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T20:00:00Z",
 		"firstTried": "2026-11-25T17:46:45.832Z",
-		"lastTried": "2026-11-27T09:54:32.760Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:39.318Z",
+		"attempts": 3
 	},
 	"501521": {
 		"name": "Cyberpunk locals",
@@ -26904,11 +26896,11 @@
 	},
 	"501523": {
 		"name": "Cyberpunk TCG Local",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501523 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T23:00:00Z",
 		"firstTried": "2026-11-25T08:53:25.489Z",
-		"lastTried": "2026-11-27T23:09:00.537Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:00:13.945Z",
+		"attempts": 4
 	},
 	"501524": {
 		"name": "Cyberpunk TCG Local",
@@ -26983,11 +26975,11 @@
 	},
 	"501632": {
 		"name": "TGA Night City Brawl (Mondays)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501632 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T23:00:00Z",
 		"firstTried": "2026-11-25T17:46:27.443Z",
-		"lastTried": "2026-11-27T09:54:02.720Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:53:18.644Z",
+		"attempts": 3
 	},
 	"501634": {
 		"name": "Kings Games Night City Showdown",
@@ -27087,19 +27079,19 @@
 	},
 	"501716": {
 		"name": "Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501716 has no decklists (none of the first 7 of its 15 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T20:00:00Z",
 		"firstTried": "2026-11-25T08:53:20.499Z",
-		"lastTried": "2026-11-27T23:08:55.542Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:57:36.490Z",
+		"attempts": 4
 	},
 	"501802": {
 		"name": "The Trading Post - Cyberpunk Weekly",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501802 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T23:30:00Z",
 		"firstTried": "2026-11-25T17:46:13.886Z",
-		"lastTried": "2026-11-27T09:53:40.177Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:45:05.901Z",
+		"attempts": 3
 	},
 	"501814": {
 		"name": "Plan-Szowy Night City Brawl Listopad vol. 2",
@@ -27175,11 +27167,11 @@
 	},
 	"501912": {
 		"name": "Cyberpunk Locals @ Mint ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501912 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T08:30:00Z",
 		"firstTried": "2026-11-25T17:45:55.182Z",
-		"lastTried": "2026-11-27T09:53:09.125Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:56:18.838Z",
+		"attempts": 3
 	},
 	"501913": {
 		"name": "Cyberpunk Locals @ Mint ",
@@ -27223,11 +27215,11 @@
 	},
 	"501925": {
 		"name": "Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "501925 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-29T20:00:00Z",
 		"firstTried": "2026-11-30T19:17:34.935Z",
-		"lastTried": "2026-12-02T13:30:09.595Z",
-		"attempts": 6
+		"lastTried": "2026-12-12T09:41:25.931Z",
+		"attempts": 7
 	},
 	"501940": {
 		"name": "Night City Showdown @ Discordia Games",
@@ -27311,11 +27303,11 @@
 	},
 	"502039": {
 		"name": "Cyberpunk @ Mulligan",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502039 has no decklists (none of the first 7 of its 22 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:30:00Z",
 		"firstTried": "2026-11-25T08:53:02.979Z",
-		"lastTried": "2026-11-27T23:08:38.018Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:54:57.518Z",
+		"attempts": 4
 	},
 	"502041": {
 		"name": "Cyberpunk @ Mulligan",
@@ -27647,11 +27639,11 @@
 	},
 	"502289": {
 		"name": "Reliquary Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502289 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-25T08:26:33.522Z",
-		"lastTried": "2026-11-27T23:06:49.240Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:52:26.042Z",
+		"attempts": 4
 	},
 	"502292": {
 		"name": "Reliquary Night City Brawl",
@@ -27695,11 +27687,11 @@
 	},
 	"502436": {
 		"name": "CYBERPUNK NIGHT CITY BRAWL SABATO POMERIGGIO",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502436 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T02:30:00Z",
 		"firstTried": "2026-11-25T08:26:18.349Z",
-		"lastTried": "2026-11-27T23:06:34.219Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:05:33.565Z",
+		"attempts": 4
 	},
 	"502438": {
 		"name": "The Forge Weekly Night City Brawl",
@@ -27775,11 +27767,11 @@
 	},
 	"502549": {
 		"name": "Black Castle Gamez - Cyberpunk TCG - Weekly League",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502549 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:00:00Z",
 		"firstTried": "2026-11-25T17:45:25.622Z",
-		"lastTried": "2026-11-27T09:52:20.561Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:44:36.865Z",
+		"attempts": 3
 	},
 	"502561": {
 		"name": "Cyberpunk Weekly Night City Brawl",
@@ -27919,11 +27911,11 @@
 	},
 	"502784": {
 		"name": "Monday Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502784 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:30:00Z",
 		"firstTried": "2026-11-25T08:24:55.994Z",
-		"lastTried": "2026-11-27T23:05:46.639Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:51:58.982Z",
+		"attempts": 4
 	},
 	"502798": {
 		"name": "Croma Brawl Nights",
@@ -28047,11 +28039,11 @@
 	},
 	"502998": {
 		"name": "Lyktan brawl - LIMITLESS RAM!!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "502998 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:00:00Z",
 		"firstTried": "2026-11-25T08:24:16.339Z",
-		"lastTried": "2026-11-27T23:05:29.111Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:54:37.928Z",
+		"attempts": 4
 	},
 	"503001": {
 		"name": "Night City Showdown",
@@ -28263,11 +28255,11 @@
 	},
 	"503144": {
 		"name": "Night City Brawl w Magicznym Rynku!",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503144 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T17:00:00Z",
 		"firstTried": "2026-11-25T08:23:01.433Z",
-		"lastTried": "2026-11-27T23:04:17.507Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:08.198Z",
+		"attempts": 4
 	},
 	"503166": {
 		"name": "BL WC Night City Showdown Event",
@@ -28335,11 +28327,11 @@
 	},
 	"503202": {
 		"name": "Cyberpunk TCG Night City Showdown Constructed @Goblin Bologna",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503202 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T14:00:00Z",
 		"firstTried": "2026-11-25T08:22:38.559Z",
-		"lastTried": "2026-11-27T23:03:54.989Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:58:43.215Z",
+		"attempts": 4
 	},
 	"503205": {
 		"name": "Night City Showdown",
@@ -28383,11 +28375,11 @@
 	},
 	"503225": {
 		"name": "EB Arena- Cyber Punk Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-28T18:00:00Z",
 		"firstTried": "2026-11-30T19:14:35.906Z",
-		"lastTried": "2026-12-01T16:57:05.655Z",
-		"attempts": 4
+		"lastTried": "2026-12-12T09:41:38.953Z",
+		"attempts": 5
 	},
 	"503228": {
 		"name": "Cyberpunk TCG Showdown Teseracto",
@@ -28439,11 +28431,11 @@
 	},
 	"503252": {
 		"name": "Night City Brawl - War Lotus",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503252 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T09:00:00Z",
 		"firstTried": "2026-11-25T08:22:13.535Z",
-		"lastTried": "2026-11-27T23:03:29.929Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:05:14.033Z",
+		"attempts": 4
 	},
 	"503257": {
 		"name": "Game Over here Thursday Brawl",
@@ -28583,11 +28575,11 @@
 	},
 	"503412": {
 		"name": "Xzone Brno Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503412 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:10:00Z",
 		"firstTried": "2026-11-25T08:21:48.484Z",
-		"lastTried": "2026-11-27T23:03:04.882Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:45:52.488Z",
+		"attempts": 4
 	},
 	"503422": {
 		"name": "Welcome to Night City Brawl Vanaheim",
@@ -28831,11 +28823,11 @@
 	},
 	"503779": {
 		"name": "Saturday Night City Brawl @ Worldfire",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503779 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T21:00:00Z",
 		"firstTried": "2026-11-25T08:20:51.642Z",
-		"lastTried": "2026-11-27T23:02:09.772Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:00:58.099Z",
+		"attempts": 4
 	},
 	"503780": {
 		"name": "Weekly Cyberpunk Play - Week of 11/12/26",
@@ -28855,11 +28847,11 @@
 	},
 	"503824": {
 		"name": "Weekly Cyberpunk Night City Brawl ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503824 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-25T08:20:46.627Z",
-		"lastTried": "2026-11-27T23:02:05.263Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:52:19.522Z",
+		"attempts": 4
 	},
 	"503827": {
 		"name": "Weekly Cyberpunk",
@@ -28879,11 +28871,11 @@
 	},
 	"503834": {
 		"name": "Lost Levels Presents: Night City Brawl Weekly Play",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503834 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T21:00:00Z",
 		"firstTried": "2026-11-25T08:20:37.142Z",
-		"lastTried": "2026-11-27T23:01:55.752Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:57:08.439Z",
+		"attempts": 4
 	},
 	"503840": {
 		"name": "LSPB - Cyberpunk Night City Brawl",
@@ -28895,11 +28887,11 @@
 	},
 	"503842": {
 		"name": "LSPB - Cyberpunk Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503842 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T01:00:00Z",
 		"firstTried": "2026-11-25T08:20:29.616Z",
-		"lastTried": "2026-11-27T23:01:48.249Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:44:03.308Z",
+		"attempts": 4
 	},
 	"503845": {
 		"name": "Night City Brawl at Cuppow Collectibles",
@@ -28975,11 +28967,11 @@
 	},
 	"503993": {
 		"name": "Weekly Cyberpunk TCG!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "503993 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T10:30:00Z",
 		"firstTried": "2026-11-25T17:44:09.932Z",
-		"lastTried": "2026-11-27T09:50:19.339Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:55:59.311Z",
+		"attempts": 3
 	},
 	"504001": {
 		"name": "Cyberpunk Night City Showdown at Game Kastle Austin",
@@ -28999,11 +28991,11 @@
 	},
 	"504010": {
 		"name": "Cyberpunk Night City Brawl Wednesdays",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504010 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T02:30:00Z",
 		"firstTried": "2026-11-25T08:20:02.119Z",
-		"lastTried": "2026-11-27T23:01:21.201Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:28.734Z",
+		"attempts": 4
 	},
 	"504012": {
 		"name": "Cyberpunk Night City Brawl Wednesdays",
@@ -29015,11 +29007,11 @@
 	},
 	"504013": {
 		"name": "Cyberpunk Night City Brawl at Hits and Holos",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504013 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T23:30:00Z",
 		"firstTried": "2026-11-25T08:19:58.436Z",
-		"lastTried": "2026-11-27T23:01:17.706Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:44:59.407Z",
+		"attempts": 4
 	},
 	"504023": {
 		"name": "Weekly Cyberpunk TCG! ",
@@ -29047,11 +29039,11 @@
 	},
 	"504036": {
 		"name": "Night City Brawl - Elemental Arcade Cyberpunk TCG Locals",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (the tiebreak rule doesn't reproduce Round 3: davidf739's tiebreak percentages). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-27T07:30:00Z",
 		"firstTried": "2026-11-30T19:12:15.593Z",
-		"lastTried": "2026-11-30T19:12:15.593Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:41:58.036Z",
+		"attempts": 2
 	},
 	"504037": {
 		"name": "Night City Brawl - Elemental Arcade Cyberpunk TCG Locals",
@@ -29063,11 +29055,11 @@
 	},
 	"504042": {
 		"name": "Top Choice Gaming Cyberpunk Weekly",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504042 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T02:30:00Z",
 		"firstTried": "2026-11-25T17:44:07.639Z",
-		"lastTried": "2026-11-27T09:50:15.842Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:47:20.186Z",
+		"attempts": 3
 	},
 	"504045": {
 		"name": "Night City Brawl at The Gaming Arena",
@@ -29255,11 +29247,11 @@
 	},
 	"504189": {
 		"name": "Liga na Hraně - Night City Brawl #7",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504189 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T16:30:00Z",
 		"firstTried": "2026-11-25T08:18:56.358Z",
-		"lastTried": "2026-11-27T23:00:29.131Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:50:13.696Z",
+		"attempts": 4
 	},
 	"504191": {
 		"name": "Cyberpunk Night City Brawl",
@@ -29311,11 +29303,11 @@
 	},
 	"504221": {
 		"name": "Brawl w Leksykonie",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504221 has no decklists (none of the first 7 of its 15 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:00:00Z",
 		"firstTried": "2026-11-25T08:18:43.094Z",
-		"lastTried": "2026-11-27T23:00:16.593Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:54:31.418Z",
+		"attempts": 4
 	},
 	"504222": {
 		"name": "Brawl w Leksykonie",
@@ -29351,11 +29343,11 @@
 	},
 	"504253": {
 		"name": "Night City Brawl von Allerlei Spielerei",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504253 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T17:00:00Z",
 		"firstTried": "2026-11-25T08:18:30.558Z",
-		"lastTried": "2026-11-27T23:00:04.078Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:54:24.899Z",
+		"attempts": 4
 	},
 	"504268": {
 		"name": "Dadi e Mattoncini - Verona Torneo Amichevole",
@@ -29439,11 +29431,11 @@
 	},
 	"504314": {
 		"name": "Weekly Cyberpunk",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504314 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T19:15:00Z",
 		"firstTried": "2026-11-24T23:48:54.877Z",
-		"lastTried": "2026-11-27T22:59:01.986Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:53:45.821Z",
+		"attempts": 4
 	},
 	"504316": {
 		"name": "Night City Showdown",
@@ -29471,11 +29463,11 @@
 	},
 	"504379": {
 		"name": "MVP X Cyberpunk TCG NC Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504379 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T07:30:00Z",
 		"firstTried": "2026-11-24T23:48:47.221Z",
-		"lastTried": "2026-11-27T22:58:54.471Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:05:20.534Z",
+		"attempts": 4
 	},
 	"504387": {
 		"name": "Cyberpunk Night City Brawl",
@@ -29543,11 +29535,11 @@
 	},
 	"504447": {
 		"name": "The Forge Night City Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504447 has no decklists (none of the first 7 of its 22 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:30:00Z",
 		"firstTried": "2026-11-24T23:48:16.413Z",
-		"lastTried": "2026-11-27T22:58:31.948Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:51:52.568Z",
+		"attempts": 4
 	},
 	"504455": {
 		"name": "The Forge Weekly Night City Brawl",
@@ -29591,11 +29583,11 @@
 	},
 	"504488": {
 		"name": "Night City Brawl ",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504488 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T21:00:00Z",
 		"firstTried": "2026-11-24T23:47:52.823Z",
-		"lastTried": "2026-11-27T22:58:08.393Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:57:01.937Z",
+		"attempts": 4
 	},
 	"504489": {
 		"name": "Cyberpunk TCG Night City Showdown",
@@ -29847,11 +29839,11 @@
 	},
 	"504743": {
 		"name": "Nakama Collectibles locals",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504743 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T01:00:00Z",
 		"firstTried": "2026-11-24T23:46:52.630Z",
-		"lastTried": "2026-11-27T22:56:41.485Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:56.785Z",
+		"attempts": 4
 	},
 	"504744": {
 		"name": "Nakama Collectibles locals",
@@ -29863,11 +29855,11 @@
 	},
 	"504771": {
 		"name": "Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504771 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T02:00:00Z",
 		"firstTried": "2026-11-24T23:46:49.129Z",
-		"lastTried": "2026-11-27T22:56:37.980Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:51:39.429Z",
+		"attempts": 4
 	},
 	"504784": {
 		"name": "Wedneday Tournament",
@@ -29903,11 +29895,11 @@
 	},
 	"504859": {
 		"name": "Cyberpunk hobby night ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "504859 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T06:30:00Z",
 		"firstTried": "2026-11-24T23:46:34.046Z",
-		"lastTried": "2026-11-27T22:56:22.952Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:51:19.923Z",
+		"attempts": 4
 	},
 	"504860": {
 		"name": "Cyberpunk hobby night ",
@@ -29975,11 +29967,11 @@
 	},
 	"505003": {
 		"name": "Cyberpunk Weekly Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505003 has no decklists (none of its 3 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-25T18:00:00Z",
 		"firstTried": "2026-11-25T20:08:01.037Z",
-		"lastTried": "2026-11-28T08:59:43.170Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:42:18.077Z",
+		"attempts": 4
 	},
 	"505018": {
 		"name": "demostracion",
@@ -30207,11 +30199,11 @@
 	},
 	"505258": {
 		"name": "Cyberpunk TCG Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505258 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T23:00:00Z",
 		"firstTried": "2026-11-24T23:45:07.583Z",
-		"lastTried": "2026-11-27T22:55:07.335Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:45:18.922Z",
+		"attempts": 4
 	},
 	"505263": {
 		"name": "Night City Brawl",
@@ -30263,11 +30255,11 @@
 	},
 	"505321": {
 		"name": "Cyberpunk weekly Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505321 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T02:15:00Z",
 		"firstTried": "2026-11-24T23:44:47.642Z",
-		"lastTried": "2026-11-27T22:54:47.291Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:47:34.230Z",
+		"attempts": 4
 	},
 	"505322": {
 		"name": "Cyberpunkowy Czwartek w Sunshiny Shopie",
@@ -30279,11 +30271,11 @@
 	},
 	"505337": {
 		"name": "Night City Brawl Week 1",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505337 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T17:00:00Z",
 		"firstTried": "2026-11-24T23:44:45.018Z",
-		"lastTried": "2026-11-27T22:54:44.794Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:01.689Z",
+		"attempts": 4
 	},
 	"505344": {
 		"name": "Night City Brawl  1",
@@ -30623,11 +30615,11 @@
 	},
 	"505751": {
 		"name": "GameLord - Cyberpunk TCG - Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505751 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:00:00Z",
 		"firstTried": "2026-11-24T23:42:42.618Z",
-		"lastTried": "2026-11-27T22:52:57.052Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:46:19.571Z",
+		"attempts": 4
 	},
 	"505752": {
 		"name": "GameLord - Cyberpunk TCG - Night City Brawl",
@@ -30767,11 +30759,11 @@
 	},
 	"505858": {
 		"name": "Time4Magic Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "505858 has no decklists (none of the first 7 of its 16 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T16:00:00Z",
 		"firstTried": "2026-11-24T23:41:30.634Z",
-		"lastTried": "2026-11-27T22:51:53.446Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:50:26.733Z",
+		"attempts": 4
 	},
 	"505861": {
 		"name": "CYBERPUNK GEEK FACTORY NOGENT NIGHT CITY SHOWDOWN 29.11 9H30",
@@ -30911,11 +30903,11 @@
 	},
 	"506002": {
 		"name": "Night City Showdown",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "506002 has no decklists (none of the first 7 of its 21 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T13:00:00Z",
 		"firstTried": "2026-11-24T23:40:36.946Z",
-		"lastTried": "2026-11-27T22:50:59.855Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:02:34.422Z",
+		"attempts": 4
 	},
 	"506013": {
 		"name": "Tournoi Night City Brawl 13/11/26",
@@ -30991,11 +30983,11 @@
 	},
 	"506130": {
 		"name": "Brawl at BOSCO's!",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "506130 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T03:30:00Z",
 		"firstTried": "2026-11-24T23:40:10.377Z",
-		"lastTried": "2026-11-27T22:50:34.330Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:47:13.659Z",
+		"attempts": 4
 	},
 	"506135": {
 		"name": "Brawl at BOSCO's! ",
@@ -31063,11 +31055,11 @@
 	},
 	"506190": {
 		"name": "Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "506190 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:15:00Z",
 		"firstTried": "2026-11-24T23:39:56.837Z",
-		"lastTried": "2026-11-27T22:50:21.806Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:45:45.983Z",
+		"attempts": 4
 	},
 	"506206": {
 		"name": "Night City Brawl! Welcome to Next Turn!",
@@ -31431,11 +31423,11 @@
 	},
 	"506694": {
 		"name": "Torneo REBELLION Cyberpunk",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "506694 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-14T17:00:00Z",
 		"firstTried": "2026-11-24T23:38:09.539Z",
-		"lastTried": "2026-11-27T22:48:35.139Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:01:47.236Z",
+		"attempts": 4
 	},
 	"506695": {
 		"name": "Night City Brawls Cyberpunk 11/12/26",
@@ -31703,11 +31695,11 @@
 	},
 	"507157": {
 		"name": "Cyberpunk TCG Weekly Night City Brawl - Constructed Format",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507157 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-29T19:00:00Z",
 		"firstTried": "2026-11-30T20:00:46.760Z",
-		"lastTried": "2026-12-02T13:20:07.587Z",
-		"attempts": 5
+		"lastTried": "2026-12-12T09:41:29.919Z",
+		"attempts": 6
 	},
 	"507178": {
 		"name": "CoreTCG Weekly Night City Brawl",
@@ -31767,11 +31759,11 @@
 	},
 	"507242": {
 		"name": "JupiBrawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507242 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T10:15:00Z",
 		"firstTried": "2026-11-24T23:36:06.588Z",
-		"lastTried": "2026-11-27T22:46:32.450Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:59:14.279Z",
+		"attempts": 4
 	},
 	"507243": {
 		"name": "Night City Brawl By The Bay",
@@ -31807,11 +31799,11 @@
 	},
 	"507275": {
 		"name": "CyberPunk TCG Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507275 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T00:00:00Z",
 		"firstTried": "2026-11-24T23:35:43.075Z",
-		"lastTried": "2026-11-27T22:46:08.896Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T10:00:01.023Z",
+		"attempts": 4
 	},
 	"507281": {
 		"name": "Cards Central Cyberpunk Weekly Event",
@@ -31823,11 +31815,11 @@
 	},
 	"507285": {
 		"name": "CardArena Cyberpunk weekly Night City Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507285 has no decklists (none of the first 7 of its 14 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-15T13:00:00Z",
 		"firstTried": "2026-11-24T23:35:35.512Z",
-		"lastTried": "2026-11-27T22:46:01.386Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:58:49.722Z",
+		"attempts": 4
 	},
 	"507287": {
 		"name": "Cards Central Cyberpunk Weekly Event",
@@ -32158,11 +32150,11 @@
 	},
 	"507758": {
 		"name": "Cyberpunk Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507758 has no decklists (none of the first 7 of its 24 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-30T15:45:00Z",
 		"firstTried": "2026-11-30T20:00:43.256Z",
-		"lastTried": "2026-12-03T07:37:14.929Z",
-		"attempts": 7
+		"lastTried": "2026-12-12T09:41:10.382Z",
+		"attempts": 8
 	},
 	"507766": {
 		"name": "Muhaha TCG CyberPunk match",
@@ -32174,11 +32166,11 @@
 	},
 	"507769": {
 		"name": "Wednesday Rumble - @Delta 1 Esports Café",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507769 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:00:00Z",
 		"firstTried": "2026-11-24T23:33:06.770Z",
-		"lastTried": "2026-11-27T22:44:22.712Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:46:12.029Z",
+		"attempts": 4
 	},
 	"507772": {
 		"name": "Wednesday Rumble - @Delta 1 Esports Café",
@@ -32270,11 +32262,11 @@
 	},
 	"507834": {
 		"name": "Weekly Brawl - Welcome to Night City",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507834 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T17:00:00Z",
 		"firstTried": "2026-11-24T23:32:22.630Z",
-		"lastTried": "2026-11-27T22:43:39.135Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:42:55.178Z",
+		"attempts": 4
 	},
 	"507843": {
 		"name": "All4Play Night City Brawl 26-11",
@@ -32390,11 +32382,11 @@
 	},
 	"507911": {
 		"name": "Stajnia Gier Night City Brawl",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "507911 has no decklists (none of the first 7 of its 23 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-16T16:00:00Z",
 		"firstTried": "2026-11-24T23:32:03.182Z",
-		"lastTried": "2026-11-27T22:43:20.606Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:55:31.274Z",
+		"attempts": 4
 	},
 	"507914": {
 		"name": "NC Brawl 20.11.26 @Centrum MTG",
@@ -32510,19 +32502,19 @@
 	},
 	"508016": {
 		"name": "Night City Brawl ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508016 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-04T16:00:00Z",
 		"firstTried": "2026-12-11T20:25:55.490Z",
-		"lastTried": "2026-12-11T20:25:55.490Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:38:06.779Z",
+		"attempts": 2
 	},
 	"508023": {
 		"name": "Cyberpunk TCG Weekly Brawl",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508023 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T23:00:00Z",
 		"firstTried": "2026-11-24T23:31:18.939Z",
-		"lastTried": "2026-11-27T22:42:37.023Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:45:12.420Z",
+		"attempts": 4
 	},
 	"508042": {
 		"name": "Tanuki Night city brawl",
@@ -32590,11 +32582,11 @@
 	},
 	"508092": {
 		"name": "Cyberpunk Weekly City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508092 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:00:00Z",
 		"firstTried": "2026-11-24T23:30:55.467Z",
-		"lastTried": "2026-11-27T22:42:13.480Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:46:05.515Z",
+		"attempts": 4
 	},
 	"508109": {
 		"name": "Czas rozstrzygnąć, kto rządzi w Night City!",
@@ -32654,11 +32646,11 @@
 	},
 	"508145": {
 		"name": "Night City Brawl at Cuppow Collectibles",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508145 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T00:30:00Z",
 		"firstTried": "2026-11-24T23:30:37.818Z",
-		"lastTried": "2026-11-27T22:41:56.042Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:44:16.333Z",
+		"attempts": 4
 	},
 	"508158": {
 		"name": "NIght City Showdown",
@@ -32750,11 +32742,11 @@
 	},
 	"508276": {
 		"name": "Gaming Universe weekly tournament",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508276 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T00:00:00Z",
 		"firstTried": "2026-11-24T23:30:15.228Z",
-		"lastTried": "2026-11-27T22:41:33.394Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:52:12.009Z",
+		"attempts": 4
 	},
 	"508293": {
 		"name": "[Test Player report + database] WAKA X Toy Garage Fest at Siam Paragon ",
@@ -32774,11 +32766,11 @@
 	},
 	"508308": {
 		"name": "Arawaka Brawl (Waka Tonsak Branch) 17 November 19:00 ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508308 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T12:00:00Z",
 		"firstTried": "2026-11-24T23:30:07.699Z",
-		"lastTried": "2026-11-27T22:41:25.880Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:50:47.300Z",
+		"attempts": 4
 	},
 	"508309": {
 		"name": "Night City Showdown @ Collector's Campus",
@@ -32990,11 +32982,11 @@
 	},
 	"508552": {
 		"name": "OMG Weekly Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508552 has no decklists (none of the first 7 of its 13 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T15:15:00Z",
 		"firstTried": "2026-11-24T23:29:13.059Z",
-		"lastTried": "2026-11-27T22:40:31.302Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:50:39.784Z",
+		"attempts": 4
 	},
 	"508617": {
 		"name": "Night City Showdown",
@@ -33022,11 +33014,11 @@
 	},
 	"508635": {
 		"name": "Brawl Bo1",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508635 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:12:00Z",
 		"firstTried": "2026-11-24T23:29:00.537Z",
-		"lastTried": "2026-11-27T22:40:18.760Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:49:33.561Z",
+		"attempts": 4
 	},
 	"508651": {
 		"name": "Night City Brawl",
@@ -33038,19 +33030,19 @@
 	},
 	"508660": {
 		"name": "CYBERPUNK WEEKLY",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508660 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-17T17:00:00Z",
 		"firstTried": "2026-11-24T23:28:58.021Z",
-		"lastTried": "2026-11-27T22:39:56.482Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:49:40.078Z",
+		"attempts": 4
 	},
 	"508661": {
 		"name": "SideQuets Night City Brawl 2026-11-18",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508661 has no decklists (none of the first 7 of its 12 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T17:00:00Z",
 		"firstTried": "2026-11-24T23:28:55.520Z",
-		"lastTried": "2026-11-27T22:39:53.991Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:45:59.014Z",
+		"attempts": 4
 	},
 	"508668": {
 		"name": "CGC Chichester presents Cyberpunk Locals 17112026",
@@ -33286,11 +33278,11 @@
 	},
 	"508988": {
 		"name": "Night City Brawl! ",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "508988 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-18T07:30:00Z",
 		"firstTried": "2026-11-24T23:28:06.672Z",
-		"lastTried": "2026-11-27T22:39:06.402Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:47:00.622Z",
+		"attempts": 4
 	},
 	"508992": {
 		"name": "Cyberpunk Brawl",
@@ -33846,11 +33838,11 @@
 	},
 	"509787": {
 		"name": "locals 11/18/2026",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "509787 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-19T01:00:00Z",
 		"firstTried": "2026-11-24T23:25:48.583Z",
-		"lastTried": "2026-11-27T22:36:51.696Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:43:49.266Z",
+		"attempts": 4
 	},
 	"509837": {
 		"name": "Brawl on the Sprawl",
@@ -34406,11 +34398,11 @@
 	},
 	"510671": {
 		"name": "Night City Brawl Arcane Area",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "510671 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-25T16:30:00Z",
 		"firstTried": "2026-11-25T20:07:33.038Z",
-		"lastTried": "2026-11-28T09:01:32.346Z",
-		"attempts": 4
+		"lastTried": "2026-12-12T09:42:23.093Z",
+		"attempts": 5
 	},
 	"510674": {
 		"name": "Dragon Brawl",
@@ -36224,11 +36216,11 @@
 	},
 	"512232": {
 		"name": "Craving's Night City Brawl (Starts at 5:00 PM)",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-04T01:00:00Z",
 		"firstTried": "2026-12-11T20:43:43.002Z",
-		"lastTried": "2026-12-11T20:43:43.002Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:38:16.012Z",
+		"attempts": 2
 	},
 	"512251": {
 		"name": "Cyberpunk",
@@ -37294,11 +37286,11 @@
 	},
 	"513382": {
 		"name": "Brawl w Leksykonie",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "513382 has no decklists (none of the first 7 of its 7 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-30T17:00:00Z",
 		"firstTried": "2026-11-30T19:59:40.667Z",
-		"lastTried": "2026-12-03T07:45:57.809Z",
-		"attempts": 7
+		"lastTried": "2026-12-12T09:40:57.353Z",
+		"attempts": 8
 	},
 	"513393": {
 		"name": "LBN - Night City Brawl",
@@ -37462,11 +37454,11 @@
 	},
 	"513659": {
 		"name": "Epic Gaming Showdown",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-29T23:00:00Z",
 		"firstTried": "2026-11-30T18:11:24.677Z",
-		"lastTried": "2026-12-02T13:28:27.714Z",
-		"attempts": 6
+		"lastTried": "2026-12-12T09:41:19.600Z",
+		"attempts": 7
 	},
 	"513663": {
 		"name": "Weekly Play",
@@ -37622,11 +37614,11 @@
 	},
 	"513998": {
 		"name": "Isle of Games Monday Night City Brawl 12/7",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "513998 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-08T01:30:00Z",
 		"firstTried": "2026-12-11T20:48:43.148Z",
-		"lastTried": "2026-12-11T20:48:43.148Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:33.723Z",
+		"attempts": 2
 	},
 	"514034": {
 		"name": "Cyberpunk X Cardonaut — Night City Brawl #5",
@@ -37726,11 +37718,11 @@
 	},
 	"514131": {
 		"name": "Tuesday Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-25T02:00:00Z",
 		"firstTried": "2026-11-25T08:17:20.342Z",
-		"lastTried": "2026-11-27T22:59:05.492Z",
-		"attempts": 3
+		"lastTried": "2026-12-12T09:42:27.294Z",
+		"attempts": 4
 	},
 	"514154": {
 		"name": "R&R cyberpunk ",
@@ -38126,11 +38118,11 @@
 	},
 	"514702": {
 		"name": "RCT Night City Brawl",
-		"reason": "Round 2 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "514702 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-26T00:30:00Z",
 		"firstTried": "2026-11-26T11:29:05.542Z",
-		"lastTried": "2026-11-28T18:21:31.753Z",
-		"attempts": 5
+		"lastTried": "2026-12-12T09:42:03.006Z",
+		"attempts": 6
 	},
 	"514703": {
 		"name": "Cyberpunk @ Excelsior! 27/11/26",
@@ -38158,11 +38150,11 @@
 	},
 	"514765": {
 		"name": "Night City Showdown",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-03T00:00:00Z",
 		"firstTried": "2026-12-11T20:50:46.844Z",
-		"lastTried": "2026-12-11T20:50:46.844Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:40:31.568Z",
+		"attempts": 2
 	},
 	"514781": {
 		"name": "Night City Brawl",
@@ -38982,11 +38974,11 @@
 	},
 	"515839": {
 		"name": "The Card House Cyberpunk Friday Night Locals",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-28T03:00:00Z",
 		"firstTried": "2026-11-30T18:08:56.880Z",
-		"lastTried": "2026-11-30T22:02:23.362Z",
-		"attempts": 2
+		"lastTried": "2026-12-12T09:41:48.318Z",
+		"attempts": 3
 	},
 	"515861": {
 		"name": "Cyberpunk TCG Night City Showdown @ Underworld",
@@ -39102,11 +39094,11 @@
 	},
 	"516013": {
 		"name": "Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "516013 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-28T02:30:00Z",
 		"firstTried": "2026-11-28T08:56:21.538Z",
-		"lastTried": "2026-11-30T21:58:30.477Z",
-		"attempts": 15
+		"lastTried": "2026-12-12T09:41:52.007Z",
+		"attempts": 16
 	},
 	"516014": {
 		"name": "Kings Night City Brawl",
@@ -39190,11 +39182,11 @@
 	},
 	"516238": {
 		"name": "Cyberpunk TCG Local Kraken",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "516238 has no decklists (none of its 6 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-28T14:00:00Z",
 		"firstTried": "2026-11-28T15:52:03.499Z",
-		"lastTried": "2026-12-01T09:23:04.749Z",
-		"attempts": 15
+		"lastTried": "2026-12-12T09:41:44.941Z",
+		"attempts": 16
 	},
 	"516240": {
 		"name": "28.11.2026",
@@ -39726,11 +39718,11 @@
 	},
 	"516896": {
 		"name": "Cyberpunk locals",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-29T18:00:00Z",
 		"firstTried": "2026-11-29T18:45:55.940Z",
-		"lastTried": "2026-12-02T13:27:13.624Z",
-		"attempts": 14
+		"lastTried": "2026-12-12T09:41:33.136Z",
+		"attempts": 15
 	},
 	"516898": {
 		"name": "\tK&D Cyberpunk Night Crawl Brawl ",
@@ -39886,11 +39878,11 @@
 	},
 	"517221": {
 		"name": "Atomik Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "517221 has no decklists (none of its 6 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-11-30T09:00:00Z",
 		"firstTried": "2026-11-30T09:59:29.600Z",
-		"lastTried": "2026-12-03T08:05:10.577Z",
-		"attempts": 12
+		"lastTried": "2026-12-12T09:41:16.385Z",
+		"attempts": 13
 	},
 	"517251": {
 		"name": "Cyberpunk Casual",
@@ -39934,11 +39926,11 @@
 	},
 	"517296": {
 		"name": "Cyberpunk weekly",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-11-30T17:30:00Z",
 		"firstTried": "2026-11-30T19:59:12.612Z",
-		"lastTried": "2026-12-03T07:30:33.863Z",
-		"attempts": 7
+		"lastTried": "2026-12-12T09:40:50.842Z",
+		"attempts": 8
 	},
 	"517297": {
 		"name": "¡Aprende a jugar Cyberpunk TCG!",
@@ -40486,11 +40478,11 @@
 	},
 	"518152": {
 		"name": "Tempest Hobby Shop Night City Brawl",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "518152 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-01T08:00:00Z",
 		"firstTried": "2026-12-01T09:02:20.516Z",
-		"lastTried": "2026-12-04T07:52:03.553Z",
-		"attempts": 8
+		"lastTried": "2026-12-12T09:40:42.811Z",
+		"attempts": 9
 	},
 	"518166": {
 		"name": "Cyberpunk TCG Tuesday Night Locals",
@@ -40686,11 +40678,11 @@
 	},
 	"518487": {
 		"name": "CGC @ Chi presents: Cyperpunk TCG",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 3 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-01T06:30:00Z",
 		"firstTried": "2026-12-11T21:05:44.417Z",
-		"lastTried": "2026-12-11T21:05:44.417Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:40:47.022Z",
+		"attempts": 2
 	},
 	"518489": {
 		"name": "Pan Mysza Cyberpunk Night City Brawl",
@@ -41334,11 +41326,11 @@
 	},
 	"519943": {
 		"name": "Cyberpunk TCG - NIGHT CITY SHOWDOWN",
-		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "519943 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-05T10:30:00Z",
 		"firstTried": "2026-12-11T21:09:21.739Z",
-		"lastTried": "2026-12-11T21:09:21.739Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:54.258Z",
+		"attempts": 2
 	},
 	"519956": {
 		"name": "Night City Brawl 0212",
@@ -41518,11 +41510,11 @@
 	},
 	"520388": {
 		"name": "CyberPunk Wednesday",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "520388 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-03T00:00:00Z",
 		"firstTried": "2026-12-03T01:20:05.468Z",
-		"lastTried": "2026-12-05T13:32:28.301Z",
-		"attempts": 7
+		"lastTried": "2026-12-12T09:40:27.290Z",
+		"attempts": 8
 	},
 	"520393": {
 		"name": "Wednesday Night Cyberpunk",
@@ -41542,11 +41534,11 @@
 	},
 	"520459": {
 		"name": "Arasaka.pl - Night City Brawl #4",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 4 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-08T17:00:00Z",
 		"firstTried": "2026-12-11T21:10:31.327Z",
-		"lastTried": "2026-12-11T21:10:31.327Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:20.896Z",
+		"attempts": 2
 	},
 	"520501": {
 		"name": "Vertis Night City Brawl Pod 1",
@@ -41614,11 +41606,11 @@
 	},
 	"520615": {
 		"name": "Big Boss Brawl",
-		"reason": "Round 2 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "Round 2 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 2 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-03T08:24:00Z",
 		"firstTried": "2026-12-03T10:12:17.465Z",
-		"lastTried": "2026-12-06T07:20:41.788Z",
-		"attempts": 8
+		"lastTried": "2026-12-12T09:38:20.810Z",
+		"attempts": 9
 	},
 	"520616": {
 		"name": "Night City Brawl 3/12/26 ",
@@ -42094,11 +42086,11 @@
 	},
 	"521538": {
 		"name": "1V1 SOUKOPUNK",
-		"reason": "Round 4 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "521538 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-04T07:00:00Z",
 		"firstTried": "2026-12-04T19:20:06.322Z",
-		"lastTried": "2026-12-06T13:35:07.013Z",
-		"attempts": 6
+		"lastTried": "2026-12-12T09:38:11.814Z",
+		"attempts": 7
 	},
 	"521546": {
 		"name": "Atomik Night City Brawl",
@@ -42454,11 +42446,11 @@
 	},
 	"522052": {
 		"name": "FLG - FRI@7PM - Night City Brawl",
-		"reason": "Round 2 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "522052 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-05T01:15:00Z",
 		"firstTried": "2026-12-05T01:30:11.285Z",
-		"lastTried": "2026-12-06T13:33:46.386Z",
-		"attempts": 5
+		"lastTried": "2026-12-12T09:38:00.266Z",
+		"attempts": 6
 	},
 	"522053": {
 		"name": "S.A.P.O's Brawl Friday",
@@ -43262,11 +43254,11 @@
 	},
 	"523432": {
 		"name": "Cyberpunk | Night City Brawl | Monday 12/7/2026",
-		"reason": "Round 3 has results but Melee has no standings for it, and the final ranking can't be read from them (it is not a playoff round). Try again once the organizer publishes them.",
+		"reason": "523432 has no decklists (none of the first 7 of its 10 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-08T02:30:00Z",
 		"firstTried": "2026-12-11T17:34:43.475Z",
-		"lastTried": "2026-12-11T17:34:43.475Z",
-		"attempts": 1
+		"lastTried": "2026-12-12T09:37:27.220Z",
+		"attempts": 2
 	},
 	"523466": {
 		"name": "Night City Brawl #6",
