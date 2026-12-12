@@ -72,6 +72,18 @@
 				</p>
 			{/if}
 
+			{#if event.standingsDerived}
+				<!-- `tournaments.standings_derived`: the organizer never published the last round's standings, so the ranking
+				     was worked out from the matches by Melee's own tiebreaks (`derive.ts`). -->
+				<p
+					class="mt-3 rounded-md border border-edge bg-surface px-3 py-2 text-sm text-muted"
+					role="note"
+				>
+					The organizer never published the final standings on Melee, so this ranking is worked out
+					from the match results using Melee’s own tiebreaks.
+				</p>
+			{/if}
+
 			{#if details.length > 0 || event.kind !== 'Other'}
 				<ul class="mt-3 flex flex-wrap gap-1.5 text-[11px]" aria-label="Event details">
 					{#if event.kind !== 'Other'}

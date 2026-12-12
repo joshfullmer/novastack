@@ -1,0 +1,1 @@
+ALTER TABLE `tournaments` ADD `standings_derived` integer DEFAULT false NOT NULL;

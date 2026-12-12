@@ -20,6 +20,7 @@ import {
 } from './assertions.ts';
 import { buildTournament, matchKind, type BuiltTournament } from './build.ts';
 import { dataTablesBody, type MeleeClient } from './client.ts';
+import { deriveSwissStandings } from './derive.ts';
 import { formatIdOf, pickDecklist } from './decks.ts';
 import { NoRoundsError, parseDecklistPage, parseTournamentView, type MeleeRound } from './html.ts';
 import { inferFinalStandings } from './infer.ts';
@@ -223,6 +224,8 @@ export async function ingestTournament(
 	let standings = await standingsOf(view.finalStandingsRoundId);
 	let rounds = view.rounds;
 	const extra: string[] = [];
+	// Set when the ranking below is worked out from the matches because the organizer never published it.
+	let standingsDerived = false;
 	if (standings.length === 0) {
 		// Organizers often create more rounds than they run, leaving the rest empty. When nothing was
 		// played after the last round that has standings, those are the final results: no guess, just
@@ -264,34 +267,62 @@ export async function ingestTournament(
 					`so the final standings are those after ${rounds[last].name}.`
 			);
 		} else {
-			// A playoff that was played but never ranked: the bracket says who got how far, so the
-			// ranking follows (`infer.ts`), for a clean single-elimination bracket only.
 			const played = skipped.slice(0, lastPlayed + 1);
 			const first = played[0].name;
-			const gap = played.find((round, i) => !hasResults[i] || !isPlayoffRound(round.name));
-			if (gap) {
-				throw unreadable(
-					gap.name,
-					hasResults[played.indexOf(gap)]
-						? 'it is not a playoff round'
-						: 'it has no results but a later round does'
+			// Swiss rounds that were played but never ranked: Melee's own tiebreaks, applied to the matches,
+			// rank them (`derive.ts`) — once the rule has first reproduced the last round Melee did publish.
+			const swiss = rounds.slice(0, last + 1 + played.length);
+			if (
+				played.every((round, i) => hasResults[i] && !isPlayoffRound(round.name)) &&
+				swiss.every((round) => !isPlayoffRound(round.name))
+			) {
+				const derived = deriveSwissStandings(
+					standings,
+					await Promise.all(
+						swiss.map(async (round) => ({ name: round.name, matches: await matchesOf(round) }))
+					),
+					last + 1,
+					swiss[swiss.length - 1].meleeRoundId
 				);
-			}
-			const inferred = inferFinalStandings(
-				standings,
-				await Promise.all(
-					played.map(async (round) => ({ name: round.name, matches: await matchesOf(round) }))
-				)
-			);
-			if (!inferred.ok) throw unreadable(first, inferred.reason);
-			standings = inferred.standings;
-			rounds = rounds.slice(0, last + 1 + played.length);
-			extra.push(inferred.summary);
-			const dropped = skipped.slice(played.length);
-			if (dropped.length > 0) {
-				extra.push(
-					`${dropped.map((round) => round.name).join(', ')} had no results and are left out.`
+				if (!derived.ok) throw unreadable(first, derived.reason);
+				standings = derived.standings;
+				rounds = swiss;
+				standingsDerived = true;
+				extra.push(derived.summary);
+				const unused = skipped.slice(played.length);
+				if (unused.length > 0) {
+					extra.push(
+						`${unused.map((round) => round.name).join(', ')} had no results and are left out.`
+					);
+				}
+			} else {
+				// A playoff that was played but never ranked: the bracket says who got how far, so the
+				// ranking follows (`infer.ts`), for a clean single-elimination bracket only.
+				const gap = played.find((round, i) => !hasResults[i] || !isPlayoffRound(round.name));
+				if (gap) {
+					throw unreadable(
+						gap.name,
+						hasResults[played.indexOf(gap)]
+							? 'it is not a playoff round'
+							: 'it has no results but a later round does'
+					);
+				}
+				const inferred = inferFinalStandings(
+					standings,
+					await Promise.all(
+						played.map(async (round) => ({ name: round.name, matches: await matchesOf(round) }))
+					)
 				);
+				if (!inferred.ok) throw unreadable(first, inferred.reason);
+				standings = inferred.standings;
+				rounds = rounds.slice(0, last + 1 + played.length);
+				extra.push(inferred.summary);
+				const dropped = skipped.slice(played.length);
+				if (dropped.length > 0) {
+					extra.push(
+						`${dropped.map((round) => round.name).join(', ')} had no results and are left out.`
+					);
+				}
 			}
 		}
 	}
@@ -364,7 +395,8 @@ export async function ingestTournament(
 		deckTexts,
 		fallbackDecklists,
 		cards: options.cards,
-		resultsOnly: !hasLists
+		resultsOnly: !hasLists,
+		standingsDerived
 	});
 	return {
 		built,

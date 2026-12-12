@@ -47,6 +47,8 @@ export type BuildInput = {
 	 * written, true or false, so `--check` compares like with like.
 	 */
 	resultsOnly?: boolean;
+	/** The ranking was worked out from the matches (`derive.ts`), not published by Melee. Defaults to false. */
+	standingsDerived?: boolean;
 };
 
 type Row<T extends { $inferInsert: unknown }> = T['$inferInsert'];
@@ -239,7 +241,8 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 			entryFee: input.info.entryFee,
 			registration: input.info.registration,
 			capacity: input.info.capacity,
-			resultsOnly: input.resultsOnly ?? false
+			resultsOnly: input.resultsOnly ?? false,
+			standingsDerived: input.standingsDerived ?? false
 		},
 		rounds: rounds.map((round) => ({
 			tournamentId,

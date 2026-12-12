@@ -551,6 +551,13 @@ export const tournaments = sqliteTable(
 		 * when lists turn up late. Migration 0019.
 		 */
 		resultsOnly: integer('results_only', { mode: 'boolean' }).notNull().default(false),
+		/**
+		 * The organizer never published the last round's standings, so the ranking was **derived** from the matches by
+		 * Melee's own tiebreaks (`derive.ts`), after the same rule had reproduced the last round Melee did publish.
+		 * Shown on the event page. Cleared by `pnpm melee <id> --force` once Melee publishes. `DEFAULT 0` so every
+		 * row written before this existed is, correctly, an event Melee ranked. Migration 0020.
+		 */
+		standingsDerived: integer('standings_derived', { mode: 'boolean' }).notNull().default(false),
 		ingestedAt: integer('ingested_at', { mode: 'timestamp_ms' }).notNull().default(now)
 	},
 	(table) => [

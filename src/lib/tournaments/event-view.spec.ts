@@ -41,6 +41,7 @@ function rowsFor(
 			registration: built.tournament.registration ?? null,
 			capacity: built.tournament.capacity ?? null,
 			resultsOnly: false,
+			standingsDerived: false,
 			ingestedAt: new Date(0)
 		},
 		rounds: built.rounds,

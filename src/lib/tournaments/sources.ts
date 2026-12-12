@@ -71,6 +71,15 @@ export const MeleeStandingSchema = v.object({
 	GameDraws: int,
 	GameCount: int,
 	Team: TeamSchema,
+	/**
+	 * What `derive.ts` needs to rank an event Melee never ranked: its last-resort tiebreak (lowest first) and the
+	 * three tiebreak percentages it publishes, float32. Optional: the ingest never reads them, and a derivation
+	 * that can't find them declines.
+	 */
+	TeamId: v.optional(int),
+	OpponentMatchWinPercentage: v.optional(v.number()),
+	TeamGameWinPercentage: v.optional(v.number()),
+	OpponentGameWinPercentage: v.optional(v.number()),
 	/** Empty for a player who registered no list — or, per swubase, one Melee hasn't surfaced yet. */
 	Decklists: v.array(DecklistRefSchema),
 	FormatId: nonEmpty,

@@ -8,7 +8,8 @@ import { dataset } from '../cards/index.ts';
 import { MeleeClient } from './client.ts';
 import { MeleeSignInError } from './html.ts';
 import { Refusal, SkipEvent, ingestTournament } from './ingest.ts';
-import { ID, fakeClock, fakeMelee, standings, type Fake } from './testing.ts';
+import { standingsAfter } from './derive.ts';
+import { ID, fakeClock, fakeMelee, matches, standings, view, type Fake } from './testing.ts';
 
 function run(fake: Fake = {}, options: { resultsOnly?: boolean } = {}) {
 	const requests: string[] = [];
@@ -136,6 +137,80 @@ describe('an event that is not ready', () => {
 		await expect(run(roundFourUnpublished).ingested).rejects.toThrow(
 			/Round 4 has results but Melee has no standings for it/
 		);
+	});
+
+	describe('a Swiss round that was played but never ranked', () => {
+		type Page = { recordsTotal: number; data: unknown[] };
+		// Melee published through Round 3 (here: what the rule itself gives after three rounds, a ranking the real
+		// Round 4 then changes) and nothing for Round 4, whose matches it holds. What it did publish for Round 4,
+		// in the capture, is what the derivation has to arrive at.
+		const afterThree = () => {
+			const rounds = view.rounds.slice(0, 3).map((round) => ({
+				name: round.name,
+				matches: matches.filter((match) => match.RoundId === round.meleeRoundId)
+			}));
+			const three = standingsAfter(standings, rounds, 1727273);
+			if (!three.ok) throw new Error(three.reason);
+			return three.standings;
+		};
+		const roundFourUnranked = (published: () => unknown[] = afterThree) => ({
+			standings: (page: Page, roundId: number) => {
+				if (roundId === 1727274) return { recordsTotal: 0, data: [] };
+				const data = published();
+				return { recordsTotal: data.length, data };
+			}
+		});
+
+		it('ranks it by Melee’s tiebreaks, writes the event as derived, and says so', async () => {
+			const { built, findings, violations } = await run(roundFourUnranked()).ingested;
+			expect(violations).toEqual([]);
+			expect(built.tournament.standingsDerived).toBe(true);
+			expect(built.rounds.map((round) => round.name)).toEqual([
+				'Round 1',
+				'Round 2',
+				'Round 3',
+				'Round 4'
+			]);
+			expect(built.matches).toHaveLength(28);
+			expect(findings[0]).toMatch(
+				/^Round 4 was played but Melee never published standings for it, so the final ranking is derived from the matches/
+			);
+			// What Melee itself published for Round 4 is the answer.
+			const published = new Map(standings.map((row) => [row.Team.Players[0].ID, row.Rank]));
+			expect(built.standings.map((row) => [row.playerId, row.rank])).toEqual(
+				expect.arrayContaining([...published])
+			);
+			expect(built.standings).toHaveLength(standings.length);
+			expect(built.decks).toHaveLength(13);
+		});
+
+		it('is an ordinary, not-derived event when Melee published every round', async () => {
+			expect((await run().ingested).built.tournament.standingsDerived).toBe(false);
+		});
+
+		it('is refused when what Melee published for the earlier round is not what the rule gives', async () => {
+			const wrong = () =>
+				afterThree().map((row, i) =>
+					i === 0 ? { ...row, Rank: 2 } : i === 1 ? { ...row, Rank: 1 } : row
+				);
+			await expect(run(roundFourUnranked(wrong)).ingested).rejects.toThrow(
+				/Round 4 has results but Melee has no standings for it.*doesn't reproduce Round 3/
+			);
+		});
+
+		it('is refused when the last round has a match nobody reported', async () => {
+			const unreported = {
+				...roundFourUnranked(),
+				matches: (page: Page, round: number) => {
+					if (round !== 4) return page;
+					const data = structuredClone(page.data) as { HasResult: boolean; ResultString: null }[];
+					data[0].HasResult = false;
+					data[0].ResultString = null;
+					return { recordsTotal: data.length, data };
+				}
+			};
+			await expect(run(unreported).ingested).rejects.toThrow(/Round 4 has a match with no result/);
+		});
 	});
 
 	describe('a playoff that was played but never ranked', () => {

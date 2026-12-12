@@ -84,6 +84,8 @@ export type EventView = {
 	deckCount: number;
 	/** Kept for its results alone: nobody published a list, so there are no decks to show (`tournaments.results_only`). */
 	resultsOnly: boolean;
+	/** Melee never published the last round's standings; the ranking was derived from the matches (`tournaments.standings_derived`). */
+	standingsDerived: boolean;
 	/** Decided from the name by `kind.ts` when ingested; see `tournaments.kind`. */
 	kind: EventKind;
 	/** From Melee's page header; each null when it couldn't be read. */
@@ -173,6 +175,7 @@ export function buildEventView(rows: EventRows): EventView {
 		playerCount: tournament.playerCount,
 		deckCount: standingViews.filter((s) => s.deck).length,
 		resultsOnly: rows.tournament.resultsOnly,
+		standingsDerived: rows.tournament.standingsDerived,
 		kind: tournament.kind,
 		venue: tournament.venue,
 		tournamentType: tournament.tournamentType,

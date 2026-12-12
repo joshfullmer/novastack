@@ -392,6 +392,27 @@ describe('--promote: local rows copied to another database', () => {
 	});
 });
 
+describe('an event whose ranking was derived, not published', () => {
+	const derived = () => build({ standingsDerived: true });
+
+	it('writes the mark, and an ordinary event is not marked', () => {
+		const db = migrated();
+		for (const statement of writeStatements(derived())) db.exec(statement);
+		expect(db.prepare('SELECT standings_derived d FROM tournaments').get()).toEqual({ d: 1 });
+		const other = migrated();
+		for (const statement of writeStatements(build())) other.exec(statement);
+		expect(other.prepare('SELECT standings_derived d FROM tournaments').get()).toEqual({ d: 0 });
+	});
+
+	it('is replaced whole, and the mark cleared, when Melee publishes and it is written again', () => {
+		const db = migrated();
+		for (const statement of writeStatements(derived())) db.exec(statement);
+		for (const statement of writeStatements(build())) db.exec(statement);
+		expect(db.prepare('SELECT standings_derived d FROM tournaments').get()).toEqual({ d: 0 });
+		expect(count(db, 'tournaments')).toBe(1);
+	});
+});
+
 describe('an event kept for its results alone (tickets 13, 15)', () => {
 	it('writes the mark, its standings and its matches, and no decks', () => {
 		const db = migrated();
