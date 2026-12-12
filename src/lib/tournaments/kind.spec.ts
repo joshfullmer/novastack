@@ -52,20 +52,31 @@ describe('eventKind', () => {
 		expect(eventKind('Regionality Studies')).toBe('Other');
 	});
 
-	it('takes the EOR main event and nothing else under that banner', () => {
+	it('takes the EOR main event as the Regional, and every other event under that banner as a side event', () => {
 		for (const name of [
 			'EOR Chicago - Goro Takemura Open (1/4)',
 			'EOR Chicago - Afterlife Mixer Sealed (2/4)',
 			'EOR Chicago - Nova Win-A-Box (3/3)',
 			'EOR Chicago - 3v3 Chooms Teams (1/2)',
 			'EOR Chicago - STREETKID Badge (Attendee Entry)',
+			'Edgerunner Open Chicago - Flatlined Revival (1/2)'
+		]) {
+			expect(eventKind(name), name).toBe('Regional Side Event');
+		}
+	});
+
+	it('leaves another organizer’s "Main Event" and look-alikes alone', () => {
+		for (const name of [
 			'Main Event at the Game Shop',
 			'Major Leagues Hobby Night',
 			'EOREO Main Event'
 		]) {
 			expect(eventKind(name), name).toBe('Other');
 		}
-		expect(eventKind('Prereleased Cards Swap')).toBe('Other');
+	});
+
+	it('does not let a Brawl or Showdown in the name pull a side event out of its weekend', () => {
+		expect(eventKind('EOR Chicago - Side Brawl')).toBe('Regional Side Event');
 	});
 
 	it('is Other for a name no rule matches, rather than a guess', () => {
@@ -74,8 +85,15 @@ describe('eventKind', () => {
 	});
 
 	it('only ever returns a declared kind, and declares them in the owner’s order', () => {
-		expect(EVENT_KINDS).toEqual(['Regional', 'Showdown', 'Brawl', 'Prerelease', 'Other']);
-		for (const name of ['Showdown', 'Regional', 'Brawl', 'Prerelease', 'x']) {
+		expect(EVENT_KINDS).toEqual([
+			'Regional',
+			'Regional Side Event',
+			'Showdown',
+			'Brawl',
+			'Prerelease',
+			'Other'
+		]);
+		for (const name of ['Showdown', 'Regional', 'EOR Chicago - x', 'Brawl', 'Prerelease', 'x']) {
 			expect(EVENT_KINDS).toContain(eventKind(name));
 		}
 	});
@@ -104,7 +122,7 @@ describe('choosing several kinds', () => {
 	});
 
 	it('names "this one and bigger" for a quick choice', () => {
-		expect(kindsAtLeast('Showdown')).toEqual(['Regional', 'Showdown']);
+		expect(kindsAtLeast('Showdown')).toEqual(['Regional', 'Regional Side Event', 'Showdown']);
 		expect(kindsAtLeast('Regional')).toEqual(['Regional']);
 		expect(kindsAtLeast('Other')).toEqual([...EVENT_KINDS]);
 	});
