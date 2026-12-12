@@ -29,6 +29,12 @@ export type Args = {
 	 * old, as results-only if no list is found.
 	 */
 	resultsOnly: boolean;
+	/**
+	 * With `--pending`: the ids whose 3-day window has **lapsed** while they waited on standings the organizer never
+	 * published and which no run has yet tried to rank from the matches (`derive.ts`). Newest first. A run that
+	 * finds the rule doesn't hold for one records why, and it is not selected again.
+	 */
+	derive: boolean;
 	/** Show the remembered ids and why each is waiting; touches no database and no network. */
 	list: boolean;
 	/** Stop remembering the ids given. */
@@ -67,6 +73,10 @@ export const USAGE = `usage: pnpm melee <id> [id …] [--force] [--check] [--rem
        pnpm melee --pending --results-only [--remote [--yes]]
                                                    keep the events whose wait for lists has run out, for their
                                                    results (standings, rounds, matches; no decks)
+       pnpm melee --pending --derive [--max-requests N] [--remote [--yes]]
+                                                   rank, from their matches, the lapsed events whose organizer never
+                                                   published final standings (each one only if the rule first
+                                                   reproduces the last round Melee did publish)
        pnpm melee <id> --results-only              the same for one event, if it still shows no list
        pnpm melee --discover [--search words] [--name word …] [--pages N | --deep] [--min-players N] [--since YYYY-MM-DD]
                   [--ingest [--check] [--remote [--yes]]]
@@ -93,6 +103,7 @@ export function parseCli(argv: readonly string[]): Args {
 			pending: { type: 'boolean', default: false },
 			now: { type: 'boolean', default: false },
 			'results-only': { type: 'boolean', default: false },
+			derive: { type: 'boolean', default: false },
 			list: { type: 'boolean', default: false },
 			forget: { type: 'boolean', default: false },
 			discover: { type: 'boolean', default: false },
@@ -207,6 +218,12 @@ export function parseCli(argv: readonly string[]): Args {
 		throw new Error('--list and --forget take no other flags.');
 	}
 	if (values.now && !pending) throw new Error('--now only goes with --pending.');
+	if (values.derive && !pending) throw new Error('--derive only goes with --pending.');
+	if (values.derive && (values.now || values['results-only'])) {
+		throw new Error(
+			'--derive is for events past their wait, which --now (inside it) and --results-only (a different rescue) are not.'
+		);
+	}
 	if (values['results-only'] && (reparse || promote || list || forget || discover)) {
 		throw new Error('--results-only goes with event ids or --pending.');
 	}
@@ -247,6 +264,7 @@ export function parseCli(argv: readonly string[]): Args {
 		pending,
 		now: values.now,
 		resultsOnly: values['results-only'],
+		derive: values.derive,
 		list,
 		forget,
 		discover,

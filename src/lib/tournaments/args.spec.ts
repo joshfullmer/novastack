@@ -11,6 +11,7 @@ describe('pnpm melee arguments', () => {
 			force: false,
 			reparse: false,
 			resultsOnly: false,
+			derive: false,
 			promote: false,
 			pending: false,
 			now: false,
@@ -180,6 +181,25 @@ describe('pnpm melee arguments', () => {
 		expect(() => parseCli(['--discover', '--deep', '--pages', '5'])).toThrow(/takes no --pages/);
 		expect(() => parseCli(['5', '--deep'])).toThrow(/only go with --discover/);
 		expect(() => parseCli(['--discover', '--min-players', 'many'])).toThrow(/--min-players wants/);
+	});
+});
+
+describe('--derive', () => {
+	it('goes with --pending alone', () => {
+		expect(parseCli(['--pending', '--derive', '--max-requests', '500']).derive).toBe(true);
+		expect(parseCli(['--pending']).derive).toBe(false);
+	});
+
+	it('refuses everything it means nothing to', () => {
+		for (const argv of [
+			['--derive'],
+			['485070', '--derive'],
+			['--discover', '--derive'],
+			['--pending', '--derive', '--now'],
+			['--pending', '--derive', '--results-only']
+		]) {
+			expect(() => parseCli(argv), argv.join(' ')).toThrow();
+		}
 	});
 });
 

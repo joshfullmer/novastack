@@ -103,6 +103,12 @@ const say = (line = '') => console.log(line);
 const NOT_ENDED = /, not Ended\./;
 /** The refusal for an event no player has a list for: the ones `--results-only` keeps once their wait has run out. */
 const NO_LISTS = /has no decklists/;
+/**
+ * The refusal for a Swiss round that was played but never ranked, **before** a run tried to rank it from the matches
+ * (`derive.ts`): the ones `--derive` picks. A run that tried and failed leaves a different reason, so it isn't retried.
+ */
+const NOT_YET_DERIVED =
+	/has results but Melee has no standings for it.*\(it is not a playoff round\)/;
 
 /** Ids that weren't ready, remembered between runs so they are only ever looked up once. */
 const PENDING_PATH = process.env.MELEE_PENDING ?? path.join('scripts', 'melee-pending.json');
@@ -606,6 +612,22 @@ async function main(): Promise<number> {
 			)
 		);
 		if (ids.length === 0) return 0;
+	} else if (args.pending && args.derive) {
+		// Past their wait, so otherwise never retried, and not yet tried with the tiebreak rule. Newest first: a run
+		// stops at its request budget, and a recent event is the one a player looks for.
+		ids = lapsed(waiting, now)
+			.filter((id) => NOT_YET_DERIVED.test(waiting[String(id)].reason))
+			.sort(
+				(a, b) =>
+					(waiting[String(b)].startedAt ?? '').localeCompare(waiting[String(a)].startedAt ?? '') ||
+					b - a
+			);
+		say(
+			paint.dim(
+				`${ids.length} events past their wait for standings, to rank from their matches (newest first, up to the request budget)`
+			)
+		);
+		if (ids.length === 0) return 0;
 	} else if (args.pending) {
 		const { total, due, resting, upcoming, gaveUp } = tally(waiting, now, rest);
 		say(
@@ -755,6 +777,9 @@ async function main(): Promise<number> {
 					paint.dim(
 						`\n  ${standings.length} standings · ${matches.length} matches · ${decks.length} decks` +
 							(tournament.resultsOnly ? ' · kept for its results (no lists)' : '') +
+							(tournament.standingsDerived
+								? ' · ranking derived from the matches (not published)'
+								: '') +
 							(notes.zeroRecordPlayers.length
 								? ` · ${notes.zeroRecordPlayers.length} played nothing`
 								: '')

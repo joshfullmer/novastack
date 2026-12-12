@@ -62,6 +62,28 @@ pnpm melee:discover --max-requests 3000   # ingest them (local, then production)
 Each event with lists costs about 20 requests; the default budget of 600 is about 25 events a run, which the scheduled job
 works off at ~100 a day. Rerun the last command to go faster, or let the schedule do it.
 
+### Events whose organizer never published the last round's standings
+
+Some organizers play every Swiss round and never publish (or complete) the last one. Melee then has matches and no
+ranking, and the event used to wait out its 3 days and be given up on. `src/lib/tournaments/derive.ts` ranks it from the
+matches by Melee's own tiebreaks (points, opponents' match win %, game win %, opponents' game win %, team id) and the
+event page says so (`tournaments.standings_derived`, migration 0020). **It only does so after the same rule has
+reproduced the last round Melee did publish, rank for rank and record for record**; otherwise the event stays refused,
+with the reason. Swiss only: a top cut is `infer.ts`'s, and an event with both is declined. A real publication replaces
+a derived ranking with `pnpm melee <id> --force`.
+
+New events need nothing: the scheduled `melee:pending` derives them while they are inside their window. The backlog
+that lapsed before this existed is a one-off:
+
+```sh
+pnpm melee --pending --derive --max-requests 3000          # local only first; ~14 requests an event, newest first
+pnpm melee --pending --derive --max-requests 3000 --remote # then production (local is written first)
+```
+
+It selects lapsed entries refused for "has results but Melee has no standings" that no run has tried with the rule yet; a
+run that tries leaves a new reason (declined: the rule didn't reproduce, a match has no result; or, once ranked, the usual
+"has no decklists"), so a rerun carries on instead of repeating itself. Run `--check` on a few ids before `--remote`.
+
 ### Checking the schedule is working
 
 `pnpm melee:status` (exit 0 healthy) for whether it ran; `pnpm melee:events` for whether it kept up (missing trending to 0 and the
