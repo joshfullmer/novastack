@@ -18296,8 +18296,14 @@
 		"526510": {"name":"11/12/26","date":"2026-12-11","players":4,"organizer":"EmpireGames"},
 		"526564": {"name":"EOR Chicago - On-Demand Pod clone clone clone clone clone clone clone clone","date":"2026-12-11","players":8,"organizer":"WeirdCo Organized Play"},
 		"526765": {"name":"The Dragon Chamber Games","date":"2026-12-11","players":4,"organizer":"The Dragon Chamber Games"},
+		"526795": {"name":"Night city brawl","date":"2026-12-11","players":5,"organizer":"Fazpack Ltd"},
 		"526797": {"name":"Casual Play","date":"2026-12-11","players":7,"organizer":"Pop & Pup Toy Shop"},
 		"526806": {"name":"Brawlmayer 2","date":"2026-12-11","players":4,"organizer":"Ratmayer Boardgame Caffee & Bar"},
-		"526814": {"name":"Cybepunk TCG Night city brawl","date":"2026-12-11","players":7,"organizer":"Geekiam Collectables"}
+		"526812": {"name":"Night City Brawl 12/11","date":"2026-12-11","players":6,"organizer":"Ludotrotter Metz"},
+		"526814": {"name":"Cybepunk TCG Night city brawl","date":"2026-12-11","players":7,"organizer":"Geekiam Collectables"},
+		"526853": {"name":"Torneo del Venerdì","date":"2026-12-11","players":4,"organizer":"Livello 10"},
+		"526860": {"name":"Cyberpunk Weekly Brawl","date":"2026-12-11","players":10,"organizer":"Shuffle Board Game Cafe"},
+		"526980": {"name":"Cyberpunk Weekly","date":"2026-12-11","players":3,"organizer":"Cardboard Memories Inc."},
+		"527034": {"name":"friday night brawl","date":"2026-12-12","players":3,"organizer":"Nic's Naks & Games"}
 	}
 }
