@@ -59,6 +59,12 @@ pnpm melee:events                     # how many are missing, by month
 pnpm melee:discover --max-requests 3000   # ingest them (local, then production), ~140 events a run; repeat until 0
 ```
 
+**Local ahead of production.** `--remote` writes both databases, so an event ingested locally only (a backfill, a derived
+ranking, a `--results-only` keep) is still "missing" from production. `melee:discover` and `melee:pending` **copy** such
+an event from local (`copy.ts`, the same rows `--promote` writes): no request to Melee, so no budget spent and no refusal
+for lack of lists. If production lacks a migration the copy needs, the run stops on the first event and says which
+column. The reverse never happens: an event only production holds is fetched into local.
+
 Each event with lists costs about 20 requests; the default budget of 600 is about 25 events a run, which the scheduled job
 works off at ~100 a day. Rerun the last command to go faster, or let the schedule do it.
 

@@ -49,9 +49,11 @@ import {
 	walk,
 	type Found
 } from '../src/lib/tournaments/discover.ts';
+import { copyPlan } from '../src/lib/tournaments/copy.ts';
 import { Refusal, SkipEvent, ingestTournament } from '../src/lib/tournaments/ingest.ts';
 import {
 	OWNED_TABLES,
+	type EventRows,
 	batchPlayersQuery,
 	batchQueries,
 	diffAgainstStored,
@@ -131,6 +133,9 @@ async function loadSkipped(): Promise<Skipped> {
 	});
 	return parseSkipped(text);
 }
+
+/** Events whose rows are read from local at once when copying them to production. */
+const COPY_BATCH = 25;
 
 /** SQLite refuses one statement past a size (`SQLITE_TOOBIG`); a backfill asks about thousands of ids. */
 const ID_BATCH = 500;
@@ -700,6 +705,42 @@ async function main(): Promise<number> {
 		])
 	);
 
+	// An event local holds and production lacks is copied, not fetched (`copy.ts`). Rows are read from local a few
+	// events at a time: a `wrangler` process per table is the cost, so one event at a time would be slower than Melee.
+	const copyable = (id: number) =>
+		copyPlan(targets, (target) => stored.get(target)?.has(id) ?? false);
+	const copying = ids.filter((id) => copyable(id));
+	const copied = new Map<number, ReturnType<typeof readEvents>>();
+	const rowsToCopy = (from: Target, id: number) => {
+		if (!copied.has(id)) {
+			const batch = copying.slice(copying.indexOf(id), copying.indexOf(id) + COPY_BATCH);
+			const rows = readEvents(from, batch);
+			for (const each of batch) copied.set(each, rows);
+		}
+		const rows = copied.get(id)!;
+		copied.delete(id);
+		return { mine: rows.events.get(id), players: rows.players };
+	};
+
+	// A copy carries every column local has. If production hasn't had a migration yet, each insert would fail one
+	// `wrangler` call at a time, so the first event says so and the run stops.
+	const columns = new Map<string, Set<string>>();
+	const lackedBy = (target: Target, rows: EventRows) => {
+		const lacking: string[] = [];
+		for (const table of OWNED_TABLES) {
+			if (rows[table].length === 0) continue;
+			const key = `${target.remote}:${table}`;
+			if (!columns.has(key)) {
+				const info = select(target, `PRAGMA table_info(${table})`);
+				columns.set(key, new Set(info.map((row) => String(row.name))));
+			}
+			for (const column of Object.keys(rows[table][0])) {
+				if (!columns.get(key)!.has(column)) lacking.push(`${table}.${column}`);
+			}
+		}
+		return lacking;
+	};
+
 	// What becomes of an event that isn't written; under `--check` nothing does, so it says so.
 	const outcome = (action: string) =>
 		args.check ? `${action} (--check: nothing recorded)` : action;
@@ -728,6 +769,52 @@ async function main(): Promise<number> {
 		if (wanting.length === 0) {
 			await settle(forget(waiting, [id]));
 			continue;
+		}
+		const copy = copyable(id);
+		if (copy) {
+			const { mine, players } = rowsToCopy(copy.from, id);
+			// Nothing to copy from if local's rows are gone (it was deleted since the list was read): fetch instead.
+			if (mine && mine.tournaments.length > 0) {
+				const lacking = copy.into.flatMap((target) => lackedBy(target, mine));
+				if (lacking.length > 0) {
+					say(
+						paint.remove(
+							`  ✗ production lacks ${[...new Set(lacking)].join(', ')}: apply the pending migrations ` +
+								'(`wrangler d1 migrations apply DB --remote`), then run again.'
+						)
+					);
+					return 2;
+				}
+				const statements = promoteStatements(id, mine, players);
+				const name = String(mine.tournaments[0].name ?? id);
+				say(`  ${name}` + paint.dim('\n  copied from the local database; no request to melee.gg'));
+				let written = true;
+				for (const target of copy.into) {
+					try {
+						if (!(await approved(target, `${name}: ${statements.length} statements.`, args.yes))) {
+							written = false;
+							raise(2);
+							continue;
+						}
+						await runFile(target, toFile(statements));
+						say(
+							paint.ok(`  ✓ written to the ${targetName(target)} database`) +
+								paint.dim(` (${statements.length} statements)`)
+						);
+					} catch (error) {
+						say(
+							paint.remove(
+								`  ✗ ${targetName(target)}: ${error instanceof Error ? error.message : String(error)}`
+							)
+						);
+						written = false;
+						raise(2);
+					}
+				}
+				if (written) await settle(forget(waiting, [id]));
+				else say(paint.dim('  → not recorded; a rerun tries it again'));
+				continue;
+			}
 		}
 		try {
 			const { built, violations, findings } = await ingestTournament(client, id, {
