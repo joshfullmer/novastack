@@ -3619,6 +3619,64 @@
 			"tournamentLegal": true
 		},
 		{
+			"cardType": "Unit",
+			"classifications": [
+				"Maine's Crew",
+				"Merc"
+			],
+			"color": "Green",
+			"cost": 5,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [
+				"Play",
+				"Blocker"
+			],
+			"name": "Dorio Gunnarsdóttir: Cold Steel",
+			"power": 5,
+			"printings": [
+				{
+					"artist": "Twisted Hand Studio",
+					"collectorNumber": "083",
+					"id": "47756555-bc86-4cc6-8bbc-b5c2fde17fc6",
+					"key": "MS02-BUR-083",
+					"locale": "en",
+					"rarity": "Rare",
+					"revealedAt": "2026-12-13",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/47756555-bc86-4cc6-8bbc-b5c2fde17fc6/render-8f904a7e-a79b-42e2-8283-8a541c6bb1a1.webp",
+					"thumbhash": "FeiNDAIPiPhnWHeFl3r2DYWDgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 2,
+			"rawRulesText": "{Play} If a Rival controls at least 2 more Gigs than you, defeat a spent rival Unit with power equal to a rival Gig.\n{Blocker}",
+			"rulesText": [
+				[
+					{
+						"keyword": "Play",
+						"kind": "keyword",
+						"text": "{Play}"
+					},
+					{
+						"kind": "text",
+						"text": " If a Rival controls at least 2 more Gigs than you, defeat a spent rival Unit with power equal to a rival Gig."
+					}
+				],
+				[
+					{
+						"keyword": "Blocker",
+						"kind": "keyword",
+						"text": "{Blocker}"
+					}
+				]
+			],
+			"slug": "dorio-gunnarsdo-ttir-cold-steel",
+			"subtitle": "Cold Steel",
+			"tournamentLegal": false
+		},
+		{
 			"cardType": "Legend",
 			"classifications": [
 				"Ganger",
@@ -5045,6 +5103,75 @@
 			"slug": "gilded-mato-n",
 			"subtitle": null,
 			"tournamentLegal": true
+		},
+		{
+			"cardType": "Unit",
+			"classifications": [
+				"Medtech"
+			],
+			"color": "Yellow",
+			"cost": 2,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [
+				"Defeated",
+				"Adrenaline"
+			],
+			"name": "Gloria Martinez: On the Clock",
+			"power": 0,
+			"printings": [
+				{
+					"artist": "Dardo Studios",
+					"collectorNumber": "043",
+					"id": "9b3e0f37-d284-4cef-9f13-c1c641db088d",
+					"key": "MS02-BUR-043",
+					"locale": "en",
+					"rarity": "Uncommon",
+					"revealedAt": "2026-12-13",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/9b3e0f37-d284-4cef-9f13-c1c641db088d/render-469b63ff-1b0c-4311-b920-d053b81abddd.webp",
+					"thumbhash": "zgeGFAAPBcdViqfBcgrXX2KLgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 2,
+			"rawRulesText": "When you reveal a Gear to sell it, give another friendly Unit +2 power this turn.\n{Defeated} Give another Unit with cost 3 or less {Adrenaline} this turn. (A Unit with Adrenaline can attack the turn it's played.)",
+			"rulesText": [
+				[
+					{
+						"kind": "text",
+						"text": "When you reveal a Gear to sell it, give another friendly Unit +2 power this turn."
+					}
+				],
+				[
+					{
+						"keyword": "Defeated",
+						"kind": "keyword",
+						"text": "{Defeated}"
+					},
+					{
+						"kind": "text",
+						"text": " Give another Unit with cost 3 or less "
+					},
+					{
+						"keyword": "Adrenaline",
+						"kind": "keyword",
+						"text": "{Adrenaline}"
+					},
+					{
+						"kind": "text",
+						"text": " this turn. "
+					},
+					{
+						"kind": "reminder",
+						"text": "(A Unit with Adrenaline can attack the turn it's played.)"
+					}
+				]
+			],
+			"slug": "gloria-martinez-on-the-clock",
+			"subtitle": "On the Clock",
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Gear",
@@ -8528,6 +8655,66 @@
 			"slug": "lizzy-wizzy-delicate-weapon",
 			"subtitle": "Delicate Weapon",
 			"tournamentLegal": true
+		},
+		{
+			"cardType": "Unit",
+			"classifications": [
+				"Arasaka",
+				"Netrunner"
+			],
+			"color": "Blue",
+			"cost": 2,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [
+				"Spend"
+			],
+			"name": "Lucyna Kushinada: Arasaka Prodigy",
+			"power": 1,
+			"printings": [
+				{
+					"artist": "TOPDOG Entertainment",
+					"collectorNumber": "126",
+					"id": "bff3a9c8-2b3b-4392-afa9-36bf3e6a4200",
+					"key": "MS02-BUR-126",
+					"locale": "en",
+					"rarity": "Common",
+					"revealedAt": "2026-12-13",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/bff3a9c8-2b3b-4392-afa9-36bf3e6a4200/render-0ebc54ed-659d-45de-aa28-10c68ed3ace5.webp",
+					"thumbhash": "0weKBAQPSZdoCJeF94IXOp+EgHB4CAiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 1,
+			"rawRulesText": "This Unit can't attack.\n{Spend} [BREACH] If you do, draw 1. Then, discard 1. (This Unit steals a Gig with value equal to its power.)",
+			"rulesText": [
+				[
+					{
+						"kind": "text",
+						"text": "This Unit can't attack."
+					}
+				],
+				[
+					{
+						"keyword": "Spend",
+						"kind": "keyword",
+						"text": "{Spend}"
+					},
+					{
+						"kind": "text",
+						"text": " [BREACH] If you do, draw 1. Then, discard 1. "
+					},
+					{
+						"kind": "reminder",
+						"text": "(This Unit steals a Gig with value equal to its power.)"
+					}
+				]
+			],
+			"slug": "lucyna-kushinada-arasaka-prodigy",
+			"subtitle": "Arasaka Prodigy",
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Legend",
@@ -12686,6 +12873,67 @@
 			"slug": "pyramid-song",
 			"subtitle": null,
 			"tournamentLegal": true
+		},
+		{
+			"cardType": "Unit",
+			"classifications": [
+				"Maine's Crew",
+				"Merc"
+			],
+			"color": "Red",
+			"cost": 3,
+			"eddiable": false,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "Rebecca: Guns and Giggles",
+			"power": 4,
+			"printings": [
+				{
+					"artist": "Pandart Studio",
+					"collectorNumber": "017",
+					"id": "6b360e67-f215-4f28-8532-c190bee07c70",
+					"key": "MS02-BUR-017",
+					"locale": "en",
+					"rarity": "Rare",
+					"revealedAt": "2026-12-13",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/6b360e67-f215-4f28-8532-c190bee07c70/render-3d9c33a1-1de7-499a-beda-47ad97ccf443.webp",
+					"thumbhash": "zkiGDAQPrIWnCaWDmJwH+4aLgYGICBiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 2,
+			"rawRulesText": "[CHROME 2] When this Unit wins a fight, you may discard a MAINE'S CREW or WEAPON card to ready this Unit.",
+			"rulesText": [
+				[
+					{
+						"kind": "text",
+						"text": "[CHROME 2] When this Unit wins a fight, you may discard a "
+					},
+					{
+						"classification": "Maine's Crew",
+						"kind": "classification",
+						"text": "MAINE'S CREW"
+					},
+					{
+						"kind": "text",
+						"text": " or "
+					},
+					{
+						"classification": "Weapon",
+						"kind": "classification",
+						"text": "WEAPON"
+					},
+					{
+						"kind": "text",
+						"text": " card to ready this Unit."
+					}
+				]
+			],
+			"slug": "rebecca-guns-and-giggles",
+			"subtitle": "Guns and Giggles",
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Legend",
@@ -19448,7 +19696,7 @@
 			"sortOrder": 2500
 		}
 	],
-	"generatedAt": "2026-12-11T18:04:53.892Z",
+	"generatedAt": "2026-12-13T22:41:29.266Z",
 	"ramPerLegend": 2,
 	"sets": [
 		{
@@ -19467,7 +19715,7 @@
 		},
 		{
 			"announcement": "https://cyberpunktcg.com/blog/set-2-announcement",
-			"cardCount": 2,
+			"cardCount": 6,
 			"category": "MS02",
 			"cycle": null,
 			"id": "MS02-BUR",
@@ -19475,7 +19723,7 @@
 			"name": "Edgerunners: Burn Bright",
 			"parentId": null,
 			"printed": "MS02 - BUR",
-			"printingCount": 2,
+			"printingCount": 6,
 			"releaseWindow": "Spring 2027",
 			"setCode": "BUR"
 		},
@@ -19649,8 +19897,8 @@
 		}
 	],
 	"stats": {
-		"cards": 156,
-		"printings": 869,
+		"cards": 160,
+		"printings": 873,
 		"sets": 2
 	}
 }
