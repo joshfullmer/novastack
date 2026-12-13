@@ -6619,6 +6619,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:52:49.477Z"
 	},
+	"462058": {
+		"name": "Tier 1 Games Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:22.083Z"
+	},
 	"462086": {
 		"name": "Cyberpunk TCG Beta Event",
 		"format": "Sealed",
@@ -7078,6 +7083,11 @@
 		"name": "Cyberpunk TCG Beta Event",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T12:33:09.666Z"
+	},
+	"462917": {
+		"name": "Cyberpunk TCG: Night City Brawl @ TCG Sphere",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:23.074Z"
 	},
 	"462923": {
 		"name": "Venice Sports Cyberpunk Beta Event",
@@ -9829,6 +9839,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T12:30:37.677Z"
 	},
+	"469943": {
+		"name": "Thursday Night Throwdowns at CHG Concord",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:24.080Z"
+	},
 	"469952": {
 		"name": "Cyberpunk Beta Event Redux",
 		"format": "Sealed",
@@ -9853,6 +9868,11 @@
 		"name": "Cyberpunk Beta event at Turn Order Games",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:26:05.027Z"
+	},
+	"470015": {
+		"name": "Cyberpunk Weekly Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:24.580Z"
 	},
 	"470020": {
 		"name": "Cyberpunk Beta event at Turn Order Games",
@@ -10013,6 +10033,11 @@
 		"name": "Weekend Wizards Cyberpunk TCG Beta Event",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:22:34.403Z"
+	},
+	"471072": {
+		"name": "Cyberpunk TCG Weekly Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:25.082Z"
 	},
 	"471086": {
 		"name": "Cyber Punk Welcome to Night City Pre-Release",
@@ -11494,6 +11519,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"475030": {
+		"name": "CyberPunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:25.593Z"
+	},
 	"475034": {
 		"name": "Cyberpunk TCG Prerelease",
 		"format": "Sealed",
@@ -11798,6 +11828,11 @@
 		"name": "Welcome to Kelpie City - WTNC Pre-Release",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T19:11:52.529Z"
+	},
+	"475797": {
+		"name": "Zombie Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:26.104Z"
 	},
 	"475810": {
 		"name": "Norton TCG - Cyberpunk Pre-Release",
@@ -16549,6 +16584,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T09:03:41.331Z"
 	},
+	"491997": {
+		"name": "Cyberpunk TCG Thursday Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:28.081Z"
+	},
 	"492026": {
 		"name": "Gambit Games Cyberpunk Night City Prerelease!",
 		"format": "Sealed",
@@ -17028,6 +17068,11 @@
 		"name": "Tournoi Avant Première Cyberpunk",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T18:10:41.360Z"
+	},
+	"494091": {
+		"name": "Night City Brawl @ Labyrinth Den Bosch",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:28.589Z"
 	},
 	"494097": {
 		"name": "Night City Brawl @ Labyrinth Den Bosch",
@@ -17699,6 +17744,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"497217": {
+		"name": "Night City Brawl - 11.12.26 - GameON Athens",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:30.588Z"
+	},
 	"497221": {
 		"name": "RHS Pre Release",
 		"format": "Sealed",
@@ -17759,6 +17809,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"497608": {
+		"name": "Good Games Top Ryde - Cyberpunk TCG Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:31.589Z"
+	},
 	"497651": {
 		"name": "Prerelease Event",
 		"format": "Sealed",
@@ -17818,6 +17873,11 @@
 		"name": "Cyberpunk Pre-Release! ",
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T17:56:01.583Z"
+	},
+	"498687": {
+		"name": "Night City Brawl Thursdays",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:32.093Z"
 	},
 	"498800": {
 		"name": "Never Too Late Welcome to Night City Prerelease",
@@ -17979,6 +18039,16 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T17:51:13.531Z"
 	},
+	"500208": {
+		"name": "Trove Casual Cyber Punk Weekly",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:34.095Z"
+	},
+	"500220": {
+		"name": "Trove Casual Cyber Punk Weekly",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:34.597Z"
+	},
 	"500316": {
 		"name": "Strictly Singles Pre-Release",
 		"format": "Sealed",
@@ -17993,6 +18063,11 @@
 		"name": "CGS Night City Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"500394": {
+		"name": "CGS Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:35.099Z"
 	},
 	"500416": {
 		"name": "Cardtropolis TCG Cyberpunk Night City Brawl",
@@ -18159,10 +18234,20 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T17:45:31.945Z"
 	},
+	"502273": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:35.610Z"
+	},
 	"502479": {
 		"name": "Cyberpunk Topdeck Showdown",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"502512": {
+		"name": "Tavern Store Tournament",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:36.095Z"
 	},
 	"502552": {
 		"name": "Black Castle Gamez - Cyberpunk TCG - Weekly League",
@@ -18203,6 +18288,11 @@
 		"name": "Cyberpunk Friday Nights",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"503095": {
+		"name": "Cyberpunk Friday Nights",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:54.130Z"
 	},
 	"503111": {
 		"name": "Unified cards prerelease ",
@@ -18274,6 +18364,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"504081": {
+		"name": "Cyberpunk TCG Weekly Tournament",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:36.593Z"
+	},
 	"504084": {
 		"name": "Cyberpunk Retail Prerelease",
 		"format": "Sealed",
@@ -18319,6 +18414,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"505179": {
+		"name": "Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:37.097Z"
+	},
 	"505217": {
 		"name": "Wirth Collecting Night City Brawl Weekly Tournament",
 		"format": "Canceled",
@@ -18344,6 +18444,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T02:17:54.904Z"
 	},
+	"505551": {
+		"name": "Cyberpunk at the Garrison",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:37.596Z"
+	},
 	"505585": {
 		"name": "SOC Weekly Brawl",
 		"format": "Canceled",
@@ -18353,6 +18458,11 @@
 		"name": "Cyberpunk TCG: Welcome to Night CIty - Post-Release",
 		"format": "Sealed",
 		"skippedAt": "2026-11-24T23:43:01.127Z"
+	},
+	"505882": {
+		"name": "Night City Brawl im Utopia Store",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:38.098Z"
 	},
 	"505925": {
 		"name": "Scéllé \"Welcome to NC\" Après-première ",
@@ -18489,6 +18599,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"508371": {
+		"name": "Enders Games Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:39.098Z"
+	},
 	"508418": {
 		"name": "Cyberpunk Sealed Battle - B1 Mall",
 		"format": "Sealed",
@@ -18538,6 +18653,11 @@
 		"name": "Beta CyberPunk",
 		"format": "Sealed",
 		"skippedAt": "2026-11-30T20:00:34.740Z"
+	},
+	"508900": {
+		"name": "N1ght C1ty BR4WL",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:39.600Z"
 	},
 	"508959": {
 		"name": "cyberpunk Night City Brawl clone",
@@ -18614,6 +18734,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-11T20:40:25.074Z"
 	},
+	"511011": {
+		"name": "11.12 GiK Tarnów Cyberpunk Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:41.611Z"
+	},
 	"511015": {
 		"name": "PRE RELEASE BETA CYBERPUNK TCG - TABLETOP GAMES SOROCABA",
 		"format": "Sealed",
@@ -18684,6 +18809,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-25T20:07:24.915Z"
 	},
+	"511828": {
+		"name": "Arkham Cyberpunk Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:42.106Z"
+	},
 	"511841": {
 		"name": "Dungeon's Gate Cyberpunk TCG Night City Brawl | Saturday, November 28, 6:30 PM",
 		"format": "Sealed",
@@ -18698,6 +18828,11 @@
 		"name": "Cyberpunk in the Square",
 		"format": "Sealed",
 		"skippedAt": "2026-11-26T21:49:15.841Z"
+	},
+	"511910": {
+		"name": "Weekly Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:42.606Z"
 	},
 	"512006": {
 		"name": "Night City Brawl at NG GH",
@@ -18729,10 +18864,20 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"512446": {
+		"name": "Cyberpunk Weekly Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:43.615Z"
+	},
 	"512449": {
 		"name": "Learn to Play",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T08:53:54.933Z"
+	},
+	"512484": {
+		"name": "Kado Sutera Cyberpunk Night City Brawl Event",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:44.113Z"
 	},
 	"512568": {
 		"name": "Zarcowe granie ",
@@ -18854,6 +18999,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"513765": {
+		"name": "Learn To Play - Starter Decks Included",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:44.607Z"
+	},
 	"513878": {
 		"name": "Night City Brawl ",
 		"format": "Canceled",
@@ -18868,6 +19018,11 @@
 		"name": "Gamers Alley Weekly",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"513951": {
+		"name": "AD Casa Grande Cyberpunk TCG Weekly Brawl Event",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:45.104Z"
 	},
 	"513983": {
 		"name": "Cyberpunk Night City BRAWL",
@@ -18908,6 +19063,11 @@
 		"name": "Night City Brawl Week",
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
+	},
+	"514294": {
+		"name": "Tournoi Construit",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:45.614Z"
 	},
 	"514317": {
 		"name": "PRESENTACION WTNC",
@@ -19044,6 +19204,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"515767": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:51.627Z"
+	},
 	"515819": {
 		"name": "Cyberpunk TCG - Beta Prerelease",
 		"format": "Sealed",
@@ -19139,6 +19304,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-11-28T21:53:30.857Z"
 	},
+	"516483": {
+		"name": "Night City Weekly",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:52.122Z"
+	},
 	"516524": {
 		"name": "Cyberpunk Weekly",
 		"format": "Canceled",
@@ -19204,6 +19374,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-01T13:48:32.710Z"
 	},
+	"516992": {
+		"name": "DnB Cyberpunk - Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:52.633Z"
+	},
 	"517033": {
 		"name": "Prerelease welcome to the night city",
 		"format": "Sealed",
@@ -19233,6 +19408,16 @@
 		"name": "Cyberpunk Night City Brawl ",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:18:13.814Z"
+	},
+	"517433": {
+		"name": "Nighttime event!",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:53.124Z"
+	},
+	"517605": {
+		"name": "Geeksheaven Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:53.629Z"
 	},
 	"517625": {
 		"name": "Welcome to Night City - Weekly Event ",
@@ -19329,10 +19514,20 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:18:18.320Z"
 	},
+	"519156": {
+		"name": "Night City Brawl @ Playmantis",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:54.633Z"
+	},
 	"519168": {
 		"name": "Night City Brawl at The Graveyard ",
 		"format": "Canceled",
 		"skippedAt": "2026-12-04T15:40:14.061Z"
+	},
+	"519228": {
+		"name": "Vagabond Takapuna's Cyberpunk Weekly Brawl 11/12",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:55.129Z"
 	},
 	"519539": {
 		"name": "Night City Brawl Alberton",
@@ -19363,6 +19558,11 @@
 		"name": "Night City",
 		"format": "Canceled",
 		"skippedAt": "2026-12-04T15:40:19.354Z"
+	},
+	"520127": {
+		"name": "Freitag Abend Cyberpunk 11.12.26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:56.131Z"
 	},
 	"520181": {
 		"name": "Night City Brawl Bof1 Weekly Play",
@@ -19403,6 +19603,11 @@
 		"name": "CYBERPUNK NIGHT CITY BRAWL ",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T08:52:34.294Z"
+	},
+	"520991": {
+		"name": "Night City Brawl - Las Cruces",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:57.629Z"
 	},
 	"521002": {
 		"name": "Sully's Abode Night City Brawl (12/03/2026)",
@@ -19464,6 +19669,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-06T13:31:31.134Z"
 	},
+	"521593": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:58.138Z"
+	},
 	"521613": {
 		"name": "Initiation",
 		"format": "Canceled",
@@ -19473,6 +19683,16 @@
 		"name": "Night City Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-06T13:31:33.138Z"
+	},
+	"522091": {
+		"name": "Local Tournament @ Gaming Bureau",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:58.632Z"
+	},
+	"522133": {
+		"name": "Cyberpunk TCG: Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:59.136Z"
 	},
 	"522231": {
 		"name": "PRÉ LANÇAMENTO B. - WELCOME TO NIGHT CITY - CYBERPUNK TCG - 05/12 - 12:00",
@@ -19484,6 +19704,11 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T05:19:00.023Z"
 	},
+	"522825": {
+		"name": "Night City Brawl (Locals)",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:00.141Z"
+	},
 	"522896": {
 		"name": "ChampionTCG Presents Cyberpunk Night City Brawl",
 		"format": "Canceled",
@@ -19494,10 +19719,35 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:18:37.382Z"
 	},
+	"523112": {
+		"name": "夜城周賽",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:01.639Z"
+	},
 	"523170": {
 		"name": "Cyberpunk Weekly event 10/12/2026",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:18:38.883Z"
+	},
+	"523177": {
+		"name": "Tournoi Cyberpunk TCG",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:03.134Z"
+	},
+	"523293": {
+		"name": "Weekly Brawl in der Spielewelt Amberg",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:21.670Z"
+	},
+	"523744": {
+		"name": "Baydragon Cyberpunk Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:03.638Z"
+	},
+	"523830": {
+		"name": "JPSTR PH Cyberpunk TCG NIGHT CITY BRAWL",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:04.147Z"
 	},
 	"523842": {
 		"name": "weekly brawl du jeudi ",
@@ -19508,6 +19758,11 @@
 		"name": "BnB Games | WTNC  Thursday Brawl  ",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:07.948Z"
+	},
+	"523972": {
+		"name": "MasterPacks casual Friday ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:05.146Z"
 	},
 	"523990": {
 		"name": "\tCyberpunk TCG Night City Brawl - Wishing Star 10-12-2026",
@@ -19524,15 +19779,45 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T05:19:39.106Z"
 	},
+	"524179": {
+		"name": "Meta Madness Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:05.652Z"
+	},
+	"524399": {
+		"name": "Miltons Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:06.147Z"
+	},
 	"524436": {
 		"name": "CYBERPUNK WEEKLY PLAY",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:11.122Z"
 	},
+	"524460": {
+		"name": "HolodayTCG Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:06.646Z"
+	},
 	"524584": {
 		"name": "Torneo Semanal en \"La Ciéanga\"",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:12.031Z"
+	},
+	"524647": {
+		"name": "Cyberpunk Local Dragonlord Games ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:07.151Z"
+	},
+	"524759": {
+		"name": "Night City Brawl Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:07.659Z"
+	},
+	"524886": {
+		"name": "Night City Brawl (Locals) at SSG",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:08.158Z"
 	},
 	"524905": {
 		"name": "Brawl",
@@ -19544,10 +19829,20 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:19.981Z"
 	},
+	"525216": {
+		"name": "Weekly Tournament - 12/10/26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:08.647Z"
+	},
 	"525269": {
 		"name": "weekly brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:20.978Z"
+	},
+	"525275": {
+		"name": "CP Locals 12.9.26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:09.148Z"
 	},
 	"525368": {
 		"name": "Weekly Cyberpunk",
@@ -19559,10 +19854,25 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:23.481Z"
 	},
+	"525454": {
+		"name": "Brawl: Welcome to NightCity - La Comarca",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:10.647Z"
+	},
 	"525604": {
 		"name": "Night City Brawl  Weekly Play Dark Fire Cafe",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:25.018Z"
+	},
+	"525611": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:11.648Z"
+	},
+	"525624": {
+		"name": "Torre dei Maghi ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:12.150Z"
 	},
 	"525667": {
 		"name": "Cyberpunk Night City Brawl",
@@ -19584,10 +19894,60 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:30.499Z"
 	},
+	"526007": {
+		"name": "Friday Brawl @ Raven",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:47.121Z"
+	},
+	"526100": {
+		"name": "Night City Brawl (Weekly Play)",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:15.157Z"
+	},
+	"526115": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:15.662Z"
+	},
 	"526146": {
 		"name": "Strictly Singles Locals",
 		"format": "Canceled",
 		"skippedAt": "2026-12-12T13:21:32.491Z"
+	},
+	"526178": {
+		"name": "Cyberpunk Night City Brawl 12/10",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:17.186Z"
+	},
+	"526224": {
+		"name": "Weekly Brawl at Gone Lucid Games",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:17.657Z"
+	},
+	"526294": {
+		"name": "Cyberpunk",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:18.659Z"
+	},
+	"526402": {
+		"name": "Cyberpunk @ Excelsior! Comics ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:19.168Z"
+	},
+	"526409": {
+		"name": "Weekly Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:19.662Z"
+	},
+	"526481": {
+		"name": "PixelFoxy - Night City Brawl 11.12.2026",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:20.168Z"
+	},
+	"526819": {
+		"name": "Cyberpunk TCG Weekly meet up",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:04:21.168Z"
 	},
 	"526944": {
 		"name": "Card Cosmos Denver Night City Brawl",
@@ -19599,9 +19959,24 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T13:21:55.044Z"
 	},
+	"526962": {
+		"name": "Cyberpunk TCG Locals @ Underworld",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:20.081Z"
+	},
 	"527539": {
 		"name": "CyberPunk Scellé",
 		"format": "Sealed",
 		"skippedAt": "2026-12-12T22:10:41.263Z"
+	},
+	"527636": {
+		"name": "WTNC Pre release 2 Funnyko 12 12",
+		"format": "Sealed",
+		"skippedAt": "2026-12-13T08:04:22.169Z"
+	},
+	"527678": {
+		"name": "Cyberpunk Saturday Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-13T08:03:11.565Z"
 	}
 }
