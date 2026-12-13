@@ -24,6 +24,7 @@ import { deriveSwissStandings } from './derive.ts';
 import { formatIdOf, pickDecklist } from './decks.ts';
 import { NoRoundsError, parseDecklistPage, parseTournamentView, type MeleeRound } from './html.ts';
 import { inferFinalStandings } from './infer.ts';
+import { eventKind, kindsAtLeast, type EventKind } from './kind.ts';
 import { isPlayoffRound } from './rounds.ts';
 import {
 	MeleeDetailsSchema,
@@ -80,8 +81,12 @@ export class SkipEvent extends Error {
  * is turned away without reading its rounds. swubase found a list missing from the standings for 1
  * player in 14; 7 is the compromise, so an event with nothing is refused for ~7 requests, not one per
  * player. Any list found along the way, or any shown on the standings, goes back to asking about all.
+ *
+ * Not for the events that matter most (a Regional and its side events): nobody there is turned away on a
+ * sample. Every player is asked, at a request each, and the event is refused only if none of them has a list.
  */
 const PLAYERS_ASKED_BEFORE_GIVING_UP = 7;
+const NEVER_GIVE_UP_EARLY: readonly EventKind[] = kindsAtLeast('Regional Side Event');
 
 const PAGE = 500;
 const STANDINGS_COLUMNS = [
@@ -336,6 +341,9 @@ export async function ingestTournament(
 		standing.Decklists.some((list) => list.FormatId === formatId);
 	const anyShown = standings.some(hasOwnList);
 	let asked = 0;
+	const giveUpAfter = NEVER_GIVE_UP_EARLY.includes(eventKind(details.Name))
+		? standings.length
+		: PLAYERS_ASKED_BEFORE_GIVING_UP;
 	// Results-only and nothing shows a list: the earlier refusal already asked, and asking each player again is
 	// the one cost that would multiply across thousands of events.
 	const alreadyAsked = options.resultsOnly === true && !anyShown;
@@ -348,9 +356,9 @@ export async function ingestTournament(
 		);
 		if (found.decklists.length > 0) fallbackDecklists.set(player.ID, found.decklists);
 		asked += 1;
-		if (!anyShown && fallbackDecklists.size === 0 && asked >= PLAYERS_ASKED_BEFORE_GIVING_UP) {
+		if (!anyShown && fallbackDecklists.size === 0 && asked >= giveUpAfter) {
 			throw new Refusal(
-				`${id} has no decklists (none of the first ${asked} of its ${standings.length} players has one up), ` +
+				`${id} has no decklists (none of ${asked === standings.length ? `its ${asked} players has` : `the first ${asked} of its ${standings.length} players has`} one up), ` +
 					`so it isn't ingested. Lists can appear after an event ends; try again later.`,
 				details
 			);

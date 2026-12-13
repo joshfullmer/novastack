@@ -89,6 +89,20 @@ describe('an event that is not ready', () => {
 		expect(requests.some((line) => line.includes('GetRoundMatches'))).toBe(false);
 	});
 
+	it("asks every player of a Regional's side event before it gives up", async () => {
+		const noLists = (page: { recordsTotal: number; data: unknown[] }) => ({
+			...page,
+			data: page.data.map((row) => ({ ...(row as object), Decklists: [] }))
+		});
+		const { requests, ingested } = run({
+			details: { Name: 'EOR Chicago - Afterlife Mixer Constructed (1/4)' },
+			standings: noLists
+		});
+		await expect(ingested).rejects.toThrow(/no decklists \(none of its 14 players has one up\)/);
+		expect(requests.filter((line) => line.includes('GetPlayerDetails'))).toHaveLength(14);
+		expect(requests.some((line) => line.includes('GetRoundMatches'))).toBe(false);
+	});
+
 	it('refuses, rather than fails, an event page with no rounds at all', async () => {
 		const noRounds = (html: string) =>
 			html.replace(
