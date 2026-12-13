@@ -136,6 +136,8 @@ async function loadSkipped(): Promise<Skipped> {
 
 /** Events whose rows are read from local at once when copying them to production. */
 const COPY_BATCH = 25;
+/** Events a `--discover` or `--pending` run copies to production; the rest wait for the next run. */
+const MAX_COPIES_PER_SWEEP = 60;
 
 /** SQLite refuses one statement past a size (`SQLITE_TOOBIG`); a backfill asks about thousands of ids. */
 const ID_BATCH = 500;
@@ -709,6 +711,22 @@ async function main(): Promise<number> {
 	// events at a time: a `wrangler` process per table is the cost, so one event at a time would be slower than Melee.
 	const copyable = (id: number) =>
 		copyPlan(targets, (target) => stored.get(target)?.has(id) ?? false);
+	// A sweep copies a few at a time, after everything that needs Melee: copying thousands of backlog events takes
+	// hours, and the run is one job among others (the schedule doesn't start another until it ends), so a backlog
+	// must not keep today's results waiting.
+	if (sweeping) {
+		const copies = ids.filter((id) => copyable(id));
+		const fetches = ids.filter((id) => !copyable(id));
+		if (copies.length > MAX_COPIES_PER_SWEEP) {
+			say(
+				paint.dim(
+					`${copies.length - MAX_COPIES_PER_SWEEP} events local holds and production lacks wait for later runs: ` +
+						`a sweep copies ${MAX_COPIES_PER_SWEEP}, after what needs Melee.`
+				)
+			);
+		}
+		ids = [...fetches, ...copies.slice(0, MAX_COPIES_PER_SWEEP)];
+	}
 	const copying = ids.filter((id) => copyable(id));
 	const copied = new Map<number, ReturnType<typeof readEvents>>();
 	const rowsToCopy = (from: Target, id: number) => {

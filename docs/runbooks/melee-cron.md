@@ -63,7 +63,10 @@ pnpm melee:discover --max-requests 3000   # ingest them (local, then production)
 ranking, a `--results-only` keep) is still "missing" from production. `melee:discover` and `melee:pending` **copy** such
 an event from local (`copy.ts`, the same rows `--promote` writes): no request to Melee, so no budget spent and no refusal
 for lack of lists. If production lacks a migration the copy needs, the run stops on the first event and says which
-column. The reverse never happens: an event only production holds is fetched into local.
+column. The reverse never happens: an event only production holds is fetched into local. A sweep copies at most 60 a
+run, **after** everything that needs Melee (new and just-ended events first), so a backlog of thousands can't hold up the
+day's results: the schedule starts no new run while one is going (a copy takes ~15 s on D1, longer when two runs collide:
+D1 accepts one import at a time).
 
 Each event with lists costs about 20 requests; the default budget of 600 is about 25 events a run, which the scheduled job
 works off at ~100 a day. Rerun the last command to go faster, or let the schedule do it.
