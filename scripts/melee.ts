@@ -136,6 +136,8 @@ async function loadSkipped(): Promise<Skipped> {
 
 /** Events whose rows are read from local at once when copying them to production. */
 const COPY_BATCH = 25;
+/** Events `--promote` compares at once, in each database. */
+const PROMOTE_BATCH = 40;
 /** Events a `--discover` or `--pending` run copies to production; the rest wait for the next run. */
 const MAX_COPIES_PER_SWEEP = 60;
 
@@ -234,27 +236,40 @@ async function promote(args: { ids: number[]; check: boolean; yes: boolean }): P
 		return 0;
 	}
 
-	const source = readEvents(local, ids);
-	const target = readEvents(production, ids);
+	// A few events at a time: one statement naming thousands of ids is past what D1 accepts (SQLITE_TOOBIG), and a
+	// whole database in one read is past what fits in memory. Only the events that differ are kept.
 	const pending: { id: number; name: string; statements: string[] }[] = [];
-	for (const id of ids) {
-		const mine = source.events.get(id);
-		const theirs = target.events.get(id);
-		if (!mine || !theirs) continue;
-		const name = String(mine.tournaments[0]?.name ?? id);
-		const differences = diffEvents(mine, theirs, source.players, target.players);
-		say(paint.bold(`\n${id}`) + paint.dim(`  ${name}`));
-		if (differences.length === 0) {
-			say(paint.ok('  ✓ production is current'));
-			continue;
+	const everyone = ids.length > PROMOTE_BATCH;
+	for (let from = 0; from < ids.length; from += PROMOTE_BATCH) {
+		const batch = ids.slice(from, from + PROMOTE_BATCH);
+		const source = readEvents(local, batch);
+		const target = readEvents(production, batch);
+		for (const id of batch) {
+			const mine = source.events.get(id);
+			const theirs = target.events.get(id);
+			if (!mine || !theirs) continue;
+			const name = String(mine.tournaments[0]?.name ?? id);
+			const differences = diffEvents(mine, theirs, source.players, target.players);
+			// Thousands of "current" lines would bury the ones that matter.
+			if (differences.length === 0) {
+				if (!everyone) {
+					say(paint.bold(`\n${id}`) + paint.dim(`  ${name}`));
+					say(paint.ok('  ✓ production is current'));
+				}
+				continue;
+			}
+			say(paint.bold(`\n${id}`) + paint.dim(`  ${name}`));
+			say(
+				theirs.tournaments.length === 0
+					? paint.change('  + not in production yet')
+					: paint.change('  ~ production differs')
+			);
+			for (const difference of differences) say(paint.dim(`    ${difference}`));
+			pending.push({ id, name, statements: promoteStatements(id, mine, source.players) });
 		}
-		say(
-			theirs.tournaments.length === 0
-				? paint.change('  + not in production yet')
-				: paint.change('  ~ production differs')
-		);
-		for (const difference of differences) say(paint.dim(`    ${difference}`));
-		pending.push({ id, name, statements: promoteStatements(id, mine, source.players) });
+		if (everyone) {
+			say(paint.dim(`  compared ${Math.min(from + PROMOTE_BATCH, ids.length)} of ${ids.length}`));
+		}
 	}
 
 	if (pending.length === 0) {
