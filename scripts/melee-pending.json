@@ -1348,8 +1348,8 @@
 		"reason": "465376 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T16:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:13.599Z",
-		"attempts": 12
+		"lastTried": "2026-12-13T23:07:51.156Z",
+		"attempts": 23
 	},
 	"465608": {
 		"name": "Cyber punk learn to play",
@@ -2027,16 +2027,16 @@
 		"reason": "471147 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T14:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:13.793Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T22:50:36.489Z",
+		"attempts": 14
 	},
 	"471153": {
 		"name": "EOR Chicago - CITY CRUISER Badge (Spectator Entry)",
 		"reason": "471153 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T14:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:14.310Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T22:50:36.990Z",
+		"attempts": 14
 	},
 	"471279": {
 		"name": "TCB's Weekly Night City Brawl",
@@ -3134,21 +3134,13 @@
 		"lastTried": "2026-11-27T19:35:47.428Z",
 		"attempts": 2
 	},
-	"482144": {
-		"name": "EOR Chicago - Goro Takemura Open (3/4)",
-		"reason": "482144 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-13T16:00:00Z",
-		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:14.802Z",
-		"attempts": 10
-	},
 	"482146": {
 		"name": "EOR Chicago - Goro Takemura Open (4/4)",
-		"reason": "482146 is \"In Progress\", not Ended. Try again when it's over.",
+		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 1 names a player the standings don't). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-13T17:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:15.302Z",
-		"attempts": 10
+		"lastTried": "2026-12-13T22:50:40.661Z",
+		"attempts": 15
 	},
 	"482277": {
 		"name": "Second Level Games Cyberpunk Sunday Casual Event",
@@ -3163,112 +3155,112 @@
 		"reason": "482375 has no decklists (none of its 62 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T18:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:47.882Z",
-		"attempts": 10
+		"lastTried": "2026-12-13T22:51:12.882Z",
+		"attempts": 15
 	},
 	"482376": {
 		"name": "EOR Chicago - Nova Win-A-Box (2/3)",
-		"reason": "482376 is \"In Progress\", not Ended. Try again when it's over.",
+		"reason": "482376 has no decklists (none of its 96 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T18:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:48.369Z",
-		"attempts": 8
+		"lastTried": "2026-12-13T22:52:04.100Z",
+		"attempts": 13
 	},
 	"482381": {
 		"name": "EOR Chicago - Nova Win-A-Box (3/3)",
-		"reason": "482381 is \"In Progress\", not Ended. Try again when it's over.",
+		"reason": "482381 has no decklists (none of its 58 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T19:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:55:48.881Z",
-		"attempts": 8
+		"lastTried": "2026-12-13T22:52:34.634Z",
+		"attempts": 13
 	},
 	"482388": {
 		"name": "EOR Chicago - Sunset Win-A-Mat (1/3)",
 		"reason": "482388 has no decklists (none of its 255 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-11T22:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:57:58.089Z",
-		"attempts": 10
+		"lastTried": "2026-12-13T22:54:43.862Z",
+		"attempts": 15
 	},
 	"482389": {
 		"name": "EOR Chicago - Sunset Win-A-Mat (2/3)",
 		"reason": "482389 has no decklists (none of its 179 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:59:29.268Z",
-		"attempts": 11
+		"lastTried": "2026-12-13T22:56:15.011Z",
+		"attempts": 16
 	},
 	"482390": {
 		"name": "EOR Chicago - Sunset Win-A-Mat (3/3)",
-		"reason": "482390 is \"Registration\", not Ended. Try again when it's over.",
+		"reason": "482390 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T19:59:29.768Z",
-		"attempts": 8
+		"lastTried": "2026-12-13T22:56:15.491Z",
+		"attempts": 13
 	},
 	"482409": {
 		"name": "EOR Chicago - Flatlined Revival (1/2)",
 		"reason": "482409 has no decklists (none of its 496 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T00:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:03:39.663Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T23:00:25.408Z",
+		"attempts": 13
 	},
 	"482410": {
 		"name": "EOR Chicago - Flatlined Revival (2/2)",
-		"reason": "482410 is \"Registration\", not Ended. Try again when it's over.",
+		"reason": "482410 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T20:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:03:40.136Z",
-		"attempts": 7
+		"lastTried": "2026-12-13T23:00:25.883Z",
+		"attempts": 11
 	},
 	"482415": {
 		"name": "EOR Chicago - Afterlife Mixer Constructed (1/4)",
 		"reason": "482415 has no decklists (none of its 495 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-11T16:30:00Z",
 		"firstTried": "2026-12-11T19:14:10.313Z",
-		"lastTried": "2026-12-13T20:07:51.783Z",
-		"attempts": 11
+		"lastTried": "2026-12-13T23:04:37.528Z",
+		"attempts": 15
 	},
 	"482416": {
 		"name": "EOR Chicago - Afterlife Mixer Constructed (2/4)",
 		"reason": "482416 has no decklists (none of its 97 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T17:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:08:41.972Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T23:05:27.624Z",
+		"attempts": 12
 	},
 	"482419": {
 		"name": "EOR Chicago - Afterlife Mixer Constructed (4/4)",
-		"reason": "482419 is \"In Progress\", not Ended. Try again when it's over.",
+		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 5 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-13T16:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:08:42.357Z",
-		"attempts": 8
+		"lastTried": "2026-12-13T23:05:31.402Z",
+		"attempts": 11
 	},
 	"482444": {
 		"name": "EOR Chicago - 3v3 Chooms Teams (1/2)",
 		"reason": "482444 has no decklists (none of its 43 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-11T20:30:00Z",
 		"firstTried": "2026-12-12T09:10:57.433Z",
-		"lastTried": "2026-12-13T20:09:08.966Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T23:05:57.580Z",
+		"attempts": 12
 	},
 	"482446": {
 		"name": "EOR Chicago - 3v3 Chooms Teams (2/2)",
 		"reason": "482446 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T18:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:09:09.532Z",
-		"attempts": 7
+		"lastTried": "2026-12-13T23:05:58.080Z",
+		"attempts": 10
 	},
 	"482448": {
 		"name": "EOR Chicago - 3v3 Chooms Teams Sealed",
 		"reason": "482448 has no decklists (none of its 24 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-11T21:30:00Z",
 		"firstTried": "2026-12-12T09:10:10.461Z",
-		"lastTried": "2026-12-13T20:09:22.987Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T23:06:11.629Z",
+		"attempts": 12
 	},
 	"482675": {
 		"name": "Weekly Cyberpunk",
@@ -5906,8 +5898,8 @@
 		"reason": "506109 has no decklists (none of its 52 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T22:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-13T20:09:51.020Z",
-		"attempts": 9
+		"lastTried": "2026-12-13T23:06:39.669Z",
+		"attempts": 12
 	},
 	"506163": {
 		"name": "AKADEMIA CYBERPUNK | Learn to play w Magic Cafe v2 xD",
@@ -9262,8 +9254,8 @@
 		"reason": "Melee has no standings for the last round (Round 2): the organizer hasn't published them, so there are no final results to read.",
 		"startedAt": "2026-12-10T21:00:00Z",
 		"firstTried": "2026-12-11T19:17:09.461Z",
-		"lastTried": "2026-12-13T20:09:53.476Z",
-		"attempts": 12
+		"lastTried": "2026-12-13T23:06:42.138Z",
+		"attempts": 15
 	},
 	"525929": {
 		"name": "Night City Brawl at The Gamers Oasis",
