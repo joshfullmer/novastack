@@ -133,6 +133,11 @@ export type IngestOptions = {
 	 * Left off, an event with no list is refused as it always was.
 	 */
 	resultsOnly?: boolean;
+	/**
+	 * How many players are asked about a list before an event showing none is refused; `Infinity` for every one. Left
+	 * out, a Regional and its side events ask everyone and the rest a sample (`PLAYERS_ASKED_BEFORE_GIVING_UP`).
+	 */
+	probe?: number | null;
 };
 
 export type Ingested = {
@@ -341,9 +346,13 @@ export async function ingestTournament(
 		standing.Decklists.some((list) => list.FormatId === formatId);
 	const anyShown = standings.some(hasOwnList);
 	let asked = 0;
-	const giveUpAfter = NEVER_GIVE_UP_EARLY.includes(eventKind(details.Name))
-		? standings.length
-		: PLAYERS_ASKED_BEFORE_GIVING_UP;
+	const giveUpAfter = Math.min(
+		standings.length,
+		options.probe ??
+			(NEVER_GIVE_UP_EARLY.includes(eventKind(details.Name))
+				? Infinity
+				: PLAYERS_ASKED_BEFORE_GIVING_UP)
+	);
 	// Results-only and nothing shows a list: the earlier refusal already asked, and asking each player again is
 	// the one cost that would multiply across thousands of events.
 	const alreadyAsked = options.resultsOnly === true && !anyShown;

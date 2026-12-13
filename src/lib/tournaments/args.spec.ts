@@ -11,6 +11,7 @@ describe('pnpm melee arguments', () => {
 			force: false,
 			reparse: false,
 			resultsOnly: false,
+			probe: null,
 			derive: false,
 			promote: false,
 			pending: false,
@@ -29,6 +30,15 @@ describe('pnpm melee arguments', () => {
 			persistTo: undefined,
 			maxRequests: undefined
 		});
+	});
+
+	it('reads --probe as a count, or "all" for every player, and refuses anything else', () => {
+		expect(parseCli(['1']).probe).toBeNull();
+		expect(parseCli(['1', '--probe', '30']).probe).toBe(30);
+		expect(parseCli(['1', '--probe', 'all']).probe).toBe(Infinity);
+		for (const bad of ['0', '2.5', 'many']) {
+			expect(() => parseCli(['1', '--probe', bad])).toThrow(/--probe wants/);
+		}
 	});
 
 	it('writes production only when --remote is typed', () => {

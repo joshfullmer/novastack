@@ -30,6 +30,12 @@ export type Args = {
 	 */
 	resultsOnly: boolean;
 	/**
+	 * When no standing shows a list, how many players are asked about before the event is turned away, `Infinity` for
+	 * all of them (`--probe all`). Null leaves it to the event's kind (`ingest.ts`: every player for a Regional and its
+	 * side events, a sample of 7 otherwise).
+	 */
+	probe: number | null;
+	/**
 	 * With `--pending`: the ids whose 3-day window has **lapsed** while they waited on standings the organizer never
 	 * published and which no run has yet tried to rank from the matches (`derive.ts`). Newest first. A run that
 	 * finds the rule doesn't hold for one records why, and it is not selected again.
@@ -70,6 +76,9 @@ export const USAGE = `usage: pnpm melee <id> [id …] [--force] [--check] [--rem
        pnpm melee --promote [id …] [--check] [--yes]
        pnpm melee --pending [--now] [--remote [--yes]]
                                                    try again every id that wasn't ready; --now skips the rest period
+       pnpm melee <id> [id …] --probe <N|all>      ask N players (or every one) about a list before giving up on an event
+                                                   with none showing; the default is every player for a Regional and
+                                                   its side events, 7 for the rest
        pnpm melee --pending --results-only [--remote [--yes]]
                                                    keep the events whose wait for lists has run out, for their
                                                    results (standings, rounds, matches; no decks)
@@ -103,6 +112,7 @@ export function parseCli(argv: readonly string[]): Args {
 			pending: { type: 'boolean', default: false },
 			now: { type: 'boolean', default: false },
 			'results-only': { type: 'boolean', default: false },
+			probe: { type: 'string' },
 			derive: { type: 'boolean', default: false },
 			list: { type: 'boolean', default: false },
 			forget: { type: 'boolean', default: false },
@@ -134,6 +144,17 @@ export function parseCli(argv: readonly string[]): Args {
 		maxRequests = Number(values['max-requests']);
 		if (!Number.isInteger(maxRequests) || maxRequests <= 0) {
 			throw new Error('--max-requests wants a positive whole number.');
+		}
+	}
+
+	let probe: number | null = null;
+	if (values.probe !== undefined) {
+		probe = values.probe === 'all' ? Infinity : Number(values.probe);
+		if (
+			probe !== Infinity &&
+			(!/^\d+$/.test(values.probe) || !Number.isSafeInteger(probe) || probe < 1)
+		) {
+			throw new Error('--probe wants a whole number, 1 or more, or "all".');
 		}
 	}
 
@@ -264,6 +285,7 @@ export function parseCli(argv: readonly string[]): Args {
 		pending,
 		now: values.now,
 		resultsOnly: values['results-only'],
+		probe,
 		derive: values.derive,
 		list,
 		forget,

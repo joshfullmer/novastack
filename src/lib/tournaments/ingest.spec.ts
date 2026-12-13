@@ -11,7 +11,7 @@ import { Refusal, SkipEvent, ingestTournament } from './ingest.ts';
 import { standingsAfter } from './derive.ts';
 import { ID, fakeClock, fakeMelee, matches, standings, view, type Fake } from './testing.ts';
 
-function run(fake: Fake = {}, options: { resultsOnly?: boolean } = {}) {
+function run(fake: Fake = {}, options: { resultsOnly?: boolean; probe?: number | null } = {}) {
 	const requests: string[] = [];
 	const clock = fakeClock();
 	const client = new MeleeClient({
@@ -101,6 +101,24 @@ describe('an event that is not ready', () => {
 		await expect(ingested).rejects.toThrow(/no decklists \(none of its 14 players has one up\)/);
 		expect(requests.filter((line) => line.includes('GetPlayerDetails'))).toHaveLength(14);
 		expect(requests.some((line) => line.includes('GetRoundMatches'))).toBe(false);
+	});
+
+	it('asks as many players as --probe says, for any kind of event', async () => {
+		const noLists = (page: { recordsTotal: number; data: unknown[] }) => ({
+			...page,
+			data: page.data.map((row) => ({ ...(row as object), Decklists: [] }))
+		});
+		const asked = async (name: string, probe: number | null) => {
+			const { requests, ingested } = run(
+				{ details: { Name: name }, standings: noLists },
+				{ probe }
+			);
+			await expect(ingested).rejects.toThrow(/no decklists/);
+			return requests.filter((line) => line.includes('GetPlayerDetails')).length;
+		};
+		expect(await asked('Weekly Night City Brawl', Infinity)).toBe(14);
+		expect(await asked('Weekly Night City Brawl', 3)).toBe(3);
+		expect(await asked('EOR Chicago - Afterlife Mixer Constructed (1/4)', 3)).toBe(3);
 	});
 
 	it('refuses, rather than fails, an event page with no rounds at all', async () => {

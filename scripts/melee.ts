@@ -852,6 +852,7 @@ async function main(): Promise<number> {
 		try {
 			const { built, violations, findings } = await ingestTournament(client, id, {
 				resultsOnly: args.resultsOnly,
+				probe: args.probe,
 				cards,
 				log: (line) => say(paint.dim(`  ${line}`))
 			});

@@ -71,6 +71,12 @@ D1 accepts one import at a time).
 Each event with lists costs about 20 requests; the default budget of 600 is about 25 events a run, which the scheduled job
 works off at ~100 a day. Rerun the last command to go faster, or let the schedule do it.
 
+### How many players are asked about a list
+
+When no standing shows a list, `ingest.ts` asks Melee about players one at a time before refusing the event. By default
+**every** player for a Regional and its side events (EOR), 7 for the rest. `--probe N` or `--probe all` overrides it for
+any event: `pnpm melee 482409 --probe all`. It costs a request per player asked, on every retry.
+
 ### Events whose organizer never published the last round's standings
 
 Some organizers play every Swiss round and never publish (or complete) the last one. Melee then has matches and no
