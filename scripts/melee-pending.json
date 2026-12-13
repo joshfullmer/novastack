@@ -10049,6 +10049,14 @@
 		"lastTried": "2026-12-13T13:17:09.122Z",
 		"attempts": 1
 	},
+	"527952": {
+		"name": "Night City Brawl",
+		"reason": "527952 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-13T00:00:00.000Z",
+		"firstTried": "2026-12-13T15:32:18.511Z",
+		"lastTried": "2026-12-13T15:32:18.511Z",
+		"attempts": 1
+	},
 	"527954": {
 		"name": "Manaforge Sunday Brawl",
 		"reason": "527954 is \"In Progress\", not Ended. Try again when it's over.",
@@ -10071,6 +10079,30 @@
 		"startedAt": "2026-12-13T00:00:00.000Z",
 		"firstTried": "2026-12-13T14:26:37.246Z",
 		"lastTried": "2026-12-13T14:26:37.246Z",
+		"attempts": 1
+	},
+	"528178": {
+		"name": "Cyberpunk Locals!",
+		"reason": "528178 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-13T00:00:00.000Z",
+		"firstTried": "2026-12-13T15:32:18.511Z",
+		"lastTried": "2026-12-13T15:32:18.511Z",
+		"attempts": 1
+	},
+	"528190": {
+		"name": "Cyberpunk TCG",
+		"reason": "528190 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-13T00:00:00.000Z",
+		"firstTried": "2026-12-13T15:32:18.511Z",
+		"lastTried": "2026-12-13T15:32:18.511Z",
+		"attempts": 1
+	},
+	"528191": {
+		"name": "BRAWL Domingo",
+		"reason": "528191 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-13T00:00:00.000Z",
+		"firstTried": "2026-12-13T15:32:18.511Z",
+		"lastTried": "2026-12-13T15:32:18.511Z",
 		"attempts": 1
 	}
 }
