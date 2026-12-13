@@ -18394,7 +18394,11 @@
 		"527909": {"name":"Torneos semanal","date":"2026-12-13","players":3,"organizer":"G3Skedio"},
 		"527912": {"name":"Torneo Semanal","date":"2026-12-13","players":6,"organizer":"Dados & Cubitos"},
 		"527913": {"name":"NIGHT CITY BRAWL // JONNY SILVERHAND EL MEJOR","date":"2026-12-13","players":6,"organizer":"Distrito Zero Valladolid"},
+		"527945": {"name":"CardArena Cyberpunk weekly Night City Brawl","date":"2026-12-13","players":6,"organizer":"CardArena GmbH"},
 		"527947": {"name":"Weekly Brawl","date":"2026-12-13","players":4,"organizer":"A Fistful of Dice"},
-		"527954": {"name":"Manaforge Sunday Brawl","date":"2026-12-13","players":3,"organizer":"Manaforge Games Limited"}
+		"527952": {"name":"Night City Brawl","date":"2026-12-13","players":4,"organizer":"Ultima Weapon"},
+		"527954": {"name":"Manaforge Sunday Brawl","date":"2026-12-13","players":3,"organizer":"Manaforge Games Limited"},
+		"527957": {"name":"Robot Santa Brawl","date":"2026-12-13","players":5,"organizer":"Leaky teacup ltd"},
+		"528190": {"name":"Cyberpunk TCG","date":"2026-12-13","players":4,"organizer":"The King of Games di Morandini Luca & C. SNC"}
 	}
 }
