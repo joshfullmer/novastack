@@ -8,6 +8,7 @@
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
+	import WinShareChart from '#lib/components/tournaments/WinShareChart.svelte';
 	import {
 		MIN_DECKS,
 		MIN_MATCHES,
@@ -26,6 +27,11 @@
 	// What is counted and how it is grouped come from the address (`?count=`, `?by=`).
 	const part = $derived(data.part);
 	const by = $derived(data.by);
+	const view = $derived(data.view);
+	const VIEWS = [
+		['tiers', 'Tiers'],
+		['plot', 'Plot']
+	] as const;
 
 	const GROUPS = [
 		['ram', 'RAM'],
@@ -101,11 +107,19 @@
 	</div>
 	<div class="flex flex-wrap gap-2">
 		<Pills
-			label="Count"
-			options={PARTS}
-			value={part}
-			href={(key) => withParams(page.url, { count: key === 'decks' ? null : key })}
+			label="View"
+			options={VIEWS}
+			value={view}
+			href={(key) => withParams(page.url, { view: key === 'tiers' ? null : key })}
 		/>
+		{#if view === 'tiers'}
+			<Pills
+				label="Count"
+				options={PARTS}
+				value={part}
+				href={(key) => withParams(page.url, { count: key === 'decks' ? null : key })}
+			/>
+		{/if}
 		<Pills
 			label="Group by"
 			options={GROUPS}
@@ -119,6 +133,8 @@
 	<p class="p-6 text-center text-sm text-muted">
 		No decks with a readable set of Legends in this period.
 	</p>
+{:else if view === 'plot'}
+	<div class="mt-4"><WinShareChart groups={base} {by} /></div>
 {:else}
 	<!-- Two columns on a wide screen: the tiers flow down the first, then the second. -->
 	<div class="mt-4 gap-x-8 xl:columns-2">
