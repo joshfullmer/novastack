@@ -200,8 +200,8 @@
 									<LegendTrio
 										legends={group.legends}
 										sizes="64px"
-										artClass="w-full"
-										class="mx-auto w-full flex-col gap-0.5 {dense ? 'max-w-12' : 'max-w-16'}"
+										artClass="w-full ring-1 ring-void"
+										class="mx-auto w-full flex-col -space-y-[85%] {dense ? 'max-w-12' : 'max-w-16'}"
 									/>
 								{/if}
 							</svelte:element>
