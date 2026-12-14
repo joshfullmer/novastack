@@ -28,6 +28,10 @@ const line = (key: string, decks: number, matchWins = 0, matchLosses = 0): LineR
 	matchDraws: 0,
 	top8: 0,
 	wins: 0,
+	dayTwo: 0,
+	dayTwoOf: 0,
+	cut: 0,
+	cutOf: 0,
 	best: 1
 });
 

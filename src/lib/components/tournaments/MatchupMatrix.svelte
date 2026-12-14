@@ -9,7 +9,7 @@
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
-	import { PHASES } from '#lib/tournaments/meta.js';
+	import { phasesFor } from '#lib/tournaments/meta.js';
 	import { ramLabel, ramShorthand } from '#lib/tournaments/ram.js';
 	import { legendNames, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
@@ -46,6 +46,14 @@
 			: legendNames(group.legends);
 	const cellAt = (a: string, b: string) => meta.matrix.find((c) => c.a === a && c.b === b);
 
+	/** What a phase's matches are called in the caption. */
+	const PHASE_NOUN: Record<Phase, string> = {
+		all: '',
+		swiss: 'Swiss ',
+		day1: 'Day 1 ',
+		day2: 'Day 2 ',
+		cut: 'top cut '
+	};
 	const BY = [
 		['ram', 'RAM'],
 		['line', 'Legends']
@@ -74,8 +82,7 @@
 		<svelte:element this={heading} class="sr-only">Matchups</svelte:element>
 		<p class="font-mono text-xs text-muted">
 			The row's win rate against the column · {meta.crossMatches}
-			{phase === 'cut' ? 'top cut ' : phase === 'swiss' ? 'Swiss ' : ''}matches between these {meta.matrixBy ===
-			'ram'
+			{PHASE_NOUN[phase]}matches between these {meta.matrixBy === 'ram'
 				? 'RAMs'
 				: 'sets of Legends'}{meta.crossMatchesTotal > meta.crossMatches
 				? ` (of ${meta.crossMatchesTotal} between decks of different ${meta.matrixBy === 'ram' ? 'RAMs' : 'sets of Legends'})`
@@ -85,7 +92,7 @@
 	<div class="flex flex-wrap gap-2">
 		<Pills
 			label="Rounds"
-			options={PHASES}
+			options={phasesFor(meta.dayTwoEvents > 0)}
 			value={phase}
 			href={(key) => withParams(page.url, { rounds: key === 'all' ? null : key })}
 		/>

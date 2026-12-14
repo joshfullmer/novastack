@@ -100,6 +100,12 @@ export const recordColumns = {
 	matchDraws: total(sql`${standings.matchDraws}`),
 	top8: total(one(sql`${standings.rank} <= 8`)),
 	wins: total(one(sql`${standings.rank} = 1`)),
+	// Stages are read off the event (`structureOf`): a rank at or inside its Day 2 field or its cut size made it. Only
+	// events that had the stage are in the `...Of` denominators, so a one-day event is neither a miss nor a hit.
+	dayTwo: total(one(sql`${standings.rank} <= ${tournaments.dayTwoPlayers}`)),
+	dayTwoOf: total(one(sql`${tournaments.dayTwoPlayers} is not null`)),
+	cut: total(one(sql`${standings.rank} <= ${tournaments.cutSize}`)),
+	cutOf: total(one(sql`${tournaments.cutSize} is not null`)),
 	best: min(standings.rank).mapWith(Number)
 };
 
@@ -164,15 +170,8 @@ export async function getMeta(
 					.select({ line: tournamentDeckCards.cardSlug, ...recordColumns })
 					.from(tournamentDeckCards)
 					.innerJoin(standings, eq(standings.deckGuid, tournamentDeckCards.deckGuid))
-					.where(
-						and(
-							eq(tournamentDeckCards.board, 'legend'),
-							inArray(
-								tournamentDeckCards.tournamentId,
-								db.select({ id: tournaments.id }).from(tournaments).where(inPeriod(period))
-							)
-						)
-					)
+					.innerJoin(tournaments, eq(tournaments.id, standings.tournamentId))
+					.where(and(eq(tournamentDeckCards.board, 'legend'), inPeriod(period)))
 					.groupBy(tournamentDeckCards.cardSlug)
 			: Promise.resolve([])
 	]);
@@ -193,24 +192,42 @@ export async function getMeta(
 				countCrossMatches(db, period, parts.matchups, phase)
 			])
 		: [[], undefined];
+	const [{ days }] = await db
+		.select({ days: count() })
+		.from(tournaments)
+		.where(and(inPeriod(period), isNotNull(tournaments.dayTwoRound)));
 	return buildMeta({
 		lines,
 		rams,
 		legends,
 		matchups,
 		matrixBy: parts.matchups || 'line',
-		crossMatchesTotal
+		crossMatchesTotal,
+		dayTwoEvents: days
 	});
 }
 
 /**
  * A round is in `phase`: any, a Swiss round, or the playoff. A Swiss round is named "Round 4" and anything
- * else is the playoff (`isPlayoffRound`, which a regex says and SQLite can't: this is its glob).
+ * else is the playoff (`isPlayoffRound`, which a regex says and SQLite can't: this is its glob). A two-day
+ * event's Swiss rounds are `day1` up to its `day_two_round` and `day2` from it; an event with no second day
+ * is all Day 1 and has no Day 2.
  */
 const inPhase = (phase: Phase): SQL | undefined => {
 	const name = sql`lower(trim(${tournamentRounds.name}))`;
 	const swiss = sql`${name} glob 'round [0-9]*' and ${name} not glob 'round *[^0-9 ]*'`;
-	return phase === 'swiss' ? swiss : phase === 'cut' ? sql`not (${swiss})` : undefined;
+	switch (phase) {
+		case 'all':
+			return undefined;
+		case 'swiss':
+			return swiss;
+		case 'cut':
+			return sql`not (${swiss})`;
+		case 'day1':
+			return sql`${swiss} and (${tournaments.dayTwoRound} is null or ${tournamentRounds.number} < ${tournaments.dayTwoRound})`;
+		case 'day2':
+			return sql`${swiss} and ${tournamentRounds.number} >= ${tournaments.dayTwoRound}`;
+	}
 };
 
 /** Every match between two decks of different groups, whichever: the matrix's context. */

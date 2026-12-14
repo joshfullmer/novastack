@@ -103,6 +103,39 @@ describe('getMeta, all time', () => {
 		expect(cell(swiss, 'a+b+c', 'e+f+g')).toMatchObject({ matches: 1 });
 	});
 
+	it('splits an event’s Swiss rounds at its second day, and offers that split only where one exists', async () => {
+		const { db, sqlite } = buildWorld();
+		const scope = { legends: false, rams: false, matchups: 'line' } as const;
+		const at = (phase: 'swiss' | 'day1' | 'day2') => getMeta(db, ALL_TIME, { ...scope, phase });
+		expect((await at('swiss')).dayTwoEvents).toBe(0);
+		// No second day: every Swiss round is Day 1, and there is no Day 2.
+		expect((await at('day1')).crossMatches).toBe((await at('swiss')).crossMatches);
+		expect((await at('day2')).crossMatches).toBe(0);
+
+		// Event 1 now ran two days, the second from round 3 (X v Z, X won; X v Y, Y won).
+		sqlite.exec('UPDATE tournaments SET day_two_round = 3 WHERE id = 1');
+		const [swiss, day1, day2] = await Promise.all([at('swiss'), at('day1'), at('day2')]);
+		expect(swiss.dayTwoEvents).toBe(1);
+		expect(day2.crossMatches).toBe(2);
+		expect(day1.crossMatches + day2.crossMatches).toBe(swiss.crossMatches);
+		const cell = (a: string, b: string) => day2.matrix.find((c) => c.a === a && c.b === b);
+		expect(cell('a+b+c', 'e+f+g')).toMatchObject({ matches: 1, winRate: 1 });
+		expect(cell('a+b+c', 'a+b+d')).toMatchObject({ matches: 1, winRate: 0 });
+	});
+
+	it('counts decks that made Day 2 and the cut, out of those at events that had them', async () => {
+		const { db, sqlite } = buildWorld();
+		// Event 1: Day 2 for the top 3, a top-2 cut. Event 2 is a one-day event with neither.
+		sqlite.exec('UPDATE tournaments SET day_two_players = 3, cut_size = 2 WHERE id = 1');
+		const [x, y, z] = (await getMeta(db, ALL_TIME)).byLine;
+		// X: D1 (rank 1) and D2 (rank 2) in event 1 made both; D6 is at event 2 and is in no denominator
+		expect(x).toMatchObject({ dayTwo: 2, dayTwoOf: 2, cut: 2, cutOf: 2 });
+		// Y: D3 (rank 3) made Day 2 but not the cut; D5 is at event 2
+		expect(y).toMatchObject({ dayTwo: 1, dayTwoOf: 1, cut: 0, cutOf: 1 });
+		// Z: D4 (rank 4) made neither
+		expect(z).toMatchObject({ dayTwo: 0, dayTwoOf: 1, cut: 0, cutOf: 1 });
+	});
+
 	it('leaves mirrors, byes and matches with a deck-less player out of the matrix', async () => {
 		const meta = await getMeta(world(), ALL_TIME);
 		// 6 cross-deck matches; not the X mirror, the no-deck player's match, or the bye

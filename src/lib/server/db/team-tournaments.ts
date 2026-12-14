@@ -198,6 +198,10 @@ export async function getTeamLineRows(db: Db, teamId: string, period: Period) {
 		matchDraws: number;
 		top8: number;
 		wins: number;
+		dayTwo: number;
+		dayTwoOf: number;
+		cut: number;
+		cutOf: number;
 		best: number;
 	}[];
 }

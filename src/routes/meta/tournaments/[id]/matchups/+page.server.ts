@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { getMeta } from '#lib/server/db/tournament-stats.js';
-import { hasEventMatrix } from '#lib/tournaments/meta.js';
+import { hasEventMatrix, PHASE_KEYS } from '#lib/tournaments/meta.js';
 import { ALL_TIME } from '#lib/tournaments/period.js';
 import { choose } from '#lib/tournaments/url.js';
 import type { PageServerLoad } from './$types';
@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ locals, parent, url }) => {
 		error(404, 'This event has no matchup matrix');
 	}
 	const by = choose(url.searchParams.get('by'), ['ram', 'line'], 'ram');
-	const phase = choose(url.searchParams.get('rounds'), ['all', 'swiss', 'cut'], 'all');
+	const phase = choose(url.searchParams.get('rounds'), PHASE_KEYS, 'all');
 	const scope = { ...ALL_TIME, eventId: event.id };
 	const parts = { legends: false, rams: by === 'ram', matchups: by, phase } as const;
 	return {

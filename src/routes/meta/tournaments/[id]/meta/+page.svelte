@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import MetaPie from '#lib/components/tournaments/MetaPie.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
+	import StageFunnel from '#lib/components/tournaments/StageFunnel.svelte';
 	import { withParams } from '#lib/tournaments/url.js';
 
 	let { data } = $props();
@@ -38,4 +39,6 @@
 	<div class="mt-6">
 		<MetaPie {groups} by={data.by} decks={meta.decks} />
 	</div>
+	<h3 class="mt-10 mb-2 font-mono text-xs tracking-wide text-muted uppercase">How far they got</h3>
+	<StageFunnel {groups} by={data.by} />
 {/if}

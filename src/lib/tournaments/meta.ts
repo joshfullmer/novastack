@@ -76,6 +76,12 @@ export type LineRow = {
 	top8: number;
 	/** Decks that won their event. */
 	wins: number;
+	/** Decks that made Day 2 of a two-day event, and the decks of events that had one (the denominator). */
+	dayTwo: number;
+	dayTwoOf: number;
+	/** Decks that made the top cut of an event that had one, and the decks of events that had one. */
+	cut: number;
+	cutOf: number;
 	/** The best finish any of its decks had (1 is a win). */
 	best: number;
 };
@@ -87,13 +93,22 @@ export const PARTS: readonly (readonly [Part, string])[] = [
 	['wins', 'Winners']
 ];
 
-/** Which rounds the matchup matrix counts: all, the Swiss rounds, or only the playoff (the top cut). */
-export type Phase = 'all' | 'swiss' | 'cut';
+/**
+ * Which rounds the matchup matrix counts: all, the Swiss rounds, or only the playoff (the top cut). A two-day
+ * event's Swiss rounds split in two: `day1` is those before the field was cut down, `day2` those after.
+ */
+export type Phase = 'all' | 'swiss' | 'day1' | 'day2' | 'cut';
 export const PHASES: readonly (readonly [Phase, string])[] = [
 	['all', 'All rounds'],
 	['swiss', 'Swiss'],
+	['day1', 'Day 1'],
+	['day2', 'Day 2'],
 	['cut', 'Top cut']
 ];
+export const PHASE_KEYS = PHASES.map(([phase]) => phase);
+/** The phases worth offering: Day 1 and Day 2 only mean something where a two-day event is in scope. */
+export const phasesFor = (hasDayTwo: boolean) =>
+	PHASES.filter(([phase]) => hasDayTwo || (phase !== 'day1' && phase !== 'day2'));
 
 export type MatchupRow = { a: string | null; b: string | null; matches: number; score: number };
 
@@ -109,6 +124,11 @@ export type GroupStat = {
 	matches: number;
 	top8: number;
 	wins: number;
+	/** Of its decks, those that made Day 2 and the cut; `...Of` is how many were in an event that had the stage. */
+	dayTwo: number;
+	dayTwoOf: number;
+	cut: number;
+	cutOf: number;
 	/** Lower confidence bound of the win rate (`TIER_Z`); null when the group is too small to rank. */
 	power: number | null;
 	/** From `power`; null when the group has too few decks or matches to rank. */
@@ -137,6 +157,8 @@ export type MetaView = {
 	crossMatches: number;
 	/** Matches between decks of any two different lines, of which the matrix draws only `crossMatches`. */
 	crossMatchesTotal: number;
+	/** Two-day events in scope: whether Day 1 and Day 2 are worth offering as a choice of rounds. */
+	dayTwoEvents: number;
 };
 
 const toStat = (row: LineRow, key: string, legends: string[], total: number): GroupStat => {
@@ -151,6 +173,10 @@ const toStat = (row: LineRow, key: string, legends: string[], total: number): Gr
 		matches: played,
 		top8: row.top8,
 		wins: row.wins,
+		dayTwo: row.dayTwo,
+		dayTwoOf: row.dayTwoOf,
+		cut: row.cut,
+		cutOf: row.cutOf,
 		power: rankable(row.decks, played) ? power(winRate, played) : null,
 		tier: tierOf(row.decks, winRate, played)
 	};
@@ -184,6 +210,8 @@ export function buildMeta(input: {
 	matrixBy?: 'line' | 'ram';
 	/** All matches between decks of different groups; defaults to the matrix's own count. */
 	crossMatchesTotal?: number;
+	/** Two-day events in scope. */
+	dayTwoEvents?: number;
 }): MetaView {
 	const total = input.lines.reduce((n, row) => n + row.decks, 0);
 
@@ -242,7 +270,8 @@ export function buildMeta(input: {
 		matrixLines,
 		matrix,
 		crossMatches,
-		crossMatchesTotal: input.crossMatchesTotal ?? crossMatches
+		crossMatchesTotal: input.crossMatchesTotal ?? crossMatches,
+		dayTwoEvents: input.dayTwoEvents ?? 0
 	};
 }
 

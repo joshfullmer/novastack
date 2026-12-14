@@ -86,7 +86,12 @@
 	 * Six fixed columns need ~25rem beside the tier's rail, which a phone doesn't have. Below `md` a row
 	 * is two lines instead: who and their win rate, then the share bar, then the counts as one line.
 	 */
-	const COLUMNS = 'md:grid-cols-[minmax(0,1fr)_9rem_3.5rem_4.5rem_4.5rem_3rem]';
+	const COLUMNS = $derived(
+		// Two more, "→ Day 2" and "→ Cut", once a two-day event is in the period.
+		meta.dayTwoEvents > 0
+			? 'md:grid-cols-[minmax(0,1fr)_9rem_3.5rem_4.5rem_4.5rem_4.5rem_4.5rem_3rem]'
+			: 'md:grid-cols-[minmax(0,1fr)_9rem_3.5rem_4.5rem_4.5rem_3rem]'
+	);
 </script>
 
 <header class="flex flex-wrap items-end justify-between gap-3 border-b border-edge pb-4">
@@ -140,6 +145,14 @@
 							>Share of {part === 'decks' ? 'field' : part === 'top8' ? 'top 8' : 'winners'}</span
 						>
 						<span class="text-right">Win</span>
+						{#if meta.dayTwoEvents > 0}
+							<span class="text-right" title="Of its decks at two-day events, how many made Day 2"
+								>→ Day 2</span
+							>
+							<span class="text-right" title="Of its decks at events with a cut, how many made it"
+								>→ Cut</span
+							>
+						{/if}
 						<span class="text-right" title="Of its decks, how many reached the top 8">→ Top 8</span>
 						<span class="text-right" title="Of its decks, how many won an event">→ Won</span>
 						<span class="text-right">Decks</span>
@@ -211,6 +224,19 @@
 									)}) · {row.wins}
 									won ({percent(row.wins / row.decks)})
 								</span>
+								{#if meta.dayTwoEvents > 0}
+									{#each [[row.dayTwo, row.dayTwoOf], [row.cut, row.cutOf]] as [reached, of], i (i)}
+										<span class="hidden text-right font-mono text-sm md:block">
+											{#if of === 0}
+												<span class="text-muted">—</span>
+											{:else}
+												{reached}<span class="ml-1 text-[10px] text-muted"
+													>{percent(reached / of)}</span
+												>
+											{/if}
+										</span>
+									{/each}
+								{/if}
 								<span class="hidden text-right font-mono text-sm md:block">
 									{row.top8}<span class="ml-1 text-[10px] text-muted"
 										>{percent(row.top8 / row.decks)}</span

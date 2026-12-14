@@ -14,6 +14,10 @@ const lineRow = (n: number, decks: number): LineRow => ({
 	matchDraws: 0,
 	top8: 1,
 	wins: 0,
+	dayTwo: 0,
+	dayTwoOf: 0,
+	cut: 0,
+	cutOf: 0,
 	best: 4
 });
 
