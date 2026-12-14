@@ -148,7 +148,7 @@
 				{/if}
 				<th class="py-1.5 font-normal">{by === 'ram' ? 'RAM' : 'Legends'}</th>
 				<th class="py-1.5 pl-3 text-right font-normal">Decks</th>
-				<th class="py-1.5 pl-3 text-right font-normal">Share</th>
+				<th class="py-1.5 pl-8 text-right font-normal">Share</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -199,7 +199,7 @@
 						{/if}
 					</td>
 					<td class="py-2 pl-3 text-right font-mono text-muted">{slice.decks}</td>
-					<td class="py-2 pl-3 text-right font-mono text-bright">{percent(slice.share)}</td>
+					<td class="py-2 pl-8 text-right font-mono text-bright">{percent(slice.share)}</td>
 				</tr>
 			{/each}
 		</tbody>
