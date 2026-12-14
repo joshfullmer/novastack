@@ -16,7 +16,8 @@ import {
 	reviewByes,
 	reviewCounts,
 	reviewDecks,
-	reviewGhostMatches
+	reviewGhostMatches,
+	reviewUnranked
 } from './assertions.ts';
 import { buildTournament, matchKind, type BuiltTournament } from './build.ts';
 import { dataTablesBody, type MeleeClient } from './client.ts';
@@ -424,6 +425,7 @@ export async function ingestTournament(
 			...reviewCounts(built),
 			...reviewByes(built),
 			...reviewGhostMatches(built),
+			...reviewUnranked(built),
 			...reviewDecks(built),
 			...built.notes.blankDecks.map(
 				(guid) => `${guid}: registered a blank list; treated as no deck.`

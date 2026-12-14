@@ -16,7 +16,8 @@ import {
 	reviewByes,
 	reviewCounts,
 	reviewDecks,
-	reviewGhostMatches
+	reviewGhostMatches,
+	reviewUnranked
 } from './assertions.ts';
 import { buildTournament, matchKind, type BuildInput } from './build.ts';
 import {
@@ -545,6 +546,59 @@ describe('synthetic: what Melee ranks but the results shouldn`t', () => {
 			const built = buildTournament(input({ matches: [...matches, ghost(901, ranked)] }));
 			expect(built.notes.ghostMatches).toBe(0);
 			expect(checkTournament(built, onlyWinnerHasADeck).join('\n')).toMatch(/names player 901/);
+		});
+	});
+
+	describe('a disqualified player Melee leaves out of the final standings (465376)', () => {
+		const rankedCompetitor = (wins: number) => ({
+			Team: { Players: [standings[0].Team.Players[0]] },
+			GameWins: wins,
+			GameByes: null
+		});
+		const out = (status: string) => ({
+			Team: {
+				Players: [{ ID: 901, DisplayName: 'P901', Username: 'p901' }],
+				StatusDescription: status
+			},
+			GameWins: 0,
+			GameByes: null
+		});
+		const lost = (status: string) =>
+			match({ Competitors: [rankedCompetitor(2), out(status)], RoundId: 1727271 });
+
+		it('gets a standing from their matches, below everyone Melee ranks, and is said so', () => {
+			const built = buildTournament(input({ matches: [...matches, lost('Disqualified')] }));
+			const last = Math.max(...standings.map((standing) => standing.Rank));
+			expect(built.notes.unrankedPlayers).toEqual([901]);
+			expect(built.standings.find((row) => row.playerId === 901)).toMatchObject({
+				rank: last + 1,
+				points: 0,
+				matchWins: 0,
+				matchLosses: 1,
+				matchDraws: 0,
+				gameWins: 0,
+				gameLosses: 2,
+				deckGuid: null
+			});
+			expect(built.matches.some((row) => row.playerB === 901)).toBe(true);
+			expect(reviewUnranked(built).join('\n')).toMatch(/901/);
+		});
+
+		it('is not counted against the standings Melee sent', () => {
+			const built = buildTournament(input({ matches: [...matches, lost('Disqualified')] }));
+			expect(
+				checkTournament(built, onlyWinnerHasADeck).filter((line) =>
+					/standings rows were read/.test(line)
+				)
+			).toEqual([]);
+		});
+
+		it('is not made up for a player Melee does not say was disqualified: a dropped row is still refused', () => {
+			const built = buildTournament(input({ matches: [...matches, lost('Dropped (Self)')] }));
+			expect(built.notes.unrankedPlayers).toEqual([]);
+			expect(checkTournament(built, onlyWinnerHasADeck).join('\n')).toMatch(
+				/names player 901, who has no standing/
+			);
 		});
 	});
 

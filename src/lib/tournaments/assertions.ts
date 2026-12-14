@@ -76,6 +76,12 @@ export function recordsFromMatches(
 	return records;
 }
 
+/** Players in Melee's standings: ours, less the ones built from their matches because Melee leaves them out. */
+const heldByMelee = (built: BuiltTournament): number =>
+	built.standings.length -
+	built.notes.unrankedPlayers.length +
+	built.notes.zeroRecordPlayers.length;
+
 /** Is there a match, and does every standing have one to its name? A player invented by a bad read would not. */
 function matchesVouchForStandings(built: BuiltTournament): boolean {
 	const played = new Set<number>();
@@ -120,7 +126,7 @@ export function checkTournament(
 	// refused below, so none was dropped), the rows win and `reviewCounts` says so. Without matches to
 	// vouch, a count that is off is refused: it is what a truncated read looks like.
 	const expected = built.notes.reportedPlayers;
-	const held = built.standings.length + built.notes.zeroRecordPlayers.length;
+	const held = heldByMelee(built);
 	if (Math.abs(held - expected) > PLAYER_COUNT_SLACK && !matchesVouchForStandings(built))
 		add(
 			`${held} players in the standings (counting ${built.notes.zeroRecordPlayers.length} who played nothing), but Melee says ${expected}.`
@@ -211,7 +217,7 @@ export function checkTournament(
 
 /** Worth saying, never blocking: Melee's player count and its standings disagree by a player. */
 export function reviewCounts(built: BuiltTournament): string[] {
-	const held = built.standings.length + built.notes.zeroRecordPlayers.length;
+	const held = heldByMelee(built);
 	const { reportedPlayers } = built.notes;
 	return held === reportedPlayers
 		? []
@@ -224,6 +230,17 @@ export function reviewByes(built: BuiltTournament): string[] {
 		(id) =>
 			`Player ${id} has a bye that Melee's standings count for nothing; their record is Melee's.`
 	);
+}
+
+/** Worth saying, never blocking: a player Melee doesn't rank, whose matches are kept. */
+export function reviewUnranked(built: BuiltTournament): string[] {
+	const { unrankedPlayers } = built.notes;
+	return unrankedPlayers.length === 0
+		? []
+		: [
+				`${unrankedPlayers.length} ${unrankedPlayers.length === 1 ? 'player' : 'players'} (${unrankedPlayers.join(', ')}) in the matches but not Melee's standings (disqualified?); ` +
+					`ranked below everyone, with a record from their matches.`
+			];
 }
 
 /** Worth saying, never blocking: matches left out because both players are unranked and no game was played. */

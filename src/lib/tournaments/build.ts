@@ -19,8 +19,10 @@ import type {
 	tournaments
 } from '../server/db/schema.ts';
 import { formatIdOf, indexDeck, pickDecklist } from './decks.ts';
+import { recordsFromMatches } from './assertions.ts';
 import { eventKind } from './kind.ts';
 import type { MeleeRound, TournamentInfo } from './html.ts';
+import { isPlayoffRound } from './rounds.ts';
 import type { MeleeDetails, MeleeMatch, MeleeStanding } from './sources.ts';
 
 export type BuildInput = {
@@ -67,6 +69,11 @@ export type BuiltTournament = {
 		zeroRecordPlayers: number[];
 		/** What Melee says the event's player count is, which the standings may differ from by one. */
 		reportedPlayers: number;
+		/**
+		 * Disqualified players the matches name whom Melee's final standings leave out (465376): given a
+		 * standing here, from their matches, below everyone Melee ranks. In `standings`, not in Melee's count.
+		 */
+		unrankedPlayers: number[];
 		/** Matches without a result yet; not written. */
 		unplayedMatches: number;
 		/** Matches between two players who have no standing and no game: never played, not written. */
@@ -223,6 +230,67 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 		});
 	}
 
+	// A player Melee's final standings leave out but whose matches the opponents' records include (disqualified
+	// after round 7, 465376). Those matches are real, so they stay, and the player needs a standing for them to
+	// name: their record from the matches, below everyone Melee ranks. A record the matches can't tell (a forfeit
+	// against someone) is not guessed, and the player stays without one, which the checks refuse.
+	const unrankedPlayers: number[] = [];
+	// Only for a player Melee says was disqualified: standings that merely lost a player (a truncated read) are what
+	// `checkTournament` must still refuse.
+	const disqualified = new Set(
+		input.matches.flatMap((match) =>
+			match.Competitors.filter(
+				(competitor) => competitor.Team.StatusDescription === 'Disqualified'
+			).map((competitor) => competitor.Team.Players[0].ID)
+		)
+	);
+	const missing = new Set<number>();
+	for (const row of matchRows) {
+		for (const id of [row.playerA, row.playerB]) {
+			if (id != null && !ranking.has(id) && disqualified.has(id)) missing.add(id);
+		}
+	}
+	if (missing.size > 0) {
+		const playoff = new Set(
+			rounds.filter((round) => isPlayoffRound(round.name)).map((round) => round.number)
+		);
+		const records = recordsFromMatches(matchRows, playoff);
+		let rank = Math.max(0, ...input.standings.map((standing) => standing.Rank));
+		for (const id of [...missing].sort((x, y) => x - y)) {
+			const record = records.get(id);
+			if (!record) continue;
+			let gameWins = 0;
+			let gameLosses = 0;
+			let gameDraws = 0;
+			for (const row of matchRows) {
+				if (row.playerA === id) {
+					gameWins += row.gamesA;
+					gameLosses += row.gamesB;
+					gameDraws += row.draws;
+				} else if (row.playerB === id) {
+					gameWins += row.gamesB;
+					gameLosses += row.gamesA;
+					gameDraws += row.draws;
+				}
+			}
+			rank += 1;
+			unrankedPlayers.push(id);
+			standingRows.push({
+				tournamentId,
+				playerId: id,
+				rank,
+				points: 3 * record.wins + record.draws,
+				matchWins: record.wins,
+				matchLosses: record.losses,
+				matchDraws: record.draws,
+				gameWins,
+				gameLosses,
+				gameDraws,
+				deckGuid: null
+			});
+		}
+	}
+
 	return {
 		tournament: {
 			id: tournamentId,
@@ -257,6 +325,7 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 		matches: matchRows,
 		notes: {
 			zeroRecordPlayers,
+			unrankedPlayers,
 			reportedPlayers: details.ParticipatorCount,
 			unplayedMatches,
 			ghostMatches,

@@ -32,7 +32,11 @@ const PlayerSchema = v.object({
  * Exactly one player. Teams of several are a different game's events, and quietly taking the first
  * would put the wrong people in the results, so this fails the run instead.
  */
-const TeamSchema = v.object({ Players: v.pipe(v.array(PlayerSchema), v.length(1)) });
+const TeamSchema = v.object({
+	Players: v.pipe(v.array(PlayerSchema), v.length(1)),
+	/** What Melee calls the team's state (`Disqualified`, `Dropped (Self)`, `Cut`…): only read for who was disqualified. */
+	StatusDescription: v.optional(v.nullable(v.string()))
+});
 
 const DecklistRefSchema = v.object({
 	DecklistId: nonEmpty,
