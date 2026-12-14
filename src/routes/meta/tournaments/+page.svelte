@@ -98,16 +98,16 @@
 
 		{#if data.featured.length > 0}
 			<!-- Picked by hand (`FEATURED_EVENTS`): the events worth a first look, ahead of whatever is newest. -->
-			<section class="mt-4" aria-label="Featured">
-				<ul class="grid gap-4 lg:grid-cols-[repeat(auto-fit,minmax(30rem,1fr))]">
+			<section class="mt-4 mb-6" aria-label="Featured">
+				<ul class="flex flex-wrap gap-4">
 					{#each data.featured as event (event.id)}
 						<li>
 							<a
 								href="/meta/tournaments/{event.id}"
-								class="group flex items-center gap-5 overflow-hidden rounded-xl border border-neon-dim bg-shell p-4 transition hover:border-neon"
+								class="group flex max-w-md flex-col gap-4 overflow-hidden rounded-xl border border-neon-dim bg-shell p-5 transition hover:border-neon"
 							>
 								{#if event.showcase}
-									<span class="flex w-44 shrink-0 items-center justify-center sm:w-56">
+									<span class="flex items-center justify-start py-1 pl-3">
 										{#each event.showcase.legends as slug, i (slug)}
 											<LegendArt
 												{slug}
