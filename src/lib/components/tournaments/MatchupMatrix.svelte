@@ -9,7 +9,14 @@
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
-	import { decisive, phasesFor, winRateRange } from '#lib/tournaments/meta.js';
+	import {
+		decisive,
+		MATRIX_LARGE,
+		MATRIX_SIZE,
+		phasesFor,
+		winRateRange,
+		type MatrixSize
+	} from '#lib/tournaments/meta.js';
 	import { ramLabel, ramShorthand } from '#lib/tournaments/ram.js';
 	import { legendNames, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
@@ -19,6 +26,7 @@
 		meta,
 		by,
 		phase,
+		size = 'top',
 		decksHref = () => null,
 		cellHref = () => null,
 		heading = 'h2'
@@ -28,6 +36,8 @@
 		by: 'ram' | 'line';
 		/** Which rounds it counts; the page's `?rounds=`. */
 		phase: Phase;
+		/** How many it draws; the page's `?size=`. */
+		size?: MatrixSize;
 		/** Where a row or column links to: its decks, or null for no link (an event's own matrix has none). */
 		decksHref?: (group: { key: string }) => string | null;
 		/** Where a cell opens its matches, or null for no link. */
@@ -57,6 +67,16 @@
 		day2: 'Day 2 ',
 		cut: 'top cut '
 	};
+	/** How many groups there are to draw, and so whether there is any more to ask for. */
+	const available = $derived(
+		meta.matrixBy === 'ram' ? meta.byRam.length : meta.byLine.length + meta.unlisted.lines
+	);
+	const SIZES = $derived([
+		['top', `Top ${MATRIX_SIZE}`],
+		['all', available <= MATRIX_LARGE ? `All ${available}` : `Top ${MATRIX_LARGE}`]
+	] as const);
+	/** Past ten groups the grid is wider than a screen, so its labels stay put and it scrolls under them. */
+	const dense = $derived(groups.length > MATRIX_SIZE);
 	const BY = [
 		['ram', 'RAM'],
 		['line', 'Legends']
@@ -114,6 +134,14 @@
 			value={by}
 			href={(key) => withParams(page.url, { by: key === 'ram' ? null : key })}
 		/>
+		{#if available > MATRIX_SIZE}
+			<Pills
+				label="How many"
+				options={SIZES}
+				value={size}
+				href={(key) => withParams(page.url, { size: key === 'top' ? null : key })}
+			/>
+		{/if}
 	</div>
 </header>
 
@@ -126,20 +154,25 @@
 	<div class="mt-4 overflow-x-auto md:mt-6">
 		<table
 			class="mx-auto w-full table-fixed border-separate border-spacing-0.5 text-center md:w-auto md:table-auto md:border-spacing-1.5"
+			style:min-width={dense ? `${5.25 + groups.length * 2.25}rem` : undefined}
 		>
 			<thead>
 				<tr>
 					<th
-						class="w-9 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:text-[11px]"
+						class="w-9 min-w-9 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:min-w-16 md:text-[11px]"
 						title="Win rate against every other deck, not only those drawn here">Win</th
 					>
 					<th
-						class="w-12 text-left font-mono text-[10px] font-normal text-muted uppercase md:w-64 md:text-[11px]"
+						class="w-12 text-left font-mono text-[10px] font-normal text-muted uppercase md:text-[11px] {dense
+							? meta.matrixBy === 'ram'
+								? 'md:w-28 md:min-w-28'
+								: 'md:w-56 md:min-w-56'
+							: 'md:w-64'}"
 						><span class="md:hidden">Share</span><span class="hidden md:inline">Deck · share</span
 						></th
 					>
 					{#each groups as group (group.key)}
-						<th class="align-bottom font-normal md:w-24">
+						<th class="align-bottom font-normal {dense ? 'md:w-16' : 'md:w-24'}">
 							<svelte:element
 								this={decksHref(group) ? 'a' : 'div'}
 								rel={decksHref(group) ? 'nofollow' : undefined}
@@ -167,7 +200,7 @@
 					{@const overall = meta.matrixTotals.find((t) => t.key === row.key)}
 					<tr>
 						<td
-							class="rounded-lg bg-shell text-center font-mono"
+							class="rounded-lg bg-shell text-center font-mono {dense ? 'sticky left-0 z-10' : ''}"
 							title="{label(row)}: {overall?.matches ?? 0} matches against every other deck"
 						>
 							<span class="text-xs text-bright md:text-base"
@@ -175,13 +208,20 @@
 							>
 							<span class="hidden text-[11px] text-muted md:block">n={overall?.matches ?? 0}</span>
 						</td>
-						<th class="rounded-lg bg-shell text-left font-normal hover:bg-surface">
+						<th
+							class="rounded-lg bg-shell text-left font-normal hover:bg-surface {dense
+								? 'sticky left-[2.5rem] z-10 md:left-[4.75rem]'
+								: ''}"
+						>
 							<svelte:element
 								this={decksHref(row) ? 'a' : 'div'}
 								rel={decksHref(row) ? 'nofollow' : undefined}
 								href={decksHref(row) ?? undefined}
 								title={decksHref(row) ? `${label(row)}: its decks` : label(row)}
-								class="flex flex-col items-start gap-0.5 p-1.5 md:flex-row md:items-center md:gap-2 md:p-2.5"
+								class="flex flex-col items-start gap-0.5 p-1.5 md:gap-2 md:p-2.5 {dense &&
+								meta.matrixBy === 'ram'
+									? ''
+									: 'md:flex-row md:items-center'}"
 							>
 								{#if meta.matrixBy !== 'ram'}
 									<LegendTrio
@@ -199,8 +239,8 @@
 										>
 									{/if}
 									<span class="font-mono text-[10px] text-muted md:text-[11px]"
-										>{percent(row.share)}<span class="hidden md:inline">
-											· {row.decks} decks</span
+										>{percent(row.share)}<span class="hidden md:inline"
+											>{' · '}{row.decks}{dense ? '' : ' decks'}</span
 										></span
 									>
 								</span>

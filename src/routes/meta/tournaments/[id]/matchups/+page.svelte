@@ -15,11 +15,13 @@
 	meta={data.meta}
 	by={data.by}
 	phase={data.phase}
+	size={data.size}
 	decksHref={decksOf}
 	cellHref={(a, b) =>
 		href(`/meta/tournaments/${data.event.id}/matchups/matches`, {
 			by: data.by === 'ram' ? null : data.by,
 			rounds: data.phase === 'all' ? null : data.phase,
+			size: data.size === 'top' ? null : data.size,
 			a,
 			b
 		})}

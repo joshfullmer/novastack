@@ -146,6 +146,16 @@ describe('getMeta, all time', () => {
 		expect(z).toMatchObject({ dayTwo: 0, dayTwoOf: 1, cut: 0, cutOf: 1 });
 	});
 
+	it('counts decks that finished in the top 64', async () => {
+		const { db, sqlite } = buildWorld();
+		// Z's D4 (event 1, rank 4) fell to 65th; everything else is still inside the 64.
+		sqlite.exec("UPDATE standings SET rank = 65 WHERE deck_guid = 'D4'");
+		const [x, y, z] = (await getMeta(db, ALL_TIME)).byLine;
+		expect(x).toMatchObject({ decks: 3, top64: 3 });
+		expect(y).toMatchObject({ decks: 2, top64: 2 });
+		expect(z).toMatchObject({ decks: 1, top64: 0 });
+	});
+
 	it('leaves mirrors, byes and matches with a deck-less player out of the matrix', async () => {
 		const meta = await getMeta(world(), ALL_TIME);
 		// 6 cross-deck matches; not the X mirror, the no-deck player's match, or the bye
@@ -323,6 +333,20 @@ describe('getMeta, with more lines than the matrix draws', () => {
 		).length;
 		expect(meta.crossMatches).toBe(expected);
 		expect(meta.crossMatches).toBeLessThan(meta.crossMatchesTotal);
+	});
+
+	it('draws more of them, and so counts more matches, when asked for the larger matrix', async () => {
+		const db = crowded();
+		const scope = { legends: false, rams: false, matchups: 'line' } as const;
+		const [top, all] = await Promise.all([
+			getMeta(db, ALL_TIME, scope),
+			getMeta(db, ALL_TIME, { ...scope, size: 'all' })
+		]);
+		expect(top.matrixLines).toHaveLength(MATRIX_SIZE);
+		expect(all.matrixLines).toHaveLength(PLAYERS);
+		// Every line is drawn, so every cross match is in the matrix.
+		expect(all.crossMatches).toBe(all.crossMatchesTotal);
+		expect(all.matrix).toHaveLength(PLAYERS * PLAYERS);
 	});
 });
 

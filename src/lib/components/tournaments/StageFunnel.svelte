@@ -6,7 +6,7 @@
 	// groups only (as many as the pie gives a slice); the tail is the board's job.
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
-	import { MIN_DECKS, type GroupStat } from '#lib/tournaments/meta.js';
+	import { MIN_DECKS, TOP_64, type GroupStat } from '#lib/tournaments/meta.js';
 	import { legendNames } from '#lib/tournaments/present.js';
 
 	let {
@@ -14,6 +14,7 @@
 		by,
 		limit = 8,
 		cutSize = null,
+		players = null,
 		hrefFor = () => null
 	}: {
 		/** Most-played first, as `getMeta` returns them: all of them, so a stage's total is the whole event's. */
@@ -22,6 +23,8 @@
 		limit?: number;
 		/** How many an event cut to (`Top 16`); null for one that didn't, whose last stage is its top 8. */
 		cutSize?: number | null;
+		/** How many played; a field of more than 64 has a top 64 to reach, between Day 2 and the cut. */
+		players?: number | null;
 		/** Where a deck's row goes (its decklists), or null for no link. */
 		hrefFor?: (group: GroupStat) => string | null;
 	} = $props();
@@ -33,6 +36,15 @@
 	/** The cut is the last stage: the event's own top N, or, for one that never cut, its top 8. */
 	const STAGES = $derived([
 		{ label: 'Day 2', title: 'made Day 2', reached: (g: GroupStat) => g.dayTwo },
+		...(players !== null && players > TOP_64 && (cutSize ?? 8) < TOP_64
+			? [
+					{
+						label: `Top ${TOP_64}`,
+						title: `finished in the top ${TOP_64}`,
+						reached: (g: GroupStat) => g.top64
+					}
+				]
+			: []),
 		cutSize === null
 			? { label: 'Top 8', title: 'finished in the top 8', reached: (g: GroupStat) => g.top8 }
 			: {
@@ -87,8 +99,8 @@
 			{#each shown as group (group.key)}
 				{@const fieldShare = group.decks / (field || 1)}
 				<tr
-					class="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-x-3 px-2 py-2 odd:bg-shell/60 md:table-row md:p-0"
-					style:--n={1 + stages.length}
+					class="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-x-3 gap-y-2 px-2 py-2 odd:bg-shell/60 md:table-row md:p-0"
+					style:--n={stages.length > 2 ? 2 : 1 + stages.length}
 				>
 					<th
 						scope="row"

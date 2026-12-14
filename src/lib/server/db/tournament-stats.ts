@@ -37,7 +37,9 @@ import {
 import {
 	buildLines,
 	buildMeta,
-	MATRIX_SIZE,
+	matrixCount,
+	TOP_64,
+	type MatrixSize,
 	type GroupStat,
 	type LineRow,
 	type MetaView,
@@ -101,6 +103,7 @@ export const recordColumns = {
 	matchLosses: total(sql`${standings.matchLosses}`),
 	matchDraws: total(sql`${standings.matchDraws}`),
 	top8: total(one(sql`${standings.rank} <= 8`)),
+	top64: total(one(sql`${standings.rank} <= ${TOP_64}`)),
 	wins: total(one(sql`${standings.rank} = 1`)),
 	// Stages are read off the event (`structureOf`): a rank at or inside its Day 2 field or its cut size made it. Only
 	// events that had the stage are in the `...Of` denominators, so a one-day event is neither a miss nor a hit.
@@ -157,6 +160,8 @@ export async function getMeta(
 		matchups: Grouping | false;
 		/** Which rounds the matrix counts: all of them unless said. */
 		phase?: Phase;
+		/** How many groups the matrix is drawn for: the most-played ten unless said. */
+		size?: MatrixSize;
 	} = {
 		legends: true,
 		rams: true,
@@ -164,6 +169,7 @@ export async function getMeta(
 	}
 ): Promise<MetaView> {
 	const phase = parts.phase ?? 'all';
+	const matrixSize = matrixCount(parts.size ?? 'top');
 	const [lines, rams, legends] = await Promise.all([
 		lineRows(db, period),
 		parts.rams || parts.matchups === 'ram' ? ramRows(db, period) : Promise.resolve([]),
@@ -185,7 +191,7 @@ export async function getMeta(
 		.sort(
 			(a, b) => b.decks - a.decks || b.wins - a.wins || (a.line ?? '').localeCompare(b.line ?? '')
 		)
-		.slice(0, MATRIX_SIZE)
+		.slice(0, matrixSize)
 		.flatMap((row) => (row.line ? [row.line] : []));
 
 	const [matchups, crossMatchesTotal, totals] = parts.matchups
@@ -205,6 +211,7 @@ export async function getMeta(
 		legends,
 		matchups,
 		matrixBy: parts.matchups || 'line',
+		matrixSize,
 		crossMatchesTotal,
 		totals,
 		dayTwoEvents: days

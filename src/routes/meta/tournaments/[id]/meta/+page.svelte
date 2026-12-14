@@ -48,5 +48,11 @@
 	<h3 class="mt-10 mb-2 font-mono text-xs tracking-wide text-muted uppercase">
 		How far each deck got
 	</h3>
-	<StageFunnel {groups} by={data.by} cutSize={data.event.cutSize} hrefFor={decklists} />
+	<StageFunnel
+		{groups}
+		by={data.by}
+		cutSize={data.event.cutSize}
+		players={data.event.playerCount}
+		hrefFor={decklists}
+	/>
 {/if}

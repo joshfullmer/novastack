@@ -83,6 +83,17 @@ export const LINE_LIMIT = 100;
 
 /** How many Legend lines the matchup matrix is drawn for. */
 export const MATRIX_SIZE = 10;
+/** How many it is drawn for when asked for more: every RAM an event has, but not hundreds of sets of Legends. */
+export const MATRIX_LARGE = 30;
+
+/** Which matrix is drawn: the most-played `MATRIX_SIZE`, or `MATRIX_LARGE`. */
+export type MatrixSize = 'top' | 'all';
+export const MATRIX_SIZES: readonly MatrixSize[] = ['top', 'all'];
+export const matrixCount = (size: MatrixSize): number =>
+	size === 'all' ? MATRIX_LARGE : MATRIX_SIZE;
+
+/** A finish players ask about between Day 2 and the cut: a deck's players who placed this high or better. */
+export const TOP_64 = 64;
 
 export type LineRow = {
 	line: string | null;
@@ -92,6 +103,8 @@ export type LineRow = {
 	matchDraws: number;
 	/** Decks that finished in the top eight. */
 	top8: number;
+	/** Decks that finished in the top 64. */
+	top64: number;
 	/** Decks that won their event. */
 	wins: number;
 	/** Decks that made Day 2 of a two-day event, and the decks of events that had one (the denominator). */
@@ -141,6 +154,8 @@ export type GroupStat = {
 	winRate: number | null;
 	matches: number;
 	top8: number;
+	/** Of its decks, those that finished in the top 64 (`TOP_64`). */
+	top64: number;
 	wins: number;
 	/** Of its decks, those that made Day 2 and the cut; `...Of` is how many were in an event that had the stage. */
 	dayTwo: number;
@@ -192,6 +207,7 @@ const toStat = (row: LineRow, key: string, legends: string[], total: number): Gr
 		winRate,
 		matches: played,
 		top8: row.top8,
+		top64: row.top64,
 		wins: row.wins,
 		dayTwo: row.dayTwo,
 		dayTwoOf: row.dayTwoOf,
@@ -228,6 +244,8 @@ export function buildMeta(input: {
 	matchups: readonly MatchupRow[];
 	/** What `matchups` is over; the matrix's rows and columns are its most-played groups. */
 	matrixBy?: 'line' | 'ram';
+	/** How many of the most-played groups the matrix is drawn for; `MATRIX_SIZE` unless said. */
+	matrixSize?: number;
 	/** All matches between decks of different groups; defaults to the matrix's own count. */
 	crossMatchesTotal?: number;
 	/** Each matrix line's matches and score (a draw half) against every other group; see `MetaView.matrixTotals`. */
@@ -251,7 +269,9 @@ export function buildMeta(input: {
 		.slice(0, LINE_LIMIT);
 
 	const matrixBy = input.matrixBy ?? 'line';
-	const matrixLines = (matrixBy === 'ram' ? byRam : byLine).slice(0, MATRIX_SIZE).map((g) => g.key);
+	const matrixLines = (matrixBy === 'ram' ? byRam : byLine)
+		.slice(0, input.matrixSize ?? MATRIX_SIZE)
+		.map((g) => g.key);
 
 	// Each stored row is one direction (a's Legends played b's); the matrix wants both, so credit
 	// the other side with what is left of each match.

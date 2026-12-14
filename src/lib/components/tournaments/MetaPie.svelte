@@ -52,6 +52,15 @@
 	const current = $derived(active === null ? undefined : slices[active]);
 	const dim = (i: number) => active !== null && active !== i;
 
+	// "Other" opens onto the groups inside it, as rows under it; the chart keeps its one grey slice.
+	let open = $state(false);
+	const otherAt = $derived(slices.findIndex((s) => s.key === null));
+	const rest = $derived.by(() => {
+		const named = new Set(slices.flatMap((s) => (s.key === null ? [] : [s.key])));
+		return groups.filter((group) => group.decks > 0 && !named.has(group.key));
+	});
+	const total = $derived(groups.reduce((n, group) => n + group.decks, 0));
+
 	const percent = (share: number) => `${Math.round(share * 1000) / 10}%`;
 	const summary = $derived(
 		`Meta share of ${decks} decks: ` +
@@ -60,6 +69,27 @@
 				.join(', ')
 	);
 </script>
+
+{#snippet label(group: GroupStat)}
+	<svelte:element
+		this={hrefFor(group) ? 'a' : 'span'}
+		href={hrefFor(group) ?? undefined}
+		rel={hrefFor(group) ? 'nofollow' : undefined}
+		title={hrefFor(group) ? 'See these decklists' : undefined}
+		class="flex min-w-0 items-center gap-2 {hrefFor(group) ? 'hover:underline' : ''}"
+	>
+		{#if by === 'ram'}
+			<RamCode ram={group.key} class="text-base" />
+		{:else}
+			<LegendTrio
+				legends={group.legends}
+				artClass="w-6 ring-1 ring-void"
+				class="shrink-0 -space-x-1.5"
+			/>
+			<span class="truncate text-bright">{name(group)}</span>
+		{/if}
+	</svelte:element>
+{/snippet}
 
 <div class="flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-10">
 	<div class="relative w-full max-w-64 shrink-0 md:max-w-72">
@@ -172,35 +202,47 @@
 					{/if}
 					<td class="w-full max-w-0 py-2 {by === 'ram' ? 'pl-2' : ''}">
 						{#if slice.group}
-							<svelte:element
-								this={hrefFor(slice.group) ? 'a' : 'span'}
-								href={hrefFor(slice.group) ?? undefined}
-								rel={hrefFor(slice.group) ? 'nofollow' : undefined}
-								title={hrefFor(slice.group) ? 'See these decklists' : undefined}
-								class="flex min-w-0 items-center gap-2 {hrefFor(slice.group)
-									? 'hover:underline'
-									: ''}"
-							>
-								{#if by === 'ram'}
-									<RamCode ram={slice.group.key} class="text-base" />
-								{:else}
-									<LegendTrio
-										legends={slice.group.legends}
-										artClass="w-6 ring-1 ring-void"
-										class="shrink-0 -space-x-1.5"
-									/>
-									<span class="truncate text-bright">{name(slice.group)}</span>
-								{/if}
-							</svelte:element>
+							{@render label(slice.group)}
 						{:else}
-							<span class="text-muted"
-								>Other · {slice.groups} {by === 'ram' ? 'RAMs' : 'sets of Legends'}</span
+							<button
+								type="button"
+								class="flex items-center gap-1.5 text-muted hover:text-body"
+								aria-expanded={open}
+								onclick={() => (open = !open)}
 							>
+								<span
+									class="inline-block w-3 text-[10px] transition-transform {open
+										? 'rotate-90'
+										: ''}"
+									aria-hidden="true">▶</span
+								>
+								Other · {slice.groups}
+								{by === 'ram' ? 'RAMs' : 'sets of Legends'}
+							</button>
 						{/if}
 					</td>
 					<td class="py-2 pl-3 text-right font-mono text-muted">{slice.decks}</td>
 					<td class="py-2 pl-8 text-right font-mono text-bright">{percent(slice.share)}</td>
 				</tr>
+				{#if slice.key === null && open}
+					{#each rest as group (group.key)}
+						<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+						<tr
+							class="border-b border-edge/60 bg-shell/40 transition-opacity {dim(i)
+								? 'opacity-50'
+								: ''}"
+							onpointerenter={() => (active = otherAt)}
+							onpointerleave={() => (active = null)}
+						>
+							{#if by === 'line'}<td></td>{/if}
+							<td class="w-full max-w-0 py-1.5 pl-6">{@render label(group)}</td>
+							<td class="py-1.5 pl-3 text-right font-mono text-muted">{group.decks}</td>
+							<td class="py-1.5 pl-8 text-right font-mono text-bright"
+								>{percent(group.decks / total)}</td
+							>
+						</tr>
+					{/each}
+				{/if}
 			{/each}
 		</tbody>
 	</table>

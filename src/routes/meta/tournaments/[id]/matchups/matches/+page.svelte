@@ -13,7 +13,8 @@
 	const back = $derived(
 		href(`/meta/tournaments/${event.id}/matchups`, {
 			by: data.by === 'ram' ? null : data.by,
-			rounds: data.phase === 'all' ? null : data.phase
+			rounds: data.phase === 'all' ? null : data.phase,
+			size: data.size === 'top' ? null : data.size
 		})
 	);
 	/** The row's wins and the column's, a draw as nothing to either. */

@@ -27,6 +27,7 @@ const line = (key: string, decks: number, matchWins = 0, matchLosses = 0): LineR
 	matchLosses,
 	matchDraws: 0,
 	top8: 0,
+	top64: 0,
 	wins: 0,
 	dayTwo: 0,
 	dayTwoOf: 0,

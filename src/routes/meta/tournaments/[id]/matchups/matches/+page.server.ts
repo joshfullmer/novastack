@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { fetchPage } from '#lib/server/paging.js';
 import { getMatchupMatches } from '#lib/server/db/tournament-stats.js';
-import { hasEventMatrix, PHASE_KEYS } from '#lib/tournaments/meta.js';
+import { hasEventMatrix, MATRIX_SIZES, PHASE_KEYS } from '#lib/tournaments/meta.js';
 import { ALL_TIME } from '#lib/tournaments/period.js';
 import { choose } from '#lib/tournaments/url.js';
 import type { PageServerLoad } from './$types';
@@ -18,11 +18,14 @@ export const load: PageServerLoad = async ({ locals, parent, url }) => {
 	}
 	const by = choose(url.searchParams.get('by'), ['ram', 'line'], 'ram');
 	const phase = choose(url.searchParams.get('rounds'), PHASE_KEYS, 'all');
+	// Only to find the way back to the matrix as it was drawn.
+	const size = choose(url.searchParams.get('size'), MATRIX_SIZES, 'top');
 	const scope = { ...ALL_TIME, eventId: event.id };
 	const asked = Math.floor(Number(url.searchParams.get('page'))) || 1;
 	return {
 		by,
 		phase,
+		size,
 		a,
 		b,
 		matches: await fetchPage(asked, (page) =>

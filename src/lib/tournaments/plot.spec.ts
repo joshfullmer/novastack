@@ -17,6 +17,7 @@ const group = (
 		winRate,
 		matches,
 		top8: 0,
+		top64: 0,
 		wins: 0,
 		dayTwo: 0,
 		dayTwoOf: 0,

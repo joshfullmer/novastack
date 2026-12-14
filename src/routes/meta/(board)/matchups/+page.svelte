@@ -13,4 +13,11 @@
 		});
 </script>
 
-<MatchupMatrix meta={data.meta} by={data.by} phase={data.phase} decksHref={decksOf} heading="h1" />
+<MatchupMatrix
+	meta={data.meta}
+	by={data.by}
+	phase={data.phase}
+	size={data.size}
+	decksHref={decksOf}
+	heading="h1"
+/>
