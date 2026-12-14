@@ -18417,6 +18417,7 @@
 		"528300": {"name":"Brawl @ Nerd Haven Games","date":"2026-12-13","players":3,"organizer":"Nerd Haven Games"},
 		"528314": {"name":"Weekly Brawls","date":"2026-12-13","players":4,"organizer":"The Negative Zone - Comics and more"},
 		"528317": {"name":"Fabled Tavern's Back Alley Brawl","date":"2026-12-14","players":4,"organizer":"Fabled Tavern"},
+		"528336": {"name":"Night City Brawl w Poke Elite","date":"2026-12-14","players":3,"organizer":"Poke Elite"},
 		"528351": {"name":"WEEKLY PLAY","date":"2026-12-14","players":9,"organizer":"LineBreakers"},
 		"528353": {"name":"Cyberpunk Weekly Brawl","date":"2026-12-13","players":2,"organizer":"The Game Chest, Inc"},
 		"528363": {"name":"Weekly Brawl","date":"2026-12-13","players":4,"organizer":"Family Game Knight"},
@@ -18426,6 +18427,12 @@
 		"528427": {"name":"CYBERPUNK 2077 NIGHT CITY BRAWL","date":"2026-12-14","players":4,"organizer":"Good Games Mildura"},
 		"528430": {"name":"淡水貓腳印 Cyberpunk TCG 周一夜巡賽","date":"2026-12-14","players":2,"organizer":"貓腳印淡水店"},
 		"528433": {"name":"Toy Garage Brawl Weekly","date":"2026-12-14","players":5,"organizer":"Toy Garage"},
-		"528460": {"name":"Tactics PH Night City Brawl","date":"2026-12-14","players":6,"organizer":"Tactics"}
+		"528460": {"name":"Tactics PH Night City Brawl","date":"2026-12-14","players":6,"organizer":"Tactics"},
+		"528480": {"name":"Cyberpunk night City Brawl","date":"2026-12-14","players":6,"organizer":"J.K. Entertainment GmbH"},
+		"528540": {"name":"Semanal Zentro","date":"2026-12-14","players":6,"organizer":"DistritoZeroZentro"},
+		"528633": {"name":"Stajnia Gier Night City Brawl","date":"2026-12-14","players":18,"organizer":"Stajnia Gier"},
+		"528699": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 LUNES","date":"2026-12-14","players":8,"organizer":"DRAGONCT"},
+		"528713": {"name":"Cyberpunk lunes 14 | Tierra616","date":"2026-12-14","players":4,"organizer":"Tierra616"},
+		"528739": {"name":"Cyber - Showdown","date":"2026-12-14","players":5,"organizer":"Faraos Cigarer Odense"}
 	}
 }
