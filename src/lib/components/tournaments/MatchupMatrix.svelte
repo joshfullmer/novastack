@@ -235,10 +235,15 @@
 											this={cellHref(row.key, col.key) ? 'a' : 'div'}
 											rel={cellHref(row.key, col.key) ? 'nofollow' : undefined}
 											href={cellHref(row.key, col.key) ?? undefined}
-											class="block {cellHref(row.key, col.key) ? 'hover:underline' : ''}"
+											class="block [text-shadow:0_1px_2px_rgb(0_0_0/0.45)] {cellHref(
+												row.key,
+												col.key
+											)
+												? 'hover:underline'
+												: ''}"
 										>
 											<span class="text-base text-bright">{percent(cell.winRate)}</span>
-											<span class="block text-[11px] text-muted">n={cell.matches}</span>
+											<span class="block text-[11px] text-bright/85">n={cell.matches}</span>
 										</svelte:element>
 									{/if}
 								{:else}
