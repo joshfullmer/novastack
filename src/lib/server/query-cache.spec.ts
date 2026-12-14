@@ -75,6 +75,21 @@ describe('createQueryCache', () => {
 		expect(await next('q', null, async () => 'new')).toBe('new');
 	});
 
+	it('misses once the code is deployed anew, whatever the data', async () => {
+		const cache = fakeCache();
+		await createQueryCache({ cache, db, waitUntil, build: 'one' })(
+			'q',
+			null,
+			async () => 'old shape'
+		);
+		await settle();
+
+		const same = createQueryCache({ cache, db, waitUntil, build: 'one' });
+		expect(await same('q', null, async () => 'unused')).toBe('old shape');
+		const next = createQueryCache({ cache, db, waitUntil, build: 'two' });
+		expect(await next('q', null, async () => 'new shape')).toBe('new shape');
+	});
+
 	it('reads the version once per request', async () => {
 		const queries: string[] = [];
 		const counted = createTestDb({ onQuery: (statement) => queries.push(statement) }).db;

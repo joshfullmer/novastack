@@ -8,7 +8,8 @@
  * Stored in the Workers Cache API (`caches.default`): free, no binding, but **per data center**, so each
  * one pays one miss per query before it warms. Entries are keyed by `meta_version`, which `pnpm melee`
  * bumps on every write: a new ingest makes every old entry unreachable everywhere at once, so nothing is
- * purged and nothing is ever stale. The TTL below only bounds how long an unreachable entry lingers.
+ * purged and nothing is ever stale. They are keyed by the build too, so a deploy that changes what a query returns
+ * is never handed an entry of the old shape (the data is the same; the code reading it is not). The TTL below only bounds how long an unreachable entry lingers.
  *
  * An absence (`null`, a deck or event that doesn't exist) is not stored: it is one cheap lookup, and the ids
  * that don't exist are as many as anyone cares to ask for, so storing them would only fill the cache with
@@ -57,10 +58,12 @@ async function store(cache: Pick<Cache, 'put'>, key: Request, value: unknown) {
 export function createQueryCache(options: {
 	cache: Pick<Cache, 'match' | 'put'> | undefined;
 	db: Db;
+	/** Identifies the deployed code (`version` from `$app/env`): entries from another build are never read. */
+	build?: string;
 	/** Lets the `put` finish after the response is sent (`platform.context.waitUntil`). */
 	waitUntil: (promise: Promise<unknown>) => void;
 }): QueryCache {
-	const { cache, db, waitUntil } = options;
+	const { cache, db, waitUntil, build = '' } = options;
 	if (!cache) return uncached;
 
 	// Read at most once per request, and only when something is actually cached.
@@ -79,7 +82,7 @@ export function createQueryCache(options: {
 
 		// Hashed so a long filter can't push the key past a URL's length limit.
 		const key = new Request(
-			`${KEY_ORIGIN}/meta/${current}/${name}/${await digest(JSON.stringify(args))}`
+			`${KEY_ORIGIN}/meta/${current}/${build}/${name}/${await digest(JSON.stringify(args))}`
 		);
 
 		try {

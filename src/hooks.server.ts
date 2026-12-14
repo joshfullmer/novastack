@@ -1,5 +1,5 @@
 import type { Handle } from '@sveltejs/kit/hooks';
-import { building } from '$app/env';
+import { building, version } from '$app/env';
 import { createAuth } from '#lib/server/auth.js';
 import { isBlockedCrawler } from '#lib/server/blocked-crawlers.js';
 import { getDb } from '#lib/server/db/index.js';
@@ -73,6 +73,7 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 		event.locals.cached = createQueryCache({
 			cache: event.platform.caches?.default,
 			db: event.locals.db,
+			build: version,
 			waitUntil: (promise) => event.platform?.ctx?.waitUntil(promise)
 		});
 		return resolve(event);
