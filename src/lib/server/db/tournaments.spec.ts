@@ -4,7 +4,13 @@
  */
 import { describe, expect, it } from 'vitest';
 import { ANY_EVENT, EVENTS_PER_PAGE } from '#lib/tournaments/event-list.js';
-import { getEventList, getEventView } from './tournaments.js';
+import {
+	getEventList,
+	getEventPodium,
+	getEventRound,
+	getEventStandings,
+	getEventSummary
+} from './tournaments.js';
 import { seedEvent } from './test-seed.js';
 import { world } from './test-world.js';
 
@@ -209,32 +215,63 @@ describe('getEventList', () => {
 	});
 });
 
-describe('getEventView', () => {
-	it('assembles one event: standings, decks, rounds and matches', async () => {
-		const event = await getEventView(world().db, 1);
+describe('the event pages', () => {
+	it('summarises one event without reading its field: rounds, counts and layout', async () => {
+		const event = await getEventSummary(world().db, 1);
 		expect(event).toMatchObject({ id: 1, name: 'Event 1', playerCount: 4, deckCount: 4 });
-		expect(event?.standings.map((s) => [s.rank, s.name])).toEqual([
+		expect(event?.rounds.map((r) => r.number)).toEqual([1, 2, 3]);
+		expect(event).toMatchObject({ dayTwoRound: null, cutSize: null, hasCut: false });
+	});
+
+	it('leaves a player with no deck as a standing without one, and counts only the decks', async () => {
+		const event = await getEventSummary(world().db, 2);
+		expect(event?.deckCount).toBe(2);
+		const { rows } = await getEventStandings(world().db, 2, 1);
+		expect(rows.find((s) => s.name === 'P7')?.deck).toBeNull();
+	});
+
+	it('is null for an event we do not have', async () => {
+		expect(await getEventSummary(world().db, 999)).toBeNull();
+	});
+
+	it('pages the standings in rank order, with each deck as a summary', async () => {
+		const page = await getEventStandings(world().db, 1, 1);
+		expect(page).toMatchObject({ total: 4, page: 1, pages: 1 });
+		expect(page.rows.map((s) => [s.rank, s.name])).toEqual([
 			[1, 'P1'],
 			[2, 'P2'],
 			[3, 'P3'],
 			[4, 'P4']
 		]);
-		expect(event?.standings[0].deck?.legends).toEqual(['a', 'b', 'c']);
-		expect(event?.standings[0].deck?.main).toEqual([
+		expect(page.rows[0].deck?.legends).toEqual(['a', 'b', 'c']);
+		// Not the lists: a standings page does not carry fifty cards a player.
+		expect(page.rows[0].deck).not.toHaveProperty('main');
+	});
+
+	it('clamps a standings page past the end or before the start', async () => {
+		expect((await getEventStandings(world().db, 1, 99)).page).toBe(1);
+		expect((await getEventStandings(world().db, 1, -4)).page).toBe(1);
+	});
+
+	it("reads one round's matches, each side named with its Legends", async () => {
+		const round = await getEventRound(world().db, 1, 1, 1);
+		expect(round.total).toBe(2);
+		expect(round.rows).toHaveLength(2);
+		expect(round.rows.every((m) => m.round === 1)).toBe(true);
+		expect(round.rows[0].a.name).toMatch(/^P\d$/);
+		expect(round.rows[0].a.legends).toEqual(['a', 'b', 'c']);
+		expect((await getEventRound(world().db, 1, 99, 1)).total).toBe(0);
+	});
+
+	it("reads the podium's finishers and the lists of the top three, nothing more", async () => {
+		const event = await getEventSummary(world().db, 1);
+		const podium = await getEventPodium(world().db, event!);
+		expect(podium.standings.map((s) => s.rank)).toEqual([1, 2, 3, 4]);
+		expect(Object.keys(podium.decks)).toHaveLength(3);
+		expect(podium.decks[podium.standings[0].deck!.guid].main).toEqual([
 			{ slug: 'm1', quantity: 3 },
 			{ slug: 'm2', quantity: 2 }
 		]);
-		expect(event?.rounds.map((r) => r.number)).toEqual([1, 2, 3]);
-		expect(event?.matches).toHaveLength(6);
-	});
-
-	it('leaves a player with no deck as a standing without one', async () => {
-		const event = await getEventView(world().db, 2);
-		expect(event?.standings.find((s) => s.name === 'P7')?.deck).toBeNull();
-		expect(event?.deckCount).toBe(2);
-	});
-
-	it('is null for an event we do not have', async () => {
-		expect(await getEventView(world().db, 999)).toBeNull();
+		expect(podium.matches).toEqual([]);
 	});
 });

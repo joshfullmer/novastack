@@ -6,19 +6,15 @@
 	import type { MatchView } from '#lib/tournaments/event-view.js';
 	import { legendNames } from '#lib/tournaments/present.js';
 
+	import Pager from '#lib/components/tournaments/Pager.svelte';
+	import { sectionOf } from '#lib/tournaments/event-plan.js';
+	import { withParams } from '#lib/tournaments/url.js';
+
 	let { data } = $props();
 	const event = $derived(data.event);
+	const round = $derived(data.round);
+	const matches = $derived(data.matches.rows);
 
-	const last = $derived(event.rounds.at(-1)?.number ?? 1);
-	const round = $derived.by(() => {
-		const asked = Number(page.url.searchParams.get('round'));
-		return event.rounds.some((r) => r.number === asked) ? asked : last;
-	});
-	const matches = $derived(event.matches.filter((m) => m.round === round));
-
-	const legendsOf = $derived(
-		new Map(event.standings.map((s) => [s.playerId, s.deck?.legends ?? []]))
-	);
 	/** Alone in a match, a player was given a bye, or forfeited it: the one says BYE, the other FORFEIT. */
 	const alone = (match: MatchView) =>
 		match.kind === 'bye' ? 'BYE' : match.kind === 'forfeit' && !match.b ? 'FORFEIT' : null;
@@ -30,7 +26,7 @@
 {#snippet player(match: MatchView, who: 'a' | 'b')}
 	{@const side = who === 'a' ? match.a : match.b}
 	{#if side}
-		{@const legends = legendsOf.get(side.playerId) ?? []}
+		{@const legends = side.legends}
 		<div
 			class="flex min-w-0 items-center gap-2 {who === 'b'
 				? 'md:flex-row-reverse md:text-right'
@@ -53,8 +49,15 @@
 	{/if}
 {/snippet}
 
-<div class="flex flex-wrap gap-1.5" role="group" aria-label="Rounds">
-	{#each event.rounds as r (r.number)}
+<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Rounds">
+	{#each event.rounds as r, i (r.number)}
+		{@const section = sectionOf(r, event)}
+		<!-- A two-day event's rounds run straight through; say where a day or the cut begins. -->
+		{#if (section && section !== sectionOf(event.rounds[i - 1] ?? r, event)) || (section && i === 0)}
+			<span class="ml-2 font-mono text-[10px] tracking-wide text-muted uppercase first:ml-0"
+				>{section}</span
+			>
+		{/if}
 		<a
 			rel="nofollow"
 			href="?round={r.number}"
@@ -69,52 +72,61 @@
 </div>
 
 <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_20rem]">
-	<ul class="space-y-2">
-		{#each matches as match, i (i)}
-			<!-- A phone stacks the two players with their own game score beside each; from `md` they sit either side of
+	<div class="min-w-0">
+		<ul class="space-y-2">
+			{#each matches as match, i (i)}
+				<!-- A phone stacks the two players with their own game score beside each; from `md` they sit either side of
 			     the score. -->
-			<li
-				class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-lg border border-edge bg-shell px-3 py-3 md:grid-cols-[1fr_5rem_1fr] md:px-4"
-			>
-				{@render player(match, 'a')}
-				<span class="font-mono text-lg text-bright md:hidden">{alone(match) ?? match.gamesA}</span>
-				<span class="hidden text-center font-mono md:block">
-					{#if alone(match)}
-						<span class="text-xs text-muted">{alone(match)}</span>
-					{:else}
-						<span class="text-bright">{match.gamesA}–{match.gamesB}</span>
-						{#if match.kind === 'draw'}
-							<span class="block text-[10px] text-muted">draw</span>
-						{:else if match.draws > 0}
-							<span class="block text-[10px] text-muted">{match.draws} drawn</span>
-						{/if}
-					{/if}
-					{#if match.table}<span class="block text-[10px] text-muted">T{match.table}</span>{/if}
-				</span>
-				{@render player(match, 'b')}
-				<span class="font-mono text-lg text-bright md:hidden"
-					>{alone(match) ? '' : match.gamesB}</span
+				<li
+					class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-lg border border-edge bg-shell px-3 py-3 md:grid-cols-[1fr_5rem_1fr] md:px-4"
 				>
-				{#if match.table || match.kind === 'draw' || match.draws > 0}
-					<span class="col-span-2 font-mono text-[10px] text-muted md:hidden">
-						{[
-							match.table ? `Table ${match.table}` : '',
-							match.kind === 'draw' ? 'draw' : match.draws > 0 ? `${match.draws} drawn` : ''
-						]
-							.filter(Boolean)
-							.join(' · ')}
+					{@render player(match, 'a')}
+					<span class="font-mono text-lg text-bright md:hidden">{alone(match) ?? match.gamesA}</span
+					>
+					<span class="hidden text-center font-mono md:block">
+						{#if alone(match)}
+							<span class="text-xs text-muted">{alone(match)}</span>
+						{:else}
+							<span class="text-bright">{match.gamesA}–{match.gamesB}</span>
+							{#if match.kind === 'draw'}
+								<span class="block text-[10px] text-muted">draw</span>
+							{:else if match.draws > 0}
+								<span class="block text-[10px] text-muted">{match.draws} drawn</span>
+							{/if}
+						{/if}
+						{#if match.table}<span class="block text-[10px] text-muted">T{match.table}</span>{/if}
 					</span>
-				{/if}
-			</li>
-		{:else}
-			<li class="p-6 text-center text-sm text-muted">No matches recorded for this round.</li>
-		{/each}
-	</ul>
+					{@render player(match, 'b')}
+					<span class="font-mono text-lg text-bright md:hidden"
+						>{alone(match) ? '' : match.gamesB}</span
+					>
+					{#if match.table || match.kind === 'draw' || match.draws > 0}
+						<span class="col-span-2 font-mono text-[10px] text-muted md:hidden">
+							{[
+								match.table ? `Table ${match.table}` : '',
+								match.kind === 'draw' ? 'draw' : match.draws > 0 ? `${match.draws} drawn` : ''
+							]
+								.filter(Boolean)
+								.join(' · ')}
+						</span>
+					{/if}
+				</li>
+			{:else}
+				<li class="p-6 text-center text-sm text-muted">No matches recorded for this round.</li>
+			{/each}
+		</ul>
+		<Pager
+			class="mt-4"
+			page={data.matches.page}
+			pages={data.matches.pages}
+			href={(n) => withParams(page.url, { page: n === 1 ? null : n })}
+		/>
+	</div>
 
 	<aside class="lg:sticky lg:top-20 lg:self-start">
 		<h2 class="mb-2 font-mono text-[11px] tracking-wide text-muted uppercase">Final standings</h2>
 		<ol class="divide-y divide-edge/60 rounded-lg border border-edge bg-shell text-sm">
-			{#each event.standings as s (s.playerId)}
+			{#each data.finishers as s (s.playerId)}
 				<li class="flex items-center gap-2 px-3 py-1.5">
 					<span class="w-5 font-mono text-xs text-muted">{s.rank}</span>
 					<span class="min-w-0 flex-1 truncate">{s.name}</span>
@@ -122,5 +134,10 @@
 				</li>
 			{/each}
 		</ol>
+		<a
+			href="/meta/tournaments/{event.id}"
+			class="mt-2 block font-mono text-xs text-neon underline-offset-2 hover:underline"
+			>All {event.playerCount.toLocaleString('en-US')} standings →</a
+		>
 	</aside>
 </div>

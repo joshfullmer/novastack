@@ -108,6 +108,45 @@ export function rekindStatements(
 	});
 }
 
+/**
+ * `--reparse`, for the event layout (`structure.ts`): each event's second day and cut size again from its rounds and
+ * matches. Only rows that would change are written.
+ */
+export function restructureStatements(
+	stored: readonly {
+		id: number;
+		day_two_round: number | null;
+		day_two_players: number | null;
+		day_two_points: number | null;
+		cut_size: number | null;
+	}[],
+	structures: ReadonlyMap<
+		number,
+		{
+			dayTwoRound: number | null;
+			dayTwoPlayers: number | null;
+			dayTwoPoints: number | null;
+			cutSize: number | null;
+		}
+	>
+): string[] {
+	return stored.flatMap((row) => {
+		const now = structures.get(row.id);
+		if (!now) return [];
+		const same =
+			now.dayTwoRound === row.day_two_round &&
+			now.dayTwoPlayers === row.day_two_players &&
+			now.dayTwoPoints === row.day_two_points &&
+			now.cutSize === row.cut_size;
+		return same
+			? []
+			: [
+					`UPDATE tournaments SET day_two_round = ${literal(now.dayTwoRound)}, day_two_players = ${literal(now.dayTwoPlayers)}, ` +
+						`day_two_points = ${literal(now.dayTwoPoints)}, cut_size = ${literal(now.cutSize)} WHERE id = ${literal(row.id)};`
+				];
+	});
+}
+
 /** The statements as the file `wrangler d1 execute --file` takes. */
 export const toFile = (statements: readonly string[]) => `${statements.join('\n')}\n`;
 

@@ -558,6 +558,17 @@ export const tournaments = sqliteTable(
 		 * row written before this existed is, correctly, an event Melee ranked. Migration 0020.
 		 */
 		standingsDerived: integer('standings_derived', { mode: 'boolean' }).notNull().default(false),
+		/**
+		 * The first round of a **second day** (Melee marks none: `structure.ts` finds it, a Swiss round with a fraction
+		 * of the last round's matches), how many players made it, and the fewest points one had entering it. Null for a
+		 * one-day event, and for every row written before migration 0021 until `pnpm melee --reparse` fills them in.
+		 * Final ranks put those players first, so "made Day 2" is `rank <= day_two_players`.
+		 */
+		dayTwoRound: integer('day_two_round'),
+		dayTwoPlayers: integer('day_two_players'),
+		dayTwoPoints: integer('day_two_points'),
+		/** Players in the top cut's first round (16 for a Top 16); null without a cut. Migration 0021. */
+		cutSize: integer('cut_size'),
 		ingestedAt: integer('ingested_at', { mode: 'timestamp_ms' }).notNull().default(now)
 	},
 	(table) => [

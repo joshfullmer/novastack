@@ -2,11 +2,23 @@
  * Tournament data access — the only place route code reads the Melee-ingested tables
  * (`docs/spec/tournaments.md` §3). Read-only: `pnpm melee` is the one writer.
  *
- * Selects rows and hands them to `buildEventView`, which is where the page's shape is decided and
- * tested. Six small queries rather than one wide join: each is a primary-key or indexed lookup, and a
- * wide join would repeat every deck's cards once per standing.
+ * Selects rows and hands them to `event-view.ts`, which is where the page's shape is decided and tested.
  */
-import { and, count, desc, eq, gte, inArray, isNotNull, lt, max, min, or, sum } from 'drizzle-orm';
+import {
+	and,
+	count,
+	desc,
+	eq,
+	gte,
+	inArray,
+	isNotNull,
+	lt,
+	lte,
+	max,
+	min,
+	or,
+	sum
+} from 'drizzle-orm';
 import {
 	ANY_EVENT,
 	buildEventList,
@@ -16,8 +28,18 @@ import {
 	type EventQuery
 } from '#lib/tournaments/event-list.js';
 import { EVENT_KINDS } from '#lib/tournaments/kind.js';
-import { buildEventView, type EventView } from '#lib/tournaments/event-view.js';
-import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
+import {
+	buildEventSummary,
+	deckView,
+	matchView,
+	standingView,
+	type DeckView,
+	type EventSummary,
+	type MatchView,
+	type StandingView
+} from '#lib/tournaments/event-view.js';
+import { isPlayoffRound } from '#lib/tournaments/rounds.js';
+import { alias, type BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
 import { contains } from './like.js';
 import type * as schema from './schema.js';
 import {
@@ -36,36 +58,186 @@ import {
  */
 export type Db = BaseSQLiteDatabase<'async', unknown, typeof schema>;
 
-/** One Tournament as its page needs it, or `null` when no such event has been ingested. */
-export async function getEventView(db: Db, id: number): Promise<EventView | null> {
+/**
+ * One Tournament's header: its row, its rounds and how many decks it has, and nothing that grows with the field. Every
+ * view of the event shares it (the layout loads it once); the lists each view shows are the functions below, a page
+ * at a time. A 1,700-player event used to be one read of every standing, deck, card and match, which is why its page
+ * took seconds.
+ */
+export async function getEventSummary(db: Db, id: number): Promise<EventSummary | null> {
 	const [tournament] = await db.select().from(tournaments).where(eq(tournaments.id, id));
 	if (!tournament) return null;
-
-	const [rounds, standingRows, decks, deckCards, matches] = await Promise.all([
+	const [rounds, [decks]] = await Promise.all([
 		db.select().from(tournamentRounds).where(eq(tournamentRounds.tournamentId, id)),
+		db
+			.select({ n: count() })
+			.from(standings)
+			.where(and(eq(standings.tournamentId, id), isNotNull(standings.deckGuid)))
+	]);
+	return buildEventSummary({ tournament, rounds, deckCount: decks?.n ?? 0 });
+}
+
+/** Standings per page: a screenful or three, and a page that is fast to read, render and send. */
+export const STANDINGS_PER_PAGE = 50;
+/** Matches per page of a round. */
+export const MATCHES_PER_PAGE = 50;
+
+export type Paged<T> = { rows: T[]; total: number; page: number; pages: number };
+
+const pagesOf = (total: number, size: number) => Math.max(1, Math.ceil(total / size));
+
+/** The standings the event was ranked into, `STANDINGS_PER_PAGE` at a time, best first. A page past the end is the last. */
+export async function getEventStandings(
+	db: Db,
+	id: number,
+	asked: number
+): Promise<Paged<StandingView>> {
+	const where = eq(standings.tournamentId, id);
+	const [[totals]] = await Promise.all([db.select({ n: count() }).from(standings).where(where)]);
+	const total = totals?.n ?? 0;
+	const pages = pagesOf(total, STANDINGS_PER_PAGE);
+	const page = Math.min(Math.max(1, asked), pages);
+	const rows = await db
+		.select({
+			standing: standings,
+			player: { id: players.id, displayName: players.displayName },
+			deck: {
+				guid: tournamentDecks.guid,
+				name: tournamentDecks.name,
+				legendLine: tournamentDecks.legendLine,
+				ram: tournamentDecks.ram
+			}
+		})
+		.from(standings)
+		.innerJoin(players, eq(players.id, standings.playerId))
+		.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
+		.where(where)
+		// Rank, then player: a tie (a derived ranking) still pages without a gap or a repeat.
+		.orderBy(standings.rank, standings.playerId)
+		.limit(STANDINGS_PER_PAGE)
+		.offset((page - 1) * STANDINGS_PER_PAGE);
+	return {
+		rows: rows.map((row) => standingView({ ...row, deck: row.deck?.guid ? row.deck : null })),
+		total,
+		page,
+		pages
+	};
+}
+
+/** Matches with each side's name and Legends, for the rounds asked (`inRounds`), in table order. */
+async function matchesOf(
+	db: Db,
+	id: number,
+	inRounds: readonly number[],
+	range?: { limit: number; offset: number }
+): Promise<MatchView[]> {
+	const [pa, pb] = [alias(players, 'pa'), alias(players, 'pb')];
+	const [sa, sb] = [alias(standings, 'sa'), alias(standings, 'sb')];
+	const [da, dbk] = [alias(tournamentDecks, 'da'), alias(tournamentDecks, 'dbk')];
+	const m = tournamentMatches;
+	const query = db
+		.select({
+			match: m,
+			aName: pa.displayName,
+			bName: pb.displayName,
+			aLine: da.legendLine,
+			bLine: dbk.legendLine
+		})
+		.from(m)
+		.innerJoin(pa, eq(pa.id, m.playerA))
+		.leftJoin(pb, eq(pb.id, m.playerB))
+		.leftJoin(sa, and(eq(sa.tournamentId, m.tournamentId), eq(sa.playerId, m.playerA)))
+		.leftJoin(sb, and(eq(sb.tournamentId, m.tournamentId), eq(sb.playerId, m.playerB)))
+		.leftJoin(da, eq(da.guid, sa.deckGuid))
+		.leftJoin(dbk, eq(dbk.guid, sb.deckGuid))
+		.where(and(eq(m.tournamentId, id), inArray(m.round, [...inRounds])))
+		.orderBy(m.round, m.tableNumber, m.id);
+	const rows = await (range ? query.limit(range.limit).offset(range.offset) : query);
+	return rows.map((row) =>
+		matchView({
+			match: row.match,
+			a: { name: row.aName, line: row.aLine },
+			b: row.bName === null ? null : { name: row.bName, line: row.bLine }
+		})
+	);
+}
+
+/** One round's matches, `MATCHES_PER_PAGE` at a time. A page past the end is the last. */
+export async function getEventRound(
+	db: Db,
+	id: number,
+	round: number,
+	asked: number
+): Promise<Paged<MatchView>> {
+	const [totals] = await db
+		.select({ n: count() })
+		.from(tournamentMatches)
+		.where(and(eq(tournamentMatches.tournamentId, id), eq(tournamentMatches.round, round)));
+	const total = totals?.n ?? 0;
+	const pages = pagesOf(total, MATCHES_PER_PAGE);
+	const page = Math.min(Math.max(1, asked), pages);
+	const rows = await matchesOf(db, id, [round], {
+		limit: MATCHES_PER_PAGE,
+		offset: (page - 1) * MATCHES_PER_PAGE
+	});
+	return { rows, total, page, pages };
+}
+
+/** Finishers shown without a bracket: the podium, the top eight, then chips for the field. */
+export const PODIUM_FIELD = 64;
+
+/**
+ * The end of the event: the best-ranked standings (the playoff's players, or `PODIUM_FIELD` of a Swiss-only event), the
+ * playoff's matches, and the lists of the top three, which the podium opens. Whatever else is in the field is the
+ * standings' to page through.
+ */
+export async function getEventPodium(db: Db, event: EventSummary) {
+	const upTo = event.hasCut ? Math.max(event.cutSize ?? 0, 8) : PODIUM_FIELD;
+	const playoff = event.rounds.filter((round) => isPlayoffRound(round.name)).map((r) => r.number);
+	const [rows, matches] = await Promise.all([
 		db
 			.select({
 				standing: standings,
-				// Named, not the whole row: `players.username_key` is the database's own copy of the username
-				// for matching, and a page does not need to carry it.
-				player: { id: players.id, displayName: players.displayName, username: players.username }
+				player: { id: players.id, displayName: players.displayName },
+				deck: {
+					guid: tournamentDecks.guid,
+					name: tournamentDecks.name,
+					legendLine: tournamentDecks.legendLine,
+					ram: tournamentDecks.ram
+				}
 			})
 			.from(standings)
 			.innerJoin(players, eq(players.id, standings.playerId))
-			.where(eq(standings.tournamentId, id)),
-		db.select().from(tournamentDecks).where(eq(tournamentDecks.tournamentId, id)),
-		db.select().from(tournamentDeckCards).where(eq(tournamentDeckCards.tournamentId, id)),
-		db.select().from(tournamentMatches).where(eq(tournamentMatches.tournamentId, id))
+			.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
+			.where(and(eq(standings.tournamentId, event.id), lte(standings.rank, upTo)))
+			.orderBy(standings.rank, standings.playerId),
+		playoff.length > 0 ? matchesOf(db, event.id, playoff) : Promise.resolve([])
 	]);
+	const finishers = rows.map((row) =>
+		standingView({ ...row, deck: row.deck?.guid ? row.deck : null })
+	);
 
-	return buildEventView({
-		tournament,
-		rounds,
-		standings: standingRows,
-		decks,
-		deckCards,
-		matches
-	});
+	// The lists of the top three (a Swiss-only event's podium panels); a bracket's players link to their deck.
+	const opened = event.hasCut
+		? []
+		: finishers.slice(0, 3).flatMap((s) => (s.deck ? [s.deck.guid] : []));
+	const [deckRows, cardRows] =
+		opened.length === 0
+			? [[], []]
+			: await Promise.all([
+					db.select().from(tournamentDecks).where(inArray(tournamentDecks.guid, opened)),
+					db.select().from(tournamentDeckCards).where(inArray(tournamentDeckCards.deckGuid, opened))
+				]);
+	const decks: Record<string, DeckView> = Object.fromEntries(
+		deckRows.map((deck) => [
+			deck.guid,
+			deckView(
+				deck,
+				cardRows.filter((card) => card.deckGuid === deck.guid)
+			)
+		])
+	);
+	return { standings: finishers, matches, decks, total: event.playerCount };
 }
 
 /**

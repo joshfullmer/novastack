@@ -12,8 +12,19 @@
 	import { legendNames } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
+	import Pager from '#lib/components/tournaments/Pager.svelte';
+
 	let { data } = $props();
-	const standings = $derived(data.event.standings);
+	const standings = $derived(data.standings.rows);
+	const event = $derived(data.event);
+
+	/** Where a two-day event's ranks change meaning: the cut's players, then Day 2's, then the rest of Day 1. */
+	const boundary = (rank: number): string | null =>
+		rank === event.cutSize
+			? `Top ${event.cutSize} cut above`
+			: rank === event.dayTwoPlayers
+				? `Made Day 2${event.dayTwoPoints === null ? '' : ` (${event.dayTwoPoints}+ points)`} above`
+				: null;
 
 	function open(event: MouseEvent, guid: string) {
 		if (!opensInPane(event)) return;
@@ -100,9 +111,25 @@
 							<div class={cn(ROW, 'opacity-70')}>{@render row(standing)}</div>
 						{/if}
 					</li>
+					{#if event.dayTwoRound !== null && boundary(standing.rank)}
+						<li
+							class="my-1 flex items-center gap-2 px-2 font-mono text-[10px] tracking-wide text-muted uppercase"
+							aria-hidden="true"
+						>
+							<span class="h-px flex-1 bg-edge"></span>{boundary(standing.rank)}<span
+								class="h-px flex-1 bg-edge"
+							></span>
+						</li>
+					{/if}
 				{/each}
 			</ol>
 		</div>
+		<Pager
+			class="mt-3 shrink-0"
+			page={data.standings.page}
+			pages={data.standings.pages}
+			href={(n) => withParams(page.url, { page: n === 1 ? null : n })}
+		/>
 	</div>
 
 	<DeckPane

@@ -1,12 +1,16 @@
 /**
- * One Tournament, shaped for its page — the contract the three event views (standings, podium,
- * rounds) share.
+ * One Tournament, shaped for its pages — the contract the event views (standings, podium, rounds) share.
  *
- * Pure: it takes the rows the data layer selected and returns plain values, so the page's
- * behaviour is tested against the same fixtures the ingest is, with no database. The Cards in a deck
- * are slugs here, not `Card`s: resolving them to names and art is the view's job, which keeps this
- * module free of the dataset and free to run on the server.
+ * Pure: it takes the rows the data layer selected and returns plain values, so the page's behaviour is tested
+ * against the same fixtures the ingest is, with no database. The Cards in a deck are slugs here, not `Card`s:
+ * resolving them to names and art is the view's job, which keeps this module free of the dataset and free to run on
+ * the server.
+ *
+ * **An event is not one load.** A big one is 1,700 standings, 6,000 matches and 1,700 decks of fifty cards each, and
+ * a page shows a screenful of it. So the header (`EventSummary`) is its own small read, and each view asks for its
+ * slice: a page of standings, a page of one round, the playoff. Nothing here holds a whole event.
  */
+import { isPlayoffRound } from './rounds.ts';
 import type { EventKind } from './kind.ts';
 import type {
 	players,
@@ -18,21 +22,10 @@ import type {
 	tournaments
 } from '../server/db/schema.ts';
 
-export type EventRows = {
-	tournament: typeof tournaments.$inferSelect;
-	rounds: (typeof tournamentRounds.$inferSelect)[];
-	standings: {
-		standing: typeof standings.$inferSelect;
-		player: Pick<typeof players.$inferSelect, 'id' | 'displayName' | 'username'>;
-	}[];
-	decks: (typeof tournamentDecks.$inferSelect)[];
-	deckCards: (typeof tournamentDeckCards.$inferSelect)[];
-	matches: (typeof tournamentMatches.$inferSelect)[];
-};
-
 export type CardCount = { slug: string; quantity: number };
 
-export type DeckView = {
+/** What a standing row, a match side or a bracket seat shows of a deck. */
+export type DeckSummary = {
 	guid: string;
 	/** The player's own label for it; not an archetype. */
 	name: string;
@@ -40,13 +33,17 @@ export type DeckView = {
 	legends: string[];
 	/** What the Legends provide together, as a `legends:` value (`ram.ts`); null when unknown. */
 	ram: string | null;
+};
+
+/** A deck read in full: the lists, for the few places that open one (the podium). */
+export type DeckView = DeckSummary & {
 	main: CardCount[];
 	side: CardCount[];
 	/** Lines that named no single Card when the deck was read. */
 	unresolved: number;
 };
 
-export type StandingView = {
+export type StandingView<D extends DeckSummary = DeckSummary> = {
 	rank: number;
 	playerId: number;
 	name: string;
@@ -55,10 +52,10 @@ export type StandingView = {
 	losses: number;
 	draws: number;
 	/** Null: this player registered no list (or a blank one). */
-	deck: DeckView | null;
+	deck: D | null;
 };
 
-export type MatchSide = { playerId: number; name: string };
+export type MatchSide = { playerId: number; name: string; legends: string[] };
 export type MatchView = {
 	/** `RoundView.number`, not Melee's round id. */
 	round: number;
@@ -74,7 +71,20 @@ export type MatchView = {
 
 export type RoundView = { number: number; name: string };
 
-export type EventView = {
+/** How an event was laid out (`structure.ts`, `tournaments.day_two_*`, `cut_size`). */
+export type EventLayout = {
+	/** The first round of Day 2, or null for a one-day event. */
+	dayTwoRound: number | null;
+	/** Players who made it. */
+	dayTwoPlayers: number | null;
+	/** The fewest points one had entering it. */
+	dayTwoPoints: number | null;
+	/** Players in the top cut's first round, or null without a cut. */
+	cutSize: number | null;
+};
+
+/** Everything the header and the tabs need, and nothing that grows with the field. */
+export type EventSummary = EventLayout & {
 	id: number;
 	name: string;
 	/** Milliseconds since the epoch, UTC. */
@@ -97,85 +107,28 @@ export type EventView = {
 	/** The same Tournament on Melee. */
 	meleeUrl: string;
 	rounds: RoundView[];
-	standings: StandingView[];
-	matches: MatchView[];
+	/** Whether it had a playoff: a round Melee names something other than "Round N". */
+	hasCut: boolean;
 };
 
-const byQuantityThenSlug = (a: CardCount, b: CardCount) =>
-	b.quantity - a.quantity || a.slug.localeCompare(b.slug);
-
-export function buildEventView(rows: EventRows): EventView {
+export function buildEventSummary(rows: {
+	tournament: typeof tournaments.$inferSelect;
+	rounds: readonly (typeof tournamentRounds.$inferSelect)[];
+	deckCount: number;
+}): EventSummary {
 	const { tournament } = rows;
-
-	const cardsByDeck = new Map<string, typeof rows.deckCards>();
-	for (const row of rows.deckCards) {
-		const list = cardsByDeck.get(row.deckGuid) ?? [];
-		list.push(row);
-		cardsByDeck.set(row.deckGuid, list);
-	}
-
-	const decks = new Map<string, DeckView>();
-	for (const deck of rows.decks) {
-		const cards = cardsByDeck.get(deck.guid) ?? [];
-		const board = (which: 'main' | 'legend' | 'side') =>
-			cards
-				.filter((card) => card.board === which)
-				.map((card) => ({ slug: card.cardSlug, quantity: card.quantity }))
-				.sort(byQuantityThenSlug);
-		decks.set(deck.guid, {
-			guid: deck.guid,
-			name: deck.name,
-			legends: board('legend')
-				.map((card) => card.slug)
-				.sort(),
-			ram: deck.ram ?? null,
-			main: board('main'),
-			side: board('side'),
-			unresolved: deck.unresolved
-		});
-	}
-
-	const standingViews = rows.standings
-		.map(({ standing, player }): StandingView => ({
-			rank: standing.rank,
-			playerId: player.id,
-			name: player.displayName,
-			points: standing.points,
-			wins: standing.matchWins,
-			losses: standing.matchLosses,
-			draws: standing.matchDraws,
-			deck: standing.deckGuid ? (decks.get(standing.deckGuid) ?? null) : null
-		}))
-		.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
-
-	const names = new Map(standingViews.map((s) => [s.playerId, s.name]));
-	const side = (playerId: number): MatchSide => ({
-		playerId,
-		name: names.get(playerId) ?? `Player ${playerId}`
-	});
-
-	const matches = rows.matches
-		.map((match): MatchView => ({
-			round: match.round,
-			table: match.tableNumber,
-			a: side(match.playerA),
-			b: match.playerB === null ? null : side(match.playerB),
-			gamesA: match.gamesA,
-			gamesB: match.gamesB,
-			draws: match.draws,
-			kind: match.kind
-		}))
-		.sort((a, b) => a.round - b.round || (a.table ?? 0) - (b.table ?? 0));
-
+	const rounds = rows.rounds
+		.map((round) => ({ number: round.number, name: round.name }))
+		.sort((a, b) => a.number - b.number);
 	return {
 		id: tournament.id,
 		name: tournament.name,
 		startsAt: tournament.startsAt.getTime(),
 		organizer: tournament.organizerName,
 		playerCount: tournament.playerCount,
-		deckCount: standingViews.filter((s) => s.deck).length,
-		resultsOnly: rows.tournament.resultsOnly,
-		standingsDerived: rows.tournament.standingsDerived,
+		deckCount: rows.deckCount,
+		resultsOnly: tournament.resultsOnly,
+		standingsDerived: tournament.standingsDerived,
 		kind: tournament.kind,
 		venue: tournament.venue,
 		tournamentType: tournament.tournamentType,
@@ -183,10 +136,89 @@ export function buildEventView(rows: EventRows): EventView {
 		registration: tournament.registration,
 		capacity: tournament.capacity,
 		meleeUrl: `https://melee.gg/Tournament/View/${tournament.id}`,
-		rounds: rows.rounds
-			.map((round) => ({ number: round.number, name: round.name }))
-			.sort((a, b) => a.number - b.number),
-		standings: standingViews,
-		matches
+		rounds,
+		hasCut: rounds.some((round) => isPlayoffRound(round.name)),
+		dayTwoRound: tournament.dayTwoRound,
+		dayTwoPlayers: tournament.dayTwoPlayers,
+		dayTwoPoints: tournament.dayTwoPoints,
+		cutSize: tournament.cutSize
+	};
+}
+
+/** A deck's Legends as `tournament_decks.legend_line` stores them: slugs, sorted, joined with `+`. */
+export const legendsOfLine = (line: string | null): string[] => (line ? line.split('+') : []);
+
+type DeckRow = Pick<typeof tournamentDecks.$inferSelect, 'guid' | 'name' | 'legendLine' | 'ram'>;
+
+export type StandingRow = {
+	standing: typeof standings.$inferSelect;
+	// Named, not the whole row: `players.username_key` is the database's own copy of the username for matching,
+	// and a page does not need to carry it.
+	player: Pick<typeof players.$inferSelect, 'id' | 'displayName'>;
+	deck: DeckRow | null;
+};
+
+const summaryOf = (deck: DeckRow): DeckSummary => ({
+	guid: deck.guid,
+	name: deck.name,
+	legends: legendsOfLine(deck.legendLine),
+	ram: deck.ram ?? null
+});
+
+export const standingView = ({ standing, player, deck }: StandingRow): StandingView => ({
+	rank: standing.rank,
+	playerId: player.id,
+	name: player.displayName,
+	points: standing.points,
+	wins: standing.matchWins,
+	losses: standing.matchLosses,
+	draws: standing.matchDraws,
+	deck: deck ? summaryOf(deck) : null
+});
+
+export type MatchRow = {
+	match: typeof tournamentMatches.$inferSelect;
+	a: { name: string; line: string | null };
+	/** Null for a bye. */
+	b: { name: string; line: string | null } | null;
+};
+
+export const matchView = ({ match, a, b }: MatchRow): MatchView => ({
+	round: match.round,
+	table: match.tableNumber,
+	a: { playerId: match.playerA, name: a.name, legends: legendsOfLine(a.line) },
+	b:
+		match.playerB === null || !b
+			? null
+			: { playerId: match.playerB, name: b.name, legends: legendsOfLine(b.line) },
+	gamesA: match.gamesA,
+	gamesB: match.gamesB,
+	draws: match.draws,
+	kind: match.kind
+});
+
+const byQuantityThenSlug = (a: CardCount, b: CardCount) =>
+	b.quantity - a.quantity || a.slug.localeCompare(b.slug);
+
+/** A deck with its lists, from its row and its cards. */
+export function deckView(
+	deck: typeof tournamentDecks.$inferSelect,
+	cards: readonly (typeof tournamentDeckCards.$inferSelect)[]
+): DeckView {
+	const board = (which: 'main' | 'legend' | 'side') =>
+		cards
+			.filter((card) => card.board === which)
+			.map((card) => ({ slug: card.cardSlug, quantity: card.quantity }))
+			.sort(byQuantityThenSlug);
+	return {
+		guid: deck.guid,
+		name: deck.name,
+		legends: board('legend')
+			.map((card) => card.slug)
+			.sort(),
+		ram: deck.ram ?? null,
+		main: board('main'),
+		side: board('side'),
+		unresolved: deck.unresolved
 	};
 }

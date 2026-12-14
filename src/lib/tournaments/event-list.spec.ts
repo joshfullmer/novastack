@@ -19,6 +19,10 @@ const event = (id: number, startsAt: string, name = `Event ${id}`, kind: EventKi
 	capacity: 32,
 	resultsOnly: false,
 	standingsDerived: false,
+	dayTwoRound: null,
+	dayTwoPlayers: null,
+	dayTwoPoints: null,
+	cutSize: null,
 	ingestedAt: new Date(0)
 });
 

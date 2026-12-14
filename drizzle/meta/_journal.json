@@ -148,6 +148,13 @@
       "when": 1797067810179,
       "tag": "0020_standings_derived",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1797254891276,
+      "tag": "0021_event_structure",
+      "breakpoints": true
     }
   ]
 }

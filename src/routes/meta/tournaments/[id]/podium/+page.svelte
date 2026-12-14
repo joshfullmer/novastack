@@ -13,12 +13,20 @@
 	import { legendNames } from '#lib/tournaments/present.js';
 
 	let { data } = $props();
-	const standings = $derived(data.event.standings);
+	const standings = $derived(data.podium.standings);
 	const podium = $derived(standings.slice(0, 3));
 	const topEight = $derived(standings.slice(3, 8));
 	const field = $derived(standings.slice(8));
-	const bracket = $derived(buildBracket(data.event));
-	const finishes = $derived(bracket ? placements(data.event.standings, bracket.cut) : []);
+	const bracket = $derived(
+		buildBracket({
+			rounds: data.event.rounds,
+			matches: data.podium.matches,
+			standings: data.podium.standings
+		})
+	);
+	const finishes = $derived(bracket ? placements(standings, bracket.cut) : []);
+	/** Players beyond the ones listed as chips: the standings have them, a page at a time. */
+	const unlisted = $derived(data.event.playerCount - standings.length);
 
 	// The player being followed, by id. Hover and focus set it and clear it again; a tap sets it and stays.
 	let following = $state<number | null>(null);
@@ -202,7 +210,7 @@
 						onclick={unfollow}
 						class="rounded-full border border-edge px-2 py-0.5 text-muted hover:text-body"
 					>
-						following {data.event.standings.find((s) => s.playerId === following)?.name} ✕
+						following {standings.find((s) => s.playerId === following)?.name} ✕
 					</button>
 				{:else}
 					<span class="text-muted"
@@ -316,7 +324,9 @@
 					{#if standing.deck}
 						<details>
 							<summary class="cursor-pointer font-mono text-xs text-neon">decklist</summary>
-							<div class="mt-3"><TournamentDeck deck={standing.deck} columns={1} /></div>
+							<div class="mt-3">
+								<TournamentDeck deck={data.podium.decks[standing.deck.guid]} columns={1} />
+							</div>
 						</details>
 					{/if}
 				</div>
@@ -362,6 +372,15 @@
 					</li>
 				{/each}
 			</ul>
+			{#if unlisted > 0}
+				<p class="mt-3 font-mono text-xs text-muted">
+					and {unlisted.toLocaleString('en-US')} more:
+					<a
+						href="/meta/tournaments/{data.event.id}"
+						class="text-neon underline-offset-2 hover:underline">all standings</a
+					>
+				</p>
+			{/if}
 		</section>
 	{/if}
 {/if}

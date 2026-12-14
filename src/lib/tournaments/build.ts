@@ -23,6 +23,7 @@ import { recordsFromMatches } from './assertions.ts';
 import { eventKind } from './kind.ts';
 import type { MeleeRound, TournamentInfo } from './html.ts';
 import { isPlayoffRound } from './rounds.ts';
+import { structureOf } from './structure.ts';
 import type { MeleeDetails, MeleeMatch, MeleeStanding } from './sources.ts';
 
 export type BuildInput = {
@@ -291,6 +292,8 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 		}
 	}
 
+	const structure = structureOf(rounds, matchRows);
+
 	return {
 		tournament: {
 			id: tournamentId,
@@ -310,7 +313,11 @@ export function buildTournament(input: BuildInput): BuiltTournament {
 			registration: input.info.registration,
 			capacity: input.info.capacity,
 			resultsOnly: input.resultsOnly ?? false,
-			standingsDerived: input.standingsDerived ?? false
+			standingsDerived: input.standingsDerived ?? false,
+			dayTwoRound: structure.dayTwoRound,
+			dayTwoPlayers: structure.dayTwoPlayers,
+			dayTwoPoints: structure.dayTwoPoints,
+			cutSize: structure.cutSize
 		},
 		rounds: rounds.map((round) => ({
 			tournamentId,

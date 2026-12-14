@@ -50,6 +50,11 @@ import {
 	type Found
 } from '../src/lib/tournaments/discover.ts';
 import { copyPlan } from '../src/lib/tournaments/copy.ts';
+import {
+	structureOf,
+	twoDayCandidates,
+	type StructureMatch
+} from '../src/lib/tournaments/structure.ts';
 import { Refusal, SkipEvent, ingestTournament } from '../src/lib/tournaments/ingest.ts';
 import {
 	OWNED_TABLES,
@@ -63,6 +68,7 @@ import {
 	promoteStatements,
 	reindexStatements,
 	rekindStatements,
+	restructureStatements,
 	storedIdsQuery,
 	storedQueries,
 	toFile,
@@ -166,6 +172,120 @@ async function approved(target: Target, summary: string, yes: boolean): Promise<
 	return false;
 }
 
+/**
+ * Each event's layout (`structure.ts`) from what the database holds: the stored columns, and the layout the rounds and
+ * matches say. Matches are read for the events that might have had a second day (every round) and for every playoff
+ * round (the cut size), not for the thousands of ordinary Swiss rounds.
+ */
+function structuresOf(target: Target) {
+	const stored = v.parse(
+		v.array(
+			v.object({
+				id: v.number(),
+				day_two_round: v.nullable(v.number()),
+				day_two_players: v.nullable(v.number()),
+				day_two_points: v.nullable(v.number()),
+				cut_size: v.nullable(v.number())
+			})
+		),
+		select(
+			target,
+			'SELECT id, day_two_round, day_two_players, day_two_points, cut_size FROM tournaments ORDER BY id'
+		)
+	);
+	const rounds = v
+		.parse(
+			v.array(
+				v.object({
+					tournament_id: v.number(),
+					number: v.number(),
+					name: v.string(),
+					matches: v.number()
+				})
+			),
+			select(
+				target,
+				'SELECT r.tournament_id, r.number, r.name, count(m.round) AS matches FROM tournament_rounds r ' +
+					'LEFT JOIN tournament_matches m ON m.tournament_id = r.tournament_id AND m.round = r.number ' +
+					'GROUP BY r.tournament_id, r.number'
+			)
+		)
+		.map((row) => ({
+			tournamentId: row.tournament_id,
+			number: row.number,
+			name: row.name,
+			matches: row.matches
+		}));
+	const candidates = [...twoDayCandidates(rounds)];
+
+	const MatchRows = v.array(
+		v.object({
+			tournament_id: v.number(),
+			round: v.number(),
+			player_a: v.number(),
+			player_b: v.nullable(v.number()),
+			games_a: v.number(),
+			games_b: v.number(),
+			draws: v.number(),
+			kind: v.picklist(['played', 'draw', 'bye', 'forfeit'])
+		})
+	);
+	const columns =
+		'm.tournament_id, m.round, m.player_a, m.player_b, m.games_a, m.games_b, m.draws, m.kind';
+	const rows = [
+		...v.parse(
+			MatchRows,
+			select(
+				target,
+				`SELECT ${columns} FROM tournament_matches m JOIN tournament_rounds r ON r.tournament_id = m.tournament_id ` +
+					`AND r.number = m.round WHERE NOT (lower(trim(r.name)) GLOB 'round [0-9]*' ` +
+					`AND lower(trim(r.name)) NOT GLOB 'round *[^0-9 ]*')`
+			)
+		)
+	];
+	for (let from = 0; from < candidates.length; from += ID_BATCH) {
+		const ids = candidates.slice(from, from + ID_BATCH).join(', ');
+		rows.push(
+			...v.parse(
+				MatchRows,
+				select(
+					target,
+					`SELECT ${columns} FROM tournament_matches m WHERE m.tournament_id IN (${ids})`
+				)
+			)
+		);
+	}
+	// A playoff round of a candidate is read twice; one copy is enough.
+	const seen = new Set<string>();
+	const byEvent = new Map<number, StructureMatch[]>();
+	for (const row of rows) {
+		const key = `${row.tournament_id}/${row.round}/${row.player_a}/${row.player_b}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		byEvent.set(row.tournament_id, [
+			...(byEvent.get(row.tournament_id) ?? []),
+			{
+				tournamentId: row.tournament_id,
+				round: row.round,
+				playerA: row.player_a,
+				playerB: row.player_b,
+				gamesA: row.games_a,
+				gamesB: row.games_b,
+				draws: row.draws,
+				kind: row.kind
+			}
+		]);
+	}
+	const roundsOf = new Map<number, { number: number; name: string }[]>();
+	for (const round of rounds) {
+		roundsOf.set(round.tournamentId, [...(roundsOf.get(round.tournamentId) ?? []), round]);
+	}
+	const structures = new Map(
+		[...roundsOf].map(([id, list]) => [id, structureOf(list, byEvent.get(id) ?? [])] as const)
+	);
+	return [stored, structures] as const;
+}
+
 async function reparse(target: Target, cards: readonly Card[], yes: boolean): Promise<number> {
 	const decks = v.parse(
 		v.array(v.object({ guid: v.string(), tournament_id: v.number(), text: v.string() })),
@@ -176,16 +296,20 @@ async function reparse(target: Target, cards: readonly Card[], yes: boolean): Pr
 		select(target, 'SELECT id, name, kind FROM tournaments ORDER BY id')
 	);
 	const kinds = rekindStatements(events);
-	if (decks.length === 0 && kinds.length === 0) {
+	const layout = restructureStatements(...structuresOf(target));
+	if (decks.length === 0 && kinds.length === 0 && layout.length === 0) {
 		say(`Nothing in the ${targetName(target)} database to re-read.`);
 		return 0;
 	}
-	const summary = `Re-read ${decks.length} decks; ${kinds.length} of ${events.length} events change kind.`;
+	const summary =
+		`Re-read ${decks.length} decks; ${kinds.length} of ${events.length} events change kind; ` +
+		`${layout.length} change layout (second day, cut size).`;
 	if (!(await approved(target, summary, yes))) return 2;
 	await runFile(
 		target,
 		toFile([
 			...kinds,
+			...layout,
 			...reindexStatements(
 				decks.map(({ guid, tournament_id, text }) => ({ guid, tournamentId: tournament_id, text })),
 				cards

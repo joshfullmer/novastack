@@ -17,7 +17,13 @@ import { createTestDb } from './test-db.js';
 import { seedCorpus } from './test-corpus.js';
 import { getDeckList, getDecksByLine } from './tournament-decks.js';
 import { getCardStats, getCardUsage, getLines, getMeta } from './tournament-stats.js';
-import { getEventList, getEventView } from './tournaments.js';
+import {
+	getEventList,
+	getEventPodium,
+	getEventRound,
+	getEventStandings,
+	getEventSummary
+} from './tournaments.js';
 
 const sizes = (process.env.TOURNAMENT_SCALE ?? '')
 	.split(',')
@@ -124,7 +130,9 @@ describe.skipIf(sizes.length === 0)('scale audit', () => {
 				['event list, one kind', () => getEventList(db, { kinds: ['Showdown'] })],
 				['event list, one year', () => getEventList(db, { year: 2024 })],
 				['event list, name search', () => getEventList(db, { q: 'showdown' })],
-				['one event page', () => getEventView(db, mid)],
+				['one event header', () => getEventSummary(db, mid)],
+				['one event, standings page 1', () => getEventStandings(db, mid, 1)],
+				['one event, round 1 page 1', () => getEventRound(db, mid, 1, 1)],
 				[
 					'meta tier list, all time',
 					() => getMeta(db, ALL_TIME, { legends: true, rams: true, matchups: false })

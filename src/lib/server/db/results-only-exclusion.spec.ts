@@ -25,7 +25,7 @@ import {
 	lineRows,
 	ramRows
 } from './tournament-stats.js';
-import { getEventList, getEventView } from './tournaments.js';
+import { getEventList, getEventRound, getEventStandings, getEventSummary } from './tournaments.js';
 
 const EVENTS = 24;
 const BASE = { events: EVENTS };
@@ -159,11 +159,11 @@ describe('events kept for their results alone', () => {
 		const { id } = sqlite
 			.prepare('SELECT id FROM tournaments WHERE results_only = 1 ORDER BY id LIMIT 1')
 			.get() as { id: number };
-		const view = await getEventView(db, id);
-		expect(view).not.toBeNull();
-		expect(view?.resultsOnly).toBe(true);
-		expect(view?.standings.length).toBeGreaterThan(0);
-		expect(view?.matches.length).toBeGreaterThan(0);
-		expect(view?.deckCount).toBe(0);
+		const event = await getEventSummary(db, id);
+		expect(event).not.toBeNull();
+		expect(event?.resultsOnly).toBe(true);
+		expect((await getEventStandings(db, id, 1)).total).toBeGreaterThan(0);
+		expect((await getEventRound(db, id, 1, 1)).total).toBeGreaterThan(0);
+		expect(event?.deckCount).toBe(0);
 	});
 });

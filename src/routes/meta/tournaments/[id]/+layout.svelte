@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import Meta from '#lib/components/Meta.svelte';
 	import { metaNoindex } from '#lib/meta/launch.js';
-	import { buildBracket } from '#lib/tournaments/bracket.js';
+	import { eventPlan } from '#lib/tournaments/event-plan.js';
 	import { hasEventMatrix } from '#lib/tournaments/meta.js';
 	import { formatDate } from '#lib/tournaments/present.js';
 
@@ -14,7 +14,7 @@
 	const base = $derived(`/meta/tournaments/${event.id}`);
 	const views = $derived([
 		{ href: base, label: 'Standings' },
-		{ href: `${base}/podium`, label: buildBracket(event) ? 'Bracket' : 'Podium' },
+		{ href: `${base}/podium`, label: event.hasCut ? 'Bracket' : 'Podium' },
 		// What was played, and who beat whom: both need decks, and the matrix a field big enough to fill it.
 		...(event.deckCount > 0 ? [{ href: `${base}/meta`, label: 'Meta' }] : []),
 		...(event.deckCount > 0 && hasEventMatrix(event.playerCount)
@@ -22,6 +22,8 @@
 			: []),
 		{ href: `${base}/rounds`, label: 'Rounds' }
 	]);
+
+	const plan = $derived(eventPlan(event));
 
 	/** Melee's own header fields, whichever it gave us, in reading order. */
 	const details = $derived(
@@ -88,6 +90,22 @@
 					The organizer never published the final standings on Melee, so this ranking is worked out
 					from the match results using Melee’s own tiebreaks.
 				</p>
+			{/if}
+
+			{#if plan}
+				<!-- A two-day event (`structure.ts`): Melee numbers the rounds straight through and marks no day. -->
+				<ol
+					class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs"
+					aria-label="How the event was played"
+				>
+					{#each plan as step, i (step.label)}
+						{#if i > 0}<li class="text-muted" aria-hidden="true">→</li>{/if}
+						<li class="rounded-md border border-edge bg-surface px-2.5 py-1">
+							<span class="font-semibold text-bright">{step.label}</span>
+							<span class="text-muted">{step.detail}</span>
+						</li>
+					{/each}
+				</ol>
 			{/if}
 
 			{#if details.length > 0 || event.kind !== 'Other'}

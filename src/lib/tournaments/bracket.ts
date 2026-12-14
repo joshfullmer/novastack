@@ -8,7 +8,7 @@
  * place playoff, say) follows the rest.
  */
 import { isPlayoffRound } from './rounds.ts';
-import type { EventView, MatchView, StandingView } from './event-view.ts';
+import type { MatchView, RoundView, StandingView } from './event-view.ts';
 
 /** One player in a bracket match, with the list they played. */
 export type BracketSide = {
@@ -61,9 +61,14 @@ function winnerOf(match: MatchView): 'a' | 'b' | null {
 }
 
 /** The bracket, or null when the event has no playoff rounds (it was Swiss alone). */
-export function buildBracket(
-	event: Pick<EventView, 'rounds' | 'matches' | 'standings'>
-): Bracket | null {
+/** What a bracket is drawn from: the rounds, the playoff's matches, and the standings of the players in them. */
+export type BracketInput = {
+	rounds: readonly RoundView[];
+	matches: readonly MatchView[];
+	standings: readonly StandingView[];
+};
+
+export function buildBracket(event: BracketInput): Bracket | null {
 	const playoff = event.rounds.filter((round) => isPlayoffRound(round.name));
 	if (playoff.length === 0) return null;
 

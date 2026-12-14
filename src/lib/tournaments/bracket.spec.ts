@@ -14,17 +14,14 @@ const standing = (playerId: number, rank: number): StandingView => ({
 		guid: `D${playerId}`,
 		name: '',
 		legends: [`l${playerId}`],
-		ram: null,
-		main: [],
-		side: [],
-		unresolved: 0
+		ram: null
 	}
 });
 const match = (round: number, a: number, b: number | null, gamesA = 2, gamesB = 0): MatchView => ({
 	round,
 	table: null,
-	a: { playerId: a, name: `P${a}` },
-	b: b === null ? null : { playerId: b, name: `P${b}` },
+	a: { playerId: a, name: `P${a}`, legends: [] },
+	b: b === null ? null : { playerId: b, name: `P${b}`, legends: [] },
 	gamesA,
 	gamesB,
 	draws: 0,
