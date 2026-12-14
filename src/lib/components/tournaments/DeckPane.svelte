@@ -11,6 +11,7 @@
 		view,
 		ownPage,
 		close,
+		wideOnly = false,
 		hrefFor,
 		onopen
 	}: {
@@ -20,6 +21,11 @@
 		ownPage: string;
 		/** The list's address without this deck. */
 		close: string;
+		/**
+		 * A deck the page chose, not the visitor: it is shown beside the list on a wide screen and not at all below, where it
+		 * would push the list down for nobody's asking, and there is nothing to close.
+		 */
+		wideOnly?: boolean;
 		/** Where an opponent's deck is. */
 		hrefFor: (guid: string) => string;
 		onopen: (event: MouseEvent, guid: string) => void;
@@ -29,13 +35,15 @@
 <aside
 	aria-label="Deck"
 	class="min-w-0 2xl:flex 2xl:min-h-0 2xl:flex-col 2xl:border-l 2xl:border-edge 2xl:pl-6 {deck
-		? 'max-2xl:order-first'
+		? wideOnly
+			? 'max-2xl:hidden'
+			: 'max-2xl:order-first'
 		: 'max-2xl:hidden'}"
 >
 	{#if deck}
 		<div class="mb-3 flex shrink-0 items-center justify-between font-mono text-xs">
 			<a href={ownPage} class="text-muted hover:text-body">Open on its own page ↗</a>
-			<a href={close} class="text-muted hover:text-body">Close ✕</a>
+			{#if !wideOnly}<a href={close} class="text-muted hover:text-body">Close ✕</a>{/if}
 		</div>
 		<DeckDetail {deck} {view} layout="pane" {hrefFor} {onopen} />
 	{:else}

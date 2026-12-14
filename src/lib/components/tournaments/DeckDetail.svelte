@@ -1,7 +1,7 @@
 <script lang="ts">
 	// One Tournament Deck: who played it and how it did, its path through the event (every round, the
 	// opponent and the result), and the list. The full deck page and the pane beside the deck list both
-	// show this, so they cannot drift apart. `page` has the room to put the path beside the header; `pane`
+	// show this, so they cannot drift apart. `page` has the room to put the path under the header, in columns; `pane`
 	// is half a screen, so the path goes down the narrow rail beside the cards and the cards start high.
 	// A round against an opponent who has a list opens that list (`hrefFor`, and `onopen` for a click a
 	// page wants to handle itself, as the deck list's pane does).
@@ -66,9 +66,10 @@
 		<h2 id="path-{deck.guid}" class="mb-2 font-mono text-[11px] tracking-wide text-muted uppercase">
 			Path through the event
 		</h2>
-		<ol class="space-y-0.5">
+		<!-- On a page the path runs in columns, down and then across, so fifteen rounds are a few rows, not a screen. -->
+		<ol class={compact ? 'space-y-0.5' : 'columns-[17rem] gap-x-6'}>
 			{#each deck.path as step (step.round)}
-				<li>
+				<li class="break-inside-avoid">
 					{#if step.oppDeck}
 						{@const guid = step.oppDeck}
 						<a
@@ -90,13 +91,9 @@
 {/snippet}
 
 <!-- In the deck list's pane (wide), this fills the pane's height and the cards and the rail scroll inside
-     it. On a page of its own the path sits beside the header, not under it: a row of the path is short. -->
+     it. On a page of its own the path sits under the header, wrapped into columns. -->
 <div class={compact ? '2xl:flex 2xl:min-h-0 2xl:flex-1 2xl:flex-col' : ''}>
-	<div
-		class={layout === 'page'
-			? 'grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-start'
-			: ''}
-	>
+	<div>
 		<!-- The art sits above the name on a phone: beside it, 256px of art leaves the name ~80px and the
 		     whole page is pushed wider than the screen. -->
 		<header
@@ -142,7 +139,7 @@
 		</header>
 
 		{#if layout === 'page'}
-			<div class="mt-5 lg:mt-0">{@render path()}</div>
+			<div class="mt-5">{@render path()}</div>
 		{/if}
 	</div>
 

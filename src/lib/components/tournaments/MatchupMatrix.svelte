@@ -80,16 +80,25 @@
 	}
 	const percent = (n: number | null) => (n === null ? '—' : `${Math.round(n * 100)}%`);
 
+	/** A win rate this far from 50% is drawn at full colour; further is no stronger. */
+	const SPREAD = 0.2;
 	/**
-	 * Win rate → colour: cyan above 50%, red below, chroma by distance. A rate whose 95% range still takes in 50% could be
-	 * luck, so it is drawn faint however many matches are behind it; one that clears 50% is drawn in full.
+	 * Win rate → colour: cyan above 50%, red below, the more so the further from it, and fading toward the background as
+	 * fewer matches back it (`sure`: 1 when the rate is two standard errors from 50%, 0 for a rate we have no reason to
+	 * believe). An even matchup, or one nobody played enough of to say, is no colour at all.
 	 */
+	function tint(winRate: number, sure: number) {
+		const away = Math.min(1, Math.abs(winRate - 0.5) / SPREAD);
+		const strength = away * (0.3 + 0.7 * sure);
+		return `oklch(50% 0.12 ${winRate >= 0.5 ? 195 : 27} / ${(strength * 0.8).toFixed(2)})`;
+	}
 	function background(winRate: number | null, matches: number) {
 		if (winRate === null) return 'transparent';
-		const away = Math.abs(winRate - 0.5) * 2;
-		const alpha = decisive(winRate, matches) ? 1 : 0.2;
-		return `oklch(${34 + away * 22}% ${0.04 + away * 0.15} ${winRate >= 0.5 ? 195 : 27} / ${alpha})`;
+		const standardError = Math.sqrt(0.25 / matches);
+		return tint(winRate, Math.min(1, Math.abs(winRate - 0.5) / (2 * standardError)));
 	}
+	/** The key's bar: the colours from a 30% win rate to 70%, as sure as can be. */
+	const KEY = `linear-gradient(to right, ${tint(0.3, 1)}, ${tint(0.5, 1)}, ${tint(0.7, 1)})`;
 </script>
 
 <header class="flex flex-wrap items-end justify-between gap-3 border-b border-edge pb-4">
@@ -103,9 +112,10 @@
 				? ` (of ${meta.crossMatchesTotal} between decks of different ${meta.matrixBy === 'ram' ? 'RAMs' : 'sets of Legends'})`
 				: ''} · a draw counts half
 		</p>
-		<p class="mt-1 font-mono text-xs text-muted">
-			Bright cells are clear of 50% (95% sure); faint ones could be luck, however close to 50% or
-			few the matches.
+		<p class="mt-2 flex items-center gap-2 font-mono text-xs text-muted">
+			Loses
+			<span class="h-2.5 w-28 rounded-full border border-edge" style:background={KEY}></span>
+			Wins · a faint cell has few matches behind it, so is less sure
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-2">
@@ -232,11 +242,7 @@
 												? 'hover:underline'
 												: ''}"
 										>
-											<span
-												class="text-base {decisive(cell.winRate, cell.matches)
-													? 'text-bright'
-													: 'text-muted'}">{percent(cell.winRate)}</span
-											>
+											<span class="text-base text-bright">{percent(cell.winRate)}</span>
 											<span class="block text-[11px] text-muted">n={cell.matches}</span>
 										</svelte:element>
 									{/if}

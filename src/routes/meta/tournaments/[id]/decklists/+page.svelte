@@ -155,6 +155,7 @@
 
 	<DeckPane
 		deck={data.deck}
+		wideOnly={data.deckChosen}
 		view={data.deckView}
 		ownPage={data.deck ? `/meta/decks/${data.deck.guid}` : ''}
 		close={withParams(page.url, { deck: null })}

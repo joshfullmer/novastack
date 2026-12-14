@@ -9,7 +9,7 @@ import { DECK_GUID } from '#lib/tournaments/deck-views.js';
 import type { PageServerLoad } from './$types';
 
 /**
- * The standings, a page at a time (`?page=`), with the deck asked for (`?deck=`) ready to open beside them. Only a
+ * The standings, a page at a time (`?page=`), with the deck asked for (`?deck=`), or the first of the page, ready to open beside them. Only a
  * deck of this event opens here: any other guid is somebody else's page, and a link to it would put a stranger's
  * list under this event's header.
  */
@@ -21,21 +21,25 @@ export const load: PageServerLoad = async ({ locals, parent, url, cookies }) => 
 	const asLine = url.searchParams.get('line');
 	const line = asLine !== null && LINE.test(asLine) ? asLine : null;
 	const wanted = Math.max(1, Math.floor(Number(url.searchParams.get('page'))) || 1);
-	const [standings, found] = await Promise.all([
-		fetchPage(wanted, (page) =>
-			locals.cached('getEventStandings', { id: event.id, page, ram, line }, () =>
-				getEventStandings(locals.db, event.id, page, { ram, line })
-			)
-		),
-		asked !== null && DECK_GUID.test(asked)
-			? locals.cached('getDeckDetail', asked, () => getDeckDetail(locals.db, asked))
-			: null
-	]);
+	const standings = await fetchPage(wanted, (page) =>
+		locals.cached('getEventStandings', { id: event.id, page, ram, line }, () =>
+			getEventStandings(locals.db, event.id, page, { ram, line })
+		)
+	);
+	// With none asked for, the first deck on the page is open, so the pane is never an empty box.
+	const guid =
+		asked === null ? (standings.rows.find((row) => row.deck)?.deck?.guid ?? null) : asked;
+	const found =
+		guid !== null && DECK_GUID.test(guid)
+			? await locals.cached('getDeckDetail', guid, () => getDeckDetail(locals.db, guid))
+			: null;
 	return {
 		standings,
 		ram,
 		line,
 		deck: found && found.eventId === event.id ? found : null,
+		/** Whether the deck is the page's choice (the first listed), not one the address asked for. */
+		deckChosen: asked === null,
 		// Fits the screen on a wide one: the standings and the deck each scroll, the window does not.
 		fullHeight: true,
 		deckView: readViewPref(cookies, 'deck-cards-view', DECK_VIEWS, 'gallery')
