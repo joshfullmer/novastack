@@ -68,7 +68,8 @@
 					<td class="px-3 py-2 text-right {first ? 'font-semibold text-bright' : 'text-body'}"
 						>{match.a.name}</td
 					>
-					<td class="px-3 py-2 text-center font-mono tabular-nums">{match.gamesA}–{match.gamesB}</td
+					<td class="px-3 py-2 text-center font-mono tabular-nums"
+						>{match.draw ? 'draw' : `${match.gamesA}–${match.gamesB}`}</td
 					>
 					<td class="px-3 py-2 {second ? 'font-semibold text-bright' : 'text-body'}"
 						>{match.b.name}</td
