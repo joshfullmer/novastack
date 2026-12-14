@@ -83,23 +83,18 @@
 	/** A win rate this far from 50% is drawn in the deepest tint; further is no deeper. */
 	const SPREAD = 0.25;
 	/**
-	 * Win rate → colour: cyan above 50%, red below, the more so the further from it, and fading toward the background as
-	 * fewer matches back it (`sure`: 1 when the rate is two standard errors from 50%, 0 for a rate we have no reason to
-	 * believe). An even matchup, or one nobody played enough of to say, is no colour at all.
+	 * Win rate → colour: cyan above 50%, red below, deeper the further from it. Every cell with a rate is tinted enough to
+	 * read, so a small matchup is no dimmer than a big one; how many matches are behind a cell is its `n=`, and its range is on hover.
 	 */
-	function tint(winRate: number, sure: number) {
+	function tint(winRate: number) {
 		const away = Math.min(1, Math.abs(winRate - 0.5) / SPREAD);
-		const strength = away * (0.3 + 0.7 * sure);
-		// Never more than a tint: the numbers are the cell, the colour only a lean to one side.
-		return `oklch(55% 0.1 ${winRate >= 0.5 ? 195 : 27} / ${(strength * 0.3).toFixed(2)})`;
+		return `oklch(55% 0.1 ${winRate >= 0.5 ? 195 : 27} / ${(0.12 + away * 0.28).toFixed(2)})`;
 	}
-	function background(winRate: number | null, matches: number) {
-		if (winRate === null) return 'transparent';
-		const standardError = Math.sqrt(0.25 / matches);
-		return tint(winRate, Math.min(1, Math.abs(winRate - 0.5) / (2 * standardError)));
+	function background(winRate: number | null) {
+		return winRate === null ? 'transparent' : tint(winRate);
 	}
-	/** The key's bar: the colours from a 30% win rate to 70%, as sure as can be. */
-	const KEY = `linear-gradient(to right, ${tint(0.3, 1)}, ${tint(0.5, 1)}, ${tint(0.7, 1)})`;
+	/** The key's bar: the colours from a 25% win rate to 75%. */
+	const KEY = `linear-gradient(to right, ${tint(0.25)}, ${tint(0.5)}, ${tint(0.75)})`;
 </script>
 
 <header class="flex flex-wrap items-end justify-between gap-3 border-b border-edge pb-4">
@@ -116,7 +111,7 @@
 		<p class="mt-2 flex items-center gap-2 font-mono text-xs text-muted">
 			Loses
 			<span class="h-2.5 w-28 rounded-full border border-edge" style:background={KEY}></span>
-			Wins · a faint cell has few matches behind it, so is less sure
+			Wins · n is the matches behind a cell: the fewer, the less to read into it
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-2">
@@ -148,6 +143,10 @@
 			<thead>
 				<tr>
 					<th
+						class="w-11 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:text-[11px]"
+						title="Win rate against every other deck, not only those drawn here">Win</th
+					>
+					<th
 						class="w-14 text-left font-mono text-[10px] font-normal text-muted uppercase md:w-64 md:text-[11px]"
 						><span class="md:hidden">Share</span><span class="hidden md:inline">Deck · share</span
 						></th
@@ -178,7 +177,17 @@
 			</thead>
 			<tbody>
 				{#each groups as row (row.key)}
+					{@const overall = meta.matrixTotals.find((t) => t.key === row.key)}
 					<tr>
+						<td
+							class="rounded-lg bg-shell text-center font-mono"
+							title="{label(row)}: {overall?.matches ?? 0} matches against every other deck"
+						>
+							<span class="text-xs text-bright md:text-base"
+								>{percent(overall?.winRate ?? null)}</span
+							>
+							<span class="hidden text-[11px] text-muted md:block">n={overall?.matches ?? 0}</span>
+						</td>
 						<th class="rounded-lg bg-shell text-left font-normal hover:bg-surface">
 							<svelte:element
 								this={decksHref(row) ? 'a' : 'div'}
@@ -219,7 +228,7 @@
 									: ''}"
 								style:background={row.key === col.key
 									? 'transparent'
-									: background(cell?.winRate ?? null, cell?.matches ?? 0)}
+									: background(cell?.winRate ?? null)}
 								title={cellTitle(row, col, cell)}
 							>
 								{#if row.key === col.key}

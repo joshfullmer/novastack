@@ -82,6 +82,15 @@ describe('getMeta, all time', () => {
 		expect(cell('a+b+d', 'e+f+g')).toMatchObject({ matches: 1, winRate: 1 });
 	});
 
+	it('gives each row its overall win rate against the whole field', async () => {
+		const meta = await getMeta(world(), ALL_TIME);
+		const total = (key: string) => meta.matrixTotals.find((t) => t.key === key);
+		// X met Y three times (won 1) and Z twice (won both); Y met X three times (won 2) and Z once (won it); Z lost all three
+		expect(total('a+b+c')).toEqual({ key: 'a+b+c', matches: 5, winRate: 3 / 5 });
+		expect(total('a+b+d')).toEqual({ key: 'a+b+d', matches: 4, winRate: 3 / 4 });
+		expect(total('e+f+g')).toEqual({ key: 'e+f+g', matches: 3, winRate: 0 });
+	});
+
 	it('counts the Swiss rounds, or only the playoff, in the matrix', async () => {
 		const { db, sqlite } = buildWorld();
 		// Event 1's last round is its playoff: "Round 3" becomes "Finals". It holds X v Z (X won) and X v Y (Y won).

@@ -188,12 +188,13 @@ export async function getMeta(
 		.slice(0, MATRIX_SIZE)
 		.flatMap((row) => (row.line ? [row.line] : []));
 
-	const [matchups, crossMatchesTotal] = parts.matchups
+	const [matchups, crossMatchesTotal, totals] = parts.matchups
 		? await Promise.all([
 				getMatchups(db, period, parts.matchups, top, phase),
-				countCrossMatches(db, period, parts.matchups, phase)
+				countCrossMatches(db, period, parts.matchups, phase),
+				getGroupTotals(db, period, parts.matchups, top, phase)
 			])
-		: [[], undefined];
+		: [[], undefined, []];
 	const [{ days }] = await db
 		.select({ days: count() })
 		.from(tournaments)
@@ -205,6 +206,7 @@ export async function getMeta(
 		matchups,
 		matrixBy: parts.matchups || 'line',
 		crossMatchesTotal,
+		totals,
 		dayTwoEvents: days
 	});
 }
@@ -318,6 +320,70 @@ async function getMatchups(
 			)
 		)
 		.groupBy(groupColumn(by, da), groupColumn(by, db2));
+}
+
+/**
+ * How each of `keys` did against every other group, not only the other `keys`: its matches and the score in them (a win 1,
+ * a draw 0.5), by the same rules as the matrix (no mirrors, byes, forfeits or deck-less players). A match is stored with
+ * one player first, so a group is counted from both sides.
+ */
+async function getGroupTotals(
+	db: Db,
+	period: Period,
+	by: Grouping,
+	keys: string[],
+	phase: Phase
+): Promise<{ key: string; matches: number; score: number }[]> {
+	if (keys.length === 0) return [];
+	const m = tournamentMatches;
+	const [sa, sb] = [alias(standings, 'sa'), alias(standings, 'sb')];
+	const [da, db2] = [alias(tournamentDecks, 'da'), alias(tournamentDecks, 'db2')];
+	const [ga, gb] = [groupColumn(by, da), groupColumn(by, db2)];
+	const oneSide = (own: SQLiteColumn, mine: SQL<number>) =>
+		db
+			.select({ key: own, matches: count(), score: total(mine) })
+			.from(m)
+			.innerJoin(tournaments, eq(tournaments.id, m.tournamentId))
+			.leftJoin(
+				tournamentRounds,
+				and(eq(tournamentRounds.tournamentId, m.tournamentId), eq(tournamentRounds.number, m.round))
+			)
+			.innerJoin(sa, and(eq(sa.tournamentId, m.tournamentId), eq(sa.playerId, m.playerA)))
+			.innerJoin(sb, and(eq(sb.tournamentId, m.tournamentId), eq(sb.playerId, m.playerB)))
+			.innerJoin(da, eq(da.guid, sa.deckGuid))
+			.innerJoin(db2, eq(db2.guid, sb.deckGuid))
+			.where(
+				and(
+					inPeriod(period),
+					inArray(m.kind, ['played', 'draw']),
+					inArray(own, keys),
+					isNotNull(ga),
+					isNotNull(gb),
+					ne(ga, gb),
+					inPhase(phase)
+				)
+			)
+			.groupBy(own);
+	const drawn = sql`${m.kind} = 'draw' or ${m.gamesA} = ${m.gamesB}`;
+	const [first, second] = await Promise.all([
+		oneSide(
+			ga,
+			sql<number>`case when ${drawn} then 0.5 when ${m.gamesA} > ${m.gamesB} then 1 else 0 end`
+		),
+		oneSide(
+			gb,
+			sql<number>`case when ${drawn} then 0.5 when ${m.gamesB} > ${m.gamesA} then 1 else 0 end`
+		)
+	]);
+	const totals = new Map<string, { matches: number; score: number }>();
+	for (const row of [...first, ...second]) {
+		const so_far = totals.get(String(row.key)) ?? { matches: 0, score: 0 };
+		totals.set(String(row.key), {
+			matches: so_far.matches + row.matches,
+			score: so_far.score + row.score
+		});
+	}
+	return [...totals].map(([key, v]) => ({ key, ...v }));
 }
 
 /** Matches a matchup cell's list shows at a time. */

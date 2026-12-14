@@ -175,6 +175,8 @@ export type MetaView = {
 	crossMatches: number;
 	/** Matches between decks of any two different lines, of which the matrix draws only `crossMatches`. */
 	crossMatchesTotal: number;
+	/** Each of `matrixLines` against the whole field, not only the other lines drawn: its row's overall win rate. */
+	matrixTotals: { key: string; matches: number; winRate: number | null }[];
 	/** Two-day events in scope: whether Day 1 and Day 2 are worth offering as a choice of rounds. */
 	dayTwoEvents: number;
 };
@@ -228,6 +230,8 @@ export function buildMeta(input: {
 	matrixBy?: 'line' | 'ram';
 	/** All matches between decks of different groups; defaults to the matrix's own count. */
 	crossMatchesTotal?: number;
+	/** Each matrix line's matches and score (a draw half) against every other group; see `MetaView.matrixTotals`. */
+	totals?: readonly { key: string; matches: number; score: number }[];
 	/** Two-day events in scope. */
 	dayTwoEvents?: number;
 }): MetaView {
@@ -289,6 +293,14 @@ export function buildMeta(input: {
 		matrix,
 		crossMatches,
 		crossMatchesTotal: input.crossMatchesTotal ?? crossMatches,
+		matrixTotals: matrixLines.map((key) => {
+			const row = input.totals?.find((total) => total.key === key);
+			return {
+				key,
+				matches: row?.matches ?? 0,
+				winRate: row?.matches ? row.score / row.matches : null
+			};
+		}),
 		dayTwoEvents: input.dayTwoEvents ?? 0
 	};
 }
