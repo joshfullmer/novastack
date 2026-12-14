@@ -45,6 +45,8 @@
 	<div class="mt-6">
 		<MetaPie {groups} by={data.by} decks={meta.decks} hrefFor={decklists} />
 	</div>
-	<h3 class="mt-10 mb-2 font-mono text-xs tracking-wide text-muted uppercase">How far they got</h3>
+	<h3 class="mt-10 mb-2 font-mono text-xs tracking-wide text-muted uppercase">
+		How far each deck got
+	</h3>
 	<StageFunnel {groups} by={data.by} hrefFor={decklists} />
 {/if}

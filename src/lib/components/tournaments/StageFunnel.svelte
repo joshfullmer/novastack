@@ -1,7 +1,9 @@
 <script lang="ts">
-	// How far each deck got: of its decks, how many made Day 2, the top cut, the top 8 and won. A column is left out
-	// when no deck here was at an event that had the stage (a one-day event has no Day 2), and a rate under
-	// MIN_DECKS decks is faded: a count, not yet a rate. The most-played groups only; the tail is the board's job.
+	// How far each deck got, against how many played it. A deck's share of the field is the first column; each stage
+	// after it (Day 2, the cut, the top 8, the win) is its share of the players who reached it, with a tick on the bar
+	// where its share of the field was: a bar past its tick means the deck did better than its numbers, short of it worse.
+	// The counts and the rate (44 of 406 made Day 2) are on hover. A stage nobody reached has no column. The most-played
+	// groups only; the tail is the board's job.
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import { MIN_DECKS, type GroupStat } from '#lib/tournaments/meta.js';
@@ -13,7 +15,7 @@
 		limit = 12,
 		hrefFor = () => null
 	}: {
-		/** Most-played first, as `getMeta` returns them. */
+		/** Most-played first, as `getMeta` returns them: all of them, so a stage's total is the whole event's. */
 		groups: readonly GroupStat[];
 		by: 'ram' | 'line';
 		limit?: number;
@@ -22,32 +24,58 @@
 	} = $props();
 
 	const shown = $derived(groups.slice(0, limit));
-	/** The stages worth a column, each with how many of a group's decks reached it and how many could have. */
+	const sum = (pick: (group: GroupStat) => number) => groups.reduce((n, g) => n + pick(g), 0);
+	const field = $derived(sum((g) => g.decks));
+
+	const STAGES = [
+		{ label: 'Day 2', title: 'made Day 2', reached: (g: GroupStat) => g.dayTwo },
+		{ label: 'Cut', title: 'made the cut', reached: (g: GroupStat) => g.cut },
+		{ label: 'Top 8', title: 'finished in the top 8', reached: (g: GroupStat) => g.top8 },
+		{ label: 'Won', title: 'won', reached: (g: GroupStat) => g.wins }
+	];
+	/** The stages somebody reached, each with how many did. */
 	const stages = $derived(
-		[
-			{ label: '→ Day 2', reached: (g: GroupStat) => g.dayTwo, of: (g: GroupStat) => g.dayTwoOf },
-			{ label: '→ Cut', reached: (g: GroupStat) => g.cut, of: (g: GroupStat) => g.cutOf },
-			{ label: '→ Top 8', reached: (g: GroupStat) => g.top8, of: (g: GroupStat) => g.decks },
-			{ label: '→ Won', reached: (g: GroupStat) => g.wins, of: (g: GroupStat) => g.decks }
-		].filter((stage) => shown.some((g) => stage.of(g) > 0))
+		STAGES.map((stage) => ({ ...stage, total: sum(stage.reached) })).filter(
+			(stage) => stage.total > 0
+		)
 	);
-	const percent = (n: number) => `${Math.round(n * 100)}%`;
+
+	/** A bar is a share of the field; the widest field share here fills half of it, so a deck that doubles its share fills it. */
+	const scale = $derived(2 * Math.max(...shown.map((g) => g.decks / (field || 1)), 0.01));
+	const width = (share: number) => `${Math.min(1, share / scale) * 100}%`;
+	const percent = (share: number) => `${Math.round(share * 100)}%`;
+	/** How far past (or short of) its field share a deck's share of a stage is, in points. */
+	const points = (delta: number) => {
+		const whole = Math.round(delta * 100);
+		return `${whole > 0 ? '+' : whole < 0 ? '−' : '±'}${Math.abs(whole)}`;
+	};
+	/** Under half a point either way is no news; and a deck of a handful says little either way. */
+	const tone = (delta: number, decks: number) =>
+		Math.abs(delta) < 0.005 || decks < MIN_DECKS
+			? 'text-muted'
+			: delta > 0
+				? 'text-card-green'
+				: 'text-card-red';
 </script>
 
 <div class="overflow-x-auto">
-	<table class="w-full text-sm">
-		<caption class="sr-only">How far each deck got</caption>
+	<table class="w-full min-w-[40rem] text-sm">
+		<caption class="pb-2 text-left text-xs text-muted">
+			Each bar is the deck's share of the players who got that far; the tick is its share of the
+			field. Past the tick, it did better than its numbers.
+		</caption>
 		<thead>
 			<tr class="border-b border-edge font-mono text-[11px] tracking-wide text-muted uppercase">
 				<th scope="col" class="py-1.5 pr-3 text-left font-normal">Deck</th>
-				<th scope="col" class="px-3 py-1.5 text-right font-normal">Decks</th>
+				<th scope="col" class="px-3 py-1.5 text-left font-normal">Field</th>
 				{#each stages as stage (stage.label)}
-					<th scope="col" class="px-3 py-1.5 text-right font-normal">{stage.label}</th>
+					<th scope="col" class="px-3 py-1.5 text-left font-normal">→ {stage.label}</th>
 				{/each}
 			</tr>
 		</thead>
 		<tbody>
 			{#each shown as group (group.key)}
+				{@const fieldShare = group.decks / (field || 1)}
 				<tr class="odd:bg-shell/60">
 					<th scope="row" class="py-2 pr-3 text-left font-normal">
 						<svelte:element
@@ -70,19 +98,39 @@
 							{/if}
 						</svelte:element>
 					</th>
-					<td class="px-3 py-2 text-right font-mono tabular-nums">{group.decks}</td>
+					<td class="px-3 py-2" title="{group.decks} of {field} decks">
+						<div class="h-1.5 rounded-full bg-edge/50">
+							<div class="h-full rounded-full bg-muted" style:width={width(fieldShare)}></div>
+						</div>
+						<p class="mt-1 font-mono text-xs text-bright tabular-nums">
+							{percent(fieldShare)} <span class="text-muted">· {group.decks}</span>
+						</p>
+					</td>
 					{#each stages as stage (stage.label)}
-						{@const of = stage.of(group)}
-						<td class="px-3 py-2 text-right font-mono tabular-nums">
-							{#if of === 0}
-								<span class="text-muted">—</span>
-							{:else}
-								{stage.reached(group)}<span
-									class="ml-1 text-[10px] {of < MIN_DECKS ? 'text-muted/60' : 'text-muted'}"
-									title={of < MIN_DECKS ? `Of only ${of} decks` : `Of ${of} decks`}
-									>{percent(stage.reached(group) / of)}</span
+						{@const reached = stage.reached(group)}
+						{@const share = reached / stage.total}
+						<td
+							class="px-3 py-2"
+							title="{reached} of {group.decks} {stage.title} ({percent(
+								group.decks ? reached / group.decks : 0
+							)}); {reached} of the {stage.total} who did"
+						>
+							<div class="relative h-1.5 rounded-full bg-edge/50">
+								<div class="h-full rounded-full bg-neon" style:width={width(share)}></div>
+								<!-- Where its share of the field falls on the same scale. -->
+								<div
+									class="absolute -top-0.5 h-2.5 w-px bg-bright"
+									style:left={width(fieldShare)}
+									aria-hidden="true"
+								></div>
+							</div>
+							<p class="mt-1 font-mono text-xs tabular-nums">
+								<span class="text-bright">{percent(share)}</span>
+								<span class={tone(share - fieldShare, group.decks)}
+									>{points(share - fieldShare)}</span
 								>
-							{/if}
+								<span class="text-muted">· {reached}</span>
+							</p>
 						</td>
 					{/each}
 				</tr>
