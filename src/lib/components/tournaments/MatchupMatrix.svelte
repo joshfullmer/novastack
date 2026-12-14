@@ -172,7 +172,11 @@
 						></th
 					>
 					{#each groups as group (group.key)}
-						<th class="align-bottom font-normal {dense ? 'md:w-16' : 'md:w-24'}">
+						<th
+							class="align-bottom font-normal {dense
+								? 'md:w-[4.5rem] md:min-w-[4.5rem]'
+								: 'md:w-24'}"
+						>
 							<svelte:element
 								this={decksHref(group) ? 'a' : 'div'}
 								rel={decksHref(group) ? 'nofollow' : undefined}
@@ -187,7 +191,7 @@
 										legends={group.legends}
 										sizes="64px"
 										artClass="w-full"
-										class="mx-auto w-full max-w-16 flex-col gap-0.5"
+										class="mx-auto w-full flex-col gap-0.5 {dense ? 'max-w-12' : 'max-w-16'}"
 									/>
 								{/if}
 							</svelte:element>
@@ -234,7 +238,8 @@
 									{#if meta.matrixBy === 'ram'}
 										<RamCode ram={row.key} class="block text-[13px] md:text-base" />
 									{:else}
-										<span class="hidden truncate text-sm text-bright md:block"
+										<span
+											class="hidden truncate text-sm text-bright md:block {dense ? 'md:w-44' : ''}"
 											>{legendNames(row.legends)}</span
 										>
 									{/if}
