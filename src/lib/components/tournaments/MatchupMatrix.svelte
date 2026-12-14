@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Matchup matrix: one heat-map, for the whole meta (`/meta/matchups`) or for one event's own matches. A row's win rate against a column is cyan above 50% and
-	// red below; a faint cell is one whose 95% range still takes in 50%, so it could be luck. Only the most-played decks are drawn (by RAM, as
+	// red below; fainter means fewer matches behind it. Only the most-played decks are drawn (by RAM, as
 	// players name them, or by their Legends), and only matches between two decks of different groups count
 	// (no mirrors, byes, forfeits or deck-less players), in every round or only the Swiss rounds or the top cut. On a phone the same grid is compressed to fit the
 	// width (a short row header, a win rate per cell), and tapping a cell says how many matches are behind it.
@@ -80,21 +80,13 @@
 	}
 	const percent = (n: number | null) => (n === null ? '—' : `${Math.round(n * 100)}%`);
 
-	/** A win rate this far from 50% is drawn in the deepest tint; further is no deeper. */
-	const SPREAD = 0.25;
-	/**
-	 * Win rate → colour: cyan above 50%, red below, deeper the further from it. Every cell with a rate is tinted enough to
-	 * read, so a small matchup is no dimmer than a big one; how many matches are behind a cell is its `n=`, and its range is on hover.
-	 */
-	function tint(winRate: number) {
-		const away = Math.min(1, Math.abs(winRate - 0.5) / SPREAD);
-		return `oklch(55% 0.1 ${winRate >= 0.5 ? 195 : 27} / ${(0.12 + away * 0.28).toFixed(2)})`;
+	/** Win rate → colour: cyan above 50%, red below, chroma by distance, faded by sample size. */
+	function background(winRate: number | null, matches: number) {
+		if (winRate === null) return 'transparent';
+		const away = Math.abs(winRate - 0.5) * 2;
+		const alpha = Math.min(1, 0.25 + matches / 6);
+		return `oklch(${34 + away * 22}% ${0.04 + away * 0.15} ${winRate >= 0.5 ? 195 : 27} / ${alpha})`;
 	}
-	function background(winRate: number | null) {
-		return winRate === null ? 'transparent' : tint(winRate);
-	}
-	/** The key's bar: the colours from a 25% win rate to 75%. */
-	const KEY = `linear-gradient(to right, ${tint(0.25)}, ${tint(0.5)}, ${tint(0.75)})`;
 </script>
 
 <header class="flex flex-wrap items-end justify-between gap-3 border-b border-edge pb-4">
@@ -107,11 +99,6 @@
 				: 'sets of Legends'}{meta.crossMatchesTotal > meta.crossMatches
 				? ` (of ${meta.crossMatchesTotal} between decks of different ${meta.matrixBy === 'ram' ? 'RAMs' : 'sets of Legends'})`
 				: ''} · a draw counts half
-		</p>
-		<p class="mt-2 flex items-center gap-2 font-mono text-xs text-muted">
-			Loses
-			<span class="h-2.5 w-28 rounded-full border border-edge" style:background={KEY}></span>
-			Wins · n is the matches behind a cell: the fewer, the less to read into it
 		</p>
 	</div>
 	<div class="flex flex-wrap gap-2">
@@ -228,7 +215,7 @@
 									: ''}"
 								style:background={row.key === col.key
 									? 'transparent'
-									: background(cell?.winRate ?? null)}
+									: background(cell?.winRate ?? null, cell?.matches ?? 0)}
 								title={cellTitle(row, col, cell)}
 							>
 								{#if row.key === col.key}
@@ -248,9 +235,7 @@
 											this={cellHref(row.key, col.key) ? 'a' : 'div'}
 											rel={cellHref(row.key, col.key) ? 'nofollow' : undefined}
 											href={cellHref(row.key, col.key) ?? undefined}
-											class="block size-full pt-2 {cellHref(row.key, col.key)
-												? 'hover:underline'
-												: ''}"
+											class="block {cellHref(row.key, col.key) ? 'hover:underline' : ''}"
 										>
 											<span class="text-base text-bright">{percent(cell.winRate)}</span>
 											<span class="block text-[11px] text-muted">n={cell.matches}</span>
