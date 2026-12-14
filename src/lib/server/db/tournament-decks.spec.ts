@@ -16,7 +16,7 @@ import { getDeckDetail, getDeckList, getDecksByLine } from './tournament-decks.j
 import { seedCorpus } from './test-corpus.js';
 import { createTestDb } from './test-db.js';
 import { seedEvent } from './test-seed.js';
-import { world as buildWorld } from './test-world.js';
+import { world as buildWorld, X_RAM, Y_RAM, Z_RAM } from './test-world.js';
 
 const world = () => buildWorld().db;
 const none: DeckFilters = {
@@ -168,13 +168,13 @@ describe('getDeckDetail', () => {
 		});
 	});
 
-	it('works out the path through the event, with each opponent’s Legends', async () => {
+	it('works out the path through the event, with each opponent’s RAM', async () => {
 		const deck = await getDeckDetail(world(), 'D1');
 		expect(deck?.path).toEqual([
 			{
 				round: 1,
 				opponent: 'P3',
-				oppLegends: ['a', 'b', 'd'],
+				oppRam: Y_RAM,
 				oppDeck: 'D3',
 				result: 'W',
 				score: '2–0'
@@ -182,7 +182,7 @@ describe('getDeckDetail', () => {
 			{
 				round: 2,
 				opponent: 'P2',
-				oppLegends: ['a', 'b', 'c'],
+				oppRam: X_RAM,
 				oppDeck: 'D2',
 				result: 'W',
 				score: '2–0'
@@ -190,7 +190,7 @@ describe('getDeckDetail', () => {
 			{
 				round: 3,
 				opponent: 'P4',
-				oppLegends: ['e', 'f', 'g'],
+				oppRam: Z_RAM,
 				oppDeck: 'D4',
 				result: 'W',
 				score: '2–0'
@@ -204,13 +204,13 @@ describe('getDeckDetail', () => {
 			{
 				round: 1,
 				opponent: 'P5',
-				oppLegends: ['a', 'b', 'd'],
+				oppRam: Y_RAM,
 				oppDeck: 'D5',
 				result: 'L',
 				score: '1–2'
 			},
 			// P7 has no deck, so there is nothing to open
-			{ round: 2, opponent: 'P7', oppLegends: [], oppDeck: null, result: 'W', score: '2–0' }
+			{ round: 2, opponent: 'P7', oppRam: null, oppDeck: null, result: 'W', score: '2–0' }
 		]);
 	});
 
@@ -219,7 +219,7 @@ describe('getDeckDetail', () => {
 		expect(deck?.path.at(-1)).toEqual({
 			round: 2,
 			opponent: null,
-			oppLegends: [],
+			oppRam: null,
 			oppDeck: null,
 			result: 'BYE',
 			score: ''

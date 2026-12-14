@@ -59,7 +59,8 @@ export const pageCount = (total: number) => Math.max(1, Math.ceil(total / DECKS_
 export type PathRow = {
 	round: number;
 	opponent: string | null;
-	oppLegends: string[];
+	/** What the opponent played, as a RAM (`rryyyy`); null for a bye or a player with no readable list. */
+	oppRam: string | null;
 	/** The opponent's deck, when they have one to open; null for a bye or a player with no list. */
 	oppDeck: string | null;
 	result: 'W' | 'L' | 'D' | 'BYE';
@@ -79,7 +80,7 @@ export type MatchRowForPath = {
 export function buildPath(
 	playerId: number,
 	matches: readonly MatchRowForPath[],
-	opponents: ReadonlyMap<number, { name: string; legends: string[]; deck: string | null }>
+	opponents: ReadonlyMap<number, { name: string; ram: string | null; deck: string | null }>
 ): PathRow[] {
 	return matches
 		.filter((m) => m.playerA === playerId || m.playerB === playerId)
@@ -104,7 +105,7 @@ export function buildPath(
 			return {
 				round: m.round,
 				opponent: opponentId === null ? null : (opponent?.name ?? `Player ${opponentId}`),
-				oppLegends: opponent?.legends ?? [],
+				oppRam: opponent?.ram ?? null,
 				oppDeck: opponent?.deck ?? null,
 				result,
 				score: m.kind === 'bye' || forfeited ? '' : `${mine}–${theirs}`

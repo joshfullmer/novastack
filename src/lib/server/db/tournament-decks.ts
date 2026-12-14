@@ -197,31 +197,23 @@ export async function getDeckDetail(db: Db, guid: string): Promise<DeckDetail | 
 				.filter((id): id is number => id !== null && id !== row.playerId)
 		)
 	];
-	const opponents = new Map<number, { name: string; legends: string[]; deck: string | null }>();
+	const opponents = new Map<number, { name: string; ram: string | null; deck: string | null }>();
 	if (opponentIds.length > 0) {
 		const found = await db
 			.select({
 				playerId: standings.playerId,
 				deck: standings.deckGuid,
 				name: players.displayName,
-				slug: tournamentDeckCards.cardSlug
+				ram: tournamentDecks.ram
 			})
 			.from(standings)
 			.innerJoin(players, eq(players.id, standings.playerId))
-			.leftJoin(
-				tournamentDeckCards,
-				and(
-					eq(tournamentDeckCards.deckGuid, standings.deckGuid),
-					eq(tournamentDeckCards.board, 'legend')
-				)
-			)
+			.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
 			.where(
 				and(eq(standings.tournamentId, row.eventId), inArray(standings.playerId, opponentIds))
 			);
 		for (const f of found) {
-			const cur = opponents.get(f.playerId) ?? { name: f.name, legends: [], deck: f.deck };
-			if (f.slug) cur.legends = [...cur.legends, f.slug].sort();
-			opponents.set(f.playerId, cur);
+			opponents.set(f.playerId, { name: f.name, ram: f.ram, deck: f.deck });
 		}
 	}
 

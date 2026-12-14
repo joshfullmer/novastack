@@ -49,6 +49,8 @@
 	<span class="min-w-0 flex-1 truncate"
 		>{step.opponent ?? (step.result === 'BYE' ? 'bye' : 'forfeit')}</span
 	>
+	<!-- What they played: the RAM as players say it (`YYR`), the one cue that fits a rail this narrow. -->
+	{#if step.oppRam}<RamCode ram={step.oppRam} class="text-xs" />{/if}
 	<span class="font-mono text-xs text-muted">{step.score}</span>
 {/snippet}
 
