@@ -1,9 +1,9 @@
 <script lang="ts">
 	// How far each deck got, against how many played it. A deck's share of the field is the first column; each stage
-	// after it (Day 2, the cut, the top 8, the win) is its share of the players who reached it, with a tick on the bar
+	// after it (Day 2, the cut) is its share of the players who reached it, with a tick on the bar
 	// where its share of the field was: a bar past its tick means the deck did better than its numbers, short of it worse.
 	// The counts and the rate (44 of 406 made Day 2) are on hover. A stage nobody reached has no column. The most-played
-	// groups only; the tail is the board's job.
+	// groups only (as many as the pie gives a slice); the tail is the board's job.
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import { MIN_DECKS, type GroupStat } from '#lib/tournaments/meta.js';
@@ -12,13 +12,16 @@
 	let {
 		groups,
 		by,
-		limit = 12,
+		limit = 8,
+		cutSize = null,
 		hrefFor = () => null
 	}: {
 		/** Most-played first, as `getMeta` returns them: all of them, so a stage's total is the whole event's. */
 		groups: readonly GroupStat[];
 		by: 'ram' | 'line';
 		limit?: number;
+		/** How many an event cut to (`Top 16`); null for one that didn't, whose last stage is its top 8. */
+		cutSize?: number | null;
 		/** Where a deck's row goes (its decklists), or null for no link. */
 		hrefFor?: (group: GroupStat) => string | null;
 	} = $props();
@@ -27,12 +30,17 @@
 	const sum = (pick: (group: GroupStat) => number) => groups.reduce((n, g) => n + pick(g), 0);
 	const field = $derived(sum((g) => g.decks));
 
-	const STAGES = [
+	/** The cut is the last stage: the event's own top N, or, for one that never cut, its top 8. */
+	const STAGES = $derived([
 		{ label: 'Day 2', title: 'made Day 2', reached: (g: GroupStat) => g.dayTwo },
-		{ label: 'Cut', title: 'made the cut', reached: (g: GroupStat) => g.cut },
-		{ label: 'Top 8', title: 'finished in the top 8', reached: (g: GroupStat) => g.top8 },
-		{ label: 'Won', title: 'won', reached: (g: GroupStat) => g.wins }
-	];
+		cutSize === null
+			? { label: 'Top 8', title: 'finished in the top 8', reached: (g: GroupStat) => g.top8 }
+			: {
+					label: `Top ${cutSize}`,
+					title: `made the top ${cutSize}`,
+					reached: (g: GroupStat) => g.cut
+				}
+	]);
 	/** The stages somebody reached, each with how many did. */
 	const stages = $derived(
 		STAGES.map((stage) => ({ ...stage, total: sum(stage.reached) })).filter(
