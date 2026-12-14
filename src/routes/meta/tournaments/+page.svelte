@@ -99,7 +99,7 @@
 		{#if data.featured.length > 0}
 			<!-- Picked by hand (`FEATURED_EVENTS`): the events worth a first look, ahead of whatever is newest. -->
 			<section class="mt-4 mb-6" aria-label="Featured">
-				<ul class="flex flex-wrap justify-center gap-4">
+				<ul class="flex flex-wrap gap-4">
 					{#each data.featured as event (event.id)}
 						<li>
 							<a
