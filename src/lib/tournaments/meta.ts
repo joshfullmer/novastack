@@ -33,13 +33,31 @@ export const TIER_FLOORS: Record<Exclude<Tier, 'D'>, number> = {
 	C: 0.42
 };
 
+/** Wilson score interval of a win rate over `matches`, `z` standard errors either side. */
+function wilson(winRate: number, matches: number, z: number): [number, number] {
+	const z2 = z ** 2;
+	const centre = winRate + z2 / (2 * matches);
+	const spread = z * Math.sqrt((winRate * (1 - winRate)) / matches + z2 / (4 * matches ** 2));
+	return [(centre - spread) / (1 + z2 / matches), (centre + spread) / (1 + z2 / matches)];
+}
+
 /** Wilson lower bound of the win rate over `matches`; null when nothing was played. */
 export function power(winRate: number | null, matches: number): number | null {
-	if (winRate === null || matches === 0) return null;
-	const z2 = TIER_Z ** 2;
-	const centre = winRate + z2 / (2 * matches);
-	const spread = TIER_Z * Math.sqrt((winRate * (1 - winRate)) / matches + z2 / (4 * matches ** 2));
-	return (centre - spread) / (1 + z2 / matches);
+	return winRate === null || matches === 0 ? null : wilson(winRate, matches, TIER_Z)[0];
+}
+
+/** Standard errors either side of a rate that a range is quoted at: 1.96 is 95%. */
+const RANGE_Z = 1.96;
+
+/** The 95% range a win rate over `matches` could really lie in; null when nothing was played. */
+export function winRateRange(winRate: number | null, matches: number): [number, number] | null {
+	return winRate === null || matches === 0 ? null : wilson(winRate, matches, RANGE_Z);
+}
+
+/** Whether a win rate is clear of 50%: its range lies wholly on one side. Anything else could be luck. */
+export function decisive(winRate: number | null, matches: number): boolean {
+	const range = winRateRange(winRate, matches);
+	return range !== null && (range[0] > 0.5 || range[1] < 0.5);
 }
 
 /** Whether a group has enough decks and matches for a power, and so a tier. */

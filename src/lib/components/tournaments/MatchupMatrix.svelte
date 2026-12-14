@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Matchup matrix: one heat-map, for the whole meta (`/meta/matchups`) or for one event's own matches. A row's win rate against a column is cyan above 50% and
-	// red below; fainter means fewer matches behind it. Only the most-played decks are drawn (by RAM, as
+	// red below; a faint cell is one whose 95% range still takes in 50%, so it could be luck. Only the most-played decks are drawn (by RAM, as
 	// players name them, or by their Legends), and only matches between two decks of different groups count
 	// (no mirrors, byes, forfeits or deck-less players), in every round or only the Swiss rounds or the top cut. On a phone the same grid is compressed to fit the
 	// width (a short row header, a win rate per cell), and tapping a cell says how many matches are behind it.
@@ -9,17 +9,18 @@
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
-	import { phasesFor } from '#lib/tournaments/meta.js';
+	import { decisive, phasesFor, winRateRange } from '#lib/tournaments/meta.js';
 	import { ramLabel, ramShorthand } from '#lib/tournaments/ram.js';
 	import { legendNames, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
-	import type { MetaView, Phase } from '#lib/tournaments/meta.js';
+	import type { MatrixCell, MetaView, Phase } from '#lib/tournaments/meta.js';
 
 	let {
 		meta,
 		by,
 		phase,
 		decksHref = () => null,
+		cellHref = () => null,
 		heading = 'h2'
 	}: {
 		meta: MetaView;
@@ -29,6 +30,8 @@
 		phase: Phase;
 		/** Where a row or column links to: its decks, or null for no link (an event's own matrix has none). */
 		decksHref?: (group: { key: string }) => string | null;
+		/** Where a cell opens its matches, or null for no link. */
+		cellHref?: (a: string, b: string) => string | null;
 		/** The heading level of the screen-reader title, so a page with its own `<h1>` isn't given a second. */
 		heading?: 'h1' | 'h2';
 	} = $props();
@@ -66,13 +69,25 @@
 		const group = groups.find((g) => g.key === key);
 		return group ? label(group) : key;
 	};
+	/** What hovering a cell says: who against whom, how many matches, and how sure the rate is. */
+	function cellTitle(row: { key: string; legends: string[] }, col: typeof row, cell?: MatrixCell) {
+		const who = `${label(row)} vs ${label(col)}: ${cell?.matches ?? 0} matches`;
+		const range = cell ? winRateRange(cell.winRate, cell.matches) : null;
+		if (!cell || !range) return who;
+		return `${who}, ${percent(range[0])} to ${percent(range[1])} at 95%${
+			decisive(cell.winRate, cell.matches) ? '' : ': could be luck'
+		}`;
+	}
 	const percent = (n: number | null) => (n === null ? '—' : `${Math.round(n * 100)}%`);
 
-	/** Win rate → colour: cyan above 50%, red below, chroma by distance, faded by sample size. */
+	/**
+	 * Win rate → colour: cyan above 50%, red below, chroma by distance. A rate whose 95% range still takes in 50% could be
+	 * luck, so it is drawn faint however many matches are behind it; one that clears 50% is drawn in full.
+	 */
 	function background(winRate: number | null, matches: number) {
 		if (winRate === null) return 'transparent';
 		const away = Math.abs(winRate - 0.5) * 2;
-		const alpha = Math.min(1, 0.25 + matches / 6);
+		const alpha = decisive(winRate, matches) ? 1 : 0.2;
 		return `oklch(${34 + away * 22}% ${0.04 + away * 0.15} ${winRate >= 0.5 ? 195 : 27} / ${alpha})`;
 	}
 </script>
@@ -190,7 +205,7 @@
 								style:background={row.key === col.key
 									? 'transparent'
 									: background(cell?.winRate ?? null, cell?.matches ?? 0)}
-								title="{label(row)} vs {label(col)}: {cell?.matches ?? 0} matches"
+								title={cellTitle(row, col, cell)}
 							>
 								{#if row.key === col.key}
 									<span class="text-edge">—</span>
@@ -205,8 +220,21 @@
 											>{percent(cell.winRate)}</button
 										>
 									{:else}
-										<span class="text-base text-bright">{percent(cell.winRate)}</span>
-										<span class="block text-[11px] text-muted">n={cell.matches}</span>
+										<svelte:element
+											this={cellHref(row.key, col.key) ? 'a' : 'div'}
+											rel={cellHref(row.key, col.key) ? 'nofollow' : undefined}
+											href={cellHref(row.key, col.key) ?? undefined}
+											class="block size-full pt-2 {cellHref(row.key, col.key)
+												? 'hover:underline'
+												: ''}"
+										>
+											<span
+												class="text-base {decisive(cell.winRate, cell.matches)
+													? 'text-bright'
+													: 'text-muted'}">{percent(cell.winRate)}</span
+											>
+											<span class="block text-[11px] text-muted">n={cell.matches}</span>
+										</svelte:element>
 									{/if}
 								{:else}
 									<span class="text-xs text-edge">·</span>

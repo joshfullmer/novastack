@@ -17,6 +17,7 @@ import {
 	getEventKinds,
 	getLines,
 	getDailyRows,
+	getMatchupMatches,
 	getMeta,
 	getMetas,
 	getMirrorGroups,
@@ -145,6 +146,34 @@ describe('getMeta, all time', () => {
 			matches: 0,
 			winRate: null
 		});
+	});
+});
+
+describe('getMatchupMatches', () => {
+	const between = (a: string, b: string, phase: 'all' | 'cut' = 'all', page = 1) =>
+		getMatchupMatches(world(), ALL_TIME, 'line', { a, b }, phase, page);
+
+	it('lists the matches behind a cell, from the first group’s side', async () => {
+		const x = await between('a+b+c', 'a+b+d');
+		// The matrix says X won 1 of these 3 (see above), newest event first.
+		expect(x).toMatchObject({ total: 3, page: 1, pages: 1 });
+		expect(x.rows.map((m) => m.eventId)).toEqual([2, 1, 1]);
+		expect(x.rows.filter((m) => m.gamesA > m.gamesB)).toHaveLength(1);
+		const y = await between('a+b+d', 'a+b+c');
+		expect(y.rows.filter((m) => m.gamesA > m.gamesB)).toHaveLength(2);
+		expect(y.rows.map((m) => m.a.name)).not.toEqual(x.rows.map((m) => m.a.name));
+	});
+
+	it('matches the cell’s own count, and is empty for a pair that never met', async () => {
+		const meta = await getMeta(world(), ALL_TIME);
+		for (const cell of meta.matrix.filter((c) => c.a !== c.b)) {
+			expect((await between(cell.a, cell.b)).total).toBe(cell.matches);
+		}
+		expect(await between('a+b+c', 'nope')).toMatchObject({ rows: [], total: 0, pages: 1 });
+	});
+
+	it('serves a page past the end as the last', async () => {
+		expect(await between('a+b+c', 'a+b+d', 'all', 9)).toMatchObject({ page: 1, total: 3 });
 	});
 });
 

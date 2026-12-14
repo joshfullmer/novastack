@@ -4,14 +4,43 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+	decisive,
 	EVENT_MATRIX_OVER,
 	hasEventMatrix,
 	MIN_DECKS,
 	MIN_MATCHES,
 	power,
 	TIER_FLOORS,
-	tierOf
+	tierOf,
+	winRateRange
 } from './meta.ts';
+
+describe('winRateRange', () => {
+	it('has nothing to say about no matches', () => {
+		expect(winRateRange(null, 0)).toBeNull();
+	});
+
+	it('brackets the rate, narrowing as matches pile up', () => {
+		const [lo, hi] = winRateRange(0.6, 50) ?? [0, 1];
+		const [lo2, hi2] = winRateRange(0.6, 5000) ?? [0, 1];
+		expect(lo).toBeLessThan(0.6);
+		expect(hi).toBeGreaterThan(0.6);
+		expect(hi2 - lo2).toBeLessThan(hi - lo);
+	});
+});
+
+describe('decisive', () => {
+	it('calls 60% over 10 matches luck and 60% over 500 a real edge', () => {
+		expect(decisive(0.6, 10)).toBe(false);
+		expect(decisive(0.6, 500)).toBe(true);
+	});
+
+	it('is as sure of a deficit as of an edge', () => {
+		expect(decisive(0.4, 500)).toBe(true);
+		expect(decisive(0.5, 5000)).toBe(false);
+		expect(decisive(null, 0)).toBe(false);
+	});
+});
 
 describe('power', () => {
 	it('approaches the win rate over a very long record', () => {

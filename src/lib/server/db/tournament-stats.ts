@@ -9,6 +9,7 @@
 import {
 	and,
 	count,
+	desc,
 	eq,
 	gte,
 	inArray,
@@ -45,9 +46,10 @@ import {
 import { EVENT_KINDS, type EventKind } from '#lib/tournaments/kind.js';
 import type { MetaRow, Period } from '#lib/tournaments/period.js';
 import type { DayRow } from '#lib/tournaments/trend.js';
-import type { Db } from './tournaments.js';
+import type { Db, Paged } from './tournaments.js';
 import {
 	metas,
+	players,
 	standings,
 	tournamentDeckCards,
 	tournamentDecks,
@@ -316,6 +318,116 @@ async function getMatchups(
 			)
 		)
 		.groupBy(groupColumn(by, da), groupColumn(by, db2));
+}
+
+/** Matches a matchup cell's list shows at a time. */
+export const MATCHUP_MATCHES_PER_PAGE = 50;
+
+/** One match of a matchup cell, from the first group's side: who it was, and the games each won. */
+export type MatchupMatch = {
+	eventId: number;
+	event: string;
+	round: number;
+	roundName: string;
+	/** The first group's player, and the second's. */
+	a: { id: number; name: string };
+	b: { id: number; name: string };
+	gamesA: number;
+	gamesB: number;
+	draw: boolean;
+};
+
+/**
+ * The matches behind one cell of the matrix: every match between a deck of group `a` and one of group `b` (not a mirror,
+ * bye or forfeit), newest event and latest round first, `MATCHUP_MATCHES_PER_PAGE` a page. A page past the end is the last.
+ */
+export async function getMatchupMatches(
+	db: Db,
+	period: Period,
+	by: Grouping,
+	groups: { a: string; b: string },
+	phase: Phase,
+	asked: number
+): Promise<Paged<MatchupMatch>> {
+	const [sa, sb] = [alias(standings, 'sa'), alias(standings, 'sb')];
+	const [da, db2] = [alias(tournamentDecks, 'da'), alias(tournamentDecks, 'db2')];
+	const [pa, pb] = [alias(players, 'pa'), alias(players, 'pb')];
+	const m = tournamentMatches;
+	const [ga, gb] = [groupColumn(by, da), groupColumn(by, db2)];
+	// Each match is stored once, one of the two players first, so the pair can be either way round.
+	const where = and(
+		inPeriod(period),
+		inArray(m.kind, ['played', 'draw']),
+		sql`((${ga} = ${groups.a} and ${gb} = ${groups.b}) or (${ga} = ${groups.b} and ${gb} = ${groups.a}))`,
+		ne(ga, gb),
+		inPhase(phase)
+	);
+	const [totals] = await db
+		.select({ n: count() })
+		.from(m)
+		.innerJoin(tournaments, eq(tournaments.id, m.tournamentId))
+		.leftJoin(
+			tournamentRounds,
+			and(eq(tournamentRounds.tournamentId, m.tournamentId), eq(tournamentRounds.number, m.round))
+		)
+		.innerJoin(sa, and(eq(sa.tournamentId, m.tournamentId), eq(sa.playerId, m.playerA)))
+		.innerJoin(sb, and(eq(sb.tournamentId, m.tournamentId), eq(sb.playerId, m.playerB)))
+		.innerJoin(da, eq(da.guid, sa.deckGuid))
+		.innerJoin(db2, eq(db2.guid, sb.deckGuid))
+		.where(where);
+	const total = totals?.n ?? 0;
+	const pages = Math.max(1, Math.ceil(total / MATCHUP_MATCHES_PER_PAGE));
+	const page = Math.min(Math.max(1, asked), pages);
+	const rows = await db
+		.select({
+			eventId: tournaments.id,
+			event: tournaments.name,
+			round: m.round,
+			roundName: tournamentRounds.name,
+			firstGroup: ga,
+			kind: m.kind,
+			gamesA: m.gamesA,
+			gamesB: m.gamesB,
+			playerA: { id: pa.id, name: pa.displayName },
+			playerB: { id: pb.id, name: pb.displayName }
+		})
+		.from(m)
+		.innerJoin(tournaments, eq(tournaments.id, m.tournamentId))
+		.leftJoin(
+			tournamentRounds,
+			and(eq(tournamentRounds.tournamentId, m.tournamentId), eq(tournamentRounds.number, m.round))
+		)
+		.innerJoin(sa, and(eq(sa.tournamentId, m.tournamentId), eq(sa.playerId, m.playerA)))
+		.innerJoin(sb, and(eq(sb.tournamentId, m.tournamentId), eq(sb.playerId, m.playerB)))
+		.innerJoin(da, eq(da.guid, sa.deckGuid))
+		.innerJoin(db2, eq(db2.guid, sb.deckGuid))
+		.innerJoin(pa, eq(pa.id, m.playerA))
+		.innerJoin(pb, eq(pb.id, m.playerB))
+		.where(where)
+		.orderBy(desc(tournaments.startsAt), desc(tournaments.id), desc(m.round), m.tableNumber)
+		.limit(MATCHUP_MATCHES_PER_PAGE)
+		.offset((page - 1) * MATCHUP_MATCHES_PER_PAGE);
+	return {
+		rows: rows.map((row) => {
+			// Stored with one of the two players first; say it from `groups.a`'s side.
+			const flip = row.firstGroup !== groups.a;
+			const [mine, theirs] = flip ? [row.playerB, row.playerA] : [row.playerA, row.playerB];
+			return {
+				eventId: row.eventId,
+				event: row.event,
+				round: row.round,
+				roundName: row.roundName ?? `Round ${row.round}`,
+				a: mine,
+				b: theirs,
+				gamesA: flip ? row.gamesB : row.gamesA,
+				gamesB: flip ? row.gamesA : row.gamesB,
+				draw: row.kind === 'draw'
+			};
+		}),
+		total,
+		page,
+		pages
+	};
 }
 
 // ---------------------------------------------------------------------------
