@@ -365,8 +365,9 @@
 									{/each}
 								</div>
 								<p class="font-mono text-[11px] text-muted">
-									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span> ·
-									{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds · {event.deckCount}
+									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span
+										>{' · '}{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
+									· {event.deckCount}
 									decks
 								</p>
 							</div>

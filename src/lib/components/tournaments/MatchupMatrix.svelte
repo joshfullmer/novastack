@@ -130,11 +130,11 @@
 			<thead>
 				<tr>
 					<th
-						class="w-11 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:text-[11px]"
+						class="w-9 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:text-[11px]"
 						title="Win rate against every other deck, not only those drawn here">Win</th
 					>
 					<th
-						class="w-14 text-left font-mono text-[10px] font-normal text-muted uppercase md:w-64 md:text-[11px]"
+						class="w-12 text-left font-mono text-[10px] font-normal text-muted uppercase md:w-64 md:text-[11px]"
 						><span class="md:hidden">Share</span><span class="hidden md:inline">Deck · share</span
 						></th
 					>
@@ -223,7 +223,7 @@
 								{:else if cell && cell.matches > 0}
 									{#if phone.current}
 										<button
-											class="size-full text-xs text-bright"
+											class="size-full text-[11px] text-bright"
 											aria-label="{label(row)} vs {label(col)}: {percent(
 												cell.winRate
 											)} over {cell.matches} matches"
@@ -264,6 +264,14 @@
 			<span class="text-bright">{named(tapped.b)}</span>:
 			<span class="text-bright">{percent(detail.winRate)}</span> over {detail.matches}
 			{detail.matches === 1 ? 'match' : 'matches'}
+			{#if cellHref(tapped.a, tapped.b)}
+				·
+				<a
+					href={cellHref(tapped.a, tapped.b)}
+					rel="nofollow"
+					class="text-neon underline-offset-2 hover:underline">see them →</a
+				>
+			{/if}
 		{:else}
 			Tap a cell for the match count behind it.
 		{/if}

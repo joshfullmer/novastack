@@ -228,7 +228,9 @@
 
 		<section class="min-w-0 flex-1 overflow-x-auto pb-2" aria-label="Bracket">
 			<div class="mb-3 flex items-center gap-2 font-mono text-[11px]">
-				<span class="rounded-full border border-neon-dim px-2 py-0.5 text-neon">
+				<span
+					class="shrink-0 rounded-full border border-neon-dim px-2 py-0.5 whitespace-nowrap text-neon"
+				>
 					Top {bracket.cut}
 				</span>
 				{#if following !== null}
@@ -240,8 +242,11 @@
 						following {standings.find((s) => s.playerId === following)?.name} ✕
 					</button>
 				{:else}
-					<span class="text-muted"
+					<span class="text-muted pointer-coarse:hidden"
 						>Point at a player to follow their path; click one to open their deck.</span
+					>
+					<span class="hidden text-muted pointer-coarse:inline"
+						>Tap a player to follow their path; tap again to open their deck.</span
 					>
 				{/if}
 			</div>

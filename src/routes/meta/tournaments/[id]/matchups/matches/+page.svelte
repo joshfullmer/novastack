@@ -49,14 +49,14 @@
 {#if matches.rows.length === 0}
 	<p class="mt-8 text-center text-sm text-muted">These decks never met.</p>
 {:else}
-	<table class="mt-4 w-full text-sm">
+	<table class="mt-4 w-full text-[13px] sm:text-sm">
 		<caption class="sr-only">Matches between these decks, {wins} won by the first</caption>
 		<thead>
 			<tr class="border-b border-edge font-mono text-[11px] tracking-wide text-muted uppercase">
-				<th scope="col" class="py-1.5 pr-3 text-left font-normal">Round</th>
-				<th scope="col" class="px-3 py-1.5 text-right font-normal">First deck</th>
-				<th scope="col" class="px-3 py-1.5 text-center font-normal">Games</th>
-				<th scope="col" class="px-3 py-1.5 text-left font-normal">Second deck</th>
+				<th scope="col" class="py-1.5 pr-2 text-left font-normal sm:pr-3">Round</th>
+				<th scope="col" class="px-2 py-1.5 text-right font-normal sm:px-3">First deck</th>
+				<th scope="col" class="px-2 py-1.5 text-center font-normal sm:px-3">Games</th>
+				<th scope="col" class="px-2 py-1.5 text-left font-normal sm:px-3">Second deck</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -64,15 +64,21 @@
 				{@const first = !match.draw && match.gamesA > match.gamesB}
 				{@const second = !match.draw && match.gamesB > match.gamesA}
 				<tr class="odd:bg-shell/60">
-					<td class="py-2 pr-3 font-mono text-xs text-muted">{match.roundName}</td>
-					<td class="px-3 py-2 text-right {first ? 'font-semibold text-bright' : 'text-body'}"
-						>{match.a.name}</td
+					<td class="py-2 pr-2 font-mono text-xs whitespace-nowrap text-muted sm:pr-3"
+						>{match.roundName}</td
 					>
-					<td class="px-3 py-2 text-center font-mono tabular-nums"
+					<td
+						class="px-2 py-2 text-right [overflow-wrap:anywhere] sm:px-3 {first
+							? 'font-semibold text-bright'
+							: 'text-body'}">{match.a.name}</td
+					>
+					<td class="px-2 py-2 text-center font-mono tabular-nums sm:px-3"
 						>{match.draw ? 'draw' : `${match.gamesA}–${match.gamesB}`}</td
 					>
-					<td class="px-3 py-2 {second ? 'font-semibold text-bright' : 'text-body'}"
-						>{match.b.name}</td
+					<td
+						class="px-2 py-2 [overflow-wrap:anywhere] sm:px-3 {second
+							? 'font-semibold text-bright'
+							: 'text-body'}">{match.b.name}</td
 					>
 				</tr>
 			{/each}

@@ -36,6 +36,9 @@
 	/** Four columns from `md`; on a phone the points fold under the record so the name gets the room. */
 	const COLUMNS =
 		'grid-cols-[1.75rem_minmax(0,1fr)_3.5rem] gap-x-2 md:grid-cols-[2.5rem_1fr_5.5rem_3rem] md:gap-x-3';
+	/** The open deck's row; a deck nobody chose is only open on a wide screen, where its pane shows. */
+	const OPEN = 'bg-surface ring-1 ring-neon/60 ring-inset';
+	const OPEN_WIDE = '2xl:bg-surface 2xl:ring-1 2xl:ring-neon/60 2xl:ring-inset';
 	const ROW = `grid ${COLUMNS} items-center rounded-lg px-2 py-2 max-2xl:px-3`;
 </script>
 
@@ -119,11 +122,11 @@
 							<a
 								href="/meta/decks/{guid}"
 								onclick={(event) => open(event, guid)}
-								aria-current={guid === data.deck?.guid ? 'true' : undefined}
+								aria-current={guid === data.deck?.guid && data.deckChosen ? 'true' : undefined}
 								class={cn(
 									ROW,
 									'hover:bg-surface',
-									guid === data.deck?.guid && 'bg-surface ring-1 ring-neon/60 ring-inset'
+									guid === data.deck?.guid && (data.deckChosen ? OPEN : OPEN_WIDE)
 								)}
 							>
 								{@render row(standing)}

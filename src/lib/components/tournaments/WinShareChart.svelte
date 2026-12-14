@@ -3,6 +3,7 @@
 	// because few play them high and to the left. A bubble's area is its decks, its colour its tier, and the line
 	// through it the 95% range its win rate could really be in; a long line is a short record. Only a deck with
 	// MIN_DECKS decks is drawn. The chart is a glance; the tiers list holds the same numbers for a screen reader.
+	import { MediaQuery } from 'svelte/reactivity';
 	import { cn } from '#lib/cn.js';
 	import { MIN_DECKS, type GroupStat, type Tier } from '#lib/tournaments/meta.js';
 	import { winShare } from '#lib/tournaments/plot.js';
@@ -21,10 +22,18 @@
 	} = $props();
 
 	const plot = $derived(winShare(groups));
-	const WIDTH = 720;
-	const HEIGHT = 440;
-	const MARGIN = { top: 16, right: 24, bottom: 40, left: 48 };
-	const MAX_RADIUS = 26;
+	/** A phone gets a chart drawn at its own size, not a wide one shrunk until its labels can't be read. */
+	const phone = new MediaQuery('max-width: 639px');
+	const WIDTH = $derived(phone.current ? 360 : 720);
+	const HEIGHT = $derived(phone.current ? 400 : 440);
+	const MARGIN = $derived(
+		phone.current
+			? { top: 12, right: 16, bottom: 40, left: 40 }
+			: { top: 16, right: 24, bottom: 40, left: 48 }
+	);
+	const MAX_RADIUS = $derived(phone.current ? 18 : 26);
+	/** Names of Legends are too long for a phone's chart; a RAM's is three letters. */
+	const limit = $derived(phone.current ? (by === 'ram' ? Math.min(labelled, 5) : 0) : labelled);
 
 	const scaleX = (x: number) => {
 		const [low, high] = plot.domain.x;
@@ -73,9 +82,14 @@
 		const keys = new Set<string>();
 		const placed: { x: number; y: number }[] = [];
 		for (const point of plot.points) {
-			if (keys.size === labelled) break;
+			if (keys.size === limit) break;
 			const at = { x: scaleX(point.x), y: scaleY(point.y) };
-			if (placed.some((p) => Math.abs(p.x - at.x) < 56 && Math.abs(p.y - at.y) < 14)) continue;
+			if (
+				placed.some(
+					(p) => Math.abs(p.x - at.x) < (phone.current ? 80 : 56) && Math.abs(p.y - at.y) < 14
+				)
+			)
+				continue;
 			placed.push(at);
 			keys.add(point.group.key);
 		}
@@ -110,7 +124,7 @@
 					x={MARGIN.left - 8}
 					y={scaleY(tick) + 3}
 					text-anchor="end"
-					class="fill-muted font-mono text-[10px]">{percent(tick)}</text
+					class="fill-muted font-mono text-[11px]">{percent(tick)}</text
 				>
 			{/each}
 			{#each xTicks as tick (tick)}
@@ -126,21 +140,21 @@
 					x={scaleX(tick)}
 					y={HEIGHT - MARGIN.bottom + 16}
 					text-anchor="middle"
-					class="fill-muted font-mono text-[10px]">{share(10 ** tick)}</text
+					class="fill-muted font-mono text-[11px]">{share(10 ** tick)}</text
 				>
 			{/each}
 			<text
 				x={(MARGIN.left + WIDTH - MARGIN.right) / 2}
 				y={HEIGHT - 4}
 				text-anchor="middle"
-				class="fill-muted font-mono text-[10px] uppercase">Share of the field</text
+				class="fill-muted font-mono text-[11px] uppercase">Share of the field</text
 			>
 			<text
 				transform="rotate(-90)"
 				x={-(MARGIN.top + HEIGHT - MARGIN.bottom) / 2}
 				y={12}
 				text-anchor="middle"
-				class="fill-muted font-mono text-[10px] uppercase">Win rate</text
+				class="fill-muted font-mono text-[11px] uppercase">Win rate</text
 			>
 
 			{#each plot.points as point (point.group.key)}
@@ -164,10 +178,14 @@
 						class="{FILL[point.group.tier ?? 'none']} hover:stroke-2"
 					/>
 					{#if named.has(point.group.key)}
+						<!-- A name that would run off the right edge goes on the bubble's left. -->
+						{@const left = scaleX(point.x) > WIDTH * 0.75}
+						{@const gap = Math.max(3, point.radius * MAX_RADIUS) + 4}
 						<text
-							x={scaleX(point.x) + Math.max(3, point.radius * MAX_RADIUS) + 4}
+							x={scaleX(point.x) + (left ? -gap : gap)}
 							y={scaleY(point.y) + 3}
-							class="fill-bright font-mono text-[10px]">{name(point.group)}</text
+							text-anchor={left ? 'end' : 'start'}
+							class="fill-bright font-mono text-[11px]">{name(point.group)}</text
 						>
 					{/if}
 				</g>

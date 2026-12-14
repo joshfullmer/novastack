@@ -58,12 +58,14 @@
 				>
 			</p>
 
-			<nav class="mt-4 flex gap-1.5" aria-label="Views">
+			<nav class="mt-4 flex flex-wrap gap-1 sm:gap-1.5" aria-label="Views">
 				{#each views as view (view.href)}
 					<a
 						href={view.href}
 						aria-current={current(view.href) ? 'page' : undefined}
-						class="rounded-full border px-3 py-1 font-mono text-xs {current(view.href)
+						class="rounded-full border px-1.5 py-1.5 font-mono text-[11px] sm:px-3 sm:py-1 sm:text-xs {current(
+							view.href
+						)
 							? 'border-neon bg-neon/10 text-bright'
 							: 'border-edge text-muted hover:text-body'}"
 					>

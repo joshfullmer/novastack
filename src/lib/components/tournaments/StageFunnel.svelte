@@ -66,13 +66,15 @@
 				: 'text-card-red';
 </script>
 
+<!-- A phone has no room for the columns side by side under a deck's name, so each deck becomes a block:
+     its name, then its bars in a row, each labelled. -->
 <div class="overflow-x-auto">
-	<table class="w-full min-w-[40rem] text-sm">
-		<caption class="pb-2 text-left text-xs text-muted">
+	<table class="block w-full text-sm md:table md:min-w-[40rem]">
+		<caption class="block pb-2 text-left text-xs text-muted md:table-caption">
 			Each bar is the deck's share of the players who got that far; the tick is its share of the
 			field. Past the tick, it did better than its numbers.
 		</caption>
-		<thead>
+		<thead class="max-md:hidden">
 			<tr class="border-b border-edge font-mono text-[11px] tracking-wide text-muted uppercase">
 				<th scope="col" class="py-1.5 pr-3 text-left font-normal">Deck</th>
 				<th scope="col" class="px-3 py-1.5 text-left font-normal">Field</th>
@@ -81,11 +83,17 @@
 				{/each}
 			</tr>
 		</thead>
-		<tbody>
+		<tbody class="max-md:block">
 			{#each shown as group (group.key)}
 				{@const fieldShare = group.decks / (field || 1)}
-				<tr class="odd:bg-shell/60">
-					<th scope="row" class="py-2 pr-3 text-left font-normal">
+				<tr
+					class="grid grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-x-3 px-2 py-2 odd:bg-shell/60 md:table-row md:p-0"
+					style:--n={1 + stages.length}
+				>
+					<th
+						scope="row"
+						class="col-span-full pb-1.5 text-left font-normal md:table-cell md:py-2 md:pr-3 md:pb-2"
+					>
 						<svelte:element
 							this={hrefFor(group) ? 'a' : 'span'}
 							href={hrefFor(group) ?? undefined}
@@ -106,7 +114,11 @@
 							{/if}
 						</svelte:element>
 					</th>
-					<td class="px-3 py-2" title="{group.decks} of {field} decks">
+					<td class="md:px-3 md:py-2" title="{group.decks} of {field} decks">
+						<span
+							class="mb-1 block font-mono text-[10px] tracking-wide text-muted uppercase md:hidden"
+							>Field</span
+						>
 						<div class="h-1.5 rounded-full bg-edge/50">
 							<div class="h-full rounded-full bg-muted" style:width={width(fieldShare)}></div>
 						</div>
@@ -118,11 +130,15 @@
 						{@const reached = stage.reached(group)}
 						{@const share = reached / stage.total}
 						<td
-							class="px-3 py-2"
+							class="md:px-3 md:py-2"
 							title="{reached} of {group.decks} {stage.title} ({percent(
 								group.decks ? reached / group.decks : 0
 							)}); {reached} of the {stage.total} who did"
 						>
+							<span
+								class="mb-1 block font-mono text-[10px] tracking-wide text-muted uppercase md:hidden"
+								>→ {stage.label}</span
+							>
 							<div class="relative h-1.5 rounded-full bg-edge/50">
 								<div class="h-full rounded-full bg-neon" style:width={width(share)}></div>
 								<!-- Where its share of the field falls on the same scale. -->

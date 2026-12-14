@@ -27,7 +27,7 @@
 			data-sveltekit-noscroll
 			href={href(key)}
 			aria-current={value === key ? 'true' : undefined}
-			class="rounded-full px-3 py-1 {value === key
+			class="rounded-full px-2.5 py-1 whitespace-nowrap sm:px-3 {value === key
 				? 'bg-neon text-void'
 				: 'text-muted hover:text-body'}">{text}</a
 		>
