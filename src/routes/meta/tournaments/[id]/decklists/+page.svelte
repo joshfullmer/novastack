@@ -123,7 +123,7 @@
 								class={cn(
 									ROW,
 									'hover:bg-surface',
-									guid === data.deck?.guid && 'bg-surface ring-1 ring-neon/60'
+									guid === data.deck?.guid && 'bg-surface ring-1 ring-neon/60 ring-inset'
 								)}
 							>
 								{@render row(standing)}

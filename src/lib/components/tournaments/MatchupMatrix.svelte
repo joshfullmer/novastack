@@ -80,8 +80,8 @@
 	}
 	const percent = (n: number | null) => (n === null ? '—' : `${Math.round(n * 100)}%`);
 
-	/** A win rate this far from 50% is drawn at full colour; further is no stronger. */
-	const SPREAD = 0.2;
+	/** A win rate this far from 50% is drawn in the deepest tint; further is no deeper. */
+	const SPREAD = 0.25;
 	/**
 	 * Win rate → colour: cyan above 50%, red below, the more so the further from it, and fading toward the background as
 	 * fewer matches back it (`sure`: 1 when the rate is two standard errors from 50%, 0 for a rate we have no reason to
@@ -90,7 +90,8 @@
 	function tint(winRate: number, sure: number) {
 		const away = Math.min(1, Math.abs(winRate - 0.5) / SPREAD);
 		const strength = away * (0.3 + 0.7 * sure);
-		return `oklch(50% 0.12 ${winRate >= 0.5 ? 195 : 27} / ${(strength * 0.8).toFixed(2)})`;
+		// Never more than a tint: the numbers are the cell, the colour only a lean to one side.
+		return `oklch(55% 0.1 ${winRate >= 0.5 ? 195 : 27} / ${(strength * 0.3).toFixed(2)})`;
 	}
 	function background(winRate: number | null, matches: number) {
 		if (winRate === null) return 'transparent';

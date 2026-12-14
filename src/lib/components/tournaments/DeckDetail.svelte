@@ -1,13 +1,12 @@
 <script lang="ts">
 	// One Tournament Deck: who played it and how it did, its path through the event (every round, the
 	// opponent and the result), and the list. The full deck page and the pane beside the deck list both
-	// show this, so they cannot drift apart. `page` has the room to put the path under the header, in columns; `pane`
+	// show this, so they cannot drift apart. `page` puts the path down the rail beside the cards, above the price; `pane`
 	// is half a screen, so the path goes down the narrow rail beside the cards and the cards start high.
 	// A round against an opponent who has a list opens that list (`hrefFor`, and `onopen` for a click a
 	// page wants to handle itself, as the deck list's pane does).
 	import { cn } from '#lib/cn.js';
 	import LegendArt from '#lib/components/tournaments/LegendArt.svelte';
-	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import TournamentDeckView from '#lib/components/tournaments/TournamentDeckView.svelte';
 	import { formatDate, legendNames } from '#lib/tournaments/present.js';
@@ -46,15 +45,7 @@
 {#snippet stepRow(step: PathRow)}
 	<span class="w-4 font-mono text-xs text-muted">{step.round}</span>
 	<span class="w-6 font-mono font-semibold {MARK[step.result]}">{step.result}</span>
-	<!-- The rail is narrow: the opponent's name says who it was; on a page there is room for their art too. -->
-	{#if !compact}
-		<LegendTrio
-			legends={step.oppLegends}
-			sizes="32px"
-			artClass="w-5 ring-1 ring-void"
-			class="-space-x-1.5"
-		/>
-	{/if}
+	<!-- The rail is narrow: the opponent's name says who it was. -->
 	<span class="min-w-0 flex-1 truncate"
 		>{step.opponent ?? (step.result === 'BYE' ? 'bye' : 'forfeit')}</span
 	>
@@ -66,10 +57,9 @@
 		<h2 id="path-{deck.guid}" class="mb-2 font-mono text-[11px] tracking-wide text-muted uppercase">
 			Path through the event
 		</h2>
-		<!-- On a page the path runs in columns, down and then across, so fifteen rounds are a few rows, not a screen. -->
-		<ol class={compact ? 'space-y-0.5' : 'columns-[17rem] gap-x-6'}>
+		<ol class="space-y-0.5">
 			{#each deck.path as step (step.round)}
-				<li class="break-inside-avoid">
+				<li>
 					{#if step.oppDeck}
 						{@const guid = step.oppDeck}
 						<a
@@ -91,7 +81,7 @@
 {/snippet}
 
 <!-- In the deck list's pane (wide), this fills the pane's height and the cards and the rail scroll inside
-     it. On a page of its own the path sits under the header, wrapped into columns. -->
+     it. -->
 <div class={compact ? '2xl:flex 2xl:min-h-0 2xl:flex-1 2xl:flex-col' : ''}>
 	<div>
 		<!-- The art sits above the name on a phone: beside it, 256px of art leaves the name ~80px and the
@@ -137,19 +127,9 @@
 				</p>
 			</div>
 		</header>
-
-		{#if layout === 'page'}
-			<div class="mt-5">{@render path()}</div>
-		{/if}
 	</div>
 
 	<section class="mt-5 {compact ? '2xl:min-h-0 2xl:flex-1' : ''}" aria-label="Decklist">
-		<TournamentDeckView
-			{deck}
-			{view}
-			{layout}
-			{pointed}
-			rail={layout === 'pane' ? path : undefined}
-		/>
+		<TournamentDeckView {deck} {view} {layout} {pointed} rail={path} />
 	</section>
 </div>
