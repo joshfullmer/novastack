@@ -3,12 +3,18 @@
 	import MetaPie from '#lib/components/tournaments/MetaPie.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
 	import StageFunnel from '#lib/components/tournaments/StageFunnel.svelte';
-	import { withParams } from '#lib/tournaments/url.js';
+	import { href, withParams } from '#lib/tournaments/url.js';
 
 	let { data } = $props();
 	const meta = $derived(data.meta);
 	const groups = $derived(data.by === 'ram' ? meta.byRam : meta.byLine);
 	const unread = $derived(data.event.deckCount - meta.decks);
+
+	/** A deck's decklists at this event: those of its RAM or of its Legends, whichever the page is grouped by. */
+	const decklists = (group: { key: string }) =>
+		href(`/meta/tournaments/${data.event.id}/decklists`, {
+			[data.by === 'ram' ? 'ram' : 'line']: group.key
+		});
 
 	const BY = [
 		['ram', 'RAM'],
@@ -37,8 +43,8 @@
 	<p class="mt-8 text-center text-sm text-muted">No decks with readable Legends to chart.</p>
 {:else}
 	<div class="mt-6">
-		<MetaPie {groups} by={data.by} decks={meta.decks} />
+		<MetaPie {groups} by={data.by} decks={meta.decks} hrefFor={decklists} />
 	</div>
 	<h3 class="mt-10 mb-2 font-mono text-xs tracking-wide text-muted uppercase">How far they got</h3>
-	<StageFunnel {groups} by={data.by} />
+	<StageFunnel {groups} by={data.by} hrefFor={decklists} />
 {/if}

@@ -7,7 +7,7 @@
 	import { legendNames } from '#lib/tournaments/present.js';
 
 	import Pager from '#lib/components/tournaments/Pager.svelte';
-	import { sectionOf } from '#lib/tournaments/event-plan.js';
+	import { sectionDetail, sectionOf } from '#lib/tournaments/event-plan.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
 	let { data } = $props();
@@ -54,8 +54,11 @@
 		{@const section = sectionOf(r, event)}
 		<!-- A two-day event's rounds run straight through; say where a day or the cut begins. -->
 		{#if (section && section !== sectionOf(event.rounds[i - 1] ?? r, event)) || (section && i === 0)}
-			<span class="ml-2 font-mono text-[10px] tracking-wide text-muted uppercase first:ml-0"
-				>{section}</span
+			<span class="ml-3 font-mono text-[10px] tracking-wide text-muted uppercase first:ml-0"
+				>{section}{#if sectionDetail(section, event)}
+					<span class="tracking-normal normal-case">
+						· {sectionDetail(section, event)}</span
+					>{/if}</span
 			>
 		{/if}
 		<a

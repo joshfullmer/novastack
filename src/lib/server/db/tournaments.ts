@@ -86,14 +86,29 @@ export type Paged<T> = { rows: T[]; total: number; page: number; pages: number }
 
 const pagesOf = (total: number, size: number) => Math.max(1, Math.ceil(total / size));
 
-/** The standings the event was ranked into, `STANDINGS_PER_PAGE` at a time, best first. A page past the end is the last. */
+/** Which of an event's decks a standings page is narrowed to: those of one RAM, or of one set of Legends. */
+export type DeckFilter = { ram?: string | null; line?: string | null };
+
+/**
+ * The standings the event was ranked into, `STANDINGS_PER_PAGE` at a time, best first, optionally only the players of
+ * one RAM or one set of Legends (`filter`). A page past the end is the last.
+ */
 export async function getEventStandings(
 	db: Db,
 	id: number,
-	asked: number
+	asked: number,
+	filter: DeckFilter = {}
 ): Promise<Paged<StandingView>> {
-	const where = eq(standings.tournamentId, id);
-	const [[totals]] = await Promise.all([db.select({ n: count() }).from(standings).where(where)]);
+	const where = and(
+		eq(standings.tournamentId, id),
+		filter.ram ? eq(tournamentDecks.ram, filter.ram) : undefined,
+		filter.line ? eq(tournamentDecks.legendLine, filter.line) : undefined
+	);
+	const [totals] = await db
+		.select({ n: count() })
+		.from(standings)
+		.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
+		.where(where);
 	const total = totals?.n ?? 0;
 	const pages = pagesOf(total, STANDINGS_PER_PAGE);
 	const page = Math.min(Math.max(1, asked), pages);

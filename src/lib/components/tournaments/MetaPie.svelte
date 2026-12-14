@@ -14,7 +14,8 @@
 		groups,
 		by,
 		decks,
-		limit = 8
+		limit = 8,
+		hrefFor = () => null
 	}: {
 		/** Most-played first, as `getMeta` returns them. */
 		groups: readonly GroupStat[];
@@ -22,6 +23,8 @@
 		/** Decks the shares are of: the ones whose group could be read. */
 		decks: number;
 		limit?: number;
+		/** Where a group's slice and row go (its decks), or null for no link. */
+		hrefFor?: (group: GroupStat) => string | null;
 	} = $props();
 
 	const byKey = $derived(new Map(groups.map((group) => [group.key, group])));
@@ -73,22 +76,31 @@
 				{/each}
 			</defs>
 			{#each slices as slice, i (slice.key)}
-				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<path
-					d={slice.path}
-					fill={slice.stops.length > 1 ? `url(#pie-${i})` : slice.stops[0].color}
-					stroke="var(--color-void)"
-					stroke-width="0.012"
-					opacity={dim(i) ? 0.3 : 1}
-					class="transition-opacity"
-					onpointerenter={() => (active = i)}
-					onpointerleave={() => (active = null)}
+				{@const link = slice.group ? hrefFor(slice.group) : null}
+				<!-- A slice is a link to its decks where there is one; the row beside it is the keyboard's way in. -->
+				<svelte:element
+					this={link ? 'a' : 'g'}
+					href={link ?? undefined}
+					rel={link ? 'nofollow' : undefined}
+					tabindex={link ? -1 : undefined}
 				>
-					<title
-						>{slice.group ? name(slice.group) : `Other (${slice.groups} more)`}: {slice.decks}
-						{slice.decks === 1 ? 'deck' : 'decks'}, {percent(slice.share)}</title
+					<!-- svelte-ignore a11y_no_static_element_interactions -->
+					<path
+						d={slice.path}
+						fill={slice.stops.length > 1 ? `url(#pie-${i})` : slice.stops[0].color}
+						stroke="var(--color-void)"
+						stroke-width="0.012"
+						opacity={dim(i) ? 0.3 : 1}
+						class="transition-opacity"
+						onpointerenter={() => (active = i)}
+						onpointerleave={() => (active = null)}
 					>
-				</path>
+						<title
+							>{slice.group ? name(slice.group) : `Other (${slice.groups} more)`}: {slice.decks}
+							{slice.decks === 1 ? 'deck' : 'decks'}, {percent(slice.share)}</title
+						>
+					</path>
+				</svelte:element>
 			{/each}
 			{#if current}
 				<!-- Drawn last so the outline is whole, and out of the pointer's way so the slice keeps the hover. -->
@@ -160,7 +172,15 @@
 					{/if}
 					<td class="w-full max-w-0 py-2 {by === 'ram' ? 'pl-2' : ''}">
 						{#if slice.group}
-							<span class="flex min-w-0 items-center gap-2">
+							<svelte:element
+								this={hrefFor(slice.group) ? 'a' : 'span'}
+								href={hrefFor(slice.group) ?? undefined}
+								rel={hrefFor(slice.group) ? 'nofollow' : undefined}
+								title={hrefFor(slice.group) ? 'See these decklists' : undefined}
+								class="flex min-w-0 items-center gap-2 {hrefFor(slice.group)
+									? 'hover:underline'
+									: ''}"
+							>
 								{#if by === 'ram'}
 									<RamCode ram={slice.group.key} class="text-base" />
 								{:else}
@@ -171,7 +191,7 @@
 									/>
 									<span class="truncate text-bright">{name(slice.group)}</span>
 								{/if}
-							</span>
+							</svelte:element>
 						{:else}
 							<span class="text-muted"
 								>Other · {slice.groups} {by === 'ram' ? 'RAMs' : 'sets of Legends'}</span

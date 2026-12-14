@@ -9,24 +9,11 @@
 	import LegendArt from '#lib/components/tournaments/LegendArt.svelte';
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import TournamentDeck from '#lib/components/tournaments/TournamentDeck.svelte';
-	import { eventPlan } from '#lib/tournaments/event-plan.js';
 	import { buildBracket, placements, type BracketSide } from '#lib/tournaments/bracket.js';
 	import { legendNames } from '#lib/tournaments/present.js';
 
 	let { data } = $props();
 	const event = $derived(data.event);
-	const plan = $derived(eventPlan(event));
-
-	/** Melee's own header fields, whichever it gave us, in reading order. */
-	const details = $derived(
-		[
-			event.venue,
-			event.tournamentType,
-			event.registration,
-			event.entryFee,
-			event.capacity === null ? null : `${event.playerCount} of ${event.capacity} enrolled`
-		].filter((detail): detail is string => detail !== null)
-	);
 	const standings = $derived(data.podium.standings);
 	const podium = $derived(standings.slice(0, 3));
 	const topEight = $derived(standings.slice(3, 8));
@@ -79,35 +66,6 @@
 			The organizer never published the final standings on Melee, so this ranking is worked out from
 			the match results using Melee’s own tiebreaks.
 		</p>
-	{/if}
-
-	{#if plan}
-		<!-- A two-day event (`structure.ts`): Melee numbers the rounds straight through and marks no day. -->
-		<ol
-			class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs"
-			aria-label="How the event was played"
-		>
-			{#each plan as step, i (step.label)}
-				{#if i > 0}<li class="text-muted" aria-hidden="true">→</li>{/if}
-				<li class="rounded-md border border-edge bg-surface px-2.5 py-1">
-					<span class="font-semibold text-bright">{step.label}</span>
-					<span class="text-muted">{step.detail}</span>
-				</li>
-			{/each}
-		</ol>
-	{/if}
-
-	{#if details.length > 0 || event.kind !== 'Other'}
-		<ul class="mt-3 flex flex-wrap gap-1.5 text-[11px]" aria-label="Event details">
-			{#if event.kind !== 'Other'}
-				<li class="rounded-full border border-neon-dim bg-neon/10 px-2.5 py-0.5 text-neon">
-					{event.kind}
-				</li>
-			{/if}
-			{#each details as detail (detail)}
-				<li class="rounded-full border border-edge px-2.5 py-0.5 text-muted">{detail}</li>
-			{/each}
-		</ul>
 	{/if}
 </div>
 

@@ -13,6 +13,9 @@ export const cardOf = (slug: string) => bySlug.get(slug);
 /** Whether the dataset has a Legend by this slug. */
 export const isLegend = (slug: string) => bySlug.get(slug)?.cardType === 'Legend';
 
+/** A Legend line's key: three card slugs joined by `+`. Anything else is not a line. */
+export const LINE = /^[a-z0-9-]{1,80}(\+[a-z0-9-]{1,80}){2}$/;
+
 /**
  * Whether a Legend line (`a+b+c`) could be one: every part a Legend the dataset knows, none repeated. A
  * well-formed line that fails this is one nobody can have played, so no query needs to ask. The order of the

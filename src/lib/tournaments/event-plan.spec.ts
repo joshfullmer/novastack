@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventPlan, sectionOf } from './event-plan.ts';
+import { sectionDetail, sectionOf } from './event-plan.ts';
 
 const rounds = [
 	...Array.from({ length: 11 }, (_, i) => ({ number: i + 1, name: `Round ${i + 1}` })),
@@ -17,23 +17,17 @@ const twoDay = {
 	cutSize: 16
 };
 
-describe('eventPlan', () => {
-	it('lays out the two days and the cut, as at the EOR Chicago main event', () => {
-		expect(eventPlan(twoDay)).toEqual([
-			{ label: 'Day 1', detail: '8 rounds · 1,715 players' },
-			{ label: '18+ points', detail: 'to play Day 2' },
-			{ label: 'Day 2', detail: '3 rounds · 211 players' },
-			{ label: 'Top 16', detail: 'single elimination' }
-		]);
+describe('sectionDetail', () => {
+	it('says who played each part of the EOR Chicago main event', () => {
+		expect(
+			(['Day 1', 'Day 2', 'Top cut'] as const).map((section) => sectionDetail(section, twoDay))
+		).toEqual(['1,715 players', '211 players with 18+ points', 'Top 16']);
 	});
 
 	it('leaves out what is not known: the points, the cut', () => {
-		const plan = eventPlan({ ...twoDay, dayTwoPoints: null, cutSize: null });
-		expect(plan?.map((step) => step.label)).toEqual(['Day 1', 'Day 2']);
-	});
-
-	it('has no plan for a one-day event, with a cut or not', () => {
-		expect(eventPlan({ ...twoDay, dayTwoRound: null, dayTwoPlayers: null })).toBeNull();
+		const event = { ...twoDay, dayTwoPoints: null, cutSize: null };
+		expect(sectionDetail('Day 2', event)).toBe('211 players');
+		expect(sectionDetail('Top cut', event)).toBeNull();
 	});
 });
 

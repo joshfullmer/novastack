@@ -17,6 +17,7 @@
 	let { data } = $props();
 	const standings = $derived(data.standings.rows);
 	const event = $derived(data.event);
+	const filtered = $derived(data.ram !== null || data.line !== null);
 
 	/** Where a two-day event's ranks change meaning: the cut's players, then Day 2's, then the rest of Day 1. */
 	const boundary = (rank: number): string | null =>
@@ -80,6 +81,23 @@
 	class="grid min-h-0 flex-1 gap-6 2xl:grid-cols-[28rem_minmax(0,1fr)] 2xl:grid-rows-[minmax(0,1fr)]"
 >
 	<div class="min-w-0 2xl:flex 2xl:min-h-0 2xl:flex-col">
+		{#if filtered}
+			<!-- Narrowed from the Meta tab: one RAM or one set of Legends, with the way back to everyone. -->
+			<p class="mb-3 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+				{#if data.ram}<RamCode ram={data.ram} class="text-base" />{:else if data.line}<span
+						class="text-bright">{legendNames(data.line.split('+'))}</span
+					>{/if}
+				<span class="font-mono text-xs">
+					{data.standings.total}
+					{data.standings.total === 1 ? 'deck' : 'decks'}
+				</span>
+				<a
+					rel="nofollow"
+					href={withParams(page.url, { ram: null, line: null, page: null, deck: null })}
+					class="font-mono text-xs text-neon underline-offset-2 hover:underline">✕ All decklists</a
+				>
+			</p>
+		{/if}
 		<div
 			class="grid shrink-0 {COLUMNS} px-2 font-mono text-[11px] tracking-wide text-muted uppercase max-2xl:px-3"
 			aria-hidden="true"
@@ -90,6 +108,9 @@
 		</div>
 
 		<div class="mt-1 2xl:min-h-0 2xl:flex-1 2xl:overflow-y-auto">
+			{#if standings.length === 0}
+				<p class="py-6 text-center text-sm text-muted">No decks like that at this event.</p>
+			{/if}
 			<ol class="space-y-0.5">
 				{#each standings as standing (standing.playerId)}
 					<li>
@@ -111,7 +132,7 @@
 							<div class={cn(ROW, 'opacity-70')}>{@render row(standing)}</div>
 						{/if}
 					</li>
-					{#if event.dayTwoRound !== null && boundary(standing.rank)}
+					{#if !filtered && event.dayTwoRound !== null && boundary(standing.rank)}
 						<li
 							class="my-1 flex items-center gap-2 px-2 font-mono text-[10px] tracking-wide text-muted uppercase"
 							aria-hidden="true"

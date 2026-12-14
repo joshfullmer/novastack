@@ -103,6 +103,10 @@
 				? ` (of ${meta.crossMatchesTotal} between decks of different ${meta.matrixBy === 'ram' ? 'RAMs' : 'sets of Legends'})`
 				: ''} · a draw counts half
 		</p>
+		<p class="mt-1 font-mono text-xs text-muted">
+			Bright cells are clear of 50% (95% sure); faint ones could be luck, however close to 50% or
+			few the matches.
+		</p>
 	</div>
 	<div class="flex flex-wrap gap-2">
 		<Pills

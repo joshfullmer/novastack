@@ -15,11 +15,11 @@
 		{ href: base, label: 'Overview' },
 		// What was played, and who beat whom: both need decks, and the matrix a field big enough to fill it.
 		...(event.deckCount > 0 ? [{ href: `${base}/meta`, label: 'Meta' }] : []),
+		{ href: `${base}/decklists`, label: 'Decklists' },
 		...(event.deckCount > 0 && hasEventMatrix(event.playerCount)
 			? [{ href: `${base}/matchups`, label: 'Matchups' }]
 			: []),
-		{ href: `${base}/rounds`, label: 'Rounds' },
-		{ href: `${base}/decklists`, label: 'Decklists' }
+		{ href: `${base}/rounds`, label: 'Rounds' }
 	]);
 
 	/** The overview is its own address only; any other view owns the pages beneath it (a matchup's matches are Matchups). */
@@ -48,8 +48,8 @@
 		<header class="shrink-0 border-b border-edge pb-4">
 			<h1 class="text-2xl font-semibold text-bright">{event.name}</h1>
 			<p class="mt-1 font-mono text-xs text-muted">
-				{formatDate(event.startsAt)} · {event.organizer} · {event.playerCount} players · {event
-					.rounds.length} rounds · {event.deckCount} decks ·
+				{event.kind === 'Other' ? '' : `${event.kind} · `}{formatDate(event.startsAt)} · {event.organizer}
+				· {event.playerCount} players · {event.rounds.length} rounds · {event.deckCount} decks ·
 				<a
 					href={event.meleeUrl}
 					class="text-neon underline-offset-2 hover:underline"

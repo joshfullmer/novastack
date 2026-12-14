@@ -1,11 +1,8 @@
 import { getMirrorGroups, getMirrors } from '#lib/server/db/tournament-stats.js';
 import { MIN_SPLIT } from '#lib/tournaments/mirrors.js';
-import { isPossibleLine, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
+import { isPossibleLine, LINE, RAM_PER_LEGEND } from '#lib/tournaments/present.js';
 import { parseRam } from '#lib/tournaments/ram.js';
 import type { PageServerLoad } from './$types';
-
-/** A Legend line's key: three card slugs joined by `+`. Anything else is not a line. */
-const LINE = /^[a-z0-9-]{1,80}(\+[a-z0-9-]{1,80}){2}$/;
 
 export const load: PageServerLoad = async ({ locals, parent, url }) => {
 	const { period } = await parent();

@@ -10,12 +10,15 @@
 	let {
 		groups,
 		by,
-		limit = 12
+		limit = 12,
+		hrefFor = () => null
 	}: {
 		/** Most-played first, as `getMeta` returns them. */
 		groups: readonly GroupStat[];
 		by: 'ram' | 'line';
 		limit?: number;
+		/** Where a deck's row goes (its decklists), or null for no link. */
+		hrefFor?: (group: GroupStat) => string | null;
 	} = $props();
 
 	const shown = $derived(groups.slice(0, limit));
@@ -47,10 +50,16 @@
 			{#each shown as group (group.key)}
 				<tr class="odd:bg-shell/60">
 					<th scope="row" class="py-2 pr-3 text-left font-normal">
-						{#if by === 'ram'}
-							<RamCode ram={group.key} />
-						{:else}
-							<span class="flex items-center gap-3">
+						<svelte:element
+							this={hrefFor(group) ? 'a' : 'span'}
+							href={hrefFor(group) ?? undefined}
+							rel={hrefFor(group) ? 'nofollow' : undefined}
+							title={hrefFor(group) ? 'See these decklists' : undefined}
+							class="flex items-center gap-3 {hrefFor(group) ? 'hover:underline' : ''}"
+						>
+							{#if by === 'ram'}
+								<RamCode ram={group.key} />
+							{:else}
 								<LegendTrio
 									legends={group.legends}
 									sizes="64px"
@@ -58,8 +67,8 @@
 									class="shrink-0 -space-x-3"
 								/>
 								<span class="truncate text-bright">{legendNames(group.legends)}</span>
-							</span>
-						{/if}
+							{/if}
+						</svelte:element>
 					</th>
 					<td class="px-3 py-2 text-right font-mono tabular-nums">{group.decks}</td>
 					{#each stages as stage (stage.label)}
