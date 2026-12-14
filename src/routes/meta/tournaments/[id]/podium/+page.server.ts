@@ -1,10 +1,7 @@
-import { getEventPodium } from '#lib/server/db/tournaments.js';
+import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-/** The end of the event: its best finishers and its playoff, not its whole field (`getEventPodium`). */
-export const load: PageServerLoad = async ({ locals, parent }) => {
-	const { event } = await parent();
-	return {
-		podium: await locals.cached('getEventPodium', event.id, () => getEventPodium(locals.db, event))
-	};
+/** The bracket and podium are the event's own page now; a link made before that still lands there. */
+export const load: PageServerLoad = ({ params }) => {
+	redirect(301, `/meta/tournaments/${params.id}`);
 };

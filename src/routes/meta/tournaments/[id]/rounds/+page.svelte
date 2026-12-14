@@ -135,7 +135,7 @@
 			{/each}
 		</ol>
 		<a
-			href="/meta/tournaments/{event.id}"
+			href="/meta/tournaments/{event.id}/decklists"
 			class="mt-2 block font-mono text-xs text-neon underline-offset-2 hover:underline"
 			>All {event.playerCount.toLocaleString('en-US')} standings →</a
 		>
