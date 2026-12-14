@@ -151,7 +151,13 @@
 		period has {groups.length}.
 	</p>
 {:else}
-	<div class="mt-4 overflow-x-auto md:mt-6">
+	<!-- A dense matrix is wider and taller than the screen, so it scrolls both ways in its own box, and its column
+	     headers and row labels stay in view on the sides they scroll away from. -->
+	<div
+		class="mt-4 overflow-x-auto md:mt-6 {dense
+			? 'max-h-[75dvh] overflow-y-auto md:max-h-[85dvh]'
+			: ''}"
+	>
 		<table
 			class="mx-auto w-full table-fixed border-separate border-spacing-0.5 text-center md:w-auto md:table-auto md:border-spacing-1.5"
 			style:min-width={dense ? `${5.25 + groups.length * 2.25}rem` : undefined}
@@ -159,11 +165,15 @@
 			<thead>
 				<tr>
 					<th
-						class="w-9 min-w-9 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:min-w-16 md:text-[11px]"
+						class="w-9 min-w-9 text-center font-mono text-[10px] font-normal text-muted uppercase md:w-16 md:min-w-16 md:text-[11px] {dense
+							? 'sticky top-0 left-0 z-30 bg-void'
+							: ''}"
 						title="Win rate against every other deck, not only those drawn here">Win</th
 					>
 					<th
 						class="w-12 text-left font-mono text-[10px] font-normal text-muted uppercase md:text-[11px] {dense
+							? 'sticky top-0 left-[2.5rem] z-30 bg-void md:left-[4.75rem]'
+							: ''} {dense
 							? meta.matrixBy === 'ram'
 								? 'md:w-28 md:min-w-28'
 								: 'md:w-56 md:min-w-56'
@@ -174,7 +184,7 @@
 					{#each groups as group (group.key)}
 						<th
 							class="align-bottom font-normal {dense
-								? 'md:w-[4.5rem] md:min-w-[4.5rem]'
+								? 'sticky top-0 z-20 bg-void md:w-[4.5rem] md:min-w-[4.5rem]'
 								: 'md:w-24'}"
 						>
 							<svelte:element
