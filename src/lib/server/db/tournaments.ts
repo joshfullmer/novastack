@@ -24,6 +24,7 @@ import {
 	buildEventList,
 	eventPageCount,
 	EVENTS_PER_PAGE,
+	type EventListItem,
 	type EventListPage,
 	type EventQuery
 } from '#lib/tournaments/event-list.js';
@@ -324,8 +325,28 @@ export async function getEventList(
 		.orderBy(desc(tournaments.startsAt), desc(tournaments.id))
 		.limit(EVENTS_PER_PAGE)
 		.offset((page - 1) * EVENTS_PER_PAGE);
+	return { events: await eventItems(db, events), players: totals?.players ?? 0, ...frame };
+}
+
+/** The events picked out to be shown first (`FEATURED_EVENTS`), as the list shows them, in the order picked. */
+export async function getFeaturedEvents(db: Db, ids: readonly number[]): Promise<EventListItem[]> {
+	if (ids.length === 0) return [];
+	const events = await db
+		.select()
+		.from(tournaments)
+		.where(and(inArray(tournaments.id, [...ids]), eq(tournaments.resultsOnly, false)));
+	// `eventItems` lists newest first; a hand-picked list is in the order it was picked.
+	const items = await eventItems(db, events);
+	return ids.flatMap((id) => items.filter((item) => item.id === id));
+}
+
+/** What a list row or card shows of each event: its counts, its winner and the deck to show for it. */
+async function eventItems(
+	db: Db,
+	events: (typeof tournaments.$inferSelect)[]
+): Promise<EventListItem[]> {
 	const ids = events.map((event) => event.id);
-	if (ids.length === 0) return { events: [], players: 0, ...frame };
+	if (ids.length === 0) return [];
 
 	const best = db
 		.select({ tournamentId: standings.tournamentId, rank: min(standings.rank).as('best_rank') })
@@ -383,9 +404,5 @@ export async function getEventList(
 			.groupBy(tournamentDeckCards.tournamentId, tournamentDeckCards.cardSlug)
 	]);
 
-	return {
-		events: buildEventList({ tournaments: events, rounds, decks, winners, showcase, legends }),
-		players: totals?.players ?? 0,
-		...frame
-	};
+	return buildEventList({ tournaments: events, rounds, decks, winners, showcase, legends });
 }

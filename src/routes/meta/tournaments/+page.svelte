@@ -96,6 +96,60 @@
 			<ViewToggle value={view.value} options={VIEWS} onchange={(next) => (view.value = next)} />
 		</header>
 
+		{#if data.featured.length > 0}
+			<!-- Picked by hand (`FEATURED_EVENTS`): the events worth a first look, ahead of whatever is newest. -->
+			<section class="mt-4" aria-label="Featured">
+				<ul class="grid gap-4 lg:grid-cols-[repeat(auto-fit,minmax(30rem,1fr))]">
+					{#each data.featured as event (event.id)}
+						<li>
+							<a
+								href="/meta/tournaments/{event.id}"
+								class="group flex items-center gap-5 overflow-hidden rounded-xl border border-neon-dim bg-shell p-4 transition hover:border-neon"
+							>
+								{#if event.showcase}
+									<span class="flex w-44 shrink-0 items-center justify-center sm:w-56">
+										{#each event.showcase.legends as slug, i (slug)}
+											<LegendArt
+												{slug}
+												sizes="120px"
+												class="w-20 shadow-xl transition duration-300 ease-out group-hover:-translate-y-1 motion-reduce:transition-none sm:w-24 {i ===
+												0
+													? '-rotate-6'
+													: i === 2
+														? 'rotate-6'
+														: 'z-10 -mx-3 scale-110'}"
+											/>
+										{/each}
+									</span>
+								{/if}
+								<span class="min-w-0">
+									<span class="font-mono text-[11px] tracking-wide text-neon uppercase"
+										>Featured</span
+									>
+									<span class="mt-1 block text-lg font-semibold text-bright">{event.name}</span>
+									<span class="mt-1 block font-mono text-xs text-muted">
+										{[
+											...(event.kind === 'Other' ? [] : [event.kind]),
+											formatDate(event.startsAt),
+											`${event.playerCount.toLocaleString('en-US')} players`
+										].join(' · ')}
+									</span>
+									{#if event.winner}
+										<span class="mt-2 block text-sm text-body">
+											<span class="text-neon">1st</span>
+											{event.winner}{#if event.showcase && event.showcase.rank === 1}
+												<span class="text-muted">{' · '}{legendNames(event.showcase.legends)}</span>
+											{/if}
+										</span>
+									{/if}
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
 		{#snippet chip(label: string, href: string, active: boolean, count?: number)}
 			<a
 				{href}
@@ -211,8 +265,8 @@
 							<span class="min-w-0">
 								<span class="line-clamp-2 text-bright md:line-clamp-1">{event.name}</span>
 								<span class="block truncate text-xs text-muted">
-									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span> ·
-									{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
+									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span
+										>{' · '}{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
 								</span>
 							</span>
 							<span class="hidden text-right font-mono text-sm md:block">{event.playerCount}</span>

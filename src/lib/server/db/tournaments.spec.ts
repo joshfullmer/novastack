@@ -9,7 +9,8 @@ import {
 	getEventPodium,
 	getEventRound,
 	getEventStandings,
-	getEventSummary
+	getEventSummary,
+	getFeaturedEvents
 } from './tournaments.js';
 import { seedEvent } from './test-seed.js';
 import { world } from './test-world.js';
@@ -50,6 +51,22 @@ function withAwkwardEvents() {
 	});
 	return db;
 }
+
+describe('getFeaturedEvents', () => {
+	it('lists the events picked, as the list shows them, in the order picked', async () => {
+		const events = await getFeaturedEvents(withAwkwardEvents(), [1, 3]);
+		expect(events.map((e) => e.id)).toEqual([1, 3]);
+		expect(events[0]).toMatchObject({ winner: 'P1', deckCount: 4 });
+		expect((await getFeaturedEvents(withAwkwardEvents(), [3, 1])).map((e) => e.id)).toEqual([3, 1]);
+	});
+
+	it('leaves out an event that is not ingested, or is kept for its results alone', async () => {
+		const { db, sqlite } = world();
+		sqlite.exec('UPDATE tournaments SET results_only = 1 WHERE id = 2');
+		expect((await getFeaturedEvents(db, [999, 2, 1])).map((e) => e.id)).toEqual([1]);
+		expect(await getFeaturedEvents(db, [])).toEqual([]);
+	});
+});
 
 describe('getEventList', () => {
 	it('lists events newest first with counts', async () => {
