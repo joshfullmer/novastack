@@ -3,17 +3,27 @@
 	// each side's Legends and the game score; the final standings sit beside it, not on top.
 	import { page } from '$app/state';
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
-	import type { MatchView } from '#lib/tournaments/event-view.js';
+	import type { MatchView, RoundView } from '#lib/tournaments/event-view.js';
 	import { legendNames } from '#lib/tournaments/present.js';
 
 	import Pager from '#lib/components/tournaments/Pager.svelte';
-	import { sectionDetail, sectionOf } from '#lib/tournaments/event-plan.js';
+	import { sectionDetail, sectionOf, type Section } from '#lib/tournaments/event-plan.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
 	let { data } = $props();
 	const event = $derived(data.event);
 	const round = $derived(data.round);
 	const matches = $derived(data.matches.rows);
+	/** The rounds in the order played, split where a two-day event changes part; one part, unnamed, for any other. */
+	const parts = $derived(
+		event.rounds.reduce<{ section: Section | null; rounds: RoundView[] }[]>((parts, r) => {
+			const section = sectionOf(r, event);
+			const last = parts.at(-1);
+			if (last && last.section === section) last.rounds.push(r);
+			else parts.push({ section, rounds: [r] });
+			return parts;
+		}, [])
+	);
 
 	/** Alone in a match, a player was given a bye, or forfeited it: the one says BYE, the other FORFEIT. */
 	const alone = (match: MatchView) =>
@@ -49,28 +59,36 @@
 	{/if}
 {/snippet}
 
-<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Rounds">
-	{#each event.rounds as r, i (r.number)}
-		{@const section = sectionOf(r, event)}
-		<!-- A two-day event's rounds run straight through; say where a day or the cut begins. -->
-		{#if (section && section !== sectionOf(event.rounds[i - 1] ?? r, event)) || (section && i === 0)}
-			<span class="ml-3 font-mono text-[10px] tracking-wide text-muted uppercase first:ml-0"
-				>{section}{#if sectionDetail(section, event)}
-					<span class="tracking-normal normal-case">
-						· {sectionDetail(section, event)}</span
-					>{/if}</span
-			>
-		{/if}
-		<a
-			rel="nofollow"
-			href="?round={r.number}"
-			aria-current={r.number === round ? 'true' : undefined}
-			class="rounded-full border px-3 py-1 font-mono text-xs {r.number === round
-				? 'border-neon bg-neon/10 text-bright'
-				: 'border-edge text-muted hover:text-body'}"
-		>
-			{r.name}
-		</a>
+<!-- A two-day event's rounds run straight through in Melee; each part (a day, the cut) gets a row of its own, named at
+     its left, so a long run of rounds wraps under its name instead of into the next part. -->
+<div class="space-y-2" role="group" aria-label="Rounds">
+	{#each parts as part (part.section ?? 'rounds')}
+		<div class="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
+			{#if part.section}
+				<p class="shrink-0 font-mono text-[10px] tracking-wide text-muted uppercase sm:w-44">
+					{part.section}
+					{#if sectionDetail(part.section, event)}
+						<span class="block tracking-normal normal-case"
+							>{sectionDetail(part.section, event)}</span
+						>
+					{/if}
+				</p>
+			{/if}
+			<div class="flex flex-wrap items-center gap-1.5">
+				{#each part.rounds as r (r.number)}
+					<a
+						rel="nofollow"
+						href="?round={r.number}"
+						aria-current={r.number === round ? 'true' : undefined}
+						class="rounded-full border px-3 py-1 font-mono text-xs {r.number === round
+							? 'border-neon bg-neon/10 text-bright'
+							: 'border-edge text-muted hover:text-body'}"
+					>
+						{r.name}
+					</a>
+				{/each}
+			</div>
+		</div>
 	{/each}
 </div>
 
