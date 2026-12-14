@@ -18416,8 +18416,10 @@
 		"528273": {"name":"Test Tournie","date":"2026-12-13","players":2,"organizer":"Highlander Games Ltd"},
 		"528300": {"name":"Brawl @ Nerd Haven Games","date":"2026-12-13","players":3,"organizer":"Nerd Haven Games"},
 		"528314": {"name":"Weekly Brawls","date":"2026-12-13","players":4,"organizer":"The Negative Zone - Comics and more"},
+		"528317": {"name":"Fabled Tavern's Back Alley Brawl","date":"2026-12-14","players":4,"organizer":"Fabled Tavern"},
 		"528351": {"name":"WEEKLY PLAY","date":"2026-12-14","players":9,"organizer":"LineBreakers"},
 		"528353": {"name":"Cyberpunk Weekly Brawl","date":"2026-12-13","players":2,"organizer":"The Game Chest, Inc"},
-		"528363": {"name":"Weekly Brawl","date":"2026-12-13","players":4,"organizer":"Family Game Knight"}
+		"528363": {"name":"Weekly Brawl","date":"2026-12-13","players":4,"organizer":"Family Game Knight"},
+		"528377": {"name":"Cyberpunk Tournament December 13th, 2026","date":"2026-12-14","players":6,"organizer":"First Edition Foundry Inc."}
 	}
 }
