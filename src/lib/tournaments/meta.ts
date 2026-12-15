@@ -135,8 +135,8 @@ export const PHASES: readonly (readonly [Phase, string])[] = [
 	['swiss', 'Swiss'],
 	['day1', 'Day 1'],
 	['day2', 'Day 2'],
-	['cut', 'Top cut'],
-	['top64', 'Top 64']
+	['top64', 'Top 64'],
+	['cut', 'Top cut']
 ];
 export const PHASE_KEYS = PHASES.map(([phase]) => phase);
 /** The phases worth offering: Day 1 and Day 2 only mean something where a two-day event is in scope. */
