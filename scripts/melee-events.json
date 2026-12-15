@@ -18454,8 +18454,12 @@
 		"529085": {"name":"Cyberpunk Cyber Mondays","date":"2026-12-15","players":3,"organizer":"Motor City Gaming"},
 		"529139": {"name":"Night City Brawl V3","date":"2026-12-15","players":7,"organizer":"The Pocket V3"},
 		"529143": {"name":"Cyberpunk Monday 12.14!","date":"2026-12-15","players":11,"organizer":"Collectors Lounge Cyber Punk"},
+		"529200": {"name":"NIGHT CITY CONTRACTS TUESDAY NIGHT BRAWL 3PM","date":"2026-12-15","players":8,"organizer":"Akiba Hobbies"},
 		"529229": {"name":"Team Card Titan - Gladstone Cyberpunk","date":"2026-12-15","players":7,"organizer":"Team Card Titan - Game Store Gladstone"},
 		"529239": {"name":"Cyberpunk Weekly Event","date":"2026-12-15","players":4,"organizer":"Team Card Titan"},
-		"529242": {"name":"Weekly Play","date":"2026-12-15","players":4,"organizer":"General Games Malvern"}
+		"529242": {"name":"Weekly Play","date":"2026-12-15","players":4,"organizer":"General Games Malvern"},
+		"529245": {"name":"NC Brawl @ THE INV","date":"2026-12-15","players":5,"organizer":"The Inventory"},
+		"529252": {"name":"Night City Brawl","date":"2026-12-15","players":5,"organizer":"Battlestation"},
+		"529278": {"name":"Tempest Hobby Shop Night City Brawl","date":"2026-12-15","players":4,"organizer":"Tempest Hobby Shop"}
 	}
 }
