@@ -156,6 +156,28 @@ describe('getMeta, all time', () => {
 		expect(z).toMatchObject({ decks: 1, top64: 0 });
 	});
 
+	it('counts only matches between two top 64 finishers when asked for the top 64', async () => {
+		const { db, sqlite } = buildWorld();
+		// Z's D4 fell to 65th, so its three matches (two against X, one against Y) are out; X v Y's three stay.
+		sqlite.exec("UPDATE standings SET rank = 65 WHERE deck_guid = 'D4'");
+		const scope = { legends: false, rams: false, matchups: 'line' } as const;
+		const meta = await getMeta(db, ALL_TIME, { ...scope, phase: 'top64' });
+		expect(meta.crossMatches).toBe(3);
+		expect(meta.crossMatchesTotal).toBe(3);
+		expect(meta.matrix.find((c) => c.a === 'a+b+c' && c.b === 'a+b+d')).toMatchObject({
+			matches: 3,
+			winRate: 1 / 3
+		});
+		expect(meta.matrix.find((c) => c.a === 'a+b+c' && c.b === 'e+f+g')).toMatchObject({
+			matches: 0,
+			winRate: null
+		});
+		expect(meta.matrixTotals.find((t) => t.key === 'e+f+g')).toMatchObject({
+			matches: 0,
+			winRate: null
+		});
+	});
+
 	it('leaves mirrors, byes and matches with a deck-less player out of the matrix', async () => {
 		const meta = await getMeta(world(), ALL_TIME);
 		// 6 cross-deck matches; not the X mirror, the no-deck player's match, or the bye

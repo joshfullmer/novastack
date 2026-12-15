@@ -17,7 +17,7 @@
 </script>
 
 <div
-	class="flex rounded-full border border-edge p-0.5 font-mono text-xs"
+	class="flex flex-wrap rounded-2xl border border-edge p-0.5 font-mono text-xs"
 	role="group"
 	aria-label={label}
 >

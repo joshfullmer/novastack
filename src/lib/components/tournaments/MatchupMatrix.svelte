@@ -65,7 +65,8 @@
 		swiss: 'Swiss ',
 		day1: 'Day 1 ',
 		day2: 'Day 2 ',
-		cut: 'top cut '
+		cut: 'top cut ',
+		top64: 'top 64 '
 	};
 	/** How many groups there are to draw, and so whether there is any more to ask for. */
 	const available = $derived(
@@ -185,7 +186,7 @@
 						<th
 							class="align-bottom font-normal {dense
 								? 'sticky top-0 z-20 bg-void md:w-[4.5rem] md:min-w-[4.5rem]'
-								: 'md:w-24'}"
+								: 'md:w-24 md:min-w-24'}"
 						>
 							<svelte:element
 								this={decksHref(group) ? 'a' : 'div'}

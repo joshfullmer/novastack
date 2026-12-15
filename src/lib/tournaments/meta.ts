@@ -125,16 +125,18 @@ export const PARTS: readonly (readonly [Part, string])[] = [
 ];
 
 /**
- * Which rounds the matchup matrix counts: all, the Swiss rounds, or only the playoff (the top cut). A two-day
+ * Which matches the matchup matrix counts: all, the Swiss rounds, or only the playoff (the top cut). A two-day
  * event's Swiss rounds split in two: `day1` is those before the field was cut down, `day2` those after.
+ * `top64` is by who played rather than when: matches between two players who finished in the top 64.
  */
-export type Phase = 'all' | 'swiss' | 'day1' | 'day2' | 'cut';
+export type Phase = 'all' | 'swiss' | 'day1' | 'day2' | 'cut' | 'top64';
 export const PHASES: readonly (readonly [Phase, string])[] = [
 	['all', 'All rounds'],
 	['swiss', 'Swiss'],
 	['day1', 'Day 1'],
 	['day2', 'Day 2'],
-	['cut', 'Top cut']
+	['cut', 'Top cut'],
+	['top64', 'Top 64']
 ];
 export const PHASE_KEYS = PHASES.map(([phase]) => phase);
 /** The phases worth offering: Day 1 and Day 2 only mean something where a two-day event is in scope. */

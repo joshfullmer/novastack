@@ -222,9 +222,14 @@ export async function getMeta(
  * A round is in `phase`: any, a Swiss round, or the playoff. A Swiss round is named "Round 4" and anything
  * else is the playoff (`isPlayoffRound`, which a regex says and SQLite can't: this is its glob). A two-day
  * event's Swiss rounds are `day1` up to its `day_two_round` and `day2` from it; an event with no second day
- * is all Day 1 and has no Day 2.
+ * is all Day 1 and has no Day 2. `top64` is no round but a field: a match between two players who both finished
+ * in the top 64 of their event, `sa` and `sb` being the match's two standings.
  */
-const inPhase = (phase: Phase): SQL | undefined => {
+const inPhase = (
+	phase: Phase,
+	sa: { rank: SQLiteColumn },
+	sb: { rank: SQLiteColumn }
+): SQL | undefined => {
 	const name = sql`lower(trim(${tournamentRounds.name}))`;
 	const swiss = sql`${name} glob 'round [0-9]*' and ${name} not glob 'round *[^0-9 ]*'`;
 	switch (phase) {
@@ -238,6 +243,8 @@ const inPhase = (phase: Phase): SQL | undefined => {
 			return sql`${swiss} and (${tournaments.dayTwoRound} is null or ${tournamentRounds.number} < ${tournaments.dayTwoRound})`;
 		case 'day2':
 			return sql`${swiss} and ${tournamentRounds.number} >= ${tournaments.dayTwoRound}`;
+		case 'top64':
+			return sql`${sa.rank} <= ${TOP_64} and ${sb.rank} <= ${TOP_64}`;
 	}
 };
 
@@ -272,7 +279,7 @@ async function countCrossMatches(
 				isNotNull(groupColumn(by, da)),
 				isNotNull(groupColumn(by, db2)),
 				ne(groupColumn(by, da), groupColumn(by, db2)),
-				inPhase(phase)
+				inPhase(phase, sa, sb)
 			)
 		);
 	return row?.n ?? 0;
@@ -323,7 +330,7 @@ async function getMatchups(
 				inArray(groupColumn(by, da), keys),
 				inArray(groupColumn(by, db2), keys),
 				ne(groupColumn(by, da), groupColumn(by, db2)),
-				inPhase(phase)
+				inPhase(phase, sa, sb)
 			)
 		)
 		.groupBy(groupColumn(by, da), groupColumn(by, db2));
@@ -367,7 +374,7 @@ async function getGroupTotals(
 					isNotNull(ga),
 					isNotNull(gb),
 					ne(ga, gb),
-					inPhase(phase)
+					inPhase(phase, sa, sb)
 				)
 			)
 			.groupBy(own);
@@ -433,7 +440,7 @@ export async function getMatchupMatches(
 		inArray(m.kind, ['played', 'draw']),
 		sql`((${ga} = ${groups.a} and ${gb} = ${groups.b}) or (${ga} = ${groups.b} and ${gb} = ${groups.a}))`,
 		ne(ga, gb),
-		inPhase(phase)
+		inPhase(phase, sa, sb)
 	);
 	const [totals] = await db
 		.select({ n: count() })
