@@ -3147,8 +3147,8 @@
 		"reason": "482376 has no decklists (none of its 96 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T18:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-14T19:20:23.881Z",
-		"attempts": 16
+		"lastTried": "2026-12-15T07:59:33.550Z",
+		"attempts": 17
 	},
 	"482381": {
 		"name": "EOR Chicago - Nova Win-A-Box (3/3)",
@@ -3171,24 +3171,24 @@
 		"reason": "482389 has no decklists (none of its 179 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-14T19:24:34.981Z",
-		"attempts": 19
+		"lastTried": "2026-12-15T08:01:04.726Z",
+		"attempts": 20
 	},
 	"482390": {
 		"name": "EOR Chicago - Sunset Win-A-Mat (3/3)",
 		"reason": "482390 has no decklists (none of its 256 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-14T19:26:44.706Z",
-		"attempts": 16
+		"lastTried": "2026-12-15T08:03:14.482Z",
+		"attempts": 17
 	},
 	"482409": {
 		"name": "EOR Chicago - Flatlined Revival (1/2)",
 		"reason": "482409 has no decklists (none of its 496 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T00:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-14T19:30:54.624Z",
-		"attempts": 16
+		"lastTried": "2026-12-15T08:07:26.565Z",
+		"attempts": 17
 	},
 	"482410": {
 		"name": "EOR Chicago - Flatlined Revival (2/2)",
@@ -3211,16 +3211,16 @@
 		"reason": "482416 has no decklists (none of its 97 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T17:00:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-15T01:37:53.413Z",
-		"attempts": 14
+		"lastTried": "2026-12-15T08:09:38.362Z",
+		"attempts": 15
 	},
 	"482419": {
 		"name": "EOR Chicago - Afterlife Mixer Constructed (4/4)",
 		"reason": "Round 5 has results but Melee has no standings for it, and the final ranking can't be read from them (Round 5 has a match with no result). Try again once the organizer publishes them.",
 		"startedAt": "2026-12-13T16:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-15T01:37:57.166Z",
-		"attempts": 13
+		"lastTried": "2026-12-15T08:09:42.236Z",
+		"attempts": 14
 	},
 	"482444": {
 		"name": "EOR Chicago - 3v3 Chooms Teams (1/2)",
@@ -3235,8 +3235,8 @@
 		"reason": "482446 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T18:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-15T01:20:03.020Z",
-		"attempts": 12
+		"lastTried": "2026-12-15T07:43:48.682Z",
+		"attempts": 13
 	},
 	"482448": {
 		"name": "EOR Chicago - 3v3 Chooms Teams Sealed",
@@ -5882,8 +5882,8 @@
 		"reason": "506109 has no decklists (none of its 52 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T22:30:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-14T13:28:28.379Z",
-		"attempts": 13
+		"lastTried": "2026-12-15T07:58:31.776Z",
+		"attempts": 14
 	},
 	"506163": {
 		"name": "AKADEMIA CYBERPUNK | Learn to play w Magic Cafe v2 xD",
@@ -8070,8 +8070,8 @@
 		"reason": "519768 is \"Not Published\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T16:10:00Z",
 		"firstTried": "2026-12-12T15:04:04.163Z",
-		"lastTried": "2026-12-15T01:20:22.838Z",
-		"attempts": 7
+		"lastTried": "2026-12-15T07:43:58.949Z",
+		"attempts": 8
 	},
 	"519864": {
 		"name": "Night City Brawl",
@@ -9318,8 +9318,8 @@
 		"reason": "526352 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T11:00:00Z",
 		"firstTried": "2026-12-12T13:17:55.339Z",
-		"lastTried": "2026-12-15T01:20:18.337Z",
-		"attempts": 7
+		"lastTried": "2026-12-15T07:43:54.424Z",
+		"attempts": 8
 	},
 	"526384": {
 		"name": "Night City Brawl - War Lotus",
@@ -9446,8 +9446,8 @@
 		"reason": "526787 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T12:30:00Z",
 		"firstTried": "2026-12-12T13:17:55.339Z",
-		"lastTried": "2026-12-15T01:20:18.832Z",
-		"attempts": 7
+		"lastTried": "2026-12-15T07:43:54.925Z",
+		"attempts": 8
 	},
 	"526788": {
 		"name": "Weekly Night City Brawl at Rustys",
@@ -9662,16 +9662,16 @@
 		"reason": "527446 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T15:00:00Z",
 		"firstTried": "2026-12-12T14:01:44.253Z",
-		"lastTried": "2026-12-15T01:20:22.336Z",
-		"attempts": 7
+		"lastTried": "2026-12-15T07:43:58.441Z",
+		"attempts": 8
 	},
 	"527456": {
 		"name": "Game Jutsu Weekly Cyberpunk",
 		"reason": "527456 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T13:00:00Z",
 		"firstTried": "2026-12-12T13:17:55.339Z",
-		"lastTried": "2026-12-15T01:20:19.331Z",
-		"attempts": 7
+		"lastTried": "2026-12-15T07:43:55.424Z",
+		"attempts": 8
 	},
 	"527468": {
 		"name": "Cyberpunk ",
@@ -9726,8 +9726,8 @@
 		"reason": "527519 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T14:30:00Z",
 		"firstTried": "2026-12-12T19:21:18.681Z",
-		"lastTried": "2026-12-15T01:20:11.376Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:53.419Z",
+		"attempts": 7
 	},
 	"527521": {
 		"name": "Night City Learn to Play",
@@ -9766,24 +9766,24 @@
 		"reason": "527578 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T04:30:00Z",
 		"firstTried": "2026-12-13T08:02:27.512Z",
-		"lastTried": "2026-12-15T01:20:10.579Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T08:07:36.079Z",
+		"attempts": 6
 	},
 	"527594": {
 		"name": "Cyberpunk Weekly Locals",
 		"reason": "527594 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T16:00:00Z",
 		"firstTried": "2026-12-12T19:21:18.681Z",
-		"lastTried": "2026-12-15T01:20:11.802Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:53.922Z",
+		"attempts": 7
 	},
 	"527618": {
 		"name": "Potteries Gaming Night City Brawl 12th December",
 		"reason": "527618 has no decklists (none of its 5 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T17:30:00Z",
 		"firstTried": "2026-12-12T19:21:18.681Z",
-		"lastTried": "2026-12-15T01:20:16.844Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T08:07:41.084Z",
+		"attempts": 7
 	},
 	"527634": {
 		"name": "Night City Brawl",
@@ -9838,32 +9838,32 @@
 		"reason": "527700 has no decklists (none of its 6 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T00:00:00Z",
 		"firstTried": "2026-12-13T08:02:27.512Z",
-		"lastTried": "2026-12-15T01:35:09.440Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T08:08:48.276Z",
+		"attempts": 6
 	},
 	"527702": {
 		"name": "Cyberpunk Weekly Constructed",
 		"reason": "527702 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T22:09:56.405Z",
-		"lastTried": "2026-12-15T01:20:19.834Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:55.933Z",
+		"attempts": 7
 	},
 	"527708": {
 		"name": "Cyberpunk Weekly Constructed",
 		"reason": "527708 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T22:09:56.405Z",
-		"lastTried": "2026-12-15T01:20:20.331Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:56.433Z",
+		"attempts": 7
 	},
 	"527711": {
 		"name": "Cyber Punk",
 		"reason": "527711 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-12T23:00:00Z",
 		"firstTried": "2026-12-12T23:50:04.598Z",
-		"lastTried": "2026-12-14T19:18:36.121Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:58:42.309Z",
+		"attempts": 6
 	},
 	"527713": {
 		"name": "Chaotic Good Saturday Night City Brawl",
@@ -9878,16 +9878,16 @@
 		"reason": "527715 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T21:00:00Z",
 		"firstTried": "2026-12-12T22:09:56.405Z",
-		"lastTried": "2026-12-15T01:20:20.844Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:56.943Z",
+		"attempts": 7
 	},
 	"527718": {
 		"name": "Topspot Night City Brawl",
 		"reason": "527718 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T23:00:00Z",
 		"firstTried": "2026-12-12T23:50:04.598Z",
-		"lastTried": "2026-12-15T01:20:23.341Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:59.466Z",
+		"attempts": 7
 	},
 	"527721": {
 		"name": "Card Colosseum Saturday Locals!",
@@ -9902,8 +9902,8 @@
 		"reason": "527723 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T22:09:56.405Z",
-		"lastTried": "2026-12-15T01:20:21.336Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:57.434Z",
+		"attempts": 7
 	},
 	"527734": {
 		"name": "Cyberpunk Showdown",
@@ -9918,8 +9918,8 @@
 		"reason": "527736 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T22:00:00Z",
 		"firstTried": "2026-12-12T22:09:56.405Z",
-		"lastTried": "2026-12-15T01:20:21.839Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:57.935Z",
+		"attempts": 7
 	},
 	"527745": {
 		"name": "SFG Brawl",
@@ -9934,8 +9934,8 @@
 		"reason": "527773 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T23:00:00Z",
 		"firstTried": "2026-12-12T23:50:04.598Z",
-		"lastTried": "2026-12-15T01:20:23.844Z",
-		"attempts": 6
+		"lastTried": "2026-12-15T07:43:59.942Z",
+		"attempts": 7
 	},
 	"527796": {
 		"name": "Night City Brawl Weekly Play",
@@ -9950,8 +9950,8 @@
 		"reason": "527811 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T00:30:00Z",
 		"firstTried": "2026-12-13T08:02:27.512Z",
-		"lastTried": "2026-12-15T01:20:10.908Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:43:52.923Z",
+		"attempts": 6
 	},
 	"527824": {
 		"name": "Team Card Titan - Gladstone Cyberpunk Brawl Sundays",
@@ -9966,40 +9966,40 @@
 		"reason": "527897 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-12T20:30:00Z",
 		"firstTried": "2026-12-13T13:17:09.122Z",
-		"lastTried": "2026-12-15T01:20:32.373Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:44:03.461Z",
+		"attempts": 6
 	},
 	"527901": {
 		"name": "Night City Brawl @ Crow's Nest TCG",
 		"reason": "527901 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T10:00:00Z",
 		"firstTried": "2026-12-13T13:17:09.122Z",
-		"lastTried": "2026-12-15T01:20:32.867Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:44:03.953Z",
+		"attempts": 6
 	},
 	"527915": {
 		"name": "Ciberpunk Domingo",
 		"reason": "527915 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T10:00:00Z",
 		"firstTried": "2026-12-13T13:17:09.122Z",
-		"lastTried": "2026-12-15T01:20:33.373Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:44:04.457Z",
+		"attempts": 6
 	},
 	"527919": {
 		"name": "DCG Weekly Brawl",
 		"reason": "527919 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:03.515Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:48.912Z",
+		"attempts": 4
 	},
 	"527942": {
 		"name": "weekly ",
 		"reason": "527942 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T12:00:00Z",
 		"firstTried": "2026-12-13T13:17:09.122Z",
-		"lastTried": "2026-12-15T01:20:33.869Z",
-		"attempts": 5
+		"lastTried": "2026-12-15T07:44:04.960Z",
+		"attempts": 6
 	},
 	"527945": {
 		"name": "CardArena Cyberpunk weekly Night City Brawl",
@@ -10054,24 +10054,24 @@
 		"reason": "528165 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T14:00:00Z",
 		"firstTried": "2026-12-13T14:26:37.246Z",
-		"lastTried": "2026-12-15T01:20:24.343Z",
-		"attempts": 4
+		"lastTried": "2026-12-15T07:44:00.448Z",
+		"attempts": 5
 	},
 	"528173": {
 		"name": "Night City Brawl 14/12/26",
 		"reason": "528173 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T20:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:03.785Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:49.417Z",
+		"attempts": 4
 	},
 	"528178": {
 		"name": "Cyberpunk Locals!",
 		"reason": "528178 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T15:00:00Z",
 		"firstTried": "2026-12-13T15:32:18.511Z",
-		"lastTried": "2026-12-15T01:20:24.850Z",
-		"attempts": 4
+		"lastTried": "2026-12-15T07:44:00.947Z",
+		"attempts": 5
 	},
 	"528190": {
 		"name": "Cyberpunk TCG ",
@@ -10102,8 +10102,8 @@
 		"reason": "528199 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T22:30:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:04.293Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:49.921Z",
+		"attempts": 4
 	},
 	"528204": {
 		"name": "Brawl Picking Ninpo Store - 13/12/2026",
@@ -10118,16 +10118,16 @@
 		"reason": "528208 has no rounds on Melee (nothing was played or published), so there is nothing to ingest. Try again once the organizer adds them.",
 		"startedAt": "2026-12-13T20:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:34:49.990Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T08:08:28.806Z",
+		"attempts": 4
 	},
 	"528213": {
 		"name": "Big 3 Collectibles",
 		"reason": "528213 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T20:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:04.785Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:50.416Z",
+		"attempts": 4
 	},
 	"528216": {
 		"name": "Cyberpunk Night City Brawl! ",
@@ -10158,8 +10158,8 @@
 		"reason": "528245 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:05.286Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:50.921Z",
+		"attempts": 4
 	},
 	"528248": {
 		"name": "Cyberpunk locals",
@@ -10190,16 +10190,16 @@
 		"reason": "528258 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T18:30:00Z",
 		"firstTried": "2026-12-13T19:17:08.155Z",
-		"lastTried": "2026-12-15T01:20:30.893Z",
-		"attempts": 4
+		"lastTried": "2026-12-15T08:07:46.091Z",
+		"attempts": 5
 	},
 	"528259": {
 		"name": "Ed's Cyber Sunday",
 		"reason": "528259 has no rounds on Melee (nothing was played or published), so there is nothing to ingest. Try again once the organizer adds them.",
 		"startedAt": "2026-12-13T20:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:34:50.886Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T08:08:29.790Z",
+		"attempts": 4
 	},
 	"528261": {
 		"name": "Weekly Night City Brawl",
@@ -10214,48 +10214,48 @@
 		"reason": "528262 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T19:00:00Z",
 		"firstTried": "2026-12-13T19:17:08.155Z",
-		"lastTried": "2026-12-15T01:20:31.362Z",
-		"attempts": 4
+		"lastTried": "2026-12-15T07:44:02.454Z",
+		"attempts": 5
 	},
 	"528263": {
 		"name": "Mortal Kard's Night City Brawl - (12/13/2026)",
 		"reason": "528263 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T19:00:00Z",
 		"firstTried": "2026-12-13T19:17:08.155Z",
-		"lastTried": "2026-12-15T01:20:31.874Z",
-		"attempts": 4
+		"lastTried": "2026-12-15T07:44:02.954Z",
+		"attempts": 5
 	},
 	"528273": {
 		"name": "Test Tournie",
 		"reason": "528273 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T19:00:00Z",
 		"firstTried": "2026-12-13T19:17:08.155Z",
-		"lastTried": "2026-12-14T13:29:40.027Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:58:36.772Z",
+		"attempts": 4
 	},
 	"528291": {
 		"name": "Night City Brawl V1",
 		"reason": "528291 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:05.792Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:51.416Z",
+		"attempts": 4
 	},
 	"528302": {
 		"name": "The Nerd Lair Slidell Night City Brawl",
 		"reason": "528302 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T00:00:00Z",
 		"firstTried": "2026-12-14T01:25:41.077Z",
-		"lastTried": "2026-12-15T01:20:25.352Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:44:01.476Z",
+		"attempts": 4
 	},
 	"528314": {
 		"name": "Weekly Brawls",
 		"reason": "528314 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T20:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:34:55.361Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T08:08:34.256Z",
+		"attempts": 4
 	},
 	"528317": {
 		"name": "Fabled Tavern's Back Alley Brawl",
@@ -10270,8 +10270,8 @@
 		"reason": "528321 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T21:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:06.295Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:51.926Z",
+		"attempts": 4
 	},
 	"528351": {
 		"name": "WEEKLY PLAY",
@@ -10286,32 +10286,32 @@
 		"reason": "528353 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T22:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:34:59.368Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T08:08:38.269Z",
+		"attempts": 4
 	},
 	"528360": {
 		"name": "Cyberpunk Night City Brawl Event ",
 		"reason": "528360 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-13T19:00:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:20:06.786Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:43:52.423Z",
+		"attempts": 4
 	},
 	"528363": {
 		"name": "Weekly Brawl",
 		"reason": "528363 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T22:30:00Z",
 		"firstTried": "2026-12-13T23:08:40.118Z",
-		"lastTried": "2026-12-15T01:35:03.888Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T08:08:42.767Z",
+		"attempts": 4
 	},
 	"528368": {
 		"name": "Weekly Brawl",
 		"reason": "528368 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T00:30:00Z",
 		"firstTried": "2026-12-14T01:25:41.077Z",
-		"lastTried": "2026-12-15T01:20:25.855Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:44:01.958Z",
+		"attempts": 4
 	},
 	"528381": {
 		"name": "Cyberpunk TCG - Constructed - Night City Brawl Weekly",
@@ -10326,8 +10326,8 @@
 		"reason": "528411 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T05:00:00Z",
 		"firstTried": "2026-12-14T07:22:22.736Z",
-		"lastTried": "2026-12-15T01:22:27.905Z",
-		"attempts": 3
+		"lastTried": "2026-12-15T07:44:07.016Z",
+		"attempts": 4
 	},
 	"528423": {
 		"name": "Cyberpunk TCG NIght City Brawl @ Box Hill Good Games",
@@ -10350,48 +10350,48 @@
 		"reason": "528457 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T17:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:20:34.373Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T07:44:05.511Z",
+		"attempts": 3
 	},
 	"528461": {
 		"name": "NC Brawl 14.12.26 @Centrum MTG",
 		"reason": "528461 has no decklists (none of the first 7 of its 17 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T17:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:21:55.825Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:07:51.127Z",
+		"attempts": 3
 	},
 	"528519": {
 		"name": "locals",
 		"reason": "528519 is \"Registration\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T18:30:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:21:56.305Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T07:44:06.014Z",
+		"attempts": 3
 	},
 	"528539": {
 		"name": "SillyCat Games Night City Brawl",
 		"reason": "528539 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T19:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:01.349Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:07:56.111Z",
+		"attempts": 3
 	},
 	"528545": {
 		"name": "Night City Brawl at Nerdvana",
 		"reason": "528545 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T18:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:06.350Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:01.120Z",
+		"attempts": 3
 	},
 	"528575": {
-		"name": "Cyberpunk TCG Tournament",
+		"name": "Cyberpunk TCG Tournament ",
 		"reason": "528575 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:15.107Z",
+		"attempts": 2
 	},
 	"528633": {
 		"name": "Stajnia Gier Night City Brawl",
@@ -10406,8 +10406,8 @@
 		"reason": "528693 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T16:50:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:09.867Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:04.696Z",
+		"attempts": 3
 	},
 	"528699": {
 		"name": "NIGHT CITY BRAWL - CYBERPUNK 2077 LUNES",
@@ -10419,170 +10419,194 @@
 	},
 	"528706": {
 		"name": "Monday Night Brawl 12/14/2026",
-		"reason": "528706 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"reason": "528706 has no decklists (none of its 7 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:19.899Z",
+		"attempts": 2
 	},
 	"528723": {
 		"name": "Tempest Night City Brawl",
 		"reason": "528723 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-13T17:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:13.379Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:08.204Z",
+		"attempts": 3
 	},
 	"528731": {
 		"name": "LOCAL CYBERPUNK",
 		"reason": "528731 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-14T17:30:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:13.931Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T07:44:06.517Z",
+		"attempts": 3
 	},
 	"528751": {
 		"name": "Goblinens Weekly Night City Brawl 26-12-14",
 		"reason": "528751 has no decklists (none of its 6 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T18:00:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:18.491Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:12.712Z",
+		"attempts": 3
+	},
+	"528755": {
+		"name": "Night City Locals",
+		"reason": "528755 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-15T00:00:00.000Z",
+		"firstTried": "2026-12-15T07:28:04.646Z",
+		"lastTried": "2026-12-15T07:28:04.646Z",
+		"attempts": 1
 	},
 	"528761": {
 		"name": "Capstone Games Brawl",
 		"reason": "528761 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T23:00:00Z",
 		"firstTried": "2026-12-15T01:22:33.953Z",
-		"lastTried": "2026-12-15T01:22:33.953Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T08:08:27.742Z",
+		"attempts": 2
 	},
 	"528765": {
 		"name": "Spellbound Cyberpunk Weekly - 04/12",
 		"reason": "528765 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T18:30:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:23.410Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:17.718Z",
+		"attempts": 3
 	},
 	"528775": {
 		"name": "Potteries Gaming Night City Brawl 14th December",
 		"reason": "528775 has no decklists (none of its 5 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T18:45:00Z",
 		"firstTried": "2026-12-14T19:17:09.842Z",
-		"lastTried": "2026-12-15T01:22:27.432Z",
-		"attempts": 2
+		"lastTried": "2026-12-15T08:08:21.744Z",
+		"attempts": 3
 	},
 	"528781": {
 		"name": "New World Gaming Cyberpunk Night City Brawls",
 		"reason": "528781 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T01:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:20.388Z",
+		"attempts": 2
 	},
 	"528868": {
 		"name": "Monday Casuals at Final Boss DC",
 		"reason": "528868 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"startedAt": "2026-12-14T23:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:20.890Z",
+		"attempts": 2
 	},
 	"528871": {
 		"name": "Tappa del Luned",
-		"reason": "528871 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"reason": "528871 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-14T20:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:25.957Z",
+		"attempts": 2
 	},
 	"528873": {
 		"name": "Cyberpunk TCG: Night City Brawl Weekly Event",
 		"reason": "528873 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:26.484Z",
+		"attempts": 2
 	},
 	"528880": {
 		"name": "Night City Brawl SFG Semiahmoo",
 		"reason": "528880 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T01:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:26.907Z",
+		"attempts": 2
 	},
 	"528885": {
 		"name": "Night City Brawl SFG Lansdowne",
 		"reason": "528885 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"startedAt": "2026-12-14T22:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:27.409Z",
+		"attempts": 2
 	},
 	"528940": {
 		"name": "Lévis | Cyberpunk Night City Brawl 14 Décembre",
-		"reason": "528940 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"reason": "528940 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-14T23:30:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:31.941Z",
+		"attempts": 2
 	},
 	"528980": {
 		"name": "Night City Brawl",
 		"reason": "528980 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"startedAt": "2026-12-14T23:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:32.422Z",
+		"attempts": 2
 	},
 	"528990": {
 		"name": "Madhouse Cyberpunk Locals",
-		"reason": "528990 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"reason": "528990 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:35.957Z",
+		"attempts": 2
 	},
 	"529019": {
 		"name": "Shall We Play? Weekly Cyberpunk TCG",
-		"reason": "529019 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-14T00:00:00.000Z",
+		"reason": "529019 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-14T23:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:39.479Z",
+		"attempts": 2
 	},
 	"529062": {
 		"name": "Night City Brawl 12/17/2026",
 		"reason": "529062 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
+		"lastTried": "2026-12-15T07:28:39.995Z",
+		"attempts": 2
+	},
+	"529067": {
+		"name": "Cyberpunk | Night City Brawl | Monday 12/14/2026",
+		"reason": "529067 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-15T00:00:00.000Z",
+		"firstTried": "2026-12-15T07:28:04.646Z",
+		"lastTried": "2026-12-15T07:28:04.646Z",
 		"attempts": 1
 	},
 	"529071": {
 		"name": "Night City Brawl",
 		"reason": "529071 is \"Registration\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:40.453Z",
+		"attempts": 2
 	},
 	"529085": {
 		"name": "Cyberpunk Cyber Mondays",
-		"reason": "529085 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"reason": "529085 has no decklists (none of its 3 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-15T00:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
-		"attempts": 1
+		"lastTried": "2026-12-15T07:28:43.480Z",
+		"attempts": 2
 	},
 	"529139": {
 		"name": "Night City Brawl V3",
-		"reason": "529139 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-15T00:00:00.000Z",
+		"reason": "529139 has no decklists (none of its 7 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-15T01:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-15T01:19:52.237Z",
+		"lastTried": "2026-12-15T08:07:32.584Z",
+		"attempts": 2
+	},
+	"529143": {
+		"name": "Cyberpunk Monday 12.14!",
+		"reason": "529143 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-15T02:30:00Z",
+		"firstTried": "2026-12-15T07:44:13.174Z",
+		"lastTried": "2026-12-15T07:44:13.174Z",
 		"attempts": 1
 	}
 }
