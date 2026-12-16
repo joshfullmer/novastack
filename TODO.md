@@ -76,8 +76,16 @@ Retail is already mapped, with no price, so it should light up by itself — but
 
 ## Notation: launch checklist
 
+**Retiring (2026-12-16).** Hidden from the nav; pages still live and in the sitemap.
+
+- [ ] **Discuss the retirement properly.** Decide what "retire" means: leave the pages up
+      unlinked, `noindex` them, drop them from the sitemap (`NOTATION_LAUNCHED`), or 301 `/notation/*`
+      elsewhere — and what happens to the launch items below (audit sign-off, print tests,
+      `novanotation.net` redirect, archiving the old repo). Maybe delete the section and
+      `docs/spec/notation.md`.
+
 Folded in from the sibling `novanotation` repo. `/notation`, `/notation/reference`,
-`/notation/scoresheet` (with `/notation/scoresheet/full-page`) and `/notation/check` are live, linked from the nav, indexable and in the
+`/notation/scoresheet` (with `/notation/scoresheet/full-page`) and `/notation/check` are live, no longer linked from the nav, indexable and in the
 sitemap (`NOTATION_LAUNCHED` in `src/lib/notation/launch.ts` is `true`). Decisions:
 `docs/spec/notation.md`.
 
@@ -89,7 +97,7 @@ sitemap (`NOTATION_LAUNCHED` in `src/lib/notation/launch.ts` is `true`). Decisio
       pinned PDF. Set the print dialog to no headers/footers, 100% scale.
 - [ ] **Print the notepad sheet** (`/notation/scoresheet`) on A5 and half-letter, and scan the
       QR code off the paper. The type is small (key 2.2 mm); check it on a mono printer.
-- [x] **Nav:** `Notation` is a top-level link and `Sets` sits under a `Cards` dropdown. Done.
+- [x] **Nav:** `Notation` was a top-level link and `Sets` sits under a `Cards` dropdown. Link removed 2026-12-16.
 - [x] **Launch:** `NOTATION_LAUNCHED = true` — `noindex` is gone and the four pages are in the sitemap.
 - [ ] **Redirect `novanotation.net` → `https://novastack.gg/notation`** (301, Cloudflare redirect rule),
       then archive the old repo with a README pointer here.
