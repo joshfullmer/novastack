@@ -357,16 +357,6 @@
 				>
 			</li>
 
-			<li>
-				<a
-					href="/notation"
-					class="transition-colors hover:text-bright"
-					class:text-bright={isCurrent('/notation')}
-					class:text-muted={!isCurrent('/notation')}
-					aria-current={isCurrent('/notation') ? 'page' : undefined}>Notation</a
-				>
-			</li>
-
 			<li class="group relative" use:dropdown>
 				<a
 					href={RULES_URL}
@@ -555,16 +545,6 @@
 					</li>
 				{/each}
 
-				<li>
-					<a
-						href="/notation"
-						onclick={closeMobileMenu}
-						class="block rounded-md px-2 py-2 transition-colors hover:bg-raised"
-						class:text-bright={isCurrent('/notation')}
-						class:text-muted={!isCurrent('/notation')}
-						aria-current={isCurrent('/notation') ? 'page' : undefined}>Notation</a
-					>
-				</li>
 				{#each RULES as item, index (item.href)}
 					<li>
 						<a
