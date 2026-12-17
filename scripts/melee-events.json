@@ -18533,6 +18533,9 @@
 		"530517": {"name":"Cyberpunk Weeklies","date":"2026-12-17","players":8,"organizer":"Jolt Games"},
 		"530531": {"name":"TTWG - Night City Brawl","date":"2026-12-17","players":9,"organizer":"Table Top Warfare - Gawler"},
 		"530533": {"name":"Night City Brawl Pod 2","date":"2026-12-17","players":7,"organizer":"NG-Vertis"},
-		"530542": {"name":"J8 Brawl","date":"2026-12-17","players":6,"organizer":"Lexshop"}
+		"530542": {"name":"J8 Brawl","date":"2026-12-17","players":6,"organizer":"Lexshop"},
+		"530738": {"name":"Night City Brawl","date":"2026-12-17","players":5,"organizer":"Homoludicus Granollers"},
+		"530777": {"name":"Cyberpunk Brawl Factory Cards","date":"2026-12-17","players":4,"organizer":"Factory Cards"},
+		"530853": {"name":"Cyberpunk TCG Weekly Play","date":"2026-12-17","players":3,"organizer":"Gamepark"}
 	}
 }
