@@ -10318,8 +10318,8 @@
 		"reason": "528699 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T17:45:00Z",
 		"firstTried": "2026-12-14T19:17:36.470Z",
-		"lastTried": "2026-12-16T19:44:39.053Z",
-		"attempts": 5
+		"lastTried": "2026-12-17T13:24:17.592Z",
+		"attempts": 6
 	},
 	"528706": {
 		"name": "Monday Night Brawl 12/14/2026",
@@ -10582,8 +10582,8 @@
 		"reason": "529414 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-15T16:15:00Z",
 		"firstTried": "2026-12-15T19:18:02.805Z",
-		"lastTried": "2026-12-16T19:45:03.863Z",
-		"attempts": 3
+		"lastTried": "2026-12-17T13:24:22.621Z",
+		"attempts": 4
 	},
 	"529415": {
 		"name": "CYBERMARTES",
@@ -10999,6 +10999,30 @@
 		"startedAt": "2026-12-17T00:00:00.000Z",
 		"firstTried": "2026-12-17T07:25:23.249Z",
 		"lastTried": "2026-12-17T07:25:23.249Z",
+		"attempts": 1
+	},
+	"530517": {
+		"name": "Cyberpunk Weeklies",
+		"reason": "530517 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-17T07:30:00Z",
+		"firstTried": "2026-12-17T13:24:04.430Z",
+		"lastTried": "2026-12-17T13:24:04.430Z",
+		"attempts": 1
+	},
+	"530518": {
+		"name": "Steel City Games Cyberpunk TCG Night City Brawl",
+		"reason": "530518 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T13:23:51.095Z",
+		"lastTried": "2026-12-17T13:23:51.095Z",
+		"attempts": 1
+	},
+	"530531": {
+		"name": "TTWG - Night City Brawl",
+		"reason": "530531 has no decklists (none of the first 7 of its 9 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-17T08:00:00Z",
+		"firstTried": "2026-12-17T13:24:09.554Z",
+		"lastTried": "2026-12-17T13:24:09.554Z",
 		"attempts": 1
 	}
 }

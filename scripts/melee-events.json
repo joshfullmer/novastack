@@ -18527,7 +18527,12 @@
 		"530382": {"name":"Cyberpunk Night City Brawl","date":"2026-12-17","players":4,"organizer":"The Forge MN"},
 		"530394": {"name":"Cyberpunk Weekly Play","date":"2026-12-17","players":3,"organizer":"Game Grid Saratoga Springs"},
 		"530420": {"name":"Cyberpunk TCG Night City Brawl","date":"2026-12-17","players":2,"organizer":"Magic Stronghold"},
+		"530487": {"name":"Night City Brawl Pod 1","date":"2026-12-17","players":5,"organizer":"NG-Vertis"},
 		"530490": {"name":"Cyberpunk Constructed","date":"2026-12-16","players":6,"organizer":"Everyones Gaming Outlet"},
-		"530496": {"name":"Wednesday Night","date":"2026-12-17","players":4,"organizer":"Grandline Games"}
+		"530496": {"name":"Wednesday Night","date":"2026-12-17","players":4,"organizer":"Grandline Games"},
+		"530517": {"name":"Cyberpunk Weeklies","date":"2026-12-17","players":8,"organizer":"Jolt Games"},
+		"530531": {"name":"TTWG - Night City Brawl","date":"2026-12-17","players":9,"organizer":"Table Top Warfare - Gawler"},
+		"530533": {"name":"Night City Brawl Pod 2","date":"2026-12-17","players":7,"organizer":"NG-Vertis"},
+		"530542": {"name":"J8 Brawl","date":"2026-12-17","players":6,"organizer":"Lexshop"}
 	}
 }
