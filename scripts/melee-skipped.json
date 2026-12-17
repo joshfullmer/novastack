@@ -20069,6 +20069,21 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-16T13:17:46.426Z"
 	},
+	"528755": {
+		"name": "Night City Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:01:59.105Z"
+	},
+	"528781": {
+		"name": "New World Gaming Cyberpunk Night City Brawls",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:02:00.113Z"
+	},
+	"528880": {
+		"name": "Night City Brawl SFG Semiahmoo",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:02:00.610Z"
+	},
 	"528885": {
 		"name": "Night City Brawl SFG Lansdowne",
 		"format": "Canceled",
@@ -20078,5 +20093,20 @@
 		"name": "Night City Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-16T13:17:36.406Z"
+	},
+	"529062": {
+		"name": "Night City Brawl 12/17/2026",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:02:01.121Z"
+	},
+	"529067": {
+		"name": "Cyberpunk | Night City Brawl | Monday 12/14/2026",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:01:59.607Z"
+	},
+	"529071": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-17T16:02:01.610Z"
 	}
 }
