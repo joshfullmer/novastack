@@ -18498,8 +18498,27 @@
 		"529884": {"name":"Toy Shogun Brawl Night","date":"2026-12-16","players":4,"organizer":"ToyShogun"},
 		"529906": {"name":"DZ ||","date":"2026-12-16","players":3,"organizer":"Distrito Zero Valladolid"},
 		"529911": {"name":"Toy Shogun Brawl Night","date":"2026-12-16","players":2,"organizer":"ToyShogun"},
+		"529957": {"name":"Night City Brawl på Fantasia!!","date":"2026-12-16","players":8,"organizer":"Fantasianorth"},
+		"529979": {"name":"Night City Brawl","date":"2026-12-16","players":7,"organizer":"Rogue Gaming"},
+		"529990": {"name":"Cyberpunk Locals","date":"2026-12-16","players":5,"organizer":"The Trading Post TTP"},
+		"529993": {"name":"Manaforge Midweek Brawl","date":"2026-12-16","players":4,"organizer":"Manaforge Games Limited"},
 		"530017": {"name":"Pokespot Brawl","date":"2026-12-16","players":5,"organizer":"PokeSpot - Gorzów Wielkopolski"},
+		"530036": {"name":"BRAWL SEMANAL","date":"2026-12-16","players":6,"organizer":"Warmaster Games"},
+		"530052": {"name":"Night City en DZ Logroño","date":"2026-12-16","players":7,"organizer":"Distrito Zero Logroño"},
+		"530064": {"name":"Night City Brawl","date":"2026-12-17","players":6,"organizer":"Goblintrader Alicante"},
 		"530069": {"name":"Playoteket Weekly Cyberpunk","date":"2026-12-16","players":3,"organizer":"Playoteket A.B."},
-		"530076": {"name":"Night City Brawl","date":"2026-12-16","players":4,"organizer":"Ludokai"}
+		"530076": {"name":"Night City Brawl","date":"2026-12-16","players":4,"organizer":"Ludokai"},
+		"530093": {"name":"PMT Weekly Brawl","date":"2026-12-16","players":6,"organizer":"PanMyszaTorun"},
+		"530097": {"name":"Brawl 16/12/2026","date":"2026-12-17","players":4,"organizer":"GamersPalma"},
+		"530108": {"name":"Cyberpunk Locals","date":"2026-12-16","players":4,"organizer":"Geek Retreat Burton"},
+		"530109": {"name":"Tournoi ajout","date":"2026-12-16","players":4,"organizer":"Autour des Jeux"},
+		"530113": {"name":"Night City Brawl clone","date":"2026-12-04","players":4,"organizer":"Katzenworld Ltd T/A Black Lotus"},
+		"530125": {"name":"Cyberpunk TCG - Night City Brawl","date":"2026-12-16","players":10,"organizer":"Ludivers"},
+		"530174": {"name":"Bulwark Games Night City Brawl 16/12","date":"2026-12-16","players":4,"organizer":"Bulwark Games"},
+		"530196": {"name":"Night City Brawl - Odissea Vicenza","date":"2026-12-16","players":4,"organizer":"ODISSEA Vicenza"},
+		"530211": {"name":"Cyberpunk TCG- Weekly Night City Brawl","date":"2026-12-16","players":3,"organizer":"Northumbrian Tin Soldier Limited"},
+		"530321": {"name":"Weekly Brawl","date":"2026-12-16","players":5,"organizer":"Glorious Games & Goods"},
+		"530336": {"name":"Cyberpunk Locals at Ballers TCG","date":"2026-12-16","players":2,"organizer":"Ballers TCG"},
+		"530352": {"name":"Brawl Semanal #5","date":"2026-12-17","players":4,"organizer":"Pokedez"}
 	}
 }

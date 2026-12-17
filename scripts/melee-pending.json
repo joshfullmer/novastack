@@ -10302,8 +10302,8 @@
 		"reason": "528633 has no decklists (none of the first 7 of its 18 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T16:00:00Z",
 		"firstTried": "2026-12-14T19:17:31.463Z",
-		"lastTried": "2026-12-16T07:19:03.000Z",
-		"attempts": 4
+		"lastTried": "2026-12-17T01:17:52.812Z",
+		"attempts": 5
 	},
 	"528693": {
 		"name": "Estalia Cyberpunk ",
@@ -10438,8 +10438,8 @@
 		"reason": "529019 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-14T23:00:00Z",
 		"firstTried": "2026-12-15T01:19:52.237Z",
-		"lastTried": "2026-12-16T07:46:58.727Z",
-		"attempts": 4
+		"lastTried": "2026-12-17T01:17:56.373Z",
+		"attempts": 5
 	},
 	"529062": {
 		"name": "Night City Brawl 12/17/2026",
@@ -10793,6 +10793,14 @@
 		"lastTried": "2026-12-16T19:26:04.705Z",
 		"attempts": 1
 	},
+	"530067": {
+		"name": "Cyberpunk Weekly 12/16/2026",
+		"reason": "530067 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
 	"530074": {
 		"name": "Torneos Semanal",
 		"reason": "530074 is \"In Progress\", not Ended. Try again when it's over.",
@@ -10807,6 +10815,14 @@
 		"startedAt": "2026-12-16T00:00:00.000Z",
 		"firstTried": "2026-12-16T19:26:04.705Z",
 		"lastTried": "2026-12-16T19:26:04.705Z",
+		"attempts": 1
+	},
+	"530088": {
+		"name": "Cyberpunk Night City Brawl",
+		"reason": "530088 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
 		"attempts": 1
 	},
 	"530093": {
@@ -10841,6 +10857,14 @@
 		"lastTried": "2026-12-16T19:26:04.705Z",
 		"attempts": 1
 	},
+	"530123": {
+		"name": "All Star Sports Cards Weekly Brawl",
+		"reason": "530123 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
 	"530125": {
 		"name": "Cyberpunk TCG - Night City Brawl",
 		"reason": "530125 is \"In Progress\", not Ended. Try again when it's over.",
@@ -10849,12 +10873,124 @@
 		"lastTried": "2026-12-16T19:26:04.705Z",
 		"attempts": 1
 	},
+	"530169": {
+		"name": "Weekly Night City Brawler",
+		"reason": "530169 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
 	"530174": {
 		"name": "Bulwark Games Night City Brawl 16/12",
 		"reason": "530174 is \"In Progress\", not Ended. Try again when it's over.",
 		"startedAt": "2026-12-16T00:00:00.000Z",
 		"firstTried": "2026-12-16T19:26:04.705Z",
 		"lastTried": "2026-12-16T19:26:04.705Z",
+		"attempts": 1
+	},
+	"530189": {
+		"name": "Night City Brawl At All Star",
+		"reason": "530189 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530230": {
+		"name": "DG Night City Brawl Weekly",
+		"reason": "530230 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530233": {
+		"name": "Night City Brawl na FLOW - 16-12-2026",
+		"reason": "530233 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530243": {
+		"name": "Night City Brawl - Charm City Collectibles",
+		"reason": "530243 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530326": {
+		"name": "Night City - Brawl",
+		"reason": "530326 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530338": {
+		"name": "Deep Dive Night City Brawl",
+		"reason": "530338 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530339": {
+		"name": "wednesday brawl",
+		"reason": "530339 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530357": {
+		"name": "Weeb Box Games and Collectibles local",
+		"reason": "530357 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-16T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530371": {
+		"name": "Night City Brawl Kearney",
+		"reason": "530371 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530372": {
+		"name": "locals",
+		"reason": "530372 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530382": {
+		"name": "Cyberpunk Night City Brawl",
+		"reason": "530382 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530383": {
+		"name": "Cyberpunk TCG Night City Brawl Weekly 12/16/26",
+		"reason": "530383 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
+		"attempts": 1
+	},
+	"530394": {
+		"name": "Cyberpunk Weekly Play",
+		"reason": "530394 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-17T00:00:00.000Z",
+		"firstTried": "2026-12-17T01:17:36.494Z",
+		"lastTried": "2026-12-17T01:17:36.494Z",
 		"attempts": 1
 	}
 }
