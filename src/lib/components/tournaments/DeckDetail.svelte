@@ -9,6 +9,7 @@
 	import LegendArt from '#lib/components/tournaments/LegendArt.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import TournamentDeckView from '#lib/components/tournaments/TournamentDeckView.svelte';
+	import { encryptedAt } from '#lib/tournaments/encrypted.js';
 	import { formatDate, legendNames } from '#lib/tournaments/present.js';
 	import type { DeckView } from '#lib/decks/view.js';
 	import type { DeckDetail, PathRow } from '#lib/tournaments/deck-views.js';
@@ -30,6 +31,8 @@
 	} = $props();
 
 	const compact = $derived(layout === 'pane');
+	/** The Encrypted Legend this list took home, whose art stands in for the Legend's default. */
+	const won = $derived(encryptedAt(deck.eventId, deck.rank));
 
 	// The Legend being pointed at in the header: the big card preview shows it while the pointer is there.
 	let pointed = $state<string | null>(null);
@@ -99,7 +102,12 @@
 						onpointerenter={() => (pointed = slug)}
 						onpointerleave={() => (pointed = null)}
 					>
-						<LegendArt {slug} sizes="120px" class="w-full shadow-lg" />
+						<LegendArt
+							{slug}
+							printing={slug === won?.slug ? won.printing : undefined}
+							sizes="120px"
+							class="w-full shadow-lg"
+						/>
 					</span>
 				{/each}
 			</div>

@@ -61,8 +61,12 @@ const byKey = new Map(
 export const printingByKey = (key: string): { card: Card; printing: Printing } | undefined =>
 	byKey.get(key);
 
-/** The slug of the Legend a Standing took home as an Encrypted Legend, if it did. */
-export function encryptedLegendAt(eventId: number, rank: number): string | undefined {
+/** The Legend (its slug) and Printing (its key) a Standing took home as an Encrypted Legend, if it did. */
+export function encryptedAt(
+	eventId: number,
+	rank: number
+): { slug: string; printing: string } | undefined {
 	const award = ENCRYPTED_LEGENDS[eventId]?.find((one) => one.rank === rank);
-	return award && printingByKey(award.printing)?.card.slug;
+	const found = award && printingByKey(award.printing);
+	return found && { slug: found.card.slug, printing: found.printing.key };
 }

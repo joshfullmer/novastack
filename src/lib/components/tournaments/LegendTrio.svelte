@@ -20,9 +20,12 @@
 		legends,
 		artClass = '',
 		sizes = '40px',
+		printings = {},
 		class: className = ''
 	}: {
 		legends: readonly string[];
+		/** A Printing to show in place of a Legend's default, by Legend slug: the Encrypted one a list took home. */
+		printings?: Readonly<Record<string, string>>;
 		/** Applied to each small Legend — its width, and the ring that separates the overlapped ones. */
 		artClass?: string;
 		/** Of the small Legends, as `LegendArt` takes it. The large ones always load at their own size. */
@@ -75,11 +78,16 @@
 				border-0 bg-transparent p-0"
 		>
 			{#each legends as slug (slug)}
-				<LegendArt {slug} sizes="160px" class="w-40 min-w-0 shadow-2xl shadow-void" />
+				<LegendArt
+					{slug}
+					printing={printings[slug]}
+					sizes="160px"
+					class="w-40 min-w-0 shadow-2xl shadow-void"
+				/>
 			{/each}
 		</span>
 	{/if}
 	{#each legends as slug (slug)}
-		<LegendArt {slug} {sizes} class={artClass} />
+		<LegendArt {slug} printing={printings[slug]} {sizes} class={artClass} />
 	{/each}
 </span>

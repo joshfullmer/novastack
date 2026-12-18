@@ -7,17 +7,25 @@
 	let {
 		slug,
 		sizes = '120px',
+		printing: key,
 		class: className = ''
-	}: { slug: string; sizes?: string; class?: string } = $props();
+	}: {
+		slug: string;
+		sizes?: string;
+		/** A Printing of this Card by key, in place of its Default Printing: an Encrypted Legend's. */
+		printing?: string;
+		class?: string;
+	} = $props();
 
 	const card = $derived(cardOf(slug));
+	const printing = $derived(card?.printings.find((one) => one.key === key) ?? card?.printings[0]);
 </script>
 
-{#if card}
+{#if card && printing}
 	<div class="card-frame overflow-hidden rounded {className}">
 		<CardImage
-			printingId={card.printings[0].id}
-			thumbhash={card.printings[0].thumbhash}
+			printingId={printing.id}
+			thumbhash={printing.thumbhash}
 			color={card.color}
 			alt={card.name}
 			{sizes}
