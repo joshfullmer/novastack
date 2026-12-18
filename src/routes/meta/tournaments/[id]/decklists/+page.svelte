@@ -6,11 +6,12 @@
 	import { page } from '$app/state';
 	import { cn } from '#lib/cn.js';
 	import DeckPane from '#lib/components/tournaments/DeckPane.svelte';
+	import LegendLineup from '#lib/components/tournaments/LegendLineup.svelte';
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import { encryptedAt } from '#lib/tournaments/encrypted.js';
 	import { opensInPane } from '#lib/tournaments/pane.js';
-	import { cardName, legendNames, legendShort } from '#lib/tournaments/present.js';
+	import { legendNames } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
 	import Pager from '#lib/components/tournaments/Pager.svelte';
@@ -45,10 +46,6 @@
 
 {#snippet row(standing: (typeof standings)[number])}
 	{@const won = encryptedAt(event.id, standing.rank)}
-	<!-- The line below truncates, so the Legend that won an Encrypted card leads it. -->
-	{@const lineup = won
-		? [won.slug, ...(standing.deck?.legends ?? []).filter((slug) => slug !== won.slug)]
-		: (standing.deck?.legends ?? [])}
 	<span class="font-mono text-sm {standing.rank <= 3 ? 'text-neon' : 'text-muted'}">
 		{standing.rank}
 	</span>
@@ -71,12 +68,7 @@
 					{#if standing.deck.ram}<RamCode
 							ram={standing.deck.ram}
 							class="mr-1.5"
-						/>{/if}{#each lineup as slug, i (slug)}{#if i > 0}<span class="mx-1" aria-hidden="true"
-								>·</span
-							>{/if}{#if slug === won?.slug}<span
-								class="text-neon"
-								title="Took home the Encrypted {cardName(slug)}">◆ {legendShort(slug)}</span
-							>{:else}{legendShort(slug)}{/if}{/each}
+						/>{/if}<LegendLineup legends={standing.deck.legends} won={won?.slug} />
 				{:else}
 					no deck registered
 				{/if}

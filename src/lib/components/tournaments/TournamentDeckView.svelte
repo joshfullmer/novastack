@@ -34,6 +34,7 @@
 		view,
 		layout = 'page',
 		pointed = null,
+		encrypted,
 		rail
 	}: {
 		deck: DeckDetail;
@@ -43,6 +44,8 @@
 		layout?: 'page' | 'pane';
 		/** A Legend the header is being pointed at, by slug: shown large while it is. */
 		pointed?: string | null;
+		/** The Legend this list took home as an Encrypted Legend, and its Printing's key: shown in place of the default. */
+		encrypted?: { slug: string; printing: string };
 		/** Extra for the pane's narrow rail, below the preview (the path through the event). */
 		rail?: Snippet;
 	} = $props();
@@ -83,6 +86,12 @@
 	});
 	const shown = $derived(
 		legends.find((card) => card.slug === pointed) ?? focused ?? legends[0] ?? main[0]?.card ?? null
+	);
+
+	const shownPrinting = $derived(
+		shown && shown.slug === encrypted?.slug
+			? shown.printings.find((printing) => printing.key === encrypted.printing)?.id
+			: undefined
 	);
 
 	const name = $derived(`${deck.player} · ${deck.eventName}`.slice(0, 100));
@@ -128,7 +137,7 @@
 >
 	{#if layout === 'page'}
 		<div class="hidden lg:sticky lg:top-6 lg:block lg:self-start">
-			<DeckPreview card={shown} />
+			<DeckPreview card={shown} printingId={shownPrinting} />
 		</div>
 	{/if}
 
@@ -218,7 +227,9 @@
 			: ''}"
 	>
 		{#if layout === 'pane'}
-			<div class="hidden lg:block"><DeckPreview card={shown} sizes="256px" /></div>
+			<div class="hidden lg:block">
+				<DeckPreview card={shown} printingId={shownPrinting} sizes="256px" />
+			</div>
 		{/if}
 		{@render rail?.()}
 		<DeckPrice entries={priced} ownerCanChoosePrinting={false} />

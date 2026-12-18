@@ -7,10 +7,11 @@
 	// page wants to handle itself, as the deck list's pane does).
 	import { cn } from '#lib/cn.js';
 	import LegendArt from '#lib/components/tournaments/LegendArt.svelte';
+	import LegendLineup from '#lib/components/tournaments/LegendLineup.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import TournamentDeckView from '#lib/components/tournaments/TournamentDeckView.svelte';
 	import { encryptedAt } from '#lib/tournaments/encrypted.js';
-	import { formatDate, legendNames } from '#lib/tournaments/present.js';
+	import { formatDate } from '#lib/tournaments/present.js';
 	import type { DeckView } from '#lib/decks/view.js';
 	import type { DeckDetail, PathRow } from '#lib/tournaments/deck-views.js';
 
@@ -126,7 +127,7 @@
 							class="mr-1 text-base hover:underline"
 							title="The cards this deck's Legends allow"><RamCode ram={deck.ram} /></a
 						>
-					{/if}{legendNames(deck.legends)}
+					{/if}<LegendLineup legends={deck.legends} won={won?.slug} />
 				</p>
 				<p class="mt-1 font-mono text-xs text-muted">
 					Finished {deck.rank} of {deck.playerCount} · {deck.wins}-{deck.losses}-{deck.draws} ·
@@ -140,6 +141,6 @@
 	</div>
 
 	<section class="mt-5 {compact ? '2xl:min-h-0 2xl:flex-1' : ''}" aria-label="Decklist">
-		<TournamentDeckView {deck} {view} {layout} {pointed} rail={path} />
+		<TournamentDeckView {deck} {view} {layout} {pointed} encrypted={won} rail={path} />
 	</section>
 </div>
