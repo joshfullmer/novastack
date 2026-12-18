@@ -34,6 +34,89 @@ export function buildCardStats(rows: readonly CardStatRow[], decksInScope: numbe
 		.sort((a, b) => b.inclusion - a.inclusion || a.slug.localeCompare(b.slug));
 }
 
+/** Decks that ran a Card on one board at an event with a Day 2, and how many of them made it. */
+export type ConversionRow = { slug: string; decks: number; dayTwo: number };
+
+export type CardConversion = ConversionRow & {
+	/** `dayTwo / decks`. */
+	rate: number;
+};
+
+/**
+ * Fewest decks that count as evidence of a Card's conversion. Below it one lucky pilot is a headline: a
+ * Card in 4 decks with 2 through reads 50%, which is a coin toss, not a finding.
+ */
+export const MIN_CONVERSION_DECKS = 10;
+
+/** The Cards with enough decks, best-rated first; a tie goes to the bigger sample, then the name. */
+function rank<T extends { slug: string; decks: number }>(
+	rows: readonly T[],
+	rateOf: (row: T) => number | null
+) {
+	return rows
+		.filter((row) => row.decks >= MIN_CONVERSION_DECKS)
+		.flatMap((row) => {
+			const rate = rateOf(row);
+			return rate === null ? [] : [{ ...row, rate }];
+		})
+		.sort((a, b) => b.rate - a.rate || b.decks - a.decks || a.slug.localeCompare(b.slug));
+}
+
+/** The Cards with enough decks, best-converting first. */
+export const buildConversion = (rows: readonly ConversionRow[]): CardConversion[] =>
+	rank(rows, (row) => row.dayTwo / row.decks);
+
+/** The Swiss matches of the decks that ran a Card on one board: how they went, whoever they were against. */
+export type SwissRow = {
+	slug: string;
+	/** Decks that ran it and played a Swiss match. */
+	decks: number;
+	won: number;
+	lost: number;
+	/** Drawn matches, and matches that ended level on games. */
+	drawn: number;
+};
+
+export type CardSwiss = SwissRow & {
+	/** Match points as a share of matches played: a win 1, a draw ½, as the win rates elsewhere are. */
+	rate: number;
+};
+
+/** A record's share of its matches, or null for no matches. */
+export const swissRate = (row: Pick<SwissRow, 'won' | 'lost' | 'drawn'>): number | null => {
+	const played = row.won + row.lost + row.drawn;
+	return played ? (row.won + row.drawn / 2) / played : null;
+};
+
+/** The Cards with enough decks, the best Swiss record first. */
+export const buildSwiss = (rows: readonly SwissRow[]): CardSwiss[] => rank(rows, swissRate);
+
+/** A Card as a tile shows it, whichever measure it is: its rate, and what the rate is of. */
+export type Tile = {
+	slug: string;
+	rate: number;
+	/** The sample, short enough for a tile's corner. */
+	label: string;
+	/** The same, said in a sentence for a tooltip. */
+	note: string;
+};
+
+export const day2Tiles = (cards: readonly CardConversion[]): Tile[] =>
+	cards.map((card) => ({
+		slug: card.slug,
+		rate: card.rate,
+		label: `${card.dayTwo}/${card.decks}`,
+		note: `${card.dayTwo} of ${card.decks} decks that ran it made Day 2`
+	}));
+
+export const swissTiles = (cards: readonly CardSwiss[]): Tile[] =>
+	cards.map((card) => ({
+		slug: card.slug,
+		rate: card.rate,
+		label: `${card.won}-${card.lost}-${card.drawn}`,
+		note: `${card.decks} decks that ran it went ${card.won}-${card.lost}-${card.drawn} in Swiss`
+	}));
+
 /** One deck that ran the Card: where it finished and what it was, nothing to list it by. */
 export type UsageRow = {
 	rank: number;

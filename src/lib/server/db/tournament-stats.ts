@@ -25,6 +25,8 @@ import { alias, type SQLiteColumn } from 'drizzle-orm/sqlite-core';
 import {
 	buildCardStats,
 	buildCardUsage,
+	type ConversionRow,
+	type SwissRow,
 	type CardStat,
 	type CardUsage
 } from '#lib/tournaments/cards.js';
@@ -582,6 +584,128 @@ export async function getCardStats(
 					.groupBy(tournamentDeckCards.cardSlug)
 	]);
 	return { decks, cards: buildCardStats(rows, decks) };
+}
+
+/**
+ * How well decks that ran each Card on one board (`side` for a sideboard tech, `main` for a main-deck one)
+ * converted to Day 2, within the decks in scope. Only events that had a Day 2 are in it (`day_two_players`
+ * is null for the rest, and a one-day event is neither a miss nor a hit). `baseline` is every deck in the
+ * same set, whatever it ran: what a Card's rate is read against. Every Card is returned, however few decks;
+ * `buildConversion` decides which have enough to say anything.
+ */
+export async function getCardConversion(
+	db: Db,
+	period: Period,
+	scope: DeckScope,
+	board: 'main' | 'side'
+): Promise<{ baseline: { decks: number; dayTwo: number }; cards: ConversionRow[] }> {
+	const made = total(one(sql`${standings.rank} <= ${tournaments.dayTwoPlayers}`));
+	const where = and(isNotNull(tournaments.dayTwoPlayers), inPeriod(period), scopeCondition(scope));
+	const decks = db
+		.select({ decks: count(), dayTwo: made })
+		.from(tournamentDecks)
+		.innerJoin(standings, eq(standings.deckGuid, tournamentDecks.guid))
+		.innerJoin(tournaments, eq(tournaments.id, tournamentDecks.tournamentId));
+	const [baseline, rows] = await Promise.all([
+		decks.where(where),
+		db
+			.select({ slug: tournamentDeckCards.cardSlug, decks: count(), dayTwo: made })
+			.from(tournamentDeckCards)
+			.innerJoin(tournamentDecks, eq(tournamentDecks.guid, tournamentDeckCards.deckGuid))
+			.innerJoin(standings, eq(standings.deckGuid, tournamentDecks.guid))
+			.innerJoin(tournaments, eq(tournaments.id, tournamentDecks.tournamentId))
+			.where(and(eq(tournamentDeckCards.board, board), where))
+			.groupBy(tournamentDeckCards.cardSlug)
+	]);
+	return { baseline: baseline[0] ?? { decks: 0, dayTwo: 0 }, cards: rows };
+}
+
+/**
+ * How the decks that ran each Card on one board did over every Swiss round, Day 1 and Day 2 alike: the other
+ * way to ask `getCardConversion`'s question, and one that needs no Day 2 to have happened. A match counts once
+ * for each of its two decks, so a Card in both decks of a match is counted for both sides. Byes and forfeits
+ * are no match; a drawn match, or one that ended level on games, is a draw. `baseline` is every deck in scope.
+ * Every Card is returned however few decks; `buildSwiss` decides which can be quoted.
+ *
+ * Each side of a match is its own plain join, summed here, rather than one union of the two: SQLite re-reads
+ * a union once per row of the join it feeds when a Legend line narrows it, which took the query past a minute.
+ */
+export async function getCardSwiss(
+	db: Db,
+	period: Period,
+	scope: DeckScope,
+	board: 'main' | 'side'
+): Promise<{ baseline: Omit<SwissRow, 'slug'>; cards: SwissRow[] }> {
+	const m = tournamentMatches;
+	const level = sql`(${m.kind} = 'draw' or ${m.gamesA} = ${m.gamesB})`;
+	/** What one side of every Swiss match did, per Card on `board`, or all together without one. */
+	const tally = (own: 'a' | 'b', cards: boolean) => {
+		const standing = alias(standings, own);
+		const [mine, theirs] = own === 'a' ? [m.gamesA, m.gamesB] : [m.gamesB, m.gamesA];
+		const query = db
+			.select({
+				slug: cards ? tournamentDeckCards.cardSlug : sql<string>`''`,
+				won: total(sql`case when ${level} then 0 when ${mine} > ${theirs} then 1 else 0 end`),
+				lost: total(sql`case when ${level} then 0 when ${mine} < ${theirs} then 1 else 0 end`),
+				drawn: total(sql`case when ${level} then 1 else 0 end`)
+			})
+			.from(m)
+			.innerJoin(tournaments, eq(tournaments.id, m.tournamentId))
+			.leftJoin(
+				tournamentRounds,
+				and(eq(tournamentRounds.tournamentId, m.tournamentId), eq(tournamentRounds.number, m.round))
+			)
+			.innerJoin(
+				standing,
+				and(
+					eq(standing.tournamentId, m.tournamentId),
+					eq(standing.playerId, own === 'a' ? m.playerA : m.playerB)
+				)
+			)
+			.innerJoin(tournamentDecks, eq(tournamentDecks.guid, standing.deckGuid))
+			.$dynamic();
+		const where = and(
+			inPeriod(period),
+			inArray(m.kind, ['played', 'draw']),
+			isNotNull(m.playerB),
+			inPhase('swiss', standing, standing),
+			scopeCondition(scope)
+		);
+		return cards
+			? query
+					.innerJoin(tournamentDeckCards, eq(tournamentDeckCards.deckGuid, tournamentDecks.guid))
+					.where(and(where, eq(tournamentDeckCards.board, board)))
+					.groupBy(tournamentDeckCards.cardSlug)
+			: query.where(where);
+	};
+	const [decks, ran, aAll, bAll, aCards, bCards] = await Promise.all([
+		countDecks(db, period, scope),
+		db
+			.select({ slug: tournamentDeckCards.cardSlug, decks: count() })
+			.from(tournamentDeckCards)
+			.innerJoin(tournamentDecks, eq(tournamentDecks.guid, tournamentDeckCards.deckGuid))
+			.innerJoin(tournaments, eq(tournaments.id, tournamentDecks.tournamentId))
+			.where(and(eq(tournamentDeckCards.board, board), inPeriod(period), scopeCondition(scope)))
+			.groupBy(tournamentDeckCards.cardSlug),
+		tally('a', false),
+		tally('b', false),
+		tally('a', true),
+		tally('b', true)
+	]);
+
+	const sum = (rows: readonly { won: number; lost: number; drawn: number }[]) => ({
+		won: rows.reduce((n, row) => n + row.won, 0),
+		lost: rows.reduce((n, row) => n + row.lost, 0),
+		drawn: rows.reduce((n, row) => n + row.drawn, 0)
+	});
+	const sides = [...aCards, ...bCards];
+	return {
+		baseline: { decks, ...sum([...aAll, ...bAll]) },
+		cards: ran.map((row) => ({
+			...row,
+			...sum(sides.filter((side) => side.slug === row.slug))
+		}))
+	};
 }
 
 /** One Card's usage: every deck that ran it, with its finish, and how it compares with the field. */

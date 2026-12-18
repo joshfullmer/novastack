@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { ALL_TIME, type Period, ANY_EVENTS } from '#lib/tournaments/period.js';
-import { getCardStats, getCardUsage } from './tournament-stats.js';
+import { getCardConversion, getCardStats, getCardSwiss, getCardUsage } from './tournament-stats.js';
 import { world as buildWorld } from './test-world.js';
 
 const world = () => buildWorld().db;
@@ -157,5 +157,91 @@ describe('getCardUsage', () => {
 		const usage = await getCardUsage(world(), nov16, 'm1');
 		expect(usage.decks).toBe(2); // D5, D6
 		expect(usage.totalDecks).toBe(2);
+	});
+});
+
+describe('getCardConversion', () => {
+	// Event 1 had a Day 2 of the top two (D1, D2); event 2 was one day, so its decks are not in it.
+	const day2 = () => {
+		const { db, sqlite } = buildWorld();
+		sqlite.exec('UPDATE tournaments SET day_two_players = 2 WHERE id = 1');
+		return db;
+	};
+	const none = { line: null, ram: null };
+
+	it('counts, per card on a board, the decks that ran it and how many made Day 2', async () => {
+		const { baseline, cards } = await getCardConversion(day2(), ALL_TIME, none, 'main');
+		expect(baseline).toEqual({ decks: 4, dayTwo: 2 });
+		const by = new Map(cards.map((c) => [c.slug, c]));
+		expect(by.get('m1')).toEqual({ slug: 'm1', decks: 3, dayTwo: 2 }); // D1, D2, D3
+		expect(by.get('m3')).toEqual({ slug: 'm3', decks: 1, dayTwo: 0 }); // D4; D5 had no Day 2
+	});
+
+	it('reads one board at a time: a card in a sideboard is not a main-deck card', async () => {
+		const { cards } = await getCardConversion(day2(), ALL_TIME, none, 'side');
+		expect(cards).toEqual(
+			expect.arrayContaining([
+				{ slug: 's1', decks: 1, dayTwo: 1 },
+				{ slug: 'm2', decks: 1, dayTwo: 0 } // D3's sideboard copy
+			])
+		);
+		expect(cards.find((c) => c.slug === 'm1')).toBeUndefined(); // D6's, but event 2 had no Day 2
+	});
+
+	it('narrows to a Legend line, baseline included', async () => {
+		const line = 'a+b+c';
+		const { baseline, cards } = await getCardConversion(
+			day2(),
+			ALL_TIME,
+			{ line, ram: null },
+			'main'
+		);
+		expect(baseline).toEqual({ decks: 2, dayTwo: 2 });
+		expect(cards.find((c) => c.slug === 'm1')).toEqual({ slug: 'm1', decks: 2, dayTwo: 2 });
+	});
+
+	it('is empty when no event had a Day 2', async () => {
+		const { baseline, cards } = await getCardConversion(world(), ALL_TIME, none, 'main');
+		expect(baseline).toEqual({ decks: 0, dayTwo: 0 });
+		expect(cards).toEqual([]);
+	});
+});
+
+describe('getCardSwiss', () => {
+	const none = { line: null, ram: null };
+
+	it('counts each match once for each deck in it, byes and deckless opponents aside', async () => {
+		const { baseline } = await getCardSwiss(world(), ALL_TIME, none, 'main');
+		// D1 3-0, D2 1-2, D3 2-1, D4 0-3, D5 1-0 (its bye is no match), D6 1-1 (P7 had no deck, D6 still did)
+		expect(baseline).toEqual({ decks: 6, won: 8, lost: 7, drawn: 0 });
+	});
+
+	it('reads the decks that ran a card on the board asked for', async () => {
+		const main = await getCardSwiss(world(), ALL_TIME, none, 'main');
+		// m1 in the main deck of D1, D2, D3 and D5: 3-0, 1-2, 2-1, 1-0
+		expect(main.cards.find((c) => c.slug === 'm1')).toEqual({
+			slug: 'm1',
+			decks: 4,
+			won: 7,
+			lost: 3,
+			drawn: 0
+		});
+		const side = await getCardSwiss(world(), ALL_TIME, none, 'side');
+		expect(side.cards.find((c) => c.slug === 's1')).toMatchObject({ decks: 1, won: 3, lost: 0 });
+	});
+
+	it('narrows to a Legend line, and to an event', async () => {
+		const x = await getCardSwiss(world(), ALL_TIME, { line: 'a+b+c', ram: null }, 'main');
+		expect(x.baseline).toMatchObject({ decks: 3, won: 5, lost: 3 }); // D1, D2, D6
+		const one = await getCardSwiss(world(), { ...ALL_TIME, eventId: 2 }, none, 'main');
+		expect(one.baseline).toMatchObject({ decks: 2, won: 2, lost: 1 }); // D5 1-0, D6 1-1
+	});
+
+	it('leaves out a drawn match from wins and losses, and counts it as a draw', async () => {
+		const { db, sqlite } = buildWorld();
+		sqlite.exec(`UPDATE tournament_matches SET kind = 'draw', games_a = 1, games_b = 1
+			WHERE tournament_id = 1 AND round = 1 AND player_a = 1`);
+		const { baseline } = await getCardSwiss(db, ALL_TIME, none, 'main');
+		expect(baseline).toEqual({ decks: 6, won: 7, lost: 6, drawn: 2 }); // D1 lost a win and D3 a loss to the draw
 	});
 });

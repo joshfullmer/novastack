@@ -3,12 +3,11 @@
 	// the Cards people ran, as art: the share of decks that ran each, bottom right, and the copies in a
 	// deck that does, bottom left. Each tile opens that Card's usage.
 	import { page } from '$app/state';
+	import CardScope from '#lib/components/tournaments/CardScope.svelte';
 	import LegendArt from '#lib/components/tournaments/LegendArt.svelte';
-	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import Pills from '#lib/components/tournaments/Pills.svelte';
-	import RamCode from '#lib/components/tournaments/RamCode.svelte';
 	import { periodParams } from '#lib/tournaments/period.js';
-	import { cardName, legendNames } from '#lib/tournaments/present.js';
+	import { cardName } from '#lib/tournaments/present.js';
 	import { href, withParams } from '#lib/tournaments/url.js';
 
 	let { data } = $props();
@@ -35,7 +34,6 @@
 			ram,
 			sort: sort === 'count' ? sort : null
 		});
-	const all = $derived(data.line === null && data.ram === null);
 
 	const OPTIONS = [
 		['percentage', 'Percentage'],
@@ -49,65 +47,7 @@
 	<aside class="lg:sticky lg:top-20 lg:self-start">
 		<h1 class="sr-only">Card breakdown</h1>
 
-		<a
-			rel="nofollow"
-			href={mine(null)}
-			aria-current={all ? 'true' : undefined}
-			class="block rounded-lg border px-3 py-1.5 text-sm {all
-				? 'border-neon bg-neon/10 text-bright'
-				: 'border-edge text-muted hover:text-body'}"
-		>
-			All decks
-		</a>
-
-		<h2 class="mt-4 mb-1.5 font-mono text-[11px] tracking-wide text-muted uppercase">RAM</h2>
-		<div class="flex flex-wrap gap-1.5">
-			{#each data.rams as choice (choice.ram)}
-				<a
-					rel="nofollow"
-					href={mine(null, choice.ram)}
-					aria-current={data.ram === choice.ram ? 'true' : undefined}
-					title="{choice.decks} decks"
-					class="flex items-baseline gap-1.5 rounded-lg border px-2.5 py-1 {data.ram === choice.ram
-						? 'border-neon bg-neon/10'
-						: 'border-edge hover:bg-surface'}"
-				>
-					<RamCode ram={choice.ram} class="text-sm" />
-					<span class="font-mono text-[10px] text-muted">{choice.decks}</span>
-				</a>
-			{/each}
-		</div>
-
-		<h2 class="mt-4 mb-1.5 font-mono text-[11px] tracking-wide text-muted uppercase">Legends</h2>
-		<ul class="space-y-1">
-			{#each data.lines as line (line.key)}
-				<li>
-					<a
-						rel="nofollow"
-						href={mine(line.key)}
-						aria-current={data.line === line.key ? 'true' : undefined}
-						title={legendNames(line.legends)}
-						class="flex items-center gap-2 rounded-lg border px-2.5 py-1.5 {data.line === line.key
-							? 'border-neon bg-neon/10'
-							: 'border-edge hover:bg-surface'}"
-					>
-						<LegendTrio
-							legends={line.legends}
-							artClass="w-5 ring-1 ring-void"
-							class="shrink-0 -space-x-2"
-						/>
-						<span
-							class="min-w-0 flex-1 truncate text-xs {data.line === line.key
-								? 'text-bright'
-								: 'text-body'}"
-						>
-							{legendNames(line.legends)}
-						</span>
-						<span class="font-mono text-[10px] text-muted">{line.decks}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+		<CardScope lines={data.lines} rams={data.rams} line={data.line} ram={data.ram} href={mine} />
 	</aside>
 
 	<section>

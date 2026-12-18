@@ -17,6 +17,8 @@
 		// What was played, and who beat whom: both need decks, and the matrix a field big enough to fill it.
 		...(event.deckCount > 0 ? [{ href: `${base}/meta`, label: 'Meta' }] : []),
 		{ href: `${base}/decklists`, label: 'Decklists' },
+		// Which Cards the decks that did well ran: needs decks, and says Day 2 or Swiss as the event had them.
+		...(event.deckCount > 0 ? [{ href: `${base}/cards`, label: 'Cards' }] : []),
 		...(event.deckCount > 0 && hasEventMatrix(event.playerCount)
 			? [{ href: `${base}/matchups`, label: 'Matchups' }]
 			: []),
