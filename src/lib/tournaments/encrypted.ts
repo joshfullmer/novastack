@@ -60,3 +60,9 @@ const byKey = new Map(
 /** The Card and Printing a key names, or undefined for a key the dataset doesn't have. */
 export const printingByKey = (key: string): { card: Card; printing: Printing } | undefined =>
 	byKey.get(key);
+
+/** The slug of the Legend a Standing took home as an Encrypted Legend, if it did. */
+export function encryptedLegendAt(eventId: number, rank: number): string | undefined {
+	const award = ENCRYPTED_LEGENDS[eventId]?.find((one) => one.rank === rank);
+	return award && printingByKey(award.printing)?.card.slug;
+}

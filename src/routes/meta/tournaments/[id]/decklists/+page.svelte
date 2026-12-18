@@ -8,8 +8,9 @@
 	import DeckPane from '#lib/components/tournaments/DeckPane.svelte';
 	import LegendTrio from '#lib/components/tournaments/LegendTrio.svelte';
 	import RamCode from '#lib/components/tournaments/RamCode.svelte';
+	import { encryptedLegendAt } from '#lib/tournaments/encrypted.js';
 	import { opensInPane } from '#lib/tournaments/pane.js';
-	import { legendNames } from '#lib/tournaments/present.js';
+	import { cardName, legendNames, legendShort } from '#lib/tournaments/present.js';
 	import { withParams } from '#lib/tournaments/url.js';
 
 	import Pager from '#lib/components/tournaments/Pager.svelte';
@@ -64,7 +65,13 @@
 					{#if standing.deck.ram}<RamCode
 							ram={standing.deck.ram}
 							class="mr-1.5"
-						/>{/if}{legendNames(standing.deck.legends)}
+						/>{/if}{@const encrypted = encryptedLegendAt(
+						event.id,
+						standing.rank
+					)}{#each standing.deck.legends as slug, i (slug)}{#if i > 0}{' · '}{/if}{#if slug === encrypted}<span
+								class="text-neon"
+								title="Took home the Encrypted {cardName(slug)}">◆ {legendShort(slug)}</span
+							>{:else}{legendShort(slug)}{/if}{/each}
 				{:else}
 					no deck registered
 				{/if}

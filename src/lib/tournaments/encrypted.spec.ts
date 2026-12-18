@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ENCRYPTED_LEGENDS, hasEncryptedLegends, printingByKey } from './encrypted.ts';
+import {
+	ENCRYPTED_LEGENDS,
+	encryptedLegendAt,
+	hasEncryptedLegends,
+	printingByKey
+} from './encrypted.ts';
 
 describe('ENCRYPTED_LEGENDS', () => {
 	for (const [event, awards] of Object.entries(ENCRYPTED_LEGENDS)) {
@@ -35,5 +40,11 @@ describe('ENCRYPTED_LEGENDS', () => {
 		expect([...numbers].sort()).toEqual(
 			Array.from({ length: 26 }, (_, i) => String(29 + i).padStart(3, '0'))
 		);
+	});
+
+	it('names the Legend a Standing took home, and nothing for one that took none', () => {
+		expect(encryptedLegendAt(465376, 1)).toBe('alt-cunningham-soulkiller-architect');
+		expect(encryptedLegendAt(465376, 10)).toBeUndefined();
+		expect(encryptedLegendAt(1, 1)).toBeUndefined();
 	});
 });
