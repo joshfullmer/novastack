@@ -256,6 +256,27 @@ export async function getEventPodium(db: Db, event: EventSummary) {
 	return { standings: finishers, matches, decks, total: event.playerCount };
 }
 
+/** The standings at exactly these ranks, best first: whoever the event's hand-kept results (`encrypted.ts`) name. */
+export async function getStandingsAtRanks(db: Db, id: number, ranks: readonly number[]) {
+	const rows = await db
+		.select({
+			standing: standings,
+			player: { id: players.id, displayName: players.displayName },
+			deck: {
+				guid: tournamentDecks.guid,
+				name: tournamentDecks.name,
+				legendLine: tournamentDecks.legendLine,
+				ram: tournamentDecks.ram
+			}
+		})
+		.from(standings)
+		.innerJoin(players, eq(players.id, standings.playerId))
+		.leftJoin(tournamentDecks, eq(tournamentDecks.guid, standings.deckGuid))
+		.where(and(eq(standings.tournamentId, id), inArray(standings.rank, [...ranks])))
+		.orderBy(standings.rank, standings.playerId);
+	return rows.map((row) => standingView({ ...row, deck: row.deck?.guid ? row.deck : null }));
+}
+
 /**
  * One page of Tournaments, newest first, with what a list row or card needs.
  *

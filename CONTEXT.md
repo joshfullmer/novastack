@@ -391,6 +391,14 @@ how a Card is named never freezes a stale reading. A player with no registered l
 no Tournament Deck.
 _Avoid_: decklist (ambiguous with a pasted Deck), event deck, pro deck
 
+**Encrypted Legend**:
+A serialized (`00/99`) Printing of a Legend, in Edgerunner Open Season 1 (`EOR01`, collector numbers 029 to 054; 028
+is a separate `000/200` promo). Awarded at an Edgerunner Open Regional's main event to the best-placed player who
+registered that Legend and had not taken one already, so a champion's other two Legends pass down the Standings. Who
+got which is hand-kept (`tournaments/encrypted.ts`): the priority players ranked their Legends in is not in what we
+ingest.
+_Avoid_: serialized Legend, prize Legend
+
 ### Teams
 
 A **Team** lets a handful of players, or a creator and their audience, keep lists in one place without

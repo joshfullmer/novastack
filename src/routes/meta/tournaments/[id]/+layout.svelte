@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import Meta from '#lib/components/Meta.svelte';
 	import { metaNoindex } from '#lib/meta/launch.js';
+	import { hasEncryptedLegends } from '#lib/tournaments/encrypted.js';
 	import { hasEventMatrix } from '#lib/tournaments/meta.js';
 	import { formatDate } from '#lib/tournaments/present.js';
 
@@ -19,7 +20,9 @@
 		...(event.deckCount > 0 && hasEventMatrix(event.playerCount)
 			? [{ href: `${base}/matchups`, label: 'Matchups' }]
 			: []),
-		{ href: `${base}/rounds`, label: 'Rounds' }
+		{ href: `${base}/rounds`, label: 'Rounds' },
+		// Only where WeirdCo has said who took them home (`encrypted.ts`).
+		...(hasEncryptedLegends(event.id) ? [{ href: `${base}/encrypted`, label: 'Encrypted' }] : [])
 	]);
 
 	/** The overview is its own address only; any other view owns the pages beneath it (a matchup's matches are Matchups). */
