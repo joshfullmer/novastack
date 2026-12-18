@@ -18555,6 +18555,7 @@
 		"530853": {"name":"Cyberpunk TCG Weekly Play","date":"2026-12-17","players":3,"organizer":"Gamepark"},
 		"530891": {"name":"MH Weekly Brawl","date":"2026-12-17","players":10,"organizer":"Magic History"},
 		"530899": {"name":"Cosmic Shop Lodi","date":"2026-12-17","players":3,"organizer":"Cosmic Shop Lodi"},
+		"530929": {"name":"Night City Brawl 12/17/2026","date":"2026-12-18","players":8,"organizer":"Tap N Roll"},
 		"530945": {"name":"Evolution Gaming Cyberpunk Weekly Locals","date":"2026-12-18","players":2,"organizer":"Evolution Gaming"},
 		"530960": {"name":"Bazaar Trader Cyberpunk TCG Night City Brawl","date":"2026-12-17","players":4,"organizer":"Bazaar Trader"},
 		"531000": {"name":"Cyberpunk 3R 17-12-26","date":"2026-12-18","players":7,"organizer":"Imaginaire Trois-Rivières"},
@@ -18562,6 +18563,12 @@
 		"531030": {"name":"Thursday Night Brawl","date":"2026-12-18","players":4,"organizer":"Bad Wolf Nerd Lair LLC"},
 		"531053": {"name":"Cyberpunk Weekly Play 12/17","date":"2026-12-18","players":9,"organizer":"Game Theory Wake Forest"},
 		"531105": {"name":"Cyberpunk Thursdays","date":"2026-12-18","players":6,"organizer":"Cardatello Inc."},
-		"531218": {"name":"Hobbylords Weekly Play","date":"2026-12-18","players":3,"organizer":"Hobby Lords Invercargill"}
+		"531203": {"name":"Brawl","date":"2026-12-18","players":3,"organizer":"Card Merchant Nelson"},
+		"531214": {"name":"GGM CyberPunk TCG Weekly - Dec 18","date":"2026-12-18","players":5,"organizer":"Good Games - Modbury"},
+		"531216": {"name":"Guf Cyberpunk Weekly Brawl","date":"2026-12-18","players":8,"organizer":"Guf Geelong"},
+		"531217": {"name":"Weekly Cyberpunk Brawl at Turn Order Games","date":"2026-12-18","players":6,"organizer":"Turn Order Games"},
+		"531218": {"name":"Hobbylords Weekly Play","date":"2026-12-18","players":3,"organizer":"Hobby Lords Invercargill"},
+		"531222": {"name":"Cyberpunk Weekly play at GG Robina","date":"2026-12-18","players":4,"organizer":"Good Games Robina Town Centre"},
+		"531268": {"name":"夜城周賽","date":"2026-12-18","players":5,"organizer":"CardMaster"}
 	}
 }
