@@ -20124,6 +20124,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-18T19:17:27.345Z"
 	},
+	"530088": {
+		"name": "Cyberpunk Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:56.460Z"
+	},
 	"530123": {
 		"name": "All Star Sports Cards Weekly Brawl",
 		"format": "Canceled",
@@ -20138,6 +20143,36 @@
 		"name": "Night City - Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-18T19:17:30.852Z"
+	},
+	"530383": {
+		"name": "Cyberpunk TCG Night City Brawl Weekly 12/16/26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:57.966Z"
+	},
+	"530732": {
+		"name": "Cyberpunk 17/12/2026",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:59.464Z"
+	},
+	"530750": {
+		"name": "CYBERPUNK du Jeudi soir",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:59.955Z"
+	},
+	"530776": {
+		"name": "Cyberpunk Night City Brawl @ Kingdom Gaming",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:18:00.464Z"
+	},
+	"530794": {
+		"name": "Tokyo Toybox's Weekly Cyberpunk Tournament",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:42.938Z"
+	},
+	"530877": {
+		"name": "Cyberpunk TCG",
+		"format": "Canceled",
+		"skippedAt": "2026-12-19T13:17:49.950Z"
 	},
 	"531111": {
 		"name": "CYBERPUNK CONSTRUCTED BRAWL clone",
