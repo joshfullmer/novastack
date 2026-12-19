@@ -9006,8 +9006,8 @@
 		"reason": "524651 has no decklists (none of the first 7 of its 11 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-16T11:00:00Z",
 		"firstTried": "2026-12-11T19:17:09.461Z",
-		"lastTried": "2026-12-18T13:19:34.375Z",
-		"attempts": 9
+		"lastTried": "2026-12-19T07:32:23.436Z",
+		"attempts": 10
 	},
 	"524662": {
 		"name": "NC Brawl 11.12.26 @Centrum MTG",
@@ -10766,8 +10766,8 @@
 		"reason": "530108 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-16T18:30:00Z",
 		"firstTried": "2026-12-16T19:26:04.705Z",
-		"lastTried": "2026-12-18T13:18:19.698Z",
-		"attempts": 5
+		"lastTried": "2026-12-19T07:32:17.452Z",
+		"attempts": 6
 	},
 	"530109": {
 		"name": "Tournoi ajout",
@@ -10974,8 +10974,8 @@
 		"reason": "530635 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-17T17:00:00Z",
 		"firstTried": "2026-12-17T19:17:08.362Z",
-		"lastTried": "2026-12-18T19:18:40.782Z",
-		"attempts": 4
+		"lastTried": "2026-12-19T07:32:34.016Z",
+		"attempts": 5
 	},
 	"530649": {
 		"name": "localino cyberpunk",
@@ -11126,8 +11126,8 @@
 		"reason": "530945 has no decklists (none of its 2 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-18T00:00:00Z",
 		"firstTried": "2026-12-18T01:17:04.891Z",
-		"lastTried": "2026-12-18T13:21:51.212Z",
-		"attempts": 3
+		"lastTried": "2026-12-19T07:32:27.943Z",
+		"attempts": 4
 	},
 	"530960": {
 		"name": "Bazaar Trader Cyberpunk TCG Night City Brawl",
@@ -11535,6 +11535,30 @@
 		"startedAt": "2026-12-19T00:00:00.000Z",
 		"firstTried": "2026-12-19T01:20:47.774Z",
 		"lastTried": "2026-12-19T01:20:47.774Z",
+		"attempts": 1
+	},
+	"531817": {
+		"name": "Saturday Play 19/12/26",
+		"reason": "531817 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-19T00:00:00.000Z",
+		"firstTried": "2026-12-19T07:17:03.419Z",
+		"lastTried": "2026-12-19T07:17:03.419Z",
+		"attempts": 1
+	},
+	"531847": {
+		"name": "NIGHT CITY BRAWL @ARMORY TCG",
+		"reason": "531847 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-19T00:00:00.000Z",
+		"firstTried": "2026-12-19T07:17:03.419Z",
+		"lastTried": "2026-12-19T07:17:03.419Z",
+		"attempts": 1
+	},
+	"531848": {
+		"name": "Fun學桌遊教室周賽",
+		"reason": "531848 is \"In Progress\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-19T00:00:00.000Z",
+		"firstTried": "2026-12-19T07:17:03.419Z",
+		"lastTried": "2026-12-19T07:17:03.419Z",
 		"attempts": 1
 	}
 }

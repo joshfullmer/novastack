@@ -18597,7 +18597,16 @@
 		"531632": {"name":"Weekly Brawl","date":"2026-12-18","players":10,"organizer":"Shuffle Board Game Cafe"},
 		"531636": {"name":"brawl 2","date":"2026-12-18","players":4,"organizer":"The Magic Spot"},
 		"531648": {"name":"perros","date":"2026-12-18","players":6,"organizer":"Topdeck Store"},
+		"531653": {"name":"12-18-2026","date":"2026-12-18","players":11,"organizer":"Hobby Corner Carolina"},
+		"531655": {"name":"Card Cosmos Denver Night City Brawl","date":"2026-12-19","players":4,"organizer":"Card Cosmos LLC Denver"},
 		"531707": {"name":"Cyberpunk Casual Play","date":"2026-12-18","players":2,"organizer":"Game Night Games"},
-		"531738": {"name":"Friday Night Brawl","date":"2026-12-18","players":2,"organizer":"Mighty Lancer Games LTD"}
+		"531731": {"name":"Weekly Tournament","date":"2026-12-19","players":3,"organizer":"Exiled Games"},
+		"531738": {"name":"Friday Night Brawl","date":"2026-12-18","players":2,"organizer":"Mighty Lancer Games LTD"},
+		"531751": {"name":"Night City Brawl Syndicate","date":"2026-12-19","players":2,"organizer":"The Syndicate by Magic Buff"},
+		"531764": {"name":"Night City Brawl","date":"2026-12-19","players":6,"organizer":"Hidden Hearth Games"},
+		"531765": {"name":"Cyberpunk Tcg Friday Night 6:30pm","date":"2026-12-19","players":4,"organizer":"The Upper Hand TCG"},
+		"531766": {"name":"Spellbound Weekily Brawl","date":"2026-12-19","players":4,"organizer":"Spellbound Games New Zealand"},
+		"531790": {"name":"The Card House Cyberpunk Friday Night Locals","date":"2026-12-19","players":6,"organizer":"The Card House Ventura"},
+		"531833": {"name":"HobbiShack Night City Brawl","date":"2026-11-15","players":5,"organizer":"HobbiShack"}
 	}
 }
