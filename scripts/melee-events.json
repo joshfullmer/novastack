@@ -18614,8 +18614,16 @@
 		"531901": {"name":"Cyberpunk TCG Night City Brawl","date":"2026-12-19","players":2,"organizer":"Draagoons Hobby Shop"},
 		"531920": {"name":"Samedi 19 Décembre - Night City Brawl","date":"2026-12-19","players":7,"organizer":"LudotrotterLille"},
 		"531921": {"name":"Tournoi Boutique Quimper","date":"2026-12-19","players":9,"organizer":"Ludotrotter Quimper"},
+		"531925": {"name":"LIGA CHROME CRASH J7","date":"2026-12-19","players":12,"organizer":"Arte 9"},
 		"531928": {"name":"Saturday Afternoon Melee Cyberpunk","date":"2026-12-19","players":5,"organizer":"Hground Hobbies and Toys Shop"},
 		"531929": {"name":"Torneo semanal cyberpunk","date":"2026-12-19","players":3,"organizer":"Wild Mana"},
-		"531935": {"name":"Sábado 19","date":"2026-12-19","players":7,"organizer":"INGENIO BCN GAMES"}
+		"531935": {"name":"Sábado 19","date":"2026-12-19","players":7,"organizer":"INGENIO BCN GAMES"},
+		"531940": {"name":"Night City Brawl","date":"2026-12-19","players":4,"organizer":"Ludokai"},
+		"531961": {"name":"SEMANAL CYBERPUNK","date":"2026-12-19","players":5,"organizer":"SANTA ANA FRIKI"},
+		"531963": {"name":"Atomik Night City Brawl","date":"2026-12-19","players":5,"organizer":"AtomikTCG"},
+		"532011": {"name":"Cyberpunk TCG - Tournoi Construit - Welcome to Night City - Samedi 19 Décembre 2026 à 18h30","date":"2026-12-19","players":7,"organizer":"Miyata Kard Market"},
+		"532021": {"name":"Night City Brawl The King of Games","date":"2026-12-19","players":4,"organizer":"The King of Games di Morandini Luca & C. SNC"},
+		"532024": {"name":"Dueling Area","date":"2026-12-19","players":6,"organizer":"Dueling Area"},
+		"532079": {"name":"ZukaCards Cyberpunk Night City Brawl XMAS PARTY 2","date":"2026-12-19","players":3,"organizer":"ZukaCards"}
 	}
 }
