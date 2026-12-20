@@ -19749,6 +19749,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-13T08:04:21.670Z"
 	},
+	"523327": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:57.142Z"
+	},
 	"523744": {
 		"name": "Baydragon Cyberpunk Brawl",
 		"format": "Canceled",
@@ -20149,6 +20154,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-19T13:17:57.966Z"
 	},
+	"530396": {
+		"name": "Weekly Locals at Limitless",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:52.133Z"
+	},
 	"530732": {
 		"name": "Cyberpunk 17/12/2026",
 		"format": "Canceled",
@@ -20169,15 +20179,75 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-19T13:17:42.938Z"
 	},
+	"530815": {
+		"name": "Weekly Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:53.136Z"
+	},
 	"530877": {
 		"name": "Cyberpunk TCG",
 		"format": "Canceled",
 		"skippedAt": "2026-12-19T13:17:49.950Z"
 	},
+	"530999": {
+		"name": "Neon Dreams Weekly Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:55.135Z"
+	},
+	"531050": {
+		"name": "Night City Brawl - 12/17/26",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:55.635Z"
+	},
+	"531054": {
+		"name": "Weekly Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:58.651Z"
+	},
+	"531096": {
+		"name": "Cyberpunk Night City Brawl 12/17",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:56.642Z"
+	},
 	"531111": {
 		"name": "CYBERPUNK CONSTRUCTED BRAWL clone",
 		"format": "Canceled",
 		"skippedAt": "2026-12-18T07:18:01.171Z"
+	},
+	"531235": {
+		"name": "GGFC Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:57.648Z"
+	},
+	"531372": {
+		"name": "Night City Brawl Bof1 Weekly Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:53.635Z"
+	},
+	"531440": {
+		"name": "cyberpunk tournament 12 18",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:45:32.837Z"
+	},
+	"531543": {
+		"name": "Cyberpunk TCG Friday Night Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:48.123Z"
+	},
+	"531574": {
+		"name": "Cyberpunk TCG @Excelsior! Bristol",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:54.640Z"
+	},
+	"531631": {
+		"name": "Spectral Weekly Cyberpunk Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:49.127Z"
+	},
+	"531666": {
+		"name": "Cyberpunk TCG Locals @ Underworld",
+		"format": "Canceled",
+		"skippedAt": "2026-12-20T13:44:50.127Z"
 	},
 	"532168": {
 		"name": "entre pote",
