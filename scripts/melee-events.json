@@ -18619,11 +18619,25 @@
 		"531929": {"name":"Torneo semanal cyberpunk","date":"2026-12-19","players":3,"organizer":"Wild Mana"},
 		"531935": {"name":"Sábado 19","date":"2026-12-19","players":7,"organizer":"INGENIO BCN GAMES"},
 		"531940": {"name":"Night City Brawl","date":"2026-12-19","players":4,"organizer":"Ludokai"},
+		"531953": {"name":"CYBERPUNK SATURDAY CITY SHOWDOWN @ LOSTARKGAMES","date":"2026-12-19","players":4,"organizer":"lost ark games"},
 		"531961": {"name":"SEMANAL CYBERPUNK","date":"2026-12-19","players":5,"organizer":"SANTA ANA FRIKI"},
 		"531963": {"name":"Atomik Night City Brawl","date":"2026-12-19","players":5,"organizer":"AtomikTCG"},
+		"532002": {"name":"Potteries Gaming Night City Brawl 19th December","date":"2026-12-19","players":4,"organizer":"PotteriesGamingCIC"},
 		"532011": {"name":"Cyberpunk TCG - Tournoi Construit - Welcome to Night City - Samedi 19 Décembre 2026 à 18h30","date":"2026-12-19","players":7,"organizer":"Miyata Kard Market"},
 		"532021": {"name":"Night City Brawl The King of Games","date":"2026-12-19","players":4,"organizer":"The King of Games di Morandini Luca & C. SNC"},
 		"532024": {"name":"Dueling Area","date":"2026-12-19","players":6,"organizer":"Dueling Area"},
-		"532079": {"name":"ZukaCards Cyberpunk Night City Brawl XMAS PARTY 2","date":"2026-12-19","players":3,"organizer":"ZukaCards"}
+		"532070": {"name":"Cyberpunk TCG Weekly Tournament","date":"2026-12-19","players":2,"organizer":"Legends of the Hidden Table"},
+		"532078": {"name":"12.19.26 brawl","date":"2026-12-19","players":2,"organizer":"The Conclave LLC"},
+		"532079": {"name":"ZukaCards Cyberpunk Night City Brawl XMAS PARTY 2","date":"2026-12-19","players":3,"organizer":"ZukaCards"},
+		"532095": {"name":"El Overtime Navideño","date":"2026-12-19","players":14,"organizer":"Kingdom Wargames Madrid"},
+		"532122": {"name":"cyberpunk locals","date":"2026-12-19","players":4,"organizer":"Fellowship Games"},
+		"532149": {"name":"Cyberpunk locals 12/19","date":"2026-12-20","players":5,"organizer":"Sparkling City Local Game Store"},
+		"532160": {"name":"Chaotic Good Saturday Night City Brawl","date":"2026-12-19","players":4,"organizer":"Chaotic Good"},
+		"532161": {"name":"Topspot Night City Brawl","date":"2026-12-19","players":2,"organizer":"Topspot Cards"},
+		"532166": {"name":"GRG free play","date":"2026-12-20","players":7,"organizer":"Gone Rogue Games LLC"},
+		"532168": {"name":"entre pote","date":"2026-12-20","players":9,"organizer":"Breizh TCG"},
+		"532201": {"name":"Collectors Guild Waiuku Night City Brawl","date":"2026-12-20","players":6,"organizer":"Collectors Guild"},
+		"532211": {"name":"cyberpunk brawl","date":"2026-12-20","players":2,"organizer":"Time2play"},
+		"532232": {"name":"CyberPunk","date":"2026-12-19","players":4,"organizer":"Dwarf & Doom"}
 	}
 }
