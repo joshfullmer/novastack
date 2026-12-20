@@ -18636,8 +18636,17 @@
 		"532161": {"name":"Topspot Night City Brawl","date":"2026-12-19","players":2,"organizer":"Topspot Cards"},
 		"532166": {"name":"GRG free play","date":"2026-12-20","players":7,"organizer":"Gone Rogue Games LLC"},
 		"532168": {"name":"entre pote","date":"2026-12-20","players":9,"organizer":"Breizh TCG"},
+		"532171": {"name":"MC2 Weekly Play","date":"2026-12-20","players":3,"organizer":"Mega City 2"},
+		"532177": {"name":"Night City Brawl @ Fafnir's","date":"2026-12-19","players":7,"organizer":"Fafnir's Hoard"},
+		"532185": {"name":"Night City Brawl","date":"2026-12-20","players":7,"organizer":"Card Merchant New Plymouth"},
 		"532201": {"name":"Collectors Guild Waiuku Night City Brawl","date":"2026-12-20","players":6,"organizer":"Collectors Guild"},
+		"532203": {"name":"Go 4 Brawling 12/19/26","date":"2026-12-19","players":7,"organizer":"Go 4 Games LLC"},
 		"532211": {"name":"cyberpunk brawl","date":"2026-12-20","players":2,"organizer":"Time2play"},
-		"532232": {"name":"CyberPunk","date":"2026-12-19","players":4,"organizer":"Dwarf & Doom"}
+		"532232": {"name":"CyberPunk","date":"2026-12-19","players":4,"organizer":"Dwarf & Doom"},
+		"532239": {"name":"Evolution Gaming Cyberpunk Weekly Locals","date":"2026-12-20","players":4,"organizer":"Evolution Gaming"},
+		"532254": {"name":"Team Card Titan - Gladstone Cyberpunk Brawl","date":"2026-12-20","players":8,"organizer":"Team Card Titan - Game Store Gladstone"},
+		"532286": {"name":"cyberpunk weekly tournament","date":"2026-12-20","players":4,"organizer":"Thirdspace TCG"},
+		"532292": {"name":"Night City Brawl at Checkpoint Games Gastonia","date":"2026-12-20","players":4,"organizer":"Checkpoint Games Gastonia"},
+		"532296": {"name":"Night City Brawl 12/05 Late Results","date":"2026-12-05","players":4,"organizer":"TheCollectorSmith"}
 	}
 }
