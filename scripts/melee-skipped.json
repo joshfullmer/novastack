@@ -20069,6 +20069,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-16T13:17:45.933Z"
 	},
+	"528575": {
+		"name": "Cyberpunk TCG Tournament ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-21T13:18:06.276Z"
+	},
 	"528731": {
 		"name": "LOCAL CYBERPUNK",
 		"format": "Canceled",
@@ -20258,5 +20263,10 @@
 		"name": "Cyber Solidarity",
 		"format": "Canceled",
 		"skippedAt": "2026-12-21T01:29:08.199Z"
+	},
+	"532620": {
+		"name": "CyberPunk Draft Night",
+		"format": "Sealed",
+		"skippedAt": "2026-12-21T13:17:40.729Z"
 	}
 }
