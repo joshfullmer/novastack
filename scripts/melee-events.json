@@ -18686,7 +18686,11 @@
 		"532592": {"name":"weekly brawl","date":"2026-12-20","players":3,"organizer":"Family Game Knight"},
 		"532593": {"name":"Cyberpunk Weekly Brawl","date":"2026-12-20","players":3,"organizer":"The Game Chest, Inc"},
 		"532613": {"name":"Brawl","date":"2026-12-20","players":4,"organizer":"Screen Free Games - Lansdowne Centre"},
+		"532623": {"name":"Cyberpunk Brawl","date":"2026-12-20","players":6,"organizer":"Action Comics and Games"},
 		"532628": {"name":"Cyberpunk Weekly Event 12/20/26","date":"2026-12-20","players":1,"organizer":"Game Nut Entertainment"},
-		"532640": {"name":"WEEKLY PLAY","date":"2026-12-21","players":8,"organizer":"LineBreakers"}
+		"532640": {"name":"WEEKLY PLAY","date":"2026-12-21","players":8,"organizer":"LineBreakers"},
+		"532642": {"name":"Sunday Cyberpunk Weekly @ Hex USQ","date":"2026-12-21","players":5,"organizer":"Hex & Company"},
+		"532676": {"name":"Cyberpunk Tournament December 20th, 2026","date":"2026-12-21","players":4,"organizer":"First Edition Foundry Inc."},
+		"532679": {"name":"Coliseum Trading Cards & Collectibles","date":"2026-12-21","players":8,"organizer":"Coliseum Trading Cards & Collectibles"}
 	}
 }
