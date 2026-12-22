@@ -18721,11 +18721,19 @@
 		"532915": {"name":"Semanal Zentro","date":"2026-12-21","players":4,"organizer":"DistritoZeroZentro"},
 		"532924": {"name":"Weekly Cyberpunk","date":"2026-12-21","players":6,"organizer":"Skyward Fire Games"},
 		"532939": {"name":"Brawl lunes 21/12 18:00","date":"2026-12-21","players":6,"organizer":"Kingdom Wargames Madrid"},
+		"532940": {"name":"Cyberpunk TCG: Night City Brawl Weekly Event","date":"2026-12-22","players":7,"organizer":"Gamers Guild"},
+		"532969": {"name":"lunes 21|Tierra616","date":"2026-12-22","players":4,"organizer":"Tierra616"},
 		"532977": {"name":"CyberNoob Brawler Vol. 4","date":"2026-12-21","players":4,"organizer":"Faraos Cigarer Odense"},
 		"532995": {"name":"Spellbound Cyberpunk Weekly - 21/12","date":"2026-12-21","players":14,"organizer":"Spellbound Games London"},
 		"532998": {"name":"Potteries Gaming Night City Brawl 21st December","date":"2026-12-21","players":4,"organizer":"PotteriesGamingCIC"},
 		"533035": {"name":"Capstone Games Brawl","date":"2026-12-21","players":4,"organizer":"Capstone Games Retail Store"},
 		"533046": {"name":"Stasera","date":"2026-12-21","players":8,"organizer":"La Rocca di Darsheyalon"},
-		"533120": {"name":"Cyberpunk Weekly","date":"2026-12-21","players":5,"organizer":"Camden Battlegrounds"}
+		"533120": {"name":"Cyberpunk Weekly","date":"2026-12-21","players":5,"organizer":"Camden Battlegrounds"},
+		"533147": {"name":"Hotkei's Weekly 12.21","date":"2026-12-21","players":13,"organizer":"Hotkei"},
+		"533169": {"name":"Cyberpunk Night City Brawl","date":"2026-12-22","players":10,"organizer":"Common Ground Games"},
+		"533177": {"name":"Weekly Play","date":"2026-12-22","players":7,"organizer":"Gear Gaming"},
+		"533180": {"name":"Cyberpunk TCG Brawl","date":"2026-12-22","players":3,"organizer":"GamescapeSF"},
+		"533224": {"name":"cyberpunk casual tabletop depot","date":"2026-12-22","players":5,"organizer":"Tabletop Depot Inc."},
+		"533298": {"name":"Night City Brawl Pod 1","date":"2026-12-22","players":3,"organizer":"NG-Vertis"}
 	}
 }

@@ -11574,8 +11574,8 @@
 		"reason": "532118 has no decklists (none of its 5 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-19T19:00:00Z",
 		"firstTried": "2026-12-19T19:17:06.944Z",
-		"lastTried": "2026-12-21T13:18:43.496Z",
-		"attempts": 5
+		"lastTried": "2026-12-22T07:18:19.903Z",
+		"attempts": 6
 	},
 	"532119": {
 		"name": "Weekly Night City Brawl",
@@ -11718,8 +11718,8 @@
 		"reason": "532292 has no decklists (none of its 4 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
 		"startedAt": "2026-12-20T02:00:00Z",
 		"firstTried": "2026-12-20T01:29:24.694Z",
-		"lastTried": "2026-12-21T13:19:55.659Z",
-		"attempts": 4
+		"lastTried": "2026-12-22T07:18:23.413Z",
+		"attempts": 5
 	},
 	"532318": {
 		"name": "Cyberpunk TCG - Night City Brawl @ Obsession Gaming",
@@ -12059,11 +12059,11 @@
 	},
 	"532840": {
 		"name": "Cyberpunk Night City Brawl",
-		"reason": "532840 is \"In Progress\", not Ended. Try again when it's over.",
-		"startedAt": "2026-12-21T00:00:00.000Z",
+		"reason": "532840 has no decklists (none of its 6 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-21T16:00:00Z",
 		"firstTried": "2026-12-21T19:17:07.335Z",
-		"lastTried": "2026-12-21T19:17:07.335Z",
-		"attempts": 1
+		"lastTried": "2026-12-22T07:18:06.332Z",
+		"attempts": 2
 	},
 	"532876": {
 		"name": "Weekly Brawl",
@@ -12153,6 +12153,22 @@
 		"lastTried": "2026-12-22T01:27:29.783Z",
 		"attempts": 1
 	},
+	"533046": {
+		"name": "Stasera",
+		"reason": "533046 has no decklists (none of the first 7 of its 8 players has one up), so it isn't ingested. Lists can appear after an event ends; try again later.",
+		"startedAt": "2026-12-21T20:30:00Z",
+		"firstTried": "2026-12-22T07:18:11.512Z",
+		"lastTried": "2026-12-22T07:18:11.512Z",
+		"attempts": 1
+	},
+	"533073": {
+		"name": "Meeples Monday Night City Brawl!",
+		"reason": "533073 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-22T00:00:00.000Z",
+		"firstTried": "2026-12-22T07:17:52.428Z",
+		"lastTried": "2026-12-22T07:17:52.428Z",
+		"attempts": 1
+	},
 	"533147": {
 		"name": "Hotkei's Weekly 12.21",
 		"reason": "533147 is \"In Progress\", not Ended. Try again when it's over.",
@@ -12199,6 +12215,22 @@
 		"startedAt": "2026-12-22T00:00:00.000Z",
 		"firstTried": "2026-12-22T01:27:29.783Z",
 		"lastTried": "2026-12-22T01:27:29.783Z",
+		"attempts": 1
+	},
+	"533314": {
+		"name": "夏洛克桌遊 12/28 夜城亂鬥 構築交流賽",
+		"reason": "533314 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-21T00:00:00.000Z",
+		"firstTried": "2026-12-22T07:17:52.428Z",
+		"lastTried": "2026-12-22T07:17:52.428Z",
+		"attempts": 1
+	},
+	"533316": {
+		"name": "Monday Free Night City Brawl",
+		"reason": "533316 is \"Registration\", not Ended. Try again when it's over.",
+		"startedAt": "2026-12-22T00:00:00.000Z",
+		"firstTried": "2026-12-22T07:17:52.428Z",
+		"lastTried": "2026-12-22T07:17:52.428Z",
 		"attempts": 1
 	}
 }
