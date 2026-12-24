@@ -20344,6 +20344,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:18:06.850Z"
 	},
+	"532561": {
+		"name": "Night City Brawl @ Spellbound!",
+		"format": "Canceled",
+		"skippedAt": "2026-12-24T13:31:35.122Z"
+	},
 	"532569": {
 		"name": "Hyper Tampa Locals ",
 		"format": "Canceled",
@@ -20369,6 +20374,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:17:43.816Z"
 	},
+	"533073": {
+		"name": "Meeples Monday Night City Brawl!",
+		"format": "Canceled",
+		"skippedAt": "2026-12-24T13:44:11.865Z"
+	},
 	"533151": {
 		"name": "Monday Night Brawl",
 		"format": "Canceled",
@@ -20378,5 +20388,20 @@
 		"name": "夏洛克桌遊 12/28 夜城亂鬥 構築交流賽",
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:18:14.371Z"
+	},
+	"533315": {
+		"name": "Battlestation City Night brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-24T13:31:29.256Z"
+	},
+	"533316": {
+		"name": "Monday Free Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-24T13:44:12.330Z"
+	},
+	"533317": {
+		"name": "Night City Brawl Pod 2",
+		"format": "Canceled",
+		"skippedAt": "2026-12-24T13:31:29.707Z"
 	}
 }
