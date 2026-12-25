@@ -20359,10 +20359,35 @@
 		"format": "Sealed",
 		"skippedAt": "2026-12-21T13:17:40.729Z"
 	},
+	"532789": {
+		"name": "Local Cyberpunk Constructed",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:26.835Z"
+	},
 	"532790": {
 		"name": "Cyberpunk Locals",
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:18:09.367Z"
+	},
+	"532797": {
+		"name": "Niedźwiadkowe granie Cyberpunk TCG",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:27.106Z"
+	},
+	"532805": {
+		"name": "Night City Brawl @NeoTokyo ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:27.603Z"
+	},
+	"532914": {
+		"name": "Tanuki Night city brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:28.109Z"
+	},
+	"532926": {
+		"name": "Manaforge Midweek Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:28.603Z"
 	},
 	"532999": {
 		"name": "Weekly play",
@@ -20374,6 +20399,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:17:43.816Z"
 	},
+	"533044": {
+		"name": "Night City",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:29.106Z"
+	},
 	"533073": {
 		"name": "Meeples Monday Night City Brawl!",
 		"format": "Canceled",
@@ -20383,6 +20413,21 @@
 		"name": "Monday Night Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:17:49.327Z"
+	},
+	"533152": {
+		"name": "Weekly Brawl @ Breakpoint Cards & Collectibles",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:30.111Z"
+	},
+	"533236": {
+		"name": "Chronos Cyber Punk Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:30.606Z"
+	},
+	"533280": {
+		"name": "Night City Brawl at Gambit Games",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:31.110Z"
 	},
 	"533314": {
 		"name": "夏洛克桌遊 12/28 夜城亂鬥 構築交流賽",
@@ -20403,5 +20448,65 @@
 		"name": "Night City Brawl Pod 2",
 		"format": "Canceled",
 		"skippedAt": "2026-12-24T13:31:29.707Z"
+	},
+	"533433": {
+		"name": "Cyberpunk Welcome To Night City Weekly Play ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:32.614Z"
+	},
+	"533477": {
+		"name": "2026-12-22 REDRAFT - Trauma Team - Sealed",
+		"format": "Sealed",
+		"skippedAt": "2026-12-25T12:46:18.184Z"
+	},
+	"533672": {
+		"name": "Cyberpunk Night City Showdown",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:33.620Z"
+	},
+	"533710": {
+		"name": "weekly brawl Speltrollet",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:34.111Z"
+	},
+	"533750": {
+		"name": "Cyberpunk Locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:34.621Z"
+	},
+	"533936": {
+		"name": "Good Games Narellan Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:36.618Z"
+	},
+	"533985": {
+		"name": "TubaCards Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:37.118Z"
+	},
+	"534025": {
+		"name": "Atomic Cards Cyberpunk Christmas Bash",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:37.625Z"
+	},
+	"534099": {
+		"name": "Środowy Brawl w Cube ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:38.121Z"
+	},
+	"534119": {
+		"name": "Nightcity Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:38.619Z"
+	},
+	"534405": {
+		"name": "Cyberpunk Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:41.124Z"
+	},
+	"534483": {
+		"name": "Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-25T12:45:41.632Z"
 	}
 }
