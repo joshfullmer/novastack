@@ -153,14 +153,18 @@ function parseResults(data: unknown): Page {
 	};
 }
 
-/** The hub call the page makes: `Search(token, searchId, context, page, game, search, location, filters, timeZone, followed)`. */
+/**
+ * The hub call the page makes: `Search(token, searchId, context, page, game, search, location, filters, formats,
+ * timeZone, followed)`. `formats` joined the call by 2026-12-25; a call without it fails with only "Failed to
+ * invoke 'Search' due to an error on the server".
+ */
 export const searchFrame = (token: string, id: string, page: number, search: string, index = 0) =>
 	JSON.stringify({
 		type: 1,
 		invocationId: String(index),
 		target: 'Search',
 		// Context 2 is tournaments; "Past" is the Find Events filter that lists events that have started.
-		arguments: [token, id, 2, page, GAME, search, null, ['Past'], 'UTC', false]
+		arguments: [token, id, 2, page, GAME, search, null, ['Past'], [], 'UTC', false]
 	}) + RS;
 
 /** The page's `__RequestVerificationToken` field. */

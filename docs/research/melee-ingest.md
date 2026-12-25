@@ -38,6 +38,11 @@ the socket, the token in the call. `context` 2 is tournaments, `game` is `Cyberp
   Until then it was ASP.NET SignalR 2.1 (`/signalr/negotiate`, `/connect`, `/start`, hub `searchhub`), which
   began to 404 on or before that date. **Measured by running `pnpm melee --discover`, with the page's own
   `Search` call (captured in browser devtools) as the reference.**
+- **Arguments, since 2026-12-25: a `formats` array joined the call** after `filters`, making it
+  `(token, searchId, context, page, game, search, location, filters, formats, timeZone, followed)`. The old
+  ten-argument call failed with the same bare "Failed to invoke 'Search'" error. Found by reading the page's
+  own `/Scripts/Views/Search/search.index.min.js` (`o.invoke('search', …)`), which is the place to look next
+  time; we send `[]` for `formats`.
 - **`searchId` is a string** (the time in ms, as a string). A number is rejected by the hub with only
   "Failed to invoke 'Search' due to an error on the server" (detailed errors are off), which is also what a
   wrong argument count or type looks like. The page sends `location` as an object (`latitude`, `longitude`,

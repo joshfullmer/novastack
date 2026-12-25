@@ -106,7 +106,7 @@ describe('the request it sends', () => {
 			type: 1,
 			invocationId: '3',
 			target: 'Search',
-			arguments: ['tok', '99', 2, 2, 'CyberpunkTCG', 'showdown', null, ['Past'], 'UTC', false]
+			arguments: ['tok', '99', 2, 2, 'CyberpunkTCG', 'showdown', null, ['Past'], [], 'UTC', false]
 		});
 	});
 
