@@ -183,7 +183,6 @@
 		</thead>
 		<tbody>
 			{#each slices as slice, i (slice.key)}
-				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 				<tr
 					class="border-b border-edge/60 transition-opacity {active === i ? 'bg-shell' : ''} {dim(i)
 						? 'opacity-50'
@@ -226,7 +225,6 @@
 				</tr>
 				{#if slice.key === null && open}
 					{#each rest as group (group.key)}
-						<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 						<tr
 							class="border-b border-edge/60 bg-shell/40 transition-opacity {dim(i)
 								? 'opacity-50'

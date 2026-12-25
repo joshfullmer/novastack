@@ -10,7 +10,7 @@ import type { MeleeMatch, MeleeStanding } from './sources.ts';
 import { matches, standings, view } from './testing.ts';
 
 const ROUND_NAMES = view.rounds.map((round) => round.name);
-const rounds485070: SwissRound[] = view.rounds.map((round, i) => ({
+const rounds485070: SwissRound[] = view.rounds.map((round) => ({
 	name: round.name,
 	matches: matches.filter((match) => match.RoundId === round.meleeRoundId)
 }));
@@ -117,7 +117,11 @@ describe('what it declines', () => {
 	});
 
 	it('standings with no team ids, which break its last ties', () => {
-		const published = threeThen().map(({ TeamId: _team, ...row }) => row as MeleeStanding);
+		const published = threeThen().map((row) => {
+			const copy: Partial<MeleeStanding> = { ...row };
+			delete copy.TeamId;
+			return copy as MeleeStanding;
+		});
 		const derived = deriveSwissStandings(published, rounds485070, 3, 9);
 		expect(derived.ok === false && derived.reason).toMatch(/no team ids/);
 	});

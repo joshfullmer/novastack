@@ -256,7 +256,7 @@
 									{/if}
 									<span class="font-mono text-[10px] text-muted md:text-[11px]"
 										>{percent(row.share)}<span class="hidden md:inline"
-											>{' · '}{row.decks}{dense ? '' : ' decks'}</span
+											>{` · ${row.decks}${dense ? '' : ' decks'}`}</span
 										></span
 									>
 								</span>

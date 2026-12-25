@@ -138,7 +138,8 @@
 										<span class="mt-2 block text-sm text-body">
 											<span class="text-neon">1st</span>
 											{event.winner}{#if event.showcase && event.showcase.rank === 1}
-												<span class="text-muted">{' · '}{legendNames(event.showcase.legends)}</span>
+												<span class="text-muted">{` · ${legendNames(event.showcase.legends)}`}</span
+												>
 											{/if}
 										</span>
 									{/if}
@@ -265,8 +266,8 @@
 							<span class="min-w-0">
 								<span class="line-clamp-2 text-bright md:line-clamp-1">{event.name}</span>
 								<span class="block truncate text-xs text-muted">
-									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span
-										>{' · '}{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
+									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span> ·{/if}
+									{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
 								</span>
 							</span>
 							<span class="hidden text-right font-mono text-sm md:block">{event.playerCount}</span>
@@ -365,9 +366,8 @@
 									{/each}
 								</div>
 								<p class="font-mono text-[11px] text-muted">
-									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span
-										>{' · '}{/if}{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds
-									· {event.deckCount}
+									{#if event.kind !== 'Other'}<span class="text-neon">{event.kind}</span> ·{/if}
+									{wherePlayed(event.organizer, event.venue)} · {event.roundCount} rounds · {event.deckCount}
 									decks
 								</p>
 							</div>

@@ -3,7 +3,7 @@
 	// because few play them high and to the left. A bubble's area is its decks, its colour its tier, and the line
 	// through it the 95% range its win rate could really be in; a long line is a short record. Only a deck with
 	// MIN_DECKS decks is drawn. The chart is a glance; the tiers list holds the same numbers for a screen reader.
-	import { MediaQuery } from 'svelte/reactivity';
+	import { MediaQuery, SvelteSet } from 'svelte/reactivity';
 	import { cn } from '#lib/cn.js';
 	import { MIN_DECKS, type GroupStat, type Tier } from '#lib/tournaments/meta.js';
 	import { winShare } from '#lib/tournaments/plot.js';
@@ -79,7 +79,7 @@
 	 * print over each other (the name is left to hover).
 	 */
 	const named = $derived.by(() => {
-		const keys = new Set<string>();
+		const keys = new SvelteSet<string>();
 		const placed: { x: number; y: number }[] = [];
 		for (const point of plot.points) {
 			if (keys.size === limit) break;

@@ -17,13 +17,7 @@ import { createTestDb } from './test-db.js';
 import { seedCorpus } from './test-corpus.js';
 import { getDeckList, getDecksByLine } from './tournament-decks.js';
 import { getCardStats, getCardUsage, getLines, getMeta } from './tournament-stats.js';
-import {
-	getEventList,
-	getEventPodium,
-	getEventRound,
-	getEventStandings,
-	getEventSummary
-} from './tournaments.js';
+import { getEventList, getEventRound, getEventStandings, getEventSummary } from './tournaments.js';
 
 const sizes = (process.env.TOURNAMENT_SCALE ?? '')
 	.split(',')
