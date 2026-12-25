@@ -5024,6 +5024,63 @@
 			"tournamentLegal": true
 		},
 		{
+			"cardType": "Program",
+			"classifications": [
+				"Maine's Crew"
+			],
+			"color": "Green",
+			"cost": 4,
+			"eddiable": true,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "Found Family",
+			"power": null,
+			"printings": [
+				{
+					"artist": "Dardo Studios",
+					"collectorNumber": "108",
+					"id": "1cbae6bd-3f7e-4ad0-96cd-95bb16a29046",
+					"key": "MS02-BUR-108",
+					"locale": "en",
+					"rarity": "Rare",
+					"revealedAt": "2026-12-25",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/1cbae6bd-3f7e-4ad0-96cd-95bb16a29046/render-96c6e79f-0290-4a76-824a-f4225652a259.webp",
+					"thumbhash": "T/eFFAIPGfhnB4iDhQvoRo2AgHB4CAiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 2,
+			"rawRulesText": "Search the top 5 cards of your deck. Reveal up to 2 Units with different names and add them to your hand. Bottom-deck the rest.\nReady up to 2 MAINE'S CREW Legends in your Legends area.",
+			"rulesText": [
+				[
+					{
+						"kind": "text",
+						"text": "Search the top 5 cards of your deck. Reveal up to 2 Units with different names and add them to your hand. Bottom-deck the rest."
+					}
+				],
+				[
+					{
+						"kind": "text",
+						"text": "Ready up to 2 "
+					},
+					{
+						"classification": "Maine's Crew",
+						"kind": "classification",
+						"text": "MAINE'S CREW"
+					},
+					{
+						"kind": "text",
+						"text": " Legends in your Legends area."
+					}
+				]
+			],
+			"slug": "found-family",
+			"subtitle": null,
+			"tournamentLegal": false
+		},
+		{
 			"cardType": "Unit",
 			"classifications": [
 				"Ganger",
@@ -5904,6 +5961,18 @@
 			"name": "Guts: Rebecca's Carnage",
 			"power": 2,
 			"printings": [
+				{
+					"artist": "Fahmi Fauzi",
+					"collectorNumber": "022",
+					"id": "80bd9b50-0760-4598-8d95-fd591c8c8234",
+					"key": "MS02-BUR-022",
+					"locale": "en",
+					"rarity": "Rare",
+					"revealedAt": "2026-12-25",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/80bd9b50-0760-4598-8d95-fd591c8c8234/render-41a9c4e3-b7b1-41fa-a4c7-e304c4be4dd9.webp",
+					"thumbhash": "lTiODAIPWqd4B5d1+Z+a/MiOgYGICBiIAA=="
+				},
 				{
 					"artist": "Divebound Studio",
 					"collectorNumber": "055",
@@ -10470,6 +10539,70 @@
 			"slug": "modded-muramasa",
 			"subtitle": null,
 			"tournamentLegal": true
+		},
+		{
+			"cardType": "Gear",
+			"classifications": [
+				"Cyberware",
+				"Weapon"
+			],
+			"color": "Yellow",
+			"cost": 1,
+			"eddiable": true,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [
+				"Play"
+			],
+			"name": "Monowire: Lucy's Reach",
+			"power": 1,
+			"printings": [
+				{
+					"artist": "Alkaid Studios",
+					"collectorNumber": "065",
+					"id": "eda085aa-df08-4fbf-8f45-d5e5bf7978fa",
+					"key": "MS02-BUR-065",
+					"locale": "en",
+					"rarity": "Rare",
+					"revealedAt": "2026-12-25",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/eda085aa-df08-4fbf-8f45-d5e5bf7978fa/render-0be467f3-4a55-44e0-aefc-a090e159bd4e.webp",
+					"thumbhash": "0xiKFAIPV6h3CJiTaY81l3qAgHB4CAiIAA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 2,
+			"rawRulesText": "{Play} If you equip this Gear to \"LUCYNA KUSHINADA\", draw 1.\nWhen this Unit or Legend is spent, adjust a Gig by up to 1.",
+			"rulesText": [
+				[
+					{
+						"keyword": "Play",
+						"kind": "keyword",
+						"text": "{Play}"
+					},
+					{
+						"kind": "text",
+						"text": " If you equip this Gear to "
+					},
+					{
+						"kind": "nameFragment",
+						"text": "\"LUCYNA KUSHINADA\""
+					},
+					{
+						"kind": "text",
+						"text": ", draw 1."
+					}
+				],
+				[
+					{
+						"kind": "text",
+						"text": "When this Unit or Legend is spent, adjust a Gig by up to 1."
+					}
+				]
+			],
+			"slug": "monowire-lucy-s-reach",
+			"subtitle": "Lucy's Reach",
+			"tournamentLegal": false
 		},
 		{
 			"cardType": "Unit",
@@ -15662,6 +15795,73 @@
 		{
 			"cardType": "Program",
 			"classifications": [
+				"Merc",
+				"Netrunner"
+			],
+			"color": "Blue",
+			"cost": 10,
+			"eddiable": true,
+			"faqs": [],
+			"flavorText": null,
+			"keywords": [],
+			"name": "See What I See",
+			"power": null,
+			"printings": [
+				{
+					"artist": "G-Angle",
+					"collectorNumber": "147",
+					"id": "1afb201b-ff5d-46ba-8f3a-d92cace8dcf4",
+					"key": "MS02-BUR-147",
+					"locale": "en",
+					"rarity": "Uncommon",
+					"revealedAt": "2026-12-25",
+					"setId": "MS02-BUR",
+					"sourceImageUrl": "https://dstcynss47vun.cloudfront.net/prod/cyberpunk/portal/1afb201b-ff5d-46ba-8f3a-d92cace8dcf4/render-4a799d35-5150-4047-807c-5aa6422d361b.webp",
+					"thumbhash": "UveJFAYPR7Z3CKiDWFBHBXlwcICICAd3AA=="
+				}
+			],
+			"ramProvided": null,
+			"ramRequired": 3,
+			"rawRulesText": "Play this Program for -9 €$ if you control a NETRUNNER Unit.\nDraw 2. Top-deck 1 from your hand.",
+			"rulesText": [
+				[
+					{
+						"kind": "text",
+						"text": "Play this Program for -9 "
+					},
+					{
+						"kind": "symbol",
+						"symbol": "eurodollars",
+						"text": "€$"
+					},
+					{
+						"kind": "text",
+						"text": " if you control a "
+					},
+					{
+						"classification": "Netrunner",
+						"kind": "classification",
+						"text": "NETRUNNER"
+					},
+					{
+						"kind": "text",
+						"text": " Unit."
+					}
+				],
+				[
+					{
+						"kind": "text",
+						"text": "Draw 2. Top-deck 1 from your hand."
+					}
+				]
+			],
+			"slug": "see-what-i-see",
+			"subtitle": null,
+			"tournamentLegal": false
+		},
+		{
+			"cardType": "Program",
+			"classifications": [
 				"Braindance"
 			],
 			"color": "Red",
@@ -19696,7 +19896,7 @@
 			"sortOrder": 2500
 		}
 	],
-	"generatedAt": "2026-12-13T23:26:02.853Z",
+	"generatedAt": "2026-12-25T17:24:25.925Z",
 	"ramPerLegend": 2,
 	"sets": [
 		{
@@ -19715,7 +19915,7 @@
 		},
 		{
 			"announcement": "https://cyberpunktcg.com/blog/set-2-announcement",
-			"cardCount": 6,
+			"cardCount": 10,
 			"category": "MS02",
 			"cycle": null,
 			"id": "MS02-BUR",
@@ -19723,7 +19923,7 @@
 			"name": "Edgerunners: Burn Bright",
 			"parentId": null,
 			"printed": "MS02 - BUR",
-			"printingCount": 6,
+			"printingCount": 10,
 			"releaseWindow": "Spring 2027",
 			"setCode": "BUR"
 		},
@@ -19831,9 +20031,9 @@
 			"category": "EOR01",
 			"cycle": null,
 			"id": "EOR01-WNC",
-			"kind": "derivative",
+			"kind": "misc",
 			"name": "Edgerunner Open Season 1",
-			"parentId": "MS01-WNC",
+			"parentId": null,
 			"printed": "EOR01 - WNC",
 			"printingCount": 55,
 			"releaseWindow": null,
@@ -19897,8 +20097,8 @@
 		}
 	],
 	"stats": {
-		"cards": 160,
-		"printings": 873,
+		"cards": 163,
+		"printings": 877,
 		"sets": 2
 	}
 }
