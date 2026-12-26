@@ -20409,6 +20409,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-24T13:44:11.865Z"
 	},
+	"533091": {
+		"name": "Cyberpunk TCG Night City Brawl @ Paper or Plastic",
+		"format": "Canceled",
+		"skippedAt": "2026-12-26T13:17:19.631Z"
+	},
 	"533151": {
 		"name": "Monday Night Brawl",
 		"format": "Canceled",
@@ -20498,6 +20503,26 @@
 		"name": "Nightcity Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-25T12:45:38.619Z"
+	},
+	"534186": {
+		"name": "Cyberpunk Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-26T13:17:21.411Z"
+	},
+	"534189": {
+		"name": "Cyberpunk TCG Night City Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2026-12-26T13:17:41.607Z"
+	},
+	"534303": {
+		"name": "Weebs Weekly Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-26T13:17:42.112Z"
+	},
+	"534308": {
+		"name": "Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-26T13:17:42.613Z"
 	},
 	"534405": {
 		"name": "Cyberpunk Brawl",
