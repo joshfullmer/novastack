@@ -18852,6 +18852,8 @@
 		"534588": {"name":"Cyberpunk weekly brawl","date":"2026-12-24","players":2,"organizer":"Infinite consortium llc"},
 		"534695": {"name":"Evolution Gaming Cyberpunk Weekly Locals","date":"2026-12-25","players":2,"organizer":"Evolution Gaming"},
 		"534700": {"name":"Cyberpunk Locals","date":"2026-12-26","players":10,"organizer":"Celestial Gaming"},
-		"534775": {"name":"Cyberpunk constructed","date":"2026-12-24","players":6,"organizer":"Everyones Gaming Outlet"}
+		"534716": {"name":"Weekly Cyberpunk Brawl at Turn Order Games","date":"2026-12-26","players":2,"organizer":"Turn Order Games"},
+		"534775": {"name":"Cyberpunk constructed","date":"2026-12-24","players":6,"organizer":"Everyones Gaming Outlet"},
+		"534780": {"name":"Weekly Play","date":"2026-12-26","players":7,"organizer":"The Hobby Cave"}
 	}
 }
