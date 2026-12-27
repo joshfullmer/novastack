@@ -18880,11 +18880,21 @@
 		"535001": {"name":"CYBERAWR","date":"2026-12-26","players":7,"organizer":"MICELION GAMES"},
 		"535015": {"name":"Cyberpunk Weekly Play","date":"2026-12-26","players":5,"organizer":"Game District Aberdeen"},
 		"535035": {"name":"Cyberpunk TCG Weekly Tournament clone","date":"2026-12-26","players":3,"organizer":"Legends of the Hidden Table"},
+		"535036": {"name":"Cyberpunk Weekly Tournaments","date":"2026-12-27","players":6,"organizer":"901 Games Memphis"},
 		"535066": {"name":"Night city Brawl 26 12","date":"2026-12-26","players":8,"organizer":"Funnyko Store"},
 		"535074": {"name":"ZukaCards Cyberpunk Night City Brawl 2","date":"2026-12-26","players":3,"organizer":"ZukaCards"},
+		"535104": {"name":"Impromtu Brawl","date":"2026-12-27","players":3,"organizer":"Collector's Campus"},
+		"535106": {"name":"CCG Night City Brawl (weekly play)","date":"2026-12-26","players":4,"organizer":"Cardboard Castle Games"},
 		"535140": {"name":"Cyberpunk TCG Night City Brawl","date":"2026-12-27","players":4,"organizer":"Three Mountain Games"},
 		"535141": {"name":"12.26.26 league","date":"2026-12-26","players":2,"organizer":"The Conclave LLC"},
 		"535172": {"name":"Cyberpunk Brawl","date":"2026-12-26","players":4,"organizer":"Undiscovered Realm"},
-		"535202": {"name":"Cyberpunk Locals 12-26-26","date":"2026-12-26","players":5,"organizer":"Sparkling City Local Game Store"}
+		"535202": {"name":"Cyberpunk Locals 12-26-26","date":"2026-12-26","players":5,"organizer":"Sparkling City Local Game Store"},
+		"535229": {"name":"Go 4 Brawling 12/26/26","date":"2026-12-26","players":5,"organizer":"Go 4 Games LLC"},
+		"535239": {"name":"Night City Brawl in Space","date":"2026-12-27","players":4,"organizer":"Game Space LLC"},
+		"535259": {"name":"Weekly Night City Event","date":"2026-12-27","players":7,"organizer":"The Armchair Adventurer"},
+		"535262": {"name":"Ultra Legend Night City Brawl","date":"2026-12-27","players":7,"organizer":"Ultra Legend"},
+		"535279": {"name":"Night City Brawl at Checkpoint Games Gastonia","date":"2026-12-27","players":4,"organizer":"Checkpoint Games Gastonia"},
+		"535281": {"name":"Team Card Titan - Gladstone Cyberpunk Brawl","date":"2026-12-27","players":7,"organizer":"Team Card Titan - Game Store Gladstone"},
+		"535287": {"name":"Night City Brawl - Week 8","date":"2026-12-27","players":4,"organizer":"Evergreen Games Shoppe"}
 	}
 }
