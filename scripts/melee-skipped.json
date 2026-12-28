@@ -20538,5 +20538,15 @@
 		"name": "Weekly Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-27T13:26:16.591Z"
+	},
+	"535595": {
+		"name": "Cyber Punk Tournament",
+		"format": "Sealed",
+		"skippedAt": "2026-12-28T01:19:53.564Z"
+	},
+	"535610": {
+		"name": "La Boite Mystere Cyberpunk TCG+",
+		"format": "Sealed",
+		"skippedAt": "2026-12-28T01:19:58.563Z"
 	}
 }
