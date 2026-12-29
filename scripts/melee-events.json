@@ -18940,9 +18940,15 @@
 		"536285": {"name":"Night City Brawl Lunes 28-12 18:00 - Kingdom Wargames","date":"2026-12-28","players":6,"organizer":"Kingdom Wargames Madrid"},
 		"536359": {"name":"Cyberpunk NightCity Brawl 2","date":"2026-12-27","players":7,"organizer":"J.K. Entertainment GmbH"},
 		"536420": {"name":"Spellbound Cyberpunk Weekly - 28/12","date":"2026-12-28","players":6,"organizer":"Spellbound Games London"},
+		"536450": {"name":"Cyberpunk TCG: Night City Brawl Weekly Event","date":"2026-12-29","players":5,"organizer":"Gamers Guild"},
 		"536452": {"name":"Rissa del dopo feste","date":"2026-12-28","players":10,"organizer":"Poppy's Comix & Games"},
 		"536472": {"name":"Cyberpunk TCG Brawl","date":"2026-12-28","players":6,"organizer":"Il Covo Del Nerd Parma"},
+		"536474": {"name":"Hotkei's Weekly 12.28","date":"2026-12-29","players":12,"organizer":"Hotkei"},
 		"536547": {"name":"Capstone Games Brawl","date":"2026-12-28","players":1,"organizer":"Capstone Games Retail Store"},
-		"536565": {"name":"Cyberpunk Weekly","date":"2026-12-29","players":6,"organizer":"Camden Battlegrounds"}
+		"536562": {"name":"Monday Free Night City Brawl","date":"2026-12-29","players":10,"organizer":"Geek Fortress"},
+		"536565": {"name":"Cyberpunk Weekly","date":"2026-12-29","players":6,"organizer":"Camden Battlegrounds"},
+		"536571": {"name":"Cyberpunk Night City Brawl","date":"2026-12-29","players":12,"organizer":"Common Ground Games"},
+		"536602": {"name":"Monday Night City Brawl","date":"2026-12-29","players":8,"organizer":"Spanky's Card Shop"},
+		"536655": {"name":"Game Grid Lehi: Night City Brawl","date":"2026-12-29","players":8,"organizer":"Game Grid - Lehi"}
 	}
 }
