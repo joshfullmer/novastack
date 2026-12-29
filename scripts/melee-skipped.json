@@ -20334,6 +20334,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-23T13:18:08.359Z"
 	},
+	"532499": {
+		"name": "Kings Games Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:43.987Z"
+	},
 	"532516": {
 		"name": "CyberPunk at LoneStar",
 		"format": "Canceled",
@@ -20594,29 +20599,74 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-28T19:17:29.190Z"
 	},
+	"535175": {
+		"name": "12/26 Cyberpunk Weekly Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:17:22.423Z"
+	},
 	"535182": {
 		"name": "cyberpunk locals",
 		"format": "Canceled",
 		"skippedAt": "2026-12-28T19:17:34.193Z"
+	},
+	"535184": {
+		"name": "weekly brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:39.464Z"
 	},
 	"535185": {
 		"name": "Chaotic Good Saturday Night City Brawl",
 		"format": "Canceled",
 		"skippedAt": "2026-12-28T19:17:35.200Z"
 	},
+	"535186": {
+		"name": "weekly brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:39.967Z"
+	},
 	"535212": {
 		"name": "CyberPunk weekly 13 clone",
 		"format": "Canceled",
 		"skippedAt": "2026-12-28T19:17:36.192Z"
+	},
+	"535230": {
+		"name": "UBECARD HOBBY",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:40.477Z"
+	},
+	"535237": {
+		"name": "Night City Brawl - Gigs from King Kong Comics & Games",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:17:22.924Z"
+	},
+	"535389": {
+		"name": "Solacido Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:41.482Z"
+	},
+	"535572": {
+		"name": "TCGUTI LOCAL",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:42.992Z"
 	},
 	"535595": {
 		"name": "Cyber Punk Tournament",
 		"format": "Sealed",
 		"skippedAt": "2026-12-28T01:19:53.564Z"
 	},
+	"535606": {
+		"name": "Ready Set Game FL Night City Brawl (Weekly Play)",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:19:43.493Z"
+	},
 	"535610": {
 		"name": "La Boite Mystere Cyberpunk TCG+",
 		"format": "Sealed",
 		"skippedAt": "2026-12-28T01:19:58.563Z"
+	},
+	"535811": {
+		"name": "Cyberpunk locals",
+		"format": "Canceled",
+		"skippedAt": "2026-12-29T13:17:21.921Z"
 	}
 }
