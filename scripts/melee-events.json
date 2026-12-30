@@ -18980,6 +18980,7 @@
 		"537242": {"name":"Night City Brawl","date":"2026-12-29","players":4,"organizer":"Il Tempio del Tengu"},
 		"537244": {"name":"Cyberpunk Weekly Play","date":"2026-12-30","players":7,"organizer":"Games Explosion"},
 		"537404": {"name":"EA Tuesday night city brawl 12-29-26","date":"2026-12-30","players":4,"organizer":"Enchantment Alley"},
+		"537427": {"name":"Weekly Brawl 2- Aquitaz","date":"2026-12-30","players":7,"organizer":"Aquitaz"},
 		"537480": {"name":"JWW Night City Brawl","date":"2026-12-30","players":6,"organizer":"JWW Sports Cards & Gaming"},
 		"537481": {"name":"Night City Brawl! @ Guf Ballarat","date":"2026-12-30","players":8,"organizer":"GUF Ballarat"},
 		"537495": {"name":"Coliseum Trading Cards & Collectibles","date":"2026-12-30","players":8,"organizer":"Coliseum Trading Cards & Collectibles"},
@@ -18988,9 +18989,13 @@
 		"537530": {"name":"Cyberpunk TCG - Night City Brawl Legend Slamdown","date":"2026-12-30","players":6,"organizer":"The Gamer's Haven"},
 		"537555": {"name":"Brawl at BOSCO's!","date":"2026-12-30","players":6,"organizer":"BOSCOS"},
 		"537602": {"name":"Good Games Narellan Night City Brawl","date":"2026-12-30","players":4,"organizer":"Good Games - Narellan"},
+		"537615": {"name":"Gattchaa Night City Brawl","date":"2026-12-30","players":4,"organizer":"Gattchaa Hobby Store"},
 		"537629": {"name":"ETC Night City Brawl","date":"2026-12-30","players":10,"organizer":"Everybody's Toys & Collectibles"},
 		"537639": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 MIÉRCOLES","date":"2026-12-30","players":5,"organizer":"DRAGONCT"},
 		"537649": {"name":"Weekly Cyberpunk","date":"2026-12-30","players":6,"organizer":"Stone Monkey"},
-		"537667": {"name":"Dice and Pins Cyberpunk Weekly","date":"2026-12-29","players":4,"organizer":"Dice and Pins"}
+		"537659": {"name":"Cyberpunk TCG - Weekly Night City Brawl","date":"2026-12-30","players":2,"organizer":"Superelf Cards"},
+		"537667": {"name":"Dice and Pins Cyberpunk Weekly","date":"2026-12-29","players":4,"organizer":"Dice and Pins"},
+		"537793": {"name":"Brawl - Il Covo del Nerd Bari","date":"2026-12-30","players":7,"organizer":"Il Covo del Nerd - Bari"},
+		"537901": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 MIÉRCOLES TARDE","date":"2026-12-30","players":4,"organizer":"DRAGONCT"}
 	}
 }
