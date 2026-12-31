@@ -19026,10 +19026,14 @@
 		"538289": {"name":"CyberPunk Wednesday","date":"2026-12-31","players":5,"organizer":"More Games More Hobbies"},
 		"538306": {"name":"Night City Brawl Kearney","date":"2026-12-31","players":4,"organizer":"Game On Games"},
 		"538332": {"name":"Cyberpunk Night City Brawl 12/30/26","date":"2026-12-31","players":4,"organizer":"The Forge MN"},
+		"538336": {"name":"La Boite Mystere Cyberpunk TCG+","date":"2026-12-31","players":6,"organizer":"La Boite Mystere"},
 		"538351": {"name":"Cyberpunk Weekly Play","date":"2026-12-31","players":1,"organizer":"Game Grid Saratoga Springs"},
 		"538376": {"name":"Cyberpunk Brawl Packs Promos","date":"2026-12-31","players":7,"organizer":"The Light"},
 		"538426": {"name":"weekly play","date":"2026-12-31","players":3,"organizer":"Vralts Layer"},
 		"538448": {"name":"Night City Brawl","date":"2026-12-31","players":2,"organizer":"NG-Vertis"},
-		"538554": {"name":"Night City Brawl Jueves clone","date":"2026-12-30","players":4,"organizer":"NeoLab TCG"}
+		"538554": {"name":"Night City Brawl Jueves clone","date":"2026-12-30","players":4,"organizer":"NeoLab TCG"},
+		"538555": {"name":"Sparkle workshop Cyberpunk Night City Brawl (Weekly Play)","date":"2026-12-31","players":6,"organizer":"sparkle workshop limited"},
+		"538593": {"name":"Local di Fine Anno 31/12/2026","date":"2026-12-31","players":5,"organizer":"Andycards SRL"},
+		"538709": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 FIN DE AÑO","date":"2026-12-31","players":11,"organizer":"DRAGONCT"}
 	}
 }
