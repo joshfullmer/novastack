@@ -20684,20 +20684,80 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-30T13:17:29.421Z"
 	},
+	"536196": {
+		"name": "Cyberpunk Brawl Event Schleswig",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:15.886Z"
+	},
 	"536314": {
 		"name": "Brawl TTG",
 		"format": "Canceled",
 		"skippedAt": "2026-12-30T13:19:46.796Z"
+	},
+	"536324": {
+		"name": "WEEKLY PLAY EVENT",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:17.398Z"
+	},
+	"536389": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:17.896Z"
+	},
+	"536394": {
+		"name": "Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:18.392Z"
+	},
+	"536469": {
+		"name": "Weekly Play",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:16.389Z"
+	},
+	"536494": {
+		"name": "🦍 Gorilla Tactics Cyberpunk TCG Brawl 🦍 #7",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:18.900Z"
 	},
 	"536501": {
 		"name": "Selado na Fortalúdica",
 		"format": "Sealed",
 		"skippedAt": "2026-12-30T07:18:52.853Z"
 	},
+	"536573": {
+		"name": "FAM Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:20.903Z"
+	},
+	"536883": {
+		"name": "Tournoi",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:19.396Z"
+	},
+	"536953": {
+		"name": "kazuma cesena night city brawl",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:17:19.206Z"
+	},
+	"536959": {
+		"name": "Weekly Brawl! Ride or Die Choom!",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:17:19.724Z"
+	},
+	"537154": {
+		"name": "Night City en DZ Logroño",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:20.399Z"
+	},
 	"537333": {
 		"name": "Night City Brawl New Year Edition",
 		"format": "Sealed",
 		"skippedAt": "2026-12-30T19:18:58.950Z"
+	},
+	"537651": {
+		"name": "Night City Brawl en Heretica Store",
+		"format": "Canceled",
+		"skippedAt": "2026-12-31T13:19:16.885Z"
 	},
 	"538336": {
 		"name": "La Boite Mystere Cyberpunk TCG+",
