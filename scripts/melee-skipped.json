@@ -20639,6 +20639,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-29T13:17:22.924Z"
 	},
+	"535260": {
+		"name": "Razor Leaf Weekly",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:17:18.500Z"
+	},
 	"535389": {
 		"name": "Solacido Night City Brawl",
 		"format": "Canceled",
@@ -20729,6 +20734,11 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-31T13:19:20.903Z"
 	},
+	"536742": {
+		"name": "Night City  clone",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:22.104Z"
+	},
 	"536883": {
 		"name": "Tournoi",
 		"format": "Canceled",
@@ -20749,15 +20759,60 @@
 		"format": "Canceled",
 		"skippedAt": "2026-12-31T13:19:20.399Z"
 	},
+	"537222": {
+		"name": "NIght City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:22.594Z"
+	},
 	"537333": {
 		"name": "Night City Brawl New Year Edition",
 		"format": "Sealed",
 		"skippedAt": "2026-12-30T19:18:58.950Z"
 	},
+	"537474": {
+		"name": "Cyberpunk Weekly",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:23.104Z"
+	},
+	"537504": {
+		"name": "Cyberpunk Locals/Brawl",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:23.607Z"
+	},
 	"537651": {
 		"name": "Night City Brawl en Heretica Store",
 		"format": "Canceled",
 		"skippedAt": "2026-12-31T13:19:16.885Z"
+	},
+	"537755": {
+		"name": "Brawl ",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:19.594Z"
+	},
+	"537826": {
+		"name": "LOCAL CYBERPUNK",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:20.095Z"
+	},
+	"537836": {
+		"name": "Cyberpunk semanal",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:20.593Z"
+	},
+	"537911": {
+		"name": "Weekly Brawl w PMT",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:19:21.100Z"
+	},
+	"538197": {
+		"name": "Cyberpunk Brawl Night",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:17:16.995Z"
+	},
+	"538241": {
+		"name": "Cyberpunk Night City Brawl",
+		"format": "Canceled",
+		"skippedAt": "2027-01-01T13:17:17.496Z"
 	},
 	"538336": {
 		"name": "La Boite Mystere Cyberpunk TCG+",
