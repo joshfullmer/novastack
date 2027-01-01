@@ -19022,6 +19022,8 @@
 		"538227": {"name":"Pokedez Night City Brawl #1","date":"2026-12-31","players":8,"organizer":"Pokedez"},
 		"538238": {"name":"Cyberpunk Weekly 12/30/26","date":"2026-12-31","players":6,"organizer":"Star City Comics & Games"},
 		"538239": {"name":"CoreTCG Weekly Night City Brawl","date":"2026-12-31","players":3,"organizer":"CoreTCG, Inc."},
+		"538271": {"name":"ChampionTCG Presents Night City Brawl!","date":"2026-12-31","players":4,"organizer":"ChampionTCG"},
+		"538282": {"name":"Night city brawl","date":"2026-12-31","players":11,"organizer":"Virtual World"},
 		"538285": {"name":"wednesday brawl","date":"2026-12-30","players":3,"organizer":"The Conclave LLC"},
 		"538289": {"name":"CyberPunk Wednesday","date":"2026-12-31","players":5,"organizer":"More Games More Hobbies"},
 		"538306": {"name":"Night City Brawl Kearney","date":"2026-12-31","players":4,"organizer":"Game On Games"},
@@ -19034,6 +19036,8 @@
 		"538554": {"name":"Night City Brawl Jueves clone","date":"2026-12-30","players":4,"organizer":"NeoLab TCG"},
 		"538555": {"name":"Sparkle workshop Cyberpunk Night City Brawl (Weekly Play)","date":"2026-12-31","players":6,"organizer":"sparkle workshop limited"},
 		"538593": {"name":"Local di Fine Anno 31/12/2026","date":"2026-12-31","players":5,"organizer":"Andycards SRL"},
-		"538709": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 FIN DE AÑO","date":"2026-12-31","players":11,"organizer":"DRAGONCT"}
+		"538645": {"name":"Night City Brawl at Belly Button","date":"2026-12-31","players":4,"organizer":"Belly Button"},
+		"538709": {"name":"NIGHT CITY BRAWL - CYBERPUNK 2077 FIN DE AÑO","date":"2026-12-31","players":11,"organizer":"DRAGONCT"},
+		"538746": {"name":"Cyberpunk Weekly","date":"2026-12-31","players":5,"organizer":"Game Kastle Austin"}
 	}
 }
