@@ -19042,7 +19042,18 @@
 		"538722": {"name":"Night City Brawl","date":"2027-01-01","players":10,"organizer":"Neutral Grounds Centris"},
 		"538746": {"name":"Cyberpunk Weekly","date":"2026-12-31","players":5,"organizer":"Game Kastle Austin"},
 		"538904": {"name":"Weekly Brawl at Eckys Cards and games","date":"2027-01-01","players":4,"organizer":"Eckys cards and games"},
+		"538956": {"name":"Friday Night Brawl","date":"2027-01-02","players":2,"organizer":"COMIC EMPORIUM"},
+		"539164": {"name":"Friday Night Brawl","date":"2027-01-02","players":2,"organizer":"Pantheon Comics and Games"},
+		"539310": {"name":"Weekly Tournament","date":"2027-01-01","players":3,"organizer":"Exiled Games"},
 		"539312": {"name":"Spellbound Weekily Brawl","date":"2027-01-01","players":5,"organizer":"Spellbound Games New Zealand"},
-		"539390": {"name":"friday night city brawl","date":"2027-01-01","players":4,"organizer":"tcg trinkets buy sell trade"}
+		"539351": {"name":"Night City Brawl @ Hingle Boys","date":"2027-01-02","players":5,"organizer":"Hingle Boys Collectibles"},
+		"539387": {"name":"Cyberpunk TCG","date":"2027-01-02","players":6,"organizer":"Mage Tower Games"},
+		"539389": {"name":"Imperial Friday Night Locals","date":"2027-01-02","players":5,"organizer":"Imperial Gaming"},
+		"539390": {"name":"friday night city brawl","date":"2027-01-01","players":4,"organizer":"tcg trinkets buy sell trade"},
+		"539408": {"name":"Cyberpunk Locals","date":"2027-01-02","players":7,"organizer":"Brutal Deluxe"},
+		"539473": {"name":"Win a box","date":"2027-01-02","players":5,"organizer":"Sage's Portal"},
+		"539478": {"name":"Mox Valley Night City Brawl 1/1","date":"2027-01-02","players":0,"organizer":"Mox Valley Games"},
+		"539487": {"name":"Weekly Brawl","date":"2027-01-02","players":4,"organizer":"Professor's Research"},
+		"539509": {"name":"PACS Saturday Brawl","date":"2027-01-02","players":7,"organizer":"PACS Collectables"}
 	}
 }
